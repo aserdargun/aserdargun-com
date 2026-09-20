@@ -44,3 +44,7 @@ jobs:
           production_branch: main
       - name: Verify published release and assets
         run: node scripts/verify-live.mjs "$SITE_ORIGIN" "$GITHUB_SHA"
+      - name: Verify live browser interactions
+        run: npx playwright test
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ vars.AOS_SITE_ORIGIN }}

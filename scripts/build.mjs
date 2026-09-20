@@ -1,4 +1,4 @@
-import {mkdir,rm,copyFile,writeFile,readdir} from 'node:fs/promises';
+import {mkdir,rm,copyFile,writeFile,readdir,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -8,7 +8,8 @@ import {site} from '../src/content.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url)),out=path.join(root,'dist');
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 for(const f of await readdir(path.join(root,'public')))await copyFile(path.join(root,'public',f),path.join(out,f));
-for(const f of ['content.mjs','interactive.mjs','client.mjs'])await copyFile(path.join(root,'src',f),path.join(out,f));
+// Azure trailingSlash routing recognizes .js assets; emit browser modules with that extension.
+for(const name of ['content','interactive','client']){const source=await readFile(path.join(root,'src',name+'.mjs'),'utf8');await writeFile(path.join(out,name+'.js'),source.replaceAll(".mjs'",".js'"));}
 for(const lang of ['tr','en']){
  for(const slug of slugs){const dir=path.join(out,lang,slug);await mkdir(dir,{recursive:true});await writeFile(path.join(dir,'index.html'),page(lang,slug));}
  await writeFile(path.join(out,lang,'404.html'),page(lang,'',true));

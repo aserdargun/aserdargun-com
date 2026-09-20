@@ -20,7 +20,8 @@ for(const lang of ['tr','en'])for(const slug of slugs){const route=`/${lang}/${s
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=match[1];if(!href.startsWith('/')&&!href.startsWith('#'))continue;links++;const u=new URL(href,'https://example.test'+route);const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'missing target: '+f);if(u.hash){const target=await readFile(f,'utf8');ok(target.includes(`id="${u.hash.slice(1)}"`),'missing fragment '+href);}}
 }
 for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','tr/404.html','en/404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
-for(const f of ['content.mjs','interactive.mjs','client.mjs']){const text=await readFile('dist/'+f,'utf8');ok(!/\/Users\/|\/Volumes\//.test(text),'private path in JS');}
-console.log(`PASS: ${checks} content, reference, geometry, metadata and static asset assertions; ${pages} localized pages; ${links} internal links/assets. Site checks only.`);
+for(const f of ['content.js','interactive.js','client.js']){const text=await readFile('dist/'+f,'utf8');ok(!/\/Users\/|\/Volumes\//.test(text),'private path in JS');}
 
 const release=JSON.parse(await readFile('dist/release.json','utf8'));ok(release.origin===siteOrigin,'release origin');if(process.env.CI)ok(/^[a-f0-9]{40}$/.test(release.commit),'CI release commit identity');
+
+console.log(`PASS: ${checks} content, reference, geometry, metadata and static asset assertions; ${pages} localized pages; ${links} internal links/assets. Site checks only.`);
