@@ -1,0 +1,17 @@
+{
+  "name": "aos-public-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/lifecycle.mjs start",
+    "stop": "node scripts/lifecycle.mjs stop",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "playwright test",
+    "validate": "npm run build && npm run check && npm test"
+  },
+  "devDependencies": { "@playwright/test": "^1.55.0", "@axe-core/playwright": "^4.10.0", "sharp": "^0.34.0" }
+}

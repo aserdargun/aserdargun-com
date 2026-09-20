@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';import {readFile,stat,readdir} from 'node:fs/promises';import path from 'node:path';
+import * as data from '../src/content.mjs';import {slugs,siteOrigin} from '../src/pages.mjs';import {diagrams} from '../src/interactive.mjs';
+let checks=0;const ok=(v,m)=>{assert(v,m);checks++;};const ids=a=>new Set(a.map(x=>x.id));const comps=ids(data.components),src=ids(data.sources),adr=ids(data.decisions),rels=ids(data.relations);
+function localized(x,p='content'){if(!x||typeof x!=='object')return;if('tr'in x||'en'in x){ok(typeof x.tr==='string'&&x.tr.trim().length>0,`${p}: missing TR`);ok(typeof x.en==='string'&&x.en.trim().length>0,`${p}: missing EN`);}else for(const[k,v]of Object.entries(x))localized(v,p+'.'+k);}
+localized(data);
+for(const name of ['components','sources','decisions','relations','walkthroughs','statusRecords'])ok(ids(data[name]).size===data[name].length,'duplicate IDs in '+name);
+for(const c of data.components){ok(src.has(c.source),'component source');ok(adr.has(c.decision),'component ADR');}
+for(const r of data.relations){ok(comps.has(r.from)&&comps.has(r.to),'relation endpoint');ok(!(r.from==='supervisor'&&['executor','gateway','computer'].includes(r.to)),'Supervisor control bypass');ok(!(r.from==='decision'&&['executor','gateway','computer'].includes(r.to)),'model policy bypass');ok(!(r.from==='train'&&r.to==='registry'),'automatic promotion');}
+for(const w of data.walkthroughs)for(const s of w.steps)ok(comps.has(s.component),'walkthrough reference');
+for(const s of data.statusRecords){ok(src.has(s.source),'status evidence source');ok(s.date==='2026-09-19','architecture date drift');ok(s.limitation.tr&&s.limitation.en,'status limitation');}
+ok(data.site.repository.url===null&&!data.site.repository.verified,'unverified application repository');
+for(const [view,d]of Object.entries(diagrams)){
+ const boxes=d.nodes.map(([id,x,y])=>({id,x,y,w:180,h:60}));for(const b of boxes)ok(comps.has(b.id),'diagram component');
+ for(const [id,p]of d.edges){ok(rels.has(id),'diagram relation');const r=data.relations.find(r=>r.id===id);let pos=[0,0],start=null,segments=[];for(const match of p.matchAll(/([MHV])([\d.]+)(?:\s+([\d.]+))?/g)){const [_,op,a,b]=match;const next=op==='M'?[+a,+b]:op==='H'?[+a,pos[1]]:[pos[0],+a];if(op==='M')start=next;else segments.push([pos,next]);pos=next;}const touches=(point,box)=>box&&point[0]>=box.x&&point[0]<=box.x+box.w&&point[1]>=box.y&&point[1]<=box.y+box.h;ok(touches(start,boxes.find(b=>b.id===r.from)),`${view}/${id}: wrong start`);ok(touches(pos,boxes.find(b=>b.id===r.to)),`${view}/${id}: wrong end`);
+ for(const [a,b]of segments)for(const box of boxes){const crosses=a[0]===b[0]?a[0]>box.x&&a[0]<box.x+box.w&&Math.max(a[1],b[1])>box.y&&Math.min(a[1],b[1])<box.y+box.h:a[1]>box.y&&a[1]<box.y+box.h&&Math.max(a[0],b[0])>box.x&&Math.min(a[0],b[0])<box.x+box.w;ok(!crosses,`${view}/${id}: line crosses ${box.id}`);}
+ }
+}
+const titles=new Set();let pages=0,links=0;
+for(const lang of ['tr','en'])for(const slug of slugs){const route=`/${lang}/${slug?slug+'/':''}`,html=await readFile('dist'+route+'index.html','utf8');pages++;ok(html.includes(`<html lang="${lang}">`),'html lang');ok(!/\/Users\/|127\.0\.0\.1|localhost:|\/Volumes\//.test(html),'private machine details');const title=html.match(/<title>(.*?)<\/title>/)[1];ok(!titles.has(title),'duplicate title: '+title);titles.add(title);ok(html.includes('hreflang="tr"')&&html.includes('hreflang="en"'),'alternates');ok(html.includes('name="description"'),'description');ok(html.includes(`rel="canonical" href="${siteOrigin}${route}"`),'canonical origin');ok(!/href="(?:null|undefined|#)"/.test(html),'dummy link');
+ for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=match[1];if(!href.startsWith('/')&&!href.startsWith('#'))continue;links++;const u=new URL(href,'https://example.test'+route);const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'missing target: '+f);if(u.hash){const target=await readFile(f,'utf8');ok(target.includes(`id="${u.hash.slice(1)}"`),'missing fragment '+href);}}
+}
+for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','tr/404.html','en/404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
+for(const f of ['content.mjs','interactive.mjs','client.mjs']){const text=await readFile('dist/'+f,'utf8');ok(!/\/Users\/|\/Volumes\//.test(text),'private path in JS');}
+console.log(`PASS: ${checks} content, reference, geometry, metadata and static asset assertions; ${pages} localized pages; ${links} internal links/assets. Site checks only.`);
+
+const release=JSON.parse(await readFile('dist/release.json','utf8'));ok(release.origin===siteOrigin,'release origin');if(process.env.CI)ok(/^[a-f0-9]{40}$/.test(release.commit),'CI release commit identity');
