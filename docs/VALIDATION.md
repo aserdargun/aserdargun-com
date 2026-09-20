@@ -57,6 +57,12 @@ Kavram referansı (uygulama bağımlılığı değildir): `/Users/aserdargun/.co
 
 İlk testlerde iki test seçicisi etiket metnine tam eşleşemedi; rol temelli seçicilere geçildi. Sayısal alanlar klavye girişini engellememesi için odak kaybı/Enter ile uygulanacak şekilde düzeltildi. Direnç senaryosunun 3.2 bar sınırı geçici basınç tepesinde yüksek adayı da eliyordu; amaçlanan fayda/uyumsuzluk deneyini mümkün kılmak için bu eğitim senaryosunun açık basınç sınırı **3.6 bar** seçildi. Hedef çatışması senaryosu uygun aday üretmemeye devam ediyor. Vitest geliştirme bağımlılığı audit bulgusu giderilecek sürüme yükseltildi.
 
-**Yapılmadı:** üretim yayını, DNS/TLS doğrulaması, GitHub Actions uzaktan çalıştırma, Azure başlıklarının gerçek sunucuda uygulanması, Safari/Firefox test matrisi, tam ekran okuyucu/erişilebilirlik denetimi, saha veya gerçek ekipman testi, fiziksel parametre kalibrasyonu, bağımsız deneysel model geçerlemesi. Otomatik test başarıları bu katmanlara kanıt değildir.
+**Bu yerel kayıt kapsamı dışında:** Safari/Firefox test matrisi, tam ekran okuyucu/erişilebilirlik denetimi, saha veya gerçek ekipman testi, fiziksel parametre kalibrasyonu, bağımsız deneysel model geçerlemesi. Otomatik test başarıları bu katmanlara kanıt değildir.
 
-Application-local approval is not an industrial safety system. All outcomes are synthetic; no field validation, production release, or certified equipment recommendation is claimed.
+Application-local approval is not an industrial safety system. All outcomes are synthetic; no field validation or certified equipment recommendation is claimed.
+
+## İlk bulut yayını — 2026-09-20
+
+[GitHub Actions 35530419975](https://github.com/aserdargun/dtr-aserdargun-com/actions/runs/35530419975), `4fb1bfc5f11b4335130200d20162bc69dd487577` commitini başarıyla yayımladı: 34 çekirdek testi, 10 yerel tarayıcı testi, artifact kontrolü, yükleme, canlı SHA/dosya özetleri ve 10 üretim tarayıcı testi geçti. Azure varsayılan ortamı `main` üzerinde `Ready`; güncellenme zamanı `2026-09-20T18:53:52Z`. Azure adresi [DTR](https://yellow-plant-0cace2203.2.azurestaticapps.net). Dahili tarayıcıda üç alternatif deneyi ve boş error/warn kaydı ayrıca görüldü.
+
+Bu, tarihli ilk yayın kaydıdır; güncel sürümün commit kimliği canlı `/release.json` ile son başarılı Actions çalışması arasında eşleştirilmelidir. Özel alan adı için IHS kayıtlarının doğru görünmesi tek başına HTTPS doğrulaması sayılmaz. Yayın topolojisi ve tekrar kontrol komutları [DEPLOYMENT.md](DEPLOYMENT.md) içinde yer alır.
