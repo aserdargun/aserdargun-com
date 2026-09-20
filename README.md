@@ -2,7 +2,7 @@
 
 AOS’nin Türkçe ve İngilizce ürün, hedef mimari ve teknik anlatım sitesi. Türkçe adı **Ajan İşletim Sistemi**. Bu repo çalışan AOS uygulaması değildir; yeni bir işletim sistemi çekirdeği veya Linux dağıtımı geliştirmez.
 
-Planlanan adres: `aos.aserdargun.com`. Üst alan: **HNS — Harness Engineering Observatory**. Üretim yayını ve DNS değişikliği bu teslimin kapsamında yapılmadı.
+Site adresi: [aos.aserdargun.com](https://aos.aserdargun.com). Üst alan: **HNS — Harness Engineering Observatory**. GitHub/Azure yayın akışı ve alan adı kaydı bu statik siteye aittir.
 
 ## Yerelde çalıştırma
 
@@ -70,12 +70,25 @@ Uygulama repo ayarı `src/content.mjs` → `site.repository` içindedir: `url: n
 
 `dist/` bağımsız bir statik çıktıdır. Kaynak mimari paketi, agent servisi veya runtime reposu olmadan derlenir ve sunulur. Hedef host tam dizin yollarını (`/tr/.../`, `/en/.../`) ve bilinmeyen yollar için **404 HTTP durumunu** desteklemelidir. Bir SPA catch-all yönlendirmesi eklemeyin.
 
-`staticwebapp.config.json`, statik host için trailing slash, MIME türleri, güvenlik başlıkları ve 404 ayarlarını içerir. Hedef Azure üzerinde uygulanması bu görevde sınanmadı. CSP ağ çağrılarını `connect-src 'none'` ile kapatır. CDN, font servisi, analitik, form veya üyelik yoktur.
+`staticwebapp.config.json`, statik host için trailing slash, MIME türleri, güvenlik başlıkları ve 404 ayarlarını içerir. Azure üretim ortamında HTTP ve tarayıcı kontrolleriyle sınanır. CSP ağ çağrılarını `connect-src 'none'` ile kapatır. CDN, font servisi, analitik, form veya üyelik yoktur.
 
-Sitemap/canonical/sosyal görsel adresleri planlanan alan adına göre hazırlanmıştır; alan adının yayında olduğunu göstermez. İngilizce 404 için yerel sunucu dil duyarlı; genel statik hostun varsayılan 404’ü Türkçedir ve dil geçişi sunar.
+Sitemap/canonical/sosyal görsel adresleri `SITE_ORIGIN` ile aynı yayın adresinden üretilir. İngilizce 404 için yerel sunucu dil duyarlıdır; Azure genel 404 sayfası Türkçe ve İngilizce açıklama sunar. Tarayıcı ES modülleri Azure varlık yönlendirmesiyle uyumlu `.js` uzantısıyla üretilir.
 
 ## Kanıt ve kapsam
 
 [Doğrulama raporu](docs/VALIDATION.md) · [Site / uygulama ayrımı](docs/SITE_APPLICATION_BOUNDARY.md) · [İçerik bakımı](docs/CONTENT.md) · [Kaynak bütünlüğü kaydı](docs/SOURCE_PROVENANCE.json) · [Tasarım kararları](docs/DESIGN.md).
 
 **Site testleri AOS runtime testi değildir.** Model çalıştırma, CachyOS/GPU uyumu, Ubuntu masaüstü runtime’ı, SQLite servisinin gerçek davranışı, LoRA/adapter geçişi, benchmark ve eğitim yalnız hedef mimari olarak anlatılır. Kaynak durum tarihi **2026-09-19** olarak korunmuştur.
+
+## GitHub ve Azure yayını
+
+- Repo: [aserdargun/aos-aserdargun-com](https://github.com/aserdargun/aos-aserdargun-com) (private); dal: `main`.
+- Abonelik: `aserdargun subscription 4` (`a78f5745-b16b-415a-aaf9-9cfd5d19c6a3`).
+- Kaynak grubu: `rg-aos-aserdargun-com`; Static Web App: `swa-aos-aserdargun-com`; West Europe, Free SKU.
+- Azure adresi: [delightful-grass-048093703.4.azurestaticapps.net](https://delightful-grass-048093703.4.azurestaticapps.net).
+- Tek dağıtım workflow'u: `.github/workflows/deploy-swa-aos-aserdargun-com.yml`.
+- `main` push veya manuel çalıştırma: kilitli kurulum → yerel doğrulama → hazır `dist/` yükleme → canlı release/varlık kontrolü → canlı 11 Playwright testi.
+- GitHub `AOS_SITE_ORIGIN` değişkeni canonical yayın adresini belirler. Dağıtım anahtarı yalnız repo secret olarak tutulur.
+- `/release.json`, yayındaki commit SHA, build zamanı, canonical origin ve kapsamı verir. Model/runtime sürümü değildir.
+
+Canlı kontrol: `node scripts/verify-live.mjs https://aos.aserdargun.com <yayındaki-commit>` ve `PLAYWRIGHT_BASE_URL=https://aos.aserdargun.com npx playwright test`.
