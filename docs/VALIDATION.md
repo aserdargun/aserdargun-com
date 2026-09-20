@@ -63,3 +63,5 @@ Azure kaynağı `swa-aos-aserdargun-com`, `rg-aos-aserdargun-com`, `aserdargun s
 - TLS 1.3 bağlantısında sertifika SAN `DNS:aos.aserdargun.com`; sertifika bitişi 20 Mart 2027. Sertifika denetimi atlanmadı.
 - Yerel cihazdaki Codex IAB aynı alan adında sayfayı açtı, görev adımı 01 → 02 ilerledi; hata/uyarı kaydı boştu.
 - Canonical, sitemap, sosyal görsel ve release origin için GitHub `AOS_SITE_ORIGIN=https://aos.aserdargun.com` ayarlandı. Son yayın kimliği `/release.json` ve aynı SHA'nın başarılı Actions çalışmasından okunabilir.
+
+Özel alan adına canonical geçişinde release manifesti güncellenirken eski sitemap kısa süre önbellekten döndü. Yeniden HTTP kontrolünde yeni sitemap ve robots doğrulandı. Canlı varlık kontrolü bu geçici tutarsızlıkta en fazla 12 kez, 5 saniye arayla dener; kalıcı uyuşmazlık yine başarısız olur.
