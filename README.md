@@ -2,7 +2,7 @@
 
 AOS’nin Türkçe ve İngilizce ürün, hedef mimari ve teknik anlatım sitesi. Türkçe adı **Ajan İşletim Sistemi**. Bu repo çalışan AOS uygulaması değildir; yeni bir işletim sistemi çekirdeği veya Linux dağıtımı geliştirmez.
 
-Site adresi: [aos.aserdargun.com](https://aos.aserdargun.com). Üst alan: **HNS — Harness Engineering Observatory**. GitHub/Azure yayın akışı ve alan adı kaydı bu statik siteye aittir.
+Site adresi: [aos.aserdargun.com](https://aos.aserdargun.com). Üst alan: [HNS — Harness Engineering Observatory](https://hns.aserdargun.com/). Portföy: [AI Learning System](https://aserdargun.com/tr/). GitHub/Azure yayın akışı ve alan adı kaydı bu statik siteye aittir.
 
 ## Yerelde çalıştırma
 
@@ -49,6 +49,7 @@ PORT=8031 npm start
 - TR/EN geçişinde görünüm, bileşen, senaryo, adım ve örnek insan seçimi URL’de korunur. Oynatma yeni sayfada duraklatılmış başlar.
 - Mobilde okunabilir sıralı mimari kartları, klavye odağı, atlama bağlantısı, reduced-motion; kendiliğinden başlayan hareket yoktur.
 - Tarihli uygulama durum kayıtları, kabul ölçütlü yol haritası, 14 mimari karar, 13 kaynak kaydı.
+- HNS üst alanı ve DPL/CUL ile kavramsal ilişkiler; TR/EN ana portföye dönüş bağlantıları. Bu bağlantılar runtime entegrasyonu değildir.
 - Statik başlık/açıklama, canonical/hreflang, sitemap, robots, TR/EN PNG sosyal görselleri, favicon ve 404 sayfaları.
 
 ## Yapı
@@ -78,7 +79,7 @@ Sitemap/canonical/sosyal görsel adresleri `SITE_ORIGIN` ile aynı yayın adresi
 
 [Doğrulama raporu](docs/VALIDATION.md) · [Site / uygulama ayrımı](docs/SITE_APPLICATION_BOUNDARY.md) · [İçerik bakımı](docs/CONTENT.md) · [Kaynak bütünlüğü kaydı](docs/SOURCE_PROVENANCE.json) · [Tasarım kararları](docs/DESIGN.md).
 
-**Site testleri AOS runtime testi değildir.** Model çalıştırma, CachyOS/GPU uyumu, Ubuntu masaüstü runtime’ı, SQLite servisinin gerçek davranışı, LoRA/adapter geçişi, benchmark ve eğitim yalnız hedef mimari olarak anlatılır. Kaynak durum tarihi **2026-09-19** olarak korunmuştur.
+**Site testleri AOS runtime testi değildir.** Model çalıştırma, CachyOS/GPU uyumu, Ubuntu masaüstü runtime’ı, SQLite servisinin gerçek davranışı, LoRA/adapter geçişi, benchmark ve eğitim yalnız hedef mimari olarak anlatılır. Kaynak durum tarihi **2026-09-19** olarak korunmuştur. İlk site yayın kaydı **2026-09-20**, içerik incelemesi **2026-09-21** tarihlidir; içerik incelemesi yeni bir runtime veya yayın kanıtı değildir.
 
 ## GitHub ve Azure yayını
 
