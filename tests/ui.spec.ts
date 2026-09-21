@@ -217,3 +217,12 @@ test('numeric keyboard editing, candidate selection and approval scope', async (
   await expect(page.locator('.provenance')).toContainText('FT-101');
   await expect(page.locator('.provenance')).toContainText('t=0 s');
 });
+
+for (const language of ['en', 'tr']) {
+  test(`portfolio entry opens directly in ${language}`, async ({ page }) => {
+    await page.goto(`/?lang=${language}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+  });
+}
