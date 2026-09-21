@@ -13,8 +13,8 @@ export function Method({ lang }: { lang: Language }) {
         </h1>
         <p>
           {t(
-            'DTR, fiziksel süreç ile mühendislik kararı arasında izlenebilir bir bağ kurmak için tasarlanmış sayısal bir deney laboratuvarıdır.',
-            'DTR is a numerical experiment laboratory for building a traceable connection between a physical process and an engineering decision.',
+            'DTR, kurgusal P-101 pompalama sürecinde gözlem, bağımsız ikiz, deney, insan kararı ve hesaplanmış sonuç arasında izlenebilir bir bağ kuran sayısal bir laboratuvardır. Altı senaryodaki bütün veriler sentetiktir.',
+            'DTR is a numerical laboratory connecting observations, an independent twin, experiments, human decisions and computed outcomes in a fictional P-101 pumping process. All data across its six scenarios are synthetic.',
           )}
         </p>
       </div>
@@ -30,8 +30,8 @@ export function Method({ lang }: { lang: Language }) {
           </p>
           <p>
             {t(
-              'Mühendislik katmanı açıklanabilir kurallar kullanır. Uygulamada LLM, Astra veya başka bir yapay zekâ modeli çalışmaz.',
-              'The engineering layer uses explainable rules. No LLM, Astra, or other AI model runs in this application.',
+              'Mühendislik katmanı açıklanabilir kurallar kullanır. Zekâ katmanı burada insanın hipotez, deney ve karar sürecini ifade eder; uygulamada LLM veya başka bir yapay zekâ modeli çalışmaz.',
+              'The engineering layer uses explainable rules. Intelligence here means the human process of forming hypotheses, experimenting and deciding; no LLM or other AI model runs in this application.',
             )}
           </p>
         </article>
@@ -171,14 +171,37 @@ export function Method({ lang }: { lang: Language }) {
           <h2>ITL — Industrial Twin Lab</h2>
           <p>
             {t(
-              'ITL araştırma çerçevesidir. PDT varlık yapısını; DTR süreç–model–deney–karar–sonuç döngüsünü inceler. DPL karar politikaları, MEM deney belleği, EVL değerlendirme, SEC yetki sınırları açısından kavramsal komşulardır. Bağlı servis veya veri alışverişi yoktur.',
-              'ITL is the research framework. PDT explores asset structure; DTR explores process–model–experiment–decision–outcome. DPL (decision policies), MEM (experiment memory), EVL (evaluation), and SEC (authorization) are conceptual neighbors. There are no connected services or data exchange.',
+              'aserdargun.com öğrenme sisteminde DTR ve PDT, ITL altında yer alır. ITL araştırma çerçevesini, PDT pompa bileşenlerini ve sentetik durum sinyallerini, DTR ise süreç–model–deney–karar–sonuç döngüsünü ele alır. DPL karar politikaları, MEM ajan belleği, EVL değerlendirme, SEC yetki sınırları açısından kavramsal komşulardır. Bu ilişkiler öğrenme bağlamıdır; bağlı servis veya veri alışverişi yoktur.',
+              'Within the aserdargun.com learning system, DTR and PDT belong under ITL. ITL provides the research framework, PDT explores pump components and synthetic condition signals, and DTR explores process–model–experiment–decision–outcome. DPL (decision policies), MEM (agent memory), EVL (evaluation), and SEC (authorization) are conceptual neighbors. These are learning relationships; there are no connected services or data exchange.',
             )}
           </p>
+          <nav
+            className="context-links"
+            aria-label={t('İlgili öğrenme uygulamaları', 'Related learning applications')}
+          >
+            {[
+              ['itl', t('ITL · Araştırma çerçevesi', 'ITL · Research framework')],
+              ['pdt', t('PDT · Pompa bileşenleri', 'PDT · Pump components')],
+              ['dpl', t('DPL · Karar politikaları', 'DPL · Decision policies')],
+              ['mem', t('MEM · Ajan belleği', 'MEM · Agent memory')],
+              ['evl', t('EVL · Değerlendirme', 'EVL · Evaluation')],
+              ['sec', t('SEC · Yetki sınırları', 'SEC · Authorization')],
+            ].map(([code, label]) => (
+              <a
+                key={code}
+                href={`https://${code}.aserdargun.com/`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {label} <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="sr-only">{t(' (yeni sekme)', ' (new tab)')}</span>
+              </a>
+            ))}
+          </nav>
           <p>
             {t(
-              'Bu sürüm tarayıcı içinde çalışır, veri göndermez. Yenileme koşuyu siler; önce JSON indirin. JSON geçmişi yalnızca görüntülenir ve dışa aktarılır; saha komutu değildir.',
-              'This version runs in the browser and sends no data. Reloading clears the run; download JSON first. History is viewed and exported only; it is not a field command.',
+              'Deney verileri bu sekmenin belleğinde kalır. Yenileme koşuyu siler; önce JSON indirin. Kayıtlı anlar arayüzde incelenir, tam koşu JSON olarak dışa aktarılır. JSON içe aktarma veya otomatik yeniden yürütme yoktur. İlgili uygulamalar yeni sekmede açılır ve deney kaydını almaz.',
+              'Experiment data stay in this tab’s memory. Reloading clears the run; download JSON first. Recorded instants can be inspected in the interface and the full run exported as JSON. JSON import and automatic replay are not available. Related applications open in a new tab and do not receive the experiment record.',
             )}
           </p>
         </article>

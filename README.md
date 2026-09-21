@@ -8,6 +8,12 @@ React + TypeScript ile tarayıcı içinde çalışan, Türkçe/İngilizce bir sa
 
 **Bütün veriler sentetiktir.** PLC/DCS, OPC UA, MQTT, saha telemetrisi, LLM, hesap, API anahtarı, backend ve harici veri deposu yoktur.
 
+## aserdargun.com öğrenme sistemindeki yeri
+
+DTR, [ITL — Industrial Twin Lab](https://itl.aserdargun.com/) altındaki sayısal deney laboratuvarıdır. Aynı araştırma ailesindeki [PDT](https://pdt.aserdargun.com/) pompa bileşenlerini ve sentetik durum sinyallerini, DTR ise bağımsız modelle deney yapmayı, insan onayını ve tahmin–sonuç farkını inceler.
+
+[Ana öğrenme sistemi](https://aserdargun.com/tr/) ve [uygulama haritası](https://aserdargun.com/tr/applications/) bu öğrenme ilişkilerini bir araya getirir. Kavramlar ve yöntem ekranında ITL, PDT, DPL, MEM, EVL ve SEC bağlantıları bulunur. Altbilgideki ana site bağlantısı seçili TR/EN dilini izler. Bağlantılar yeni sekmede açılır; mevcut koşu bellekte kalır ve diğer uygulamalara aktarılmaz. Bunlar servis, saha veya ILS entegrasyonu anlamına gelmez.
+
 ## Kurulum ve yerel çalıştırma
 
 Node.js 22.12+ ve npm gerekir. İlk kurulum paketleri indirir; uygulama çalışırken harici ağa veya API’ye ihtiyaç duymaz. Sistem yazı tipleri kullanılır.
@@ -82,3 +88,5 @@ Use `npm ci && npm start`, then open **http://127.0.0.1:8057** and choose EN. `n
 Try Resistance change → run to 20 s → Test three alternatives → Higher speed → Approve → Apply to simulation → Compute the 60-second outcome → Export JSON. The model predicts about 43.1 m³/h while the disturbed plant reaches about 33.5 m³/h. This difference is a computed result, not a scripted success card.
 
 The `dist/` directory is a static release artifact. The main-branch workflow validates and deploys the artifact to Azure Static Web Apps, then checks its commit, asset hashes, security headers and browser flows. See [deployment configuration](docs/DEPLOYMENT.md). Runs live in memory only; export before reset, scenario change, or reload. History viewing never re-applies a command. The Methods screen contains fully translated equations, assumptions, source metadata and limitations.
+
+Within the [aserdargun.com learning system](https://aserdargun.com/), DTR and PDT are ITL companions. PDT focuses on pump components and synthetic condition signals; DTR focuses on experiments, human decisions and computed outcomes. The Methods screen links related learning applications, and the footer opens the root site in the selected language. Links open new tabs without transferring experiment data.

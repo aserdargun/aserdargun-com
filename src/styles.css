@@ -1097,6 +1097,20 @@ tr.selected {
   margin-top: 20px;
   padding: 25px;
 }
+.context-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 16px 0;
+}
+.context-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--lime);
+  text-underline-offset: 3px;
+}
 .sources article {
   display: flex;
   gap: 20px;
@@ -1127,6 +1141,7 @@ tr.selected {
 }
 footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;

@@ -481,6 +481,14 @@ export default function App() {
         <span>
           <b>DTR</b> · {t('Dijital Üçüz Laboratuvarı', 'Digital Triplet Laboratory')}
         </span>
+        <a
+          href={lang === 'tr' ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/'}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t('aserdargun.com · Öğrenme sistemi', 'aserdargun.com · Learning system')} ↗
+          <span className="sr-only">{t(' (yeni sekme)', ' (new tab)')}</span>
+        </a>
         <span>{t('Fiziksel ↔ İkiz ↔ Zekâ', 'Physical ↔ Twin ↔ Intelligence')}</span>
         <span>
           {t(

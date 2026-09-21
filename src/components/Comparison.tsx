@@ -66,7 +66,7 @@ export function Comparison({
                     <small>bar</small>
                   </th>
                   <th>
-                    {tx(lang, 'Enerji', 'Energy')}
+                    {tx(lang, 'Mil enerjisi', 'Shaft energy')}
                     <small>kWh / 60 s</small>
                   </th>
                   <th>{tx(lang, 'Uygunluk / gerekçe', 'Eligibility / reason')}</th>

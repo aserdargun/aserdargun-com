@@ -54,7 +54,7 @@ export function Outcome({ run, lang, finish }: { run: Run; lang: Language; finis
         </div>
         <div>
           <small>
-            {tx(lang, 'Enerji / aynı pencere', 'Energy / same window')} · {n} s
+            {tx(lang, 'Mil enerjisi / aynı pencere', 'Shaft energy / same window')} · {n} s
           </small>
           <strong>
             {number(pred ? pred.energy - record.context.twin.energy : null, 4)}{' '}
