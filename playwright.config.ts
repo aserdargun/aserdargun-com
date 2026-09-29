@@ -17,7 +17,9 @@ export default defineConfig({
     : {
         command: 'npm run dev',
         url: 'http://127.0.0.1:8057',
-        reuseExistingServer: true,
+        // A server left by another checkout would silently serve stale code and
+        // the suite would pass against the wrong build. Fail loudly instead.
+        reuseExistingServer: false,
         timeout: 15000,
       },
 });
