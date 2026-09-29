@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';import {readFile,stat,readdir} from 'node:fs/promises';import path from 'node:path';
-import * as data from '../src/content.mjs';import {slugs,siteOrigin} from '../src/pages.mjs';import {diagrams} from '../src/interactive.mjs';
+import assert from 'node:assert/strict';import {readFile,stat} from 'node:fs/promises';import * as data from '../src/content.mjs';import {slugs,siteOrigin} from '../src/pages.mjs';import {diagrams} from '../src/interactive.mjs';
 let checks=0;const ok=(v,m)=>{assert(v,m);checks++;};const ids=a=>new Set(a.map(x=>x.id));const comps=ids(data.components),src=ids(data.sources),adr=ids(data.decisions),rels=ids(data.relations);
 function localized(x,p='content'){if(!x||typeof x!=='object')return;if('tr'in x||'en'in x){ok(typeof x.tr==='string'&&x.tr.trim().length>0,`${p}: missing TR`);ok(typeof x.en==='string'&&x.en.trim().length>0,`${p}: missing EN`);}else for(const[k,v]of Object.entries(x))localized(v,p+'.'+k);}
 localized(data);

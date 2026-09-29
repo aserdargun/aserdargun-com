@@ -4,7 +4,6 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import sharp from 'sharp';
 import {page,slugs,siteOrigin} from '../src/pages.mjs';
-import {site} from '../src/content.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url)),out=path.join(root,'dist');
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 for(const f of await readdir(path.join(root,'public')))await copyFile(path.join(root,'public',f),path.join(out,f));
