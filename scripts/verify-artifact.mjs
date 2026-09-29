@@ -14,7 +14,7 @@ for (const [file, sha] of Object.entries(release.assets))
   );
 const html = fs.readFileSync('dist/index.html', 'utf8');
 assert.match(html, /DTR — Digital Triplet Laboratory/);
-for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g))
+for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))
   assert.ok(fs.existsSync('dist' + match[1]), match[1]);
 const config = JSON.parse(fs.readFileSync('dist/staticwebapp.config.json', 'utf8'));
 assert.ok(config.globalHeaders['Content-Security-Policy']);

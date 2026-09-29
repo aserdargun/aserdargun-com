@@ -94,7 +94,9 @@ if (operation === 'status') {
         ready = true;
         break;
       }
-    } catch {}
+    } catch {
+      // the preview is not listening yet; keep polling
+    }
   }
   if (!ready) throw new Error('DTR did not become ready. Inspect .codex/server.log.');
   console.log('DTR ready: http://127.0.0.1:' + port + ' (PID ' + child.pid + ')');
