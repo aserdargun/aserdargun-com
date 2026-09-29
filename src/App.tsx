@@ -39,7 +39,7 @@ import { NumericInput } from './components/NumericInput';
 const scenarioIcons = [Activity, SlidersHorizontal, Radio, Unplug, Gauge, Scale];
 export default function App() {
   const [lang, setLang] = useState<Language>(() =>
-      new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'tr',
+      new URLSearchParams(window.location.search).get('lang') === 'tr' ? 'tr' : 'en',
     ),
     [tab, setTab] = useState('lab');
   const counter = useRef(1),

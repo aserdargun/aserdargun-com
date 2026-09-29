@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   page.on('console', (m) => {
     if (m.type() === 'error') list.push(m.text());
   });
-  await page.goto('/');
+  await page.goto('/?lang=tr');
   await expect(page).toHaveTitle('DTR — Digital Triplet Laboratory');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
@@ -226,3 +226,8 @@ for (const language of ['en', 'tr']) {
     await expect(page.locator('html')).toHaveAttribute('lang', language);
   });
 }
+
+test('the entry point opens in English without a parameter', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
