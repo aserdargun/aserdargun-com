@@ -243,7 +243,9 @@ export function LabPanels({
         <div className="model-foot">
           <span>H₀ {frame.twin.model.parameters.shutoff} m</span>
           <span>R {frame.twin.model.parameters.resistance}</span>
-          <span>η 0.72</span>
+          {/* Read from the model like its siblings, so a changed default cannot
+              leave this panel showing a stale number. */}
+          <span>η {frame.twin.model.parameters.efficiency}</span>
         </div>
       </section>
       <section className="panel intelligence" aria-labelledby="intelligence-title">
