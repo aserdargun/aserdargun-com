@@ -1,7 +1,7 @@
 import { createPlant, stepPlant } from './plant';
 import { sample, deliver } from './sensors';
 import { initializeTwin, stepTwin } from './twin';
-import { DEFAULT_PARAMETERS, numericState } from './physics';
+import { DEFAULT_PARAMETERS, SHUTOFF_RANGE, numericState } from './physics';
 import { runExperiment } from './experiments';
 import { canApply, isCurrent } from './approval';
 import type {
@@ -13,6 +13,12 @@ import type {
   RunEvent,
   Scenario,
 } from './types';
+// Numeric run limits. The laboratory panels and the method page read these
+// names, so the interface cannot advertise a window the engine does not run.
+export const RUN_DT = 1;
+export const RUN_LIMIT = 600;
+export const FORECAST_HORIZON = 60;
+export const FLOW_TOLERANCE = 4;
 function event(run: Run, type: RunEvent['type'], data: Record<string, unknown> = {}) {
   run.events.push({ id: run.events.length, t: run.plant.t, type, data: structuredClone(data) });
 }
@@ -47,7 +53,7 @@ export function createRun(scenario: Scenario, seed = 2026, id = 'run-1'): Run {
     id,
     scenario: structuredClone(scenario),
     seed,
-    dt: 1,
+    dt: RUN_DT,
     revision: 0,
     plant,
     twin,
@@ -56,7 +62,7 @@ export function createRun(scenario: Scenario, seed = 2026, id = 'run-1'): Run {
     frames: [],
     target: scenario.target,
     pressureLimit: scenario.pressureLimit,
-    tolerance: 4,
+    tolerance: FLOW_TOLERANCE,
     hypothesis: 'unknown',
     models: [model],
     experiments: [],
@@ -66,14 +72,14 @@ export function createRun(scenario: Scenario, seed = 2026, id = 'run-1'): Run {
     activeRecommendation: null,
     approval: null,
   };
-  event(run, 'start', { scenario: scenario.id, seed, dt: 1 });
+  event(run, 'start', { scenario: scenario.id, seed, dt: RUN_DT });
   frame(run);
   return run;
 }
 export function stepRun(input: Run, steps = 1): Run {
   const run = structuredClone(input);
   for (let i = 0; i < steps; i++) {
-    if (run.plant.t >= 600) break;
+    if (run.plant.t >= RUN_LIMIT) break;
     invalidate(run);
     run.plant = stepPlant(run.plant, run.scenario, run.dt);
     run.sensorHistory.push(sample(run.plant, run.scenario.id, run.seed));
@@ -118,7 +124,8 @@ export function updateSettings(
   return run;
 }
 export function reviseModel(input: Run, shutoff: number): Run {
-  if (!Number.isFinite(shutoff) || shutoff < 35 || shutoff > 60) throw new Error('invalid');
+  if (!Number.isFinite(shutoff) || shutoff < SHUTOFF_RANGE[0] || shutoff > SHUTOFF_RANGE[1])
+    throw new Error('invalid');
   const run = structuredClone(input);
   invalidate(run);
   const model: ModelVersion = {
@@ -137,7 +144,7 @@ export function reviseModel(input: Run, shutoff: number): Run {
   return run;
 }
 export function experiment(input: Run): Run {
-  if (input.plant.t + 60 > 600) throw new Error('horizon');
+  if (input.plant.t + FORECAST_HORIZON > RUN_LIMIT) throw new Error('horizon');
   const run = structuredClone(input);
   invalidate(run);
   const context: ExperimentContext = {
@@ -149,7 +156,7 @@ export function experiment(input: Run): Run {
     target: run.target,
     pressureLimit: run.pressureLimit,
     tolerance: run.tolerance,
-    horizon: 60,
+    horizon: FORECAST_HORIZON,
     hypothesis: run.hypothesis,
   };
   const recommendation = runExperiment(context, `${run.id}:e${run.experiments.length + 1}`);

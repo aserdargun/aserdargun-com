@@ -1,6 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Method } from '../src/components/Method';
 import {
+  FORECAST_HORIZON,
+  FLOW_TOLERANCE,
+  RUN_DT,
+  RUN_LIMIT,
   apply,
   clearPendingApproval,
   createRun,
@@ -13,12 +20,29 @@ import {
   updateSettings,
 } from '../src/engine/run';
 import { scenarios } from '../src/engine/scenarios';
-import { DEFAULT_PARAMETERS, advance, equilibrium, numericState } from '../src/engine/physics';
-import { headToBar, barToHead, energyKWh, hydraulicPowerKW, m3hToM3s } from '../src/engine/units';
+import {
+  DEFAULT_PARAMETERS,
+  FLOW_MAX,
+  HEAD_MAX,
+  SHUTOFF_RANGE,
+  SPEED_RANGE,
+  advance,
+  equilibrium,
+  numericState,
+} from '../src/engine/physics';
+import {
+  G,
+  RHO,
+  headToBar,
+  barToHead,
+  energyKWh,
+  hydraulicPowerKW,
+  m3hToM3s,
+} from '../src/engine/units';
 import { canApply, isCurrent } from '../src/engine/approval';
 import { stepTwin } from '../src/engine/twin';
+import { FLOW_NOISE, MAX_OBSERVATION_AGE, PRESSURE_NOISE, sample } from '../src/engine/sensors';
 import { runExperiment } from '../src/engine/experiments';
-import { sample } from '../src/engine/sensors';
 const nominal = () => createRun(scenarios[0]);
 const approved = () => decide(experiment(nominal()), 'hold', 'approved');
 describe('units and independently computed reference points', () => {
@@ -279,5 +303,56 @@ describe('final decision and model consistency', () => {
     expect(revised.twin.head).toBeCloseTo(42 * 0.85 ** 2 - 0.008 * run.twin.flow ** 2, 10);
     expect(revised.twin.pressure).not.toBe(run.twin.pressure);
     expect(revised.plant).toEqual(run.plant);
+  });
+});
+
+describe('the published method page documents the model that actually runs', () => {
+  const p = DEFAULT_PARAMETERS,
+    speedRange = SPEED_RANGE.map((v) => v * 100).join('–'),
+    shutoffRange = SHUTOFF_RANGE.join('–');
+  const page = (lang: 'tr' | 'en') => renderToStaticMarkup(createElement(Method, { lang }));
+  // The engine is pinned by the tests above; this pins the prose to the engine.
+  // Re-hardcoding a number in the method page fails here even though every other
+  // check would still pass, so the page cannot describe a different model.
+  it.each(['tr', 'en'] as const)('states the nominal parameters in %s', (lang) => {
+    const text = page(lang);
+    expect(text).toContain(`${RHO} kg/m³`);
+    expect(text).toContain(`g = ${G} m/s²`);
+    expect(text).toContain(`H₀ = ${p.shutoff} m`);
+    expect(text).toContain(`a = ${p.pumpCurve}`);
+    expect(text).toContain(`R = ${p.resistance} m/(m³/h)²`);
+    expect(text).toContain(`Hstatic = ${p.staticHead} m`);
+    expect(text).toContain(`η = ${p.efficiency}`);
+    expect(text).toContain(`τ = ${p.tau} s`);
+  });
+  it.each(['tr', 'en'] as const)('states the range, step and horizon it enforces in %s', (lang) => {
+    const text = page(lang);
+    expect(text).toContain(speedRange);
+    expect(text).toContain(`0–${FLOW_MAX} m³/h`);
+    expect(text).toContain(`0–${HEAD_MAX} m`);
+    expect(text).toContain(shutoffRange);
+    expect(text).toContain(`Δt = ${RUN_DT} s`);
+    expect(text).toContain(`${RUN_LIMIT} s`);
+    expect(text).toContain(`${FORECAST_HORIZON} s`);
+  });
+  it.each(['tr', 'en'] as const)('states the sensor noise and staleness limit in %s', (lang) => {
+    const text = page(lang);
+    expect(text).toContain(`±${FLOW_NOISE} m³/h`);
+    expect(text).toContain(`±${PRESSURE_NOISE} bar`);
+    expect(text).toContain(`${MAX_OBSERVATION_AGE} s`);
+  });
+  it('keeps the displayed tolerance and horizon in step with the exported limits', () => {
+    expect(nominal().tolerance).toBe(FLOW_TOLERANCE);
+    expect(nominal().dt).toBe(RUN_DT);
+    expect(experiment(nominal()).activeRecommendation!.context.horizon).toBe(FORECAST_HORIZON);
+    expect(() => experiment(stepRun(nominal(), RUN_LIMIT - FORECAST_HORIZON + 1))).toThrow(
+      'horizon',
+    );
+  });
+  it('agrees with the declared speed range rather than a copied one', () => {
+    expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[0])).not.toThrow();
+    expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[1])).not.toThrow();
+    expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[1] + 0.01)).toThrow('range');
+    expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[0] - 0.01)).toThrow('range');
   });
 });

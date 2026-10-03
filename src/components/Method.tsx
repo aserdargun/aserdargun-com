@@ -2,6 +2,23 @@ import { ArrowUpRight, BookOpen } from 'lucide-react';
 import type { Language } from '../i18n';
 import { local, text as tx } from '../i18n';
 import { sources } from '../sources';
+import {
+  DEFAULT_PARAMETERS,
+  FLOW_MAX,
+  HEAD_MAX,
+  SHUTOFF_RANGE,
+  SPEED_RANGE,
+} from '../engine/physics';
+import { FLOW_NOISE, MAX_OBSERVATION_AGE, PRESSURE_NOISE } from '../engine/sensors';
+import { FORECAST_HORIZON, RUN_DT, RUN_LIMIT } from '../engine/run';
+import { G, RHO } from '../engine/units';
+// Every number this page states about the model is read from the engine, so the
+// text cannot describe a different model than the one the laboratory runs.
+const p = DEFAULT_PARAMETERS;
+const waterAndParameters = (and: string) =>
+  `${RHO} kg/m³, g = ${G} m/s². Nominal H₀ = ${p.shutoff} m, a = ${p.pumpCurve} ${and} R = ${p.resistance} m/(m³/h)², Hstatic = ${p.staticHead} m, η = ${p.efficiency}, τ = ${p.tau} s`;
+const percentRange = (range: readonly number[]) => range.map((v) => v * 100).join('–');
+const shutoffRange = SHUTOFF_RANGE.join('–');
 export function Method({ lang }: { lang: Language }) {
   const t = (tr: string, en: string) => tx(lang, tr, en);
   return (
@@ -97,8 +114,8 @@ export function Method({ lang }: { lang: Language }) {
           </code>
           <p>
             {t(
-              'Q: m³/h; H: m; s: hız oranı. Su yoğunluğu 1000 kg/m³, g = 9.80665 m/s². Nominal H₀ = 50 m, a = 0.008 ve R = 0.012 m/(m³/h)², Hstatic = 8 m, η = 0.72, τ = 5 s. Güç ve enerji pompa miline aittir; elektrik tüketimi olarak yorumlanmaz.',
-              'Q: m³/h; H: m; s: speed ratio. Water density 1000 kg/m³, g = 9.80665 m/s². Nominal H₀ = 50 m, a = 0.008 and R = 0.012 m/(m³/h)², Hstatic = 8 m, η = 0.72, τ = 5 s. Power and energy are at the pump shaft; they are not electrical consumption.',
+              `Q: m³/h; H: m; s: hız oranı. Su yoğunluğu ${waterAndParameters('ve')}. Güç ve enerji pompa miline aittir; elektrik tüketimi olarak yorumlanmaz.`,
+              `Q: m³/h; H: m; s: speed ratio. Water density ${waterAndParameters('and')}. Power and energy are at the pump shaft; they are not electrical consumption.`,
             )}
           </p>
           <p>
@@ -113,20 +130,20 @@ export function Method({ lang }: { lang: Language }) {
           <h2>{t('Tekrarlanabilir, sınırlı', 'Reproducible and bounded')}</h2>
           <p>
             {t(
-              'Sabit Δt = 1 s. Debi geçişi her adımda analitik üstel çözümle, enerji sağ uç dikdörtgen toplamıyla hesaplanır. Oynatma hızı yalnızca duvar saati aralığını değiştirir. Her koşu en fazla 600 s; her karşılaştırma 60 s.',
-              'Fixed Δt = 1 s. Flow relaxation uses the analytical exponential solution at each step; energy uses right-endpoint rectangular integration. Playback speed changes only the wall-clock interval. Runs are capped at 600 s; comparisons use 60 s.',
+              `Sabit Δt = ${RUN_DT} s. Debi geçişi her adımda analitik üstel çözümle, enerji sağ uç dikdörtgen toplamıyla hesaplanır. Oynatma hızı yalnızca duvar saati aralığını değiştirir. Her koşu en fazla ${RUN_LIMIT} s; her karşılaştırma ${FORECAST_HORIZON} s.`,
+              `Fixed Δt = ${RUN_DT} s. Flow relaxation uses the analytical exponential solution at each step; energy uses right-endpoint rectangular integration. Playback speed changes only the wall-clock interval. Runs are capped at ${RUN_LIMIT} s; comparisons use ${FORECAST_HORIZON} s.`,
             )}
           </p>
           <p>
             {t(
-              'Eğitim aralığı: hız %60–105, debi 0–65 m³/h, basma yüksekliği 0–70 m, H₀ revizyonu 35–60 m. Aralık dışı aday elenir. Negatif veya sonlu olmayan durumlar hata üretir. Statik yüksekliğin altında sıfır ileri akış, ideal çekvalf sınırıdır.',
-              'Educational range: speed 60–105%, flow 0–65 m³/h, head 0–70 m, H₀ revision 35–60 m. Out-of-range candidates are excluded. Negative or non-finite states raise errors. Zero forward flow below static lift is an ideal check-valve boundary.',
+              `Eğitim aralığı: hız %${percentRange(SPEED_RANGE)}, debi 0–${FLOW_MAX} m³/h, basma yüksekliği 0–${HEAD_MAX} m, H₀ revizyonu ${shutoffRange} m. Aralık dışı aday elenir. Negatif veya sonlu olmayan durumlar hata üretir. Statik yüksekliğin altında sıfır ileri akış, ideal çekvalf sınırıdır.`,
+              `Educational range: speed ${percentRange(SPEED_RANGE)}%, flow 0–${FLOW_MAX} m³/h, head 0–${HEAD_MAX} m, H₀ revision ${shutoffRange} m. Out-of-range candidates are excluded. Negative or non-finite states raise errors. Zero forward flow below static lift is an ideal check-valve boundary.`,
             )}
           </p>
           <p>
             {t(
-              'Sensör gürültüsü aynı seed ile tekrarlanır: debi ±0.18 m³/h, basınç ±0.006 bar, deterministik düzgün dağılımlı örnekler. Bu aralıklar güven aralığı değildir. Eski veri >2 s olduğunda öneri engellenir.',
-              'Sensor noise repeats with the same seed: flow ±0.18 m³/h, pressure ±0.006 bar, deterministic uniform samples. These are not confidence intervals. Data older than 2 s blocks recommendations.',
+              `Sensör gürültüsü aynı seed ile tekrarlanır: debi ±${FLOW_NOISE} m³/h, basınç ±${PRESSURE_NOISE} bar, deterministik düzgün dağılımlı örnekler. Bu aralıklar güven aralığı değildir. Eski veri >${MAX_OBSERVATION_AGE} s olduğunda öneri engellenir.`,
+              `Sensor noise repeats with the same seed: flow ±${FLOW_NOISE} m³/h, pressure ±${PRESSURE_NOISE} bar, deterministic uniform samples. These are not confidence intervals. Data older than ${MAX_OBSERVATION_AGE} s blocks recommendations.`,
             )}
           </p>
         </article>

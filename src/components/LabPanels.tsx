@@ -8,6 +8,8 @@ import { Chart } from './Chart';
 import { ProcessDiagram } from './ProcessDiagram';
 import { useState } from 'react';
 import { NumericInput } from './NumericInput';
+import { SHUTOFF_RANGE } from '../engine/physics';
+import { FORECAST_HORIZON, FLOW_TOLERANCE, RUN_LIMIT } from '../engine/run';
 interface Props {
   run: Run;
   frame: Frame;
@@ -217,8 +219,8 @@ export function LabPanels({
             H₀ (m)
             <input
               type="number"
-              min="35"
-              max="60"
+              min={SHUTOFF_RANGE[0]}
+              max={SHUTOFF_RANGE[1]}
               step="1"
               value={coefficient}
               onChange={(e) => setCoefficient(+e.target.value)}
@@ -227,7 +229,10 @@ export function LabPanels({
           <button
             className="secondary"
             disabled={
-              history || !Number.isFinite(coefficient) || coefficient < 35 || coefficient > 60
+              history ||
+              !Number.isFinite(coefficient) ||
+              coefficient < SHUTOFF_RANGE[0] ||
+              coefficient > SHUTOFF_RANGE[1]
             }
             onClick={() => setModel(coefficient)}
           >
@@ -291,11 +296,11 @@ export function LabPanels({
             <div className="experiment-spec">
               <span>
                 {t('Tahmin ufku', 'Forecast horizon')}
-                <b>60 s</b>
+                <b>{FORECAST_HORIZON} s</b>
               </span>
               <span>
                 {t('Debi toleransı', 'Flow tolerance')}
-                <b>±4 m³/h</b>
+                <b>±{FLOW_TOLERANCE} m³/h</b>
               </span>
               <span>
                 {t('Dış koşullar', 'External conditions')}
@@ -304,7 +309,7 @@ export function LabPanels({
             </div>
             <button
               className="experiment-button"
-              disabled={run.plant.t > 540}
+              disabled={run.plant.t > RUN_LIMIT - FORECAST_HORIZON}
               onClick={onExperiment}
             >
               <FlaskConical size={18} />

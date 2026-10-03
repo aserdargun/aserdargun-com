@@ -9,13 +9,16 @@ export const DEFAULT_PARAMETERS: Parameters = {
   tau: 5,
 };
 export const SPEED_RANGE = [0.6, 1.05] as const;
+export const SHUTOFF_RANGE = [35, 60] as const;
+export const FLOW_MAX = 65;
+export const HEAD_MAX = 70;
 export function assertParameters(p: Parameters, speed: number) {
   if (!Object.values(p).every(Number.isFinite) || !Number.isFinite(speed))
     throw new Error('invalid');
   if (speed < SPEED_RANGE[0] || speed > SPEED_RANGE[1]) throw new Error('range');
   if (
-    p.shutoff < 35 ||
-    p.shutoff > 60 ||
+    p.shutoff < SHUTOFF_RANGE[0] ||
+    p.shutoff > SHUTOFF_RANGE[1] ||
     p.pumpCurve <= 0 ||
     p.resistance <= 0 ||
     p.staticHead < 0 ||
@@ -44,10 +47,10 @@ export function numericState(
   if (
     !Number.isFinite(flow) ||
     flow < 0 ||
-    flow > 65 ||
+    flow > FLOW_MAX ||
     !Number.isFinite(head) ||
     head < 0 ||
-    head > 70
+    head > HEAD_MAX
   )
     throw new Error('invalid');
   return {

@@ -1,4 +1,9 @@
 import type { PlantState, ScenarioId, SensorObservation } from './types';
+// Documented amplitudes and the staleness limit. The method page reads these
+// names, so the text cannot claim a different sensor model than the one run.
+export const FLOW_NOISE = 0.18;
+export const PRESSURE_NOISE = 0.006;
+export const MAX_OBSERVATION_AGE = 2;
 // Stateless seeded channel/time noise: exports replay exactly; no Math.random or wall clock.
 export function noise(seed: number, t: number, channel: number) {
   let x = (seed ^ Math.imul(t + 1, 374761393) ^ Math.imul(channel + 1, 668265263)) >>> 0;
@@ -10,8 +15,10 @@ export function sample(plant: PlantState, scenario: ScenarioId, seed: number): S
     observedAt: plant.t,
     receivedAt: plant.t,
     flow:
-      plant.flow + noise(seed, plant.t, 0) * 0.18 + (scenario === 'bias' && plant.t >= 12 ? -6 : 0),
-    pressure: plant.pressure + noise(seed, plant.t, 1) * 0.006,
+      plant.flow +
+      noise(seed, plant.t, 0) * FLOW_NOISE +
+      (scenario === 'bias' && plant.t >= 12 ? -6 : 0),
+    pressure: plant.pressure + noise(seed, plant.t, 1) * PRESSURE_NOISE,
     quality: 'fresh',
     age: 0,
   };
@@ -35,4 +42,4 @@ export function deliver(
   };
 }
 export const usable = (o: SensorObservation) =>
-  o.quality !== 'missing' && o.flow !== null && o.pressure !== null && o.age <= 2;
+  o.quality !== 'missing' && o.flow !== null && o.pressure !== null && o.age <= MAX_OBSERVATION_AGE;

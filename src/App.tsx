@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { scenarios } from './engine/scenarios';
 import {
+  FORECAST_HORIZON,
+  RUN_LIMIT,
   apply,
   clearPendingApproval,
   createRun,
@@ -84,7 +86,7 @@ export default function App() {
       () =>
         setRun((r) => {
           if (r.id !== runId) return r;
-          if (r.plant.t >= 600) {
+          if (r.plant.t >= RUN_LIMIT) {
             setPlaying(false);
             return r;
           }
@@ -225,7 +227,7 @@ export default function App() {
                     setHistory(null);
                     setPlaying(true);
                   }}
-                  disabled={playing || run.plant.t >= 600}
+                  disabled={playing || run.plant.t >= RUN_LIMIT}
                 >
                   {run.plant.t === 0
                     ? t('İlk deneyi başlat', 'Start your first experiment')
@@ -286,7 +288,7 @@ export default function App() {
               <button
                 className="play-button"
                 aria-label={playing ? t('Duraklat', 'Pause') : t('Oynat', 'Play')}
-                disabled={history !== null || run.plant.t >= 600}
+                disabled={history !== null || run.plant.t >= RUN_LIMIT}
                 onClick={() => setPlaying((v) => !v)}
               >
                 {playing ? <Pause size={18} /> : <Play size={18} />}
@@ -296,7 +298,7 @@ export default function App() {
               </output>
               <button
                 className="secondary step"
-                disabled={history !== null || run.plant.t >= 600}
+                disabled={history !== null || run.plant.t >= RUN_LIMIT}
                 onClick={() => execute((r) => stepRun(r))}
               >
                 <StepForward size={15} />
@@ -390,7 +392,7 @@ export default function App() {
               <div className="compare-actions">
                 <button
                   className="experiment-button"
-                  disabled={run.plant.t > 540 || history !== null}
+                  disabled={run.plant.t > RUN_LIMIT - FORECAST_HORIZON || history !== null}
                   onClick={startExperiment}
                 >
                   {t('Yeni ikiz deneyi', 'New twin experiment')}
