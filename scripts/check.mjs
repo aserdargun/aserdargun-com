@@ -8,6 +8,14 @@ for(const r of data.relations){ok(comps.has(r.from)&&comps.has(r.to),'relation e
 for(const w of data.walkthroughs)for(const s of w.steps)ok(comps.has(s.component),'walkthrough reference');
 for(const s of data.statusRecords){ok(src.has(s.source),'status evidence source');ok(s.date==='2026-09-19','architecture date drift');ok(s.limitation.tr&&s.limitation.en,'status limitation');}
 ok(data.site.repository.url===null&&!data.site.repository.verified,'unverified application repository');
+// Published counts and the SHA-256 provenance record must agree with the data they describe.
+const numWords={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20};
+const num=s=>/^\d+$/.test(s)?+s:numWords[s.toLowerCase()];
+const countClaims=[['architecture',data.components.length,/\b(\d+)\s+bileşen/,/\b(\d+|[a-z]+)\s+AOS target component/i],['docs/decisions',data.decisions.length,/\b(\d+|[a-z]+)\s+mimari karar/i,/\b(\d+|[a-z]+)\s+AOS architecture decision/i],['docs/sources',data.sources.length,/\b(\d+)\s+kaynak belge/,/\b(\d+)\s+source document/]];
+for(const [slug,expected,trRe,enRe] of countClaims)for(const [lang,re] of [['tr',trRe],['en',enRe]]){const m=data.pageDescriptions[slug][lang].match(re);ok(m!==null,`${slug}/${lang}: description states no count`);ok(num(m[1])===expected,`${slug}/${lang}: description claims ${m[1]}, data has ${expected}`);}
+const provenance=JSON.parse(await readFile('docs/SOURCE_PROVENANCE.json','utf8'));
+ok(provenance.documents.length===data.sources.length,'provenance record and published sources differ in count');
+for(const [i,s] of data.sources.entries()){const p=provenance.documents[i];ok(p&&p.file===s.file,'provenance record does not match source '+s.file);ok(p&&/^[a-f0-9]{64}$/.test(p.sha256),'provenance sha256 missing for '+s.file);ok(s.date===provenance.packageDate,'source date does not match package date: '+s.file);}
 for(const [view,d]of Object.entries(diagrams)){
  const boxes=d.nodes.map(([id,x,y])=>({id,x,y,w:180,h:60}));for(const b of boxes)ok(comps.has(b.id),'diagram component');
  for(const [id,p]of d.edges){ok(rels.has(id),'diagram relation');const r=data.relations.find(r=>r.id===id);let pos=[0,0],start=null,segments=[];for(const match of p.matchAll(/([MHV])([\d.]+)(?:\s+([\d.]+))?/g)){const [_,op,a,b]=match;const next=op==='M'?[+a,+b]:op==='H'?[+a,pos[1]]:[pos[0],+a];if(op==='M')start=next;else segments.push([pos,next]);pos=next;}const touches=(point,box)=>box&&point[0]>=box.x&&point[0]<=box.x+box.w&&point[1]>=box.y&&point[1]<=box.y+box.h;ok(touches(start,boxes.find(b=>b.id===r.from)),`${view}/${id}: wrong start`);ok(touches(pos,boxes.find(b=>b.id===r.to)),`${view}/${id}: wrong end`);
