@@ -24,6 +24,7 @@ await Promise.all(
     if (file.endsWith('.js')) assert.match(type, /javascript/);
     if (file.endsWith('.css')) assert.match(type, /text\/css/);
     if (file.endsWith('.svg')) assert.match(type, /image\/svg\+xml/);
+    if (file.endsWith('.png')) assert.match(type, /image\/png/);
     if (file === 'index.html') {
       assert.match(type, /text\/html/);
       assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);

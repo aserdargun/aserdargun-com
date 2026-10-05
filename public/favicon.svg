@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#111514"/><path d="M11 12v16M20 7v26M29 12v16" stroke="#c6f36b" stroke-width="5" stroke-linecap="round"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="DTR — Digital Triplet Laboratory">
+  <rect width="320" height="320" rx="64" fill="#121310"/>
+  <circle cx="160" cy="142" r="108" fill="#c6f36b"/>
+  <g transform="translate(60 42)">
+    <!-- physical ↔ twin ↔ intelligence: the triplet as three columns -->
+    <g fill="none" stroke="#0c0d0a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M56 142V54M100 142V24M144 142V54" />
+    </g></g>
+  <text x="160" y="296" text-anchor="middle" fill="#c6f36b"
+    font-family="Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="800"
+    letter-spacing="-2">DTR</text>
+</svg>

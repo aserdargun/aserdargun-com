@@ -16,6 +16,8 @@ if (!commit) {
 const files = [
   'index.html',
   'favicon.svg',
+  'favicon-32.png',
+  'apple-touch-icon.png',
   ...fs.readdirSync('dist/assets').map((name) => 'assets/' + name),
 ];
 const assets = Object.fromEntries(
