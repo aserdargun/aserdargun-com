@@ -356,3 +356,62 @@ describe('the published method page documents the model that actually runs', () 
     expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[0] - 0.01)).toThrow('range');
   });
 });
+// docs/MODEL.md is the repository's numerical model contract: the coefficients,
+// step, horizon, ranges and sensor limits a reader trusts before touching the
+// code. It repeats the same engine constants as the method page, but nothing
+// pinned it, so it could drift while every other check stayed green. Each
+// expectation below is built from the constant it documents, so editing an
+// engine value without updating this file fails here instead of publishing a
+// model that the run does not implement.
+describe('the published numerical model document agrees with the running engine', () => {
+  const p = DEFAULT_PARAMETERS,
+    nominalSpeed = scenarios[0].initialSpeed,
+    doc = readFileSync(new URL('../docs/MODEL.md', import.meta.url), 'utf8');
+  it('states the nominal coefficient table', () => {
+    const rows: [string, string, string][] = [
+      ['H₀', `${p.shutoff}`, 'm'],
+      ['a', `${p.pumpCurve}`, String.raw`m/(m³/h)²`],
+      ['R', `${p.resistance}`, String.raw`m/(m³/h)²`],
+      ['Hstatic', `${p.staticHead}`, 'm'],
+      ['η', `${p.efficiency}`, 'dimensionless'],
+      ['τ', `${p.tau}`, 's'],
+      ['ρ', `${RHO}`, 'kg/m³'],
+      ['g', `${G}`, 'm/s²'],
+    ];
+    for (const [symbol, value, unit] of rows) {
+      const escaped = unit.replace(/[.*+?^${}()|[\]\\/]/g, String.raw`\$&`);
+      expect(doc).toMatch(
+        new RegExp(String.raw`^\|\s*${symbol}\s*\|.*\|\s*${value}\s*\|\s*${escaped}\s*\|`, 'm'),
+        `MODEL.md row ${symbol} does not state ${value} ${unit}`,
+      );
+    }
+  });
+  it('states the nominal operating point the equilibrium actually produces', () => {
+    // The document publishes the operating point at the precision the scenario
+    // narrative uses, so the comparison is made at that precision too.
+    const displayed = equilibrium(p, nominalSpeed).toFixed(1);
+    const escaped = displayed.replace('.', String.raw`\.`);
+    expect(doc).toMatch(
+      new RegExp(String.raw`^\|\s*Q\s*\|.*\|\s*${escaped}\s+at s=${nominalSpeed}\s*\|`, 'm'),
+    );
+  });
+  it('states the step, run limit and forecast horizon it enforces', () => {
+    expect(doc).toContain(`Δt = ${RUN_DT} s`);
+    expect(doc).toContain(`${RUN_LIMIT} s koşu sınırı`);
+    expect(doc).toContain(`${FORECAST_HORIZON} s tahmin ufku`);
+  });
+  it('states the input ranges it validates', () => {
+    expect(doc).toContain(`Hız %${SPEED_RANGE.map((v) => v * 100).join('–')}`);
+    expect(doc).toContain(`Q 0–${FLOW_MAX} m³/h`);
+    expect(doc).toContain(`H 0–${HEAD_MAX} m`);
+    expect(doc).toContain(`H₀ hipotezi ${SHUTOFF_RANGE.join('–')} m`);
+  });
+  it('states the sensor amplitudes and the staleness limit', () => {
+    expect(doc).toContain(`±${FLOW_NOISE} m³/h`);
+    expect(doc).toContain(`±${PRESSURE_NOISE} bar`);
+    expect(doc).toContain(`Yaş >${MAX_OBSERVATION_AGE} s`);
+  });
+  it('states the tolerance the constraint gate applies', () => {
+    expect(doc).toContain(`hedef ±${FLOW_TOLERANCE} m³/h`);
+  });
+});
