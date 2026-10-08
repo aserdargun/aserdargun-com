@@ -31,6 +31,33 @@ test("ILS condition studies preserve authored explanations and synthetic evidenc
   );
   assert.equal(manifest.evidence[0].kind, "simulated");
 });
+// lab.manifest.json is copied into dist/ and consumed by the learning graph, so
+// its experiment routes are a published URL contract. The catalog derives its
+// experiments from src/data.ts and never reads manifest.experiments, and an
+// unknown `?condition=` silently falls back to "normal" instead of failing. A
+// condition added to data.ts therefore stops being advertised, and a condition
+// removed from data.ts keeps advertising a route that quietly opens the wrong
+// study. Both would pass every other check here.
+test("published manifest routes describe exactly the conditions the exhibit implements", () => {
+  const authored = Object.keys(conditions);
+  assert.deepEqual(
+    manifest.experiments.map((e) => e.id),
+    authored,
+    "the manifest must advertise every authored condition, in order",
+  );
+  assert.deepEqual(
+    manifest.experiments.map((e) => e.route),
+    authored.map((id) => `/?condition=${id}`),
+    "each advertised route must address the condition it names",
+  );
+  for (const entry of manifest.experiments) {
+    const derived = experiments.find((e) => e.id === entry.id);
+    assert.ok(derived, `${entry.id} is advertised but not implemented`);
+    assert.equal(derived.config.condition, entry.id);
+    assert.deepEqual(entry.title, derived.title);
+  }
+});
+
 test("only authored conditions and views can initialize the exhibit", () => {
   assert.equal(
     initialRoute("?condition=bearing&view=cutaway").condition,
