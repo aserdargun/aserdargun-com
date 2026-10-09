@@ -59,4 +59,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.qu
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();renderWalk();}});
 reduced.addEventListener('change',()=>{pause();renderWalk();});
 renderDiagram();renderWalk();
+// The 404 page is one document served for every unknown path, so the only signal
+// for which locale to show is the path that was requested. Without this an
+// English URL renders Turkish and the reader is told the page is missing in a
+// language they did not choose.
+if(document.querySelector('[data-error-lang]')){
+ const wanted=location.pathname.startsWith('/en/')?'en':'tr';
+ for(const block of document.querySelectorAll('[data-error-lang]'))block.hidden=block.dataset.errorLang!==wanted;
+ document.documentElement.lang=wanted;
+ const title=wanted==='en'?'AOS - Page not found':'AOS - Sayfa bulunamadı';document.title=title;
+ for(const a of document.querySelectorAll('[data-language]'))a.setAttribute('aria-current',a.dataset.language===wanted?'true':'false');
+}
 if(document.querySelector('.explorer,.walkthrough'))sync();

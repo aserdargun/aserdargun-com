@@ -6,6 +6,6 @@
 
 .mobile-return{display:none}@media(max-width:600px){.mobile-return{display:inline-block;font:11px var(--mono);color:var(--cyan);margin-bottom:25px;text-decoration:underline;text-underline-offset:3px}}
 
-.error-translation{border-top:1px solid var(--line);padding:35px 0 55px}.error-translation h2{margin-bottom:20px}.error-page:has(+.error-translation){padding-bottom:45px}
+
 
 .portfolio-context{padding:0 0 70px}.portfolio-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-bottom:25px}.portfolio-links>a{display:block;border-block:1px solid var(--line);padding:25px 0}.portfolio-links h3{font-size:25px;margin:15px 0}.portfolio-links p{font-size:14px;margin:0}.site-status a{text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.portfolio-links{grid-template-columns:1fr;gap:0}.portfolio-links>a+a{border-top:0}.portfolio-context{padding-bottom:35px}}

@@ -27,7 +27,16 @@ const titles=new Set();let pages=0,links=0;
 for(const lang of ['tr','en'])for(const slug of slugs){const route=`/${lang}/${slug?slug+'/':''}`,html=await readFile('dist'+route+'index.html','utf8');pages++;ok(html.includes(`<html lang="${lang}">`),'html lang');ok(!/\/Users\/|127\.0\.0\.1|localhost:|\/Volumes\//.test(html),'private machine details');const title=html.match(/<title>(.*?)<\/title>/)[1];ok(slug===''?title===`${data.site.code} - ${data.site.name}`:!titles.has(title),'title must be the brand name on the entry page and unique elsewhere: '+title);if(slug!=='')titles.add(title);ok(html.includes(`<meta property="og:site_name" content="${data.site.name}">`),'og:site_name');ok(html.includes(`<meta property="og:title" content="${title}">`),'og:title must mirror the title');ok(html.includes('hreflang="tr"')&&html.includes('hreflang="en"'),'alternates');ok(html.includes('name="description"'),'description');ok(html.includes(`rel="canonical" href="${siteOrigin}${route}"`),'canonical origin');ok(!/href="(?:null|undefined|#)"/.test(html),'dummy link');ok(html.includes('<link rel="icon" type="image/svg+xml" href="/favicon.svg">')&&html.includes('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">')&&html.includes('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'),'favicon icon links');
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=match[1];if(!href.startsWith('/')&&!href.startsWith('#'))continue;links++;const u=new URL(href,'https://example.test'+route);const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'missing target: '+f);if(u.hash){const target=await readFile(f,'utf8');ok(target.includes(`id="${u.hash.slice(1)}"`),'missing fragment '+href);}}
 }
-for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','tr/404.html','en/404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
+for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
+// The 404 page is served from one host rewrite for every unknown path, so it must
+// carry both locales itself and pick the right one from the requested path. These
+// files were previously never opened by this gate, which is how a Turkish-only page
+// could be published behind an English URL with a green build.
+{const html=await readFile('dist/404.html','utf8');
+ for(const lang of ['tr','en'])ok(new RegExp(`<section class="error-page" data-error-lang="${lang}" lang="${lang}"`).test(html),'404 page is missing a lang-tagged '+lang+' block');
+ ok(html.includes('<meta name="robots" content="noindex">'),'404 page must be noindex');
+ ok(!html.includes('error-translation'),'404 page still carries the removed translation section');
+ for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=m[1];if(!href.startsWith('/'))continue;const u=new URL(href,'https://example.test/404.html');const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'404 page links to a missing target: '+href);}}
 // Favicon: the aserdargun.com family frame — 320 plate, dark ground, accent disc, dark mark, code label — plus raster fallbacks.
 const favicon=await readFile('dist/favicon.svg','utf8');
 ok(favicon.includes('viewBox="0 0 320 320"'),'favicon plate');
