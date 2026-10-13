@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { scenarios, documents, task, tools } from "../src/core/scenarios";
+import { createRun, runUntilStop } from "../src/core/runtime";
 import {
   chapters,
   checkNames,
@@ -133,6 +134,47 @@ it("keeps every rendered runtime string bilingual", () => {
       found.some(([, value]) => value.en.trim() === term),
       `${term} is exempted but no longer present`,
     ).toBe(true);
+  }
+});
+
+/* Every guard above walks static module data. The trace copy a run actually
+   emits is built at call time - event titles and details in core/runtime.ts and
+   check labels and explanations in core/evaluation.ts, plus core/security.ts -
+   so none of it was reachable: docs/TRACE-FORMAT.md:5 requires a bilingual
+   title and detail on every event, and Timeline renders e.title[lang] with no
+   fallback. txt() enforces the arity, not the translation, so an English
+   sentence shipped as its own Turkish half, or an empty one, passed the gate.
+   Every scenario is walked because the copy is scenario-dependent, including
+   the retry, budget and handoff paths that never occur in the revenue run. */
+it("keeps the copy a run actually produces bilingual", () => {
+  const walks: [string, unknown][] = [];
+  for (const { id } of scenarios) {
+    const run = runUntilStop(createRun(id));
+    walks.push(
+      [`$.${id}.events`, run.events],
+      [`$.${id}.verification`, run.verification],
+    );
+  }
+  const found = walks.flatMap(([name, value]) => collectCopies(value, name));
+  for (const [path, value] of found) assertBilingual(value, path);
+
+  // A walker that silently stopped reaching content would pass by finding
+  // nothing. These floors are measured from the current scenarios (1144 copies
+  // in total: 316 titles, 449 details, 133 labels) and held just below, so
+  // adding a scenario cannot quietly drop run output out of the walk.
+  expect(found.length).toBeGreaterThanOrEqual(1000);
+  expect(found.filter(([path]) => path.endsWith(".title")).length).toBeGreaterThanOrEqual(280);
+  expect(found.filter(([path]) => path.endsWith(".detail")).length).toBeGreaterThanOrEqual(400);
+  expect(found.filter(([path]) => path.endsWith(".label")).length).toBeGreaterThanOrEqual(120);
+
+  // The obligation in docs/TRACE-FORMAT.md is per event, not per run, so state
+  // it directly rather than relying only on the walker having reached them.
+  for (const { id } of scenarios) {
+    for (const event of runUntilStop(createRun(id)).events) {
+      const at = `${id}/${event.type}`;
+      for (const key of ["title", "detail"] as const)
+        assertBilingual(event[key], `${at}/${key}`);
+    }
   }
 });
 
