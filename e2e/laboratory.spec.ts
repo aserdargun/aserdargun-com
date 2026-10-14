@@ -100,6 +100,37 @@ test('rendered evidence never claims a kind the evidence policy forbids', async 
   await expect(page.locator('.ils-policy')).not.toBeEmpty();
 });
 
+test('the comparison button runs the policies and publishes a result table', async ({ page }) => {
+  // The comparison is a published capability and the table's whole point. The
+  // unit suite proves the numbers it computes; only the browser can prove the
+  // worker actually starts, answers and reaches the table. The panel itself
+  // lives behind the Metrics mode, so the test walks the real reader path:
+  // open the mode, press the button, read the published rows.
+  await page.goto(experiment('burst').route);
+  await page.locator('.mode-nav').getByRole('button', { name: 'Metrics' }).click();
+  await page.getByRole('button', { name: 'Compare policies' }).click();
+
+  const table = page.getByTestId('comparison');
+  await expect(table).toBeVisible();
+  // One row per surviving policy/slot pair; the grid is the one the core owns.
+  const rows = table.locator('tbody tr');
+  await expect(rows).toHaveCount(4);
+  // The header promises a comparison, so the rows must differ in policy even
+  // where a workload leaves some numbers identical.
+  await expect(rows.locator('td:first-child')).toHaveText([
+    'Static-like · 1',
+    'Static-like · 4',
+    'Continuous-like · 4',
+    'Fairness-oriented · 4',
+  ]);
+  // Every latency and rate cell is filled: the table must never publish a
+  // blank metric, which is the shape a broken worker would leave behind.
+  for (const column of [1, 2, 3, 5, 6]) {
+    const text = await rows.locator(`td:nth-child(${column + 1})`).allInnerTexts();
+    expect(text.every((v) => v.trim().length > 0), `column ${column}`).toBe(true);
+  }
+});
+
 test('desktop and mobile viewports render without horizontal overflow', async ({ page }) => {
   for (const size of [
     { width: 1440, height: 900 },

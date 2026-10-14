@@ -1,55 +1,10 @@
-import { createSimulation, runToEnd } from "./simulation";
-import { scenarioRequests } from "./scenarios";
-import { metrics } from "./metrics";
-import type { Config, ScenarioId, Policy } from "./types";
-self.onmessage = (
-  e: MessageEvent<{
-    config: Config;
-    scenarioId: ScenarioId;
-    count: number;
-    promptTokens: number;
-    output: number;
-  }>,
-) => {
+import { comparePolicies, type ComparisonDraft } from "./comparison";
+
+// The worker owns only the message queue. The table's numbers are produced by
+// comparePolicies, which is pure and therefore testable without a worker host.
+self.onmessage = (e: MessageEvent<ComparisonDraft>) => {
   try {
-    const d = e.data;
-    const specs = scenarioRequests(
-      d.scenarioId,
-      d.count,
-      d.promptTokens,
-      d.output,
-      d.config.seed,
-    );
-    const result = (
-      [
-        { policy: "static", slots: 1 },
-        { policy: "static", slots: d.config.maxActive },
-        { policy: "continuous", slots: d.config.maxActive },
-        { policy: "fair", slots: d.config.maxActive },
-      ] as { policy: Policy; slots: number }[]
-    )
-      .filter(
-        (x, i, rows) =>
-          rows.findIndex(
-            (r) => r.policy === x.policy && r.slots === x.slots,
-          ) === i,
-      )
-      .map((x) => {
-        const s = runToEnd(
-          createSimulation(
-            { ...d.config, policy: x.policy, maxActive: x.slots },
-            specs,
-          ),
-        );
-        return {
-          ...x,
-          ...metrics(s),
-          completed: s.requests.filter((r) => r.state === "completed").length,
-          rejected: s.requests.filter((r) => r.state === "rejected").length,
-          duration: s.time,
-        };
-      });
-    self.postMessage({ result });
+    self.postMessage({ result: comparePolicies(e.data) });
   } catch (error) {
     self.postMessage({
       error: error instanceof Error ? error.message : "Comparison failed",
