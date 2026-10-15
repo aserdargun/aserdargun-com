@@ -43,8 +43,57 @@ import { canApply, isCurrent } from '../src/engine/approval';
 import { stepTwin } from '../src/engine/twin';
 import { FLOW_NOISE, MAX_OBSERVATION_AGE, PRESSURE_NOISE, sample } from '../src/engine/sensors';
 import { runExperiment } from '../src/engine/experiments';
+import { hypotheses } from '../src/engine/scenarios';
+import { sources } from '../src/sources';
+import { actionText, eventText, qualityText, reasonText } from '../src/i18n';
+import type { Localized } from '../src/engine/types';
 const nominal = () => createRun(scenarios[0]);
 const approved = () => decide(experiment(nominal()), 'hold', 'approved');
+
+describe('bilingual surface equivalence', () => {
+  // A `Localized` value is structurally two strings, so the compiler accepts an
+  // empty one. An empty label is not a compile error anywhere in the app: it
+  // ships as a blank heading, caption, or event line in one language only, and
+  // the Turkish/English equivalence the contract requires is what silently goes
+  // missing. Walk the records that reach a reader and fail closed instead.
+  const labels: [string, Localized][] = [
+    ...scenarios.flatMap(
+      (scenario) =>
+        [
+          [`scenario ${scenario.id} title`, scenario.title],
+          [`scenario ${scenario.id} short`, scenario.short],
+          [`scenario ${scenario.id} description`, scenario.description],
+          [`scenario ${scenario.id} mechanism`, scenario.mechanism],
+          [`scenario ${scenario.id} expected`, scenario.expected],
+        ] as [string, Localized][],
+    ),
+    ...hypotheses.flatMap(
+      (hypothesis) =>
+        [
+          [`hypothesis ${hypothesis.id} title`, hypothesis.title],
+          [`hypothesis ${hypothesis.id} description`, hypothesis.description],
+        ] as [string, Localized][],
+    ),
+    ...sources.map((source) => [`source ${source.title}`, source.use] as [string, Localized]),
+    ...Object.entries(reasonText).map(([key, value]) => [`reasonText.${key}`, value]),
+    ...Object.entries(actionText).map(([key, value]) => [`actionText.${key}`, value]),
+    ...Object.entries(qualityText).map(([key, value]) => [`qualityText.${key}`, value]),
+    ...Object.entries(eventText).map(([key, value]) => [`eventText.${key}`, value]),
+  ];
+
+  it('covers the narrative, the scenarios and the interface labels', () => {
+    expect(scenarios.length).toBe(6);
+    expect(sources.length).toBeGreaterThan(0);
+    expect(labels.length).toBeGreaterThan(40);
+  });
+
+  it.each(labels)('%s is translated on both sides', (name, label) => {
+    expect(typeof label.tr).toBe('string');
+    expect(typeof label.en).toBe('string');
+    expect(label.tr.trim(), `${name} has no Turkish text`).not.toBe('');
+    expect(label.en.trim(), `${name} has no English text`).not.toBe('');
+  });
+});
 describe('units and independently computed reference points', () => {
   it('converts volume/time, water head, pressure and energy', () => {
     expect(m3hToM3s(3600)).toBe(1);
