@@ -122,9 +122,20 @@ test("Every published bilingual record carries authored Turkish text", () => {
     manifestText.some(({ path }) => path === "$.evidencePolicy.summary"),
     "the walk must reach the evidence policy summary",
   );
+  // The concept vocabulary ships as bare ids in the bundle and carries its only
+  // human-readable text here, so it is bilingual content in its own right even
+  // though no surface renders a label yet. It is the one authored dataset the
+  // walk above did not reach, and it has the same optional-`tr` shape.
+  const conceptText = localizedText(concepts, "$.concepts");
+  assert.equal(
+    conceptText.length,
+    concepts.length,
+    "the walk must reach every concept label",
+  );
   for (const { path, value } of [
     ...manifestText,
     ...localizedText(evidenceStandards, "$.evidenceStandards"),
+    ...conceptText,
   ])
     assert.ok(
       typeof value.tr === "string" && value.tr.trim().length > 0,
