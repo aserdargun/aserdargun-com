@@ -25,6 +25,12 @@ for(const [view,d]of Object.entries(diagrams)){
 const hostConfig=JSON.parse(await readFile('dist/staticwebapp.config.json','utf8'));ok(hostConfig.trailingSlash==='auto','directory redirects must preserve file URLs');
 const titles=new Set();let pages=0,links=0;
 for(const lang of ['tr','en'])for(const slug of slugs){const route=`/${lang}/${slug?slug+'/':''}`,html=await readFile('dist'+route+'index.html','utf8');pages++;ok(html.includes(`<html lang="${lang}">`),'html lang');ok(!/\/Users\/|127\.0\.0\.1|localhost:|\/Volumes\//.test(html),'private machine details');const title=html.match(/<title>(.*?)<\/title>/)[1];ok(slug===''?title===`${data.site.code} - ${data.site.name}`:!titles.has(title),'title must be the brand name on the entry page and unique elsewhere: '+title);if(slug!=='')titles.add(title);ok(html.includes(`<meta property="og:site_name" content="${data.site.name}">`),'og:site_name');ok(html.includes(`<meta property="og:title" content="${title}">`),'og:title must mirror the title');ok(html.includes('hreflang="tr"')&&html.includes('hreflang="en"'),'alternates');ok(html.includes('name="description"'),'description');ok(html.includes(`rel="canonical" href="${siteOrigin}${route}"`),'canonical origin');ok(!/href="(?:null|undefined|#)"/.test(html),'dummy link');ok(html.includes('<link rel="icon" type="image/svg+xml" href="/favicon.svg">')&&html.includes('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">')&&html.includes('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'),'favicon icon links');
+// Every page promises a 1200x630 card in its own metadata and must name the card
+// written in its own language; a shared card would send a Turkish page out with an
+// English image and vice versa.
+const ogImage=html.match(/<meta property="og:image" content="([^"]+)">/);
+ok(ogImage&&ogImage[1]===`${siteOrigin}/social-${lang}.png`,'og:image must name this language\'s own card: '+lang+'/'+slug);
+ok(html.includes('<meta property="og:image:width" content="1200">')&&html.includes('<meta property="og:image:height" content="630">'),'og:image declares 1200x630: '+lang+'/'+slug);
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=match[1];if(!href.startsWith('/')&&!href.startsWith('#'))continue;links++;const u=new URL(href,'https://example.test'+route);const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'missing target: '+f);if(u.hash){const target=await readFile(f,'utf8');ok(target.includes(`id="${u.hash.slice(1)}"`),'missing fragment '+href);}}
 }
 for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
@@ -46,6 +52,10 @@ ok(favicon.includes('stroke="#0c0d0a"')&&favicon.includes('>AOS</text>'),'favico
 ok(favicon.includes('aria-label="AOS — Agent Operating System"'),'favicon accessible name');
 const pngSig=Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]);
 for(const[f,size]of[['favicon-32.png',32],['apple-touch-icon.png',180]]){const b=await readFile('dist/'+f);ok(b.subarray(0,8).equals(pngSig),'favicon raster is not a PNG: '+f);ok(b.readUInt32BE(16)===size&&b.readUInt32BE(20)===size,'favicon raster dimensions: '+f);}
+// The declared size is a claim about the file, so measure the file. Nothing else in
+// this gate opened the social cards, which is how a re-exported or half-generated
+// card could publish a size its own metadata does not describe.
+for(const f of['social-tr.png','social-en.png']){const b=await readFile('dist/'+f);ok(b.subarray(0,8).equals(pngSig),'social card is not a PNG: '+f);ok(b.readUInt32BE(16)===1200&&b.readUInt32BE(20)===630,'social card must really be 1200x630: '+f);}
 for(const f of ['content.js','interactive.js','client.js']){const text=await readFile('dist/'+f,'utf8');ok(!/\/Users\/|\/Volumes\//.test(text),'private path in JS');}
 
 const release=JSON.parse(await readFile('dist/release.json','utf8'));ok(release.origin===siteOrigin,'release origin');if(process.env.CI)ok(/^[a-f0-9]{40}$/.test(release.commit),'CI release commit identity');
