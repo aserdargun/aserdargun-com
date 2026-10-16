@@ -24,7 +24,9 @@ describe('knowledge bank structure', () => {
       for (const dep of layer.dependsOn) {
         const parent = LAYERS.find((l) => l.id === dep);
         expect(parent, `${layer.id} depends on unknown layer ${dep}`).toBeDefined();
-        expect(parent!.order, `${layer.id} depends on a later layer ${dep}`).toBeLessThan(layer.order);
+        expect(parent!.order, `${layer.id} depends on a later layer ${dep}`).toBeLessThan(
+          layer.order,
+        );
       }
     }
   });
@@ -91,14 +93,20 @@ describe('bilingual parity', () => {
     for (const layer of LAYERS) {
       for (const lang of LANGS) {
         expect(layer.title[lang].length, `${layer.id} title ${lang}`).toBeGreaterThan(1);
-        expect(layer.responsibility[lang].length, `${layer.id} responsibility ${lang}`).toBeGreaterThan(30);
+        expect(
+          layer.responsibility[lang].length,
+          `${layer.id} responsibility ${lang}`,
+        ).toBeGreaterThan(30);
       }
       expect(layer.title.tr).not.toBe(layer.title.en);
     }
   });
 
   it('keeps every language key present on every record', () => {
-    for (const record of [...LAYERS.map((l) => l.title), ...CONCEPTS.flatMap((c) => [c.term, c.summary])]) {
+    for (const record of [
+      ...LAYERS.map((l) => l.title),
+      ...CONCEPTS.flatMap((c) => [c.term, c.summary]),
+    ]) {
       expect(Object.keys(record).sort()).toEqual(['en', 'tr']);
     }
   });
@@ -113,13 +121,18 @@ describe('concept to laboratory cross-link', () => {
 
   it('sends the reader to the laboratory rather than staying on this page', () => {
     for (const concept of CONCEPTS) {
-      expect(measureLink(concept.measures)).toBe(`https://cvl.aserdargun.com/#katman-${concept.measures}`);
+      expect(measureLink(concept.measures)).toBe(
+        `https://cvl.aserdargun.com/#katman-${concept.measures}`,
+      );
     }
   });
 
   it('keeps a concept in the layer it declares', () => {
     for (const concept of CONCEPTS) {
-      expect(LAYERS.some((l) => l.id === concept.layer), `${concept.id} in unknown layer`).toBe(true);
+      expect(
+        LAYERS.some((l) => l.id === concept.layer),
+        `${concept.id} in unknown layer`,
+      ).toBe(true);
     }
   });
 
@@ -137,6 +150,43 @@ describe('concept to laboratory cross-link', () => {
       ids.add(concept.id);
     }
   });
+
+  it('points only at layers the laboratory actually measures', () => {
+    // This list and cvl-aserdargun-com's `LAYERS` are the whole contract, and the
+    // two repositories share no code. The laboratory resolves `#katman-<layer>`
+    // by id and returns silently when it does not recognise one, so a layer here
+    // that it does not measure would leave every "measure this" button opening
+    // its default layer with nothing to say so. Pin the vocabulary rather than
+    // trusting that both sides stay in step: a rename or a reorder in either
+    // repository now fails this gate.
+    expect([...LABORATORY_LAYERS]).toEqual([
+      'signal',
+      'filtering',
+      'edges',
+      'regions',
+      'geometry',
+      'learning',
+      'depth',
+      'motion',
+    ]);
+  });
+
+  it('publishes exactly the layers the laboratory sends readers back to', () => {
+    // The other direction of the same contract. The laboratory links here as
+    // `vis.aserdargun.com/#katman-<layer>`, and this page's fragment handler
+    // returns silently for an id it does not find. These seven ids are what it
+    // points at, so a layer renamed here would leave that link landing on the
+    // top of the page without saying why.
+    expect(LAYERS.map((l) => l.id)).toEqual([
+      'signal',
+      'filtering',
+      'edges',
+      'regions',
+      'geometry',
+      'learning',
+      'motion',
+    ]);
+  });
 });
 
 describe('measurement boundary', () => {
@@ -146,7 +196,10 @@ describe('measurement boundary', () => {
     // metadata are excluded; prose must carry none.
     const prose = [
       ...CONCEPTS.map((c) => `${c.term.tr} ${c.term.en} ${c.summary.tr} ${c.summary.en}`),
-      ...LAYERS.map((l) => `${l.title.tr} ${l.title.en} ${l.responsibility.tr} ${l.responsibility.en} ${l.notFor.tr} ${l.notFor.en}`),
+      ...LAYERS.map(
+        (l) =>
+          `${l.title.tr} ${l.title.en} ${l.responsibility.tr} ${l.responsibility.en} ${l.notFor.tr} ${l.notFor.en}`,
+      ),
     ].join(' ');
     const numbers = prose.match(/\d+(?:[.,]\d+)?/g) ?? [];
     expect(numbers, `numeric claim found in prose: ${numbers.join(', ')}`).toEqual([]);
