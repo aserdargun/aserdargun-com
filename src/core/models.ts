@@ -20,6 +20,19 @@ export const actionKick = (action: ActionId): Vec3 =>
         ? [0.6, 0, 0]
         : [0, 0, 0]
 
+/**
+ * The planner's declared cost weights.
+ *
+ * These are preferences, not physical units, and the glossary publishes them
+ * as the formula a reader can check. They are named here so the published
+ * formula and the score that is computed from them cannot drift apart.
+ */
+export const COST_WEIGHTS = {
+  goalDistance: 10,
+  collision: 30,
+  pathLength: 0.08,
+} as const
+
 /** Independent approximate integration. No access to rigid bodies or snapshots. */
 export function predictFromBelief(
   belief: BeliefState,
@@ -156,7 +169,9 @@ export function predictFromBelief(
   }
   result.goalDistance = planarDistance(position, context.goal)
   result.score =
-    result.goalDistance * 10 + (result.collision ? 30 : 0) + travelled * 0.08
+    result.goalDistance * COST_WEIGHTS.goalDistance +
+    (result.collision ? COST_WEIGHTS.collision : 0) +
+    travelled * COST_WEIGHTS.pathLength
   return result
 }
 

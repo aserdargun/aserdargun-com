@@ -60,6 +60,19 @@ export function observe(
 }
 
 /** Hidden objects are propagated from their last estimate; unobserved entities stay absent. */
+/**
+ * The memory weight's published decay.
+ *
+ * The glossary states this formula for a reader to check, so the constants
+ * behind it are named here rather than written inline twice.
+ */
+export const MEMORY_WEIGHT = {
+  /** Fraction of the weight lost per hidden second. */
+  decayPerSecond: 0.22,
+  /** The weight never falls below this while an object stays hidden. */
+  floor: 0.05,
+} as const
+
 export function encode(
   observation: Observation,
   memory: BeliefState,
@@ -74,7 +87,10 @@ export function encode(
           ? addScaled(o.position, o.velocity, dt)
           : ([...o.position] as Vec3),
         visible: false,
-        confidence: Math.max(0.05, o.confidence * Math.exp(-0.22 * dt)),
+        confidence: Math.max(
+          MEMORY_WEIGHT.floor,
+          o.confidence * Math.exp(-MEMORY_WEIGHT.decayPerSecond * dt),
+        ),
       },
     ]),
   )
