@@ -35,6 +35,7 @@ import { exportSimulation } from "./core/export";
 import { ExportDialog } from "./components/ExportDialog";
 import { lessons } from "./lessons/lessons";
 import { lessonCheckpoint } from "./lessons/checkpoint";
+import { gpuPhaseFor } from "./lessons/gpu";
 import { schedulerProvenance } from "./lessons/provenance";
 import type { Locale } from "./components/i18n";
 import { LabShell, LearningContextNotice } from "@aserdargun/lab-ui";
@@ -286,6 +287,12 @@ export default function App() {
   }
   const hasControls = mode !== "follow";
   const experiment = experiments.find((x) => x.id === activeExperiment)!;
+  // Every GPU link on the page resolves through one rule: the phase the
+  // current chapter teaches, and otherwise the phase the selected request is
+  // in. Two links carrying the same label therefore never point at different
+  // scenes.
+  const selectedRequest = s.requests.find((r) => r.id === selected);
+  const gpuPhase = gpuPhaseFor(chapter, selectedRequest?.generated ?? 0);
   return (
     <>
       <a className="skip-link" href="#laboratory">
@@ -514,6 +521,7 @@ export default function App() {
               resourceView={resourceView}
               highlight={guided ? lessons[chapter].focus : undefined}
               sourceExperiment={activeExperiment}
+              gpuPhase={gpuPhase}
             />
             <Playback
               locale={locale}
@@ -636,7 +644,7 @@ export default function App() {
               ? {
                   ...link,
                   url: gpuHandoff(
-                    chapter === 6 ? "decode" : "prefill",
+                    gpuPhase,
                     locale,
                     activeExperiment,
                     s.requests[0]?.promptTokens,

@@ -14,6 +14,7 @@ import {
   type Locale,
 } from "../components/i18n";
 import { gpuHandoff } from "../ils/context";
+import type { GpuPhase } from "../lessons/lessons";
 const colors = [
   "#79deba",
   "#dfb45e",
@@ -56,6 +57,7 @@ export function ServingWorld({
   resourceView,
   highlight,
   sourceExperiment,
+  gpuPhase,
 }: {
   s: Simulation;
   selected: string;
@@ -65,6 +67,7 @@ export function ServingWorld({
   resourceView: boolean;
   highlight?: string;
   sourceExperiment: string;
+  gpuPhase: GpuPhase;
 }) {
   const waiting = s.requests.filter((r) => r.state === "waiting");
   const live = s.requests.filter(active);
@@ -344,7 +347,7 @@ export function ServingWorld({
           <a
             className="compute-link"
             href={gpuHandoff(
-              (r?.generated ?? 0) === 0 ? "prefill" : "decode",
+              gpuPhase,
               locale,
               sourceExperiment,
               tokens,

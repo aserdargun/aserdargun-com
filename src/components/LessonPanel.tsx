@@ -84,10 +84,10 @@ export function LessonPanel({
           )}
         </div>
         <div className="lesson-actions">
-          {(index === 4 || index === 6) && (
+          {lesson.gpuPhase && (
             <a
               href={gpuHandoff(
-                index === 4 ? "prefill" : "decode",
+                lesson.gpuPhase,
                 locale,
                 "single",
                 r?.promptTokens,

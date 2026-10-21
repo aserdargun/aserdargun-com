@@ -131,6 +131,24 @@ test('the comparison button runs the policies and publishes a result table', asy
   }
 });
 
+test('the chapter that teaches a phase links to the scene that teaches it', async ({ page }) => {
+  // The related-learning block carries the current chapter's GPU counterpart.
+  // A chapter about KV cache or streaming teaches runtime memory, so it must
+  // reach the memory scene; the matrix scene teaches the opposite mechanism.
+  const scene = async () => {
+    const href = await page
+      .locator('nav.ils-related a[href*="gex.aserdargun.com"]')
+      .getAttribute('href');
+    return new URL(href!).pathname;
+  };
+  await page.goto('/?lesson=token-flow-101&chapter=4');
+  expect(await scene()).toBe('/gex/tensor');
+  await page.goto('/?lesson=token-flow-101&chapter=5');
+  expect(await scene()).toBe('/gex/memory');
+  await page.goto('/?lesson=token-flow-101&chapter=7');
+  expect(await scene()).toBe('/gex/memory');
+});
+
 test('desktop and mobile viewports render without horizontal overflow', async ({ page }) => {
   for (const size of [
     { width: 1440, height: 900 },

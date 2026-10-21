@@ -1,9 +1,31 @@
 import type { Simulation } from "../core/types";
+/**
+ * The GPU execution phase a chapter teaches, when it has a counterpart.
+ *
+ * "prefill" is matrix compute and maps to the GEX tensor scene; "decode" is
+ * runtime memory and maps to the GEX memory scene. The phase is declared here
+ * so that every link on the page derives its destination from the chapter it
+ * belongs to, instead of each surface guessing from a chapter number.
+ */
+export type GpuPhase = "prefill" | "decode";
 export interface Lesson {
   title: [string, string];
   body: [string, string];
   focus: "queue" | "scheduler" | "engine" | "memory";
   concept: string;
+  /**
+   * The GPU execution phase this chapter teaches, or absent when the chapter
+   * has no GPU counterpart. A chapter about KV memory or streaming belongs to
+   * the memory scene; sending it to the matrix scene would teach the wrong
+   * mechanism.
+   */
+  gpuPhase?: GpuPhase;
+  /**
+   * Marks the chapter a returning learner lands on for this phase. Exactly one
+   * chapter per phase carries it, so the GEX → TFL return link is pinned by
+   * meaning rather than by position in this list.
+   */
+  gpuLanding?: boolean;
   ready: (s: Simulation) => boolean;
 }
 export const lessons: Lesson[] = [
@@ -55,6 +77,8 @@ export const lessons: Lesson[] = [
     ],
     focus: "engine",
     concept: "prefill-decode",
+    gpuPhase: "prefill",
+    gpuLanding: true,
     ready: (s) => s.events.some((e) => e.type === "PREFILL_STARTED"),
   },
   {
@@ -65,6 +89,7 @@ export const lessons: Lesson[] = [
     ],
     focus: "memory",
     concept: "kv-cache",
+    gpuPhase: "decode",
     ready: (s) => s.events.some((e) => e.type === "CACHE_ALLOCATED"),
   },
   {
@@ -75,6 +100,8 @@ export const lessons: Lesson[] = [
     ],
     focus: "engine",
     concept: "prefill-decode",
+    gpuPhase: "decode",
+    gpuLanding: true,
     ready: (s) => s.events.some((e) => e.type === "TOKEN_DECODE_STARTED"),
   },
   {
@@ -85,6 +112,7 @@ export const lessons: Lesson[] = [
     ],
     focus: "engine",
     concept: "streaming",
+    gpuPhase: "decode",
     ready: (s) => s.requests.some((r) => r.generated >= 2),
   },
   {

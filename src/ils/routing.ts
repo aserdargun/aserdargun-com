@@ -1,6 +1,7 @@
 import { readTflContext } from "./context";
 import { scenarios } from "../core/scenarios";
 import { lessons } from "../lessons/lessons";
+import { gpuLandingChapter } from "../lessons/gpu";
 import type { ScenarioId } from "../core/types";
 /**
  * Resolves a `?chapter=` parameter against the lesson count that owns it.
@@ -28,7 +29,9 @@ export function readEntry(url: URL): {
   if (context)
     return {
       experiment: "single",
-      chapter: context.payload.workload === "prefill" ? 4 : 6,
+      // The chapter is chosen by the phase the returning learner was reading,
+      // not by a literal chapter number.
+      chapter: gpuLandingChapter(context.payload.workload),
     };
   const raw = url.searchParams.get("experiment");
   const experiment = scenarios.find((x) => x.id === raw)?.id ?? "single";
