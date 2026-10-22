@@ -239,6 +239,32 @@ describe('isolated what-if branches and transparent constraints', () => {
     expect(higher.result.energy).toBeNull();
     expect(() => decide(r, 'higher', 'approved')).toThrow();
   });
+  it('recommends the lowest-energy feasible candidate and breaks ties on the smallest change', () => {
+    // The selection policy is stated in the method page, in the comparison
+    // banner the reader sees, in the engine comment and in the exported
+    // `assumptions` — and nothing asserts it. In every scenario the suite
+    // touches exactly one candidate survives the constraint gate, so the order
+    // the policy sorts by cannot change any assertion: the rule could be
+    // inverted and the whole file would stay green. Reach a target where two
+    // candidates are feasible, where the order decides, and pin it there.
+    const rec = experiment(updateSettings(nominal(), { target: 34 })).activeRecommendation!;
+    const feasible = rec.branches.filter((b) => b.result.feasible);
+    expect(feasible.length).toBeGreaterThan(1);
+
+    const best = [...feasible].sort(
+      (a, b) =>
+        a.result.energy! - b.result.energy! ||
+        Math.abs(a.result.change) - Math.abs(b.result.change),
+    )[0];
+    expect(rec.preferred).toBe(best.action.id);
+    // The lowest-energy candidate is not the one with the smallest intervention:
+    // holding speed costs more energy, so ordering by change first would pick it.
+    expect(rec.preferred).not.toBe(
+      [...feasible].sort((a, b) => Math.abs(a.result.change) - Math.abs(b.result.change))[0].action
+        .id,
+    );
+    expect(rec.assumptions).toContain('energy-first-among-feasible');
+  });
   it('new model is a separate version, previous experiments remain unchanged', () => {
     const r = experiment(nominal()),
       old = structuredClone(r.experiments[0]);
