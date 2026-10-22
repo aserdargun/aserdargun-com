@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { validateCatalog } from "@aserdargun/lab-core";
 import {
   manifest,
@@ -55,6 +56,36 @@ test("published manifest routes describe exactly the conditions the exhibit impl
     assert.ok(derived, `${entry.id} is advertised but not implemented`);
     assert.equal(derived.config.condition, entry.id);
     assert.deepEqual(entry.title, derived.title);
+  }
+});
+
+test("the published lesson route opens the guided lesson it advertises", () => {
+  // The lesson route is a published URL: lab-core hands it to the learning
+  // graph, and the README prints it. Nothing reads the route back, so a typo
+  // in `?lesson=` or `#` would publish a dead link that opens the exhibit with
+  // the guided lesson closed, and every other check here would still pass.
+  const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  const lessons = manifest.lessons ?? [];
+  assert.ok(lessons.length > 0, "the manifest must publish at least one lesson route");
+
+  for (const lesson of lessons) {
+    const url = new URL(lesson.route, "https://pdt.aserdargun.com/");
+    assert.equal(
+      url.searchParams.get("lesson"),
+      guidedLesson.id,
+      `${lesson.id} must route to the guided lesson the app opens`,
+    );
+    assert.equal(
+      initialRoute(url.search).lesson,
+      true,
+      `${lesson.id} must resolve to an open guided lesson`,
+    );
+    assert.equal(url.hash.slice(1), "condition-study");
+    assert.match(
+      app,
+      new RegExp(`id="${url.hash.slice(1)}"`),
+      `${lesson.id} points at a section the exhibit does not render`,
+    );
   }
 });
 
