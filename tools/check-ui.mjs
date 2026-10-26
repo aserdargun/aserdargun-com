@@ -196,6 +196,10 @@ const routes = [
   { hash: '#/', expect: [IDENTITY.title, 'Fifteen ways to write the same program', 'Prolog', 'Capability matrix'] },
   { hash: '#/tasks', expect: ['Conditionals and loops', 'Graph reachability'] },
   { hash: '#/task/graph', expect: ['reachable=b,c,d,e', 'Warshall', 'recursive CTE'] },
+  /* The filter is a URL the app itself hands out — every search hit links to
+   * "#/task/<id>?langs=<language>" — so it is a route a visitor can land on.
+   * The page must show the one selected language, not all fifteen. */
+  { hash: '#/task/graph?langs=python', expect: ['reachable=b,c,d,e'], snippetCards: 1 },
   { hash: '#/task/factorial', expect: ['factorial(5)=120', 'Datalog'] },
   { hash: '#/task/hof', expect: ['Outside this example’s scope', 'sum=10'] },
   { hash: '#/languages', expect: ['Datalog', 'Machine'] },
@@ -205,7 +209,12 @@ const routes = [
   { hash: '#/concept/universals', expect: ['The eight things every language here has'] },
   { hash: '#/matrix', expect: ['Capability matrix', 'Guaranteed tail calls', 'not applicable by design'] },
   { hash: '#/compare?langs=python,rust', expect: ['Compare', 'Same task, side by side', 'borrow'] },
-  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'] }
+  { hash: '#/scope', expect: ['Coverage scope', 'Deliberately out of scope', 'programming-languages.md'], expectInView: ['Adequate', 'Absent', 'Assembly', 'Datalog', 'embedded and real-time', 'programming-language theory and type systems', 'Lisp macros and metaprogramming depth'] },
+  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'] },
+  /* A hash that matches nothing is still a page a visitor can reach. It is
+   * legitimately short, so it carries its own floor instead of the 200
+   * characters that mean "the script threw and left #app empty". */
+  { hash: '#/no-such-view', expect: ['Not found', 'Back to the overview'], minText: 20 }
 ];
 
 for (const [prefix, entries] of [['task', tasks], ['language', W.LANGUAGES], ['concept', W.CONCEPTS]]) {
@@ -215,6 +224,38 @@ for (const [prefix, entries] of [['task', tasks], ['language', W.LANGUAGES], ['c
   }
 }
 routes.push({ hash: '#/about', expect: ['Scope &amp; verification', 'aserdargun.com', 'Primary references'] });
+
+/* Every entry in the app's own navigation must be rendered by a real browser
+ * before the gate is green.
+ *
+ * The routes above used to be written by hand, and that is how "#/scope" —
+ * one of the eight links in the top navigation — ended up never being visited
+ * at all. The page could break, or lose the data file behind it, and the gate
+ * would stay green: a navigation entry with no coverage is a page nobody
+ * checks the contents of.
+ *
+ * So the navigation is read from index.html instead of being listed here, and
+ * an entry without expectations of its own is reported. A new navigation
+ * entry cannot be shipped unverified, and a stale one is caught here rather
+ * than in the browser. */
+const navRoutes = [...new Set(
+  [...html.matchAll(/href="#(\/[^"]*)"/g)].map((match) => `#${match[1]}`)
+)];
+
+/* A route is matched by its path, not by its full URL: "#/compare" and
+ * "#/compare?langs=python,rust" are the same view with and without a
+ * parameter, and the bare link in the navigation is rendered by the same
+ * code. */
+const pathOf = (hash) => hash.split('?')[0];
+
+for (const nav of navRoutes) {
+  if (!routes.some((route) => pathOf(route.hash) === pathOf(nav))) {
+    problems.push(`navigation route ${nav} is not covered by the browser check — add it to the routes list`);
+    /* Still render it: the page should at least not be blank. */
+    routes.push({ hash: nav, expect: [] });
+  }
+}
+console.log(`navigation: ${navRoutes.length} route(s) in index.html, all covered by the browser check`);
 
 if (!fs.existsSync(CHROME)) {
   console.log('chrome not found — skipped the browser check');
@@ -240,11 +281,29 @@ if (!fs.existsSync(CHROME)) {
     }
     const app = (dom.match(/<main id="app"[^>]*>([\s\S]*)<\/main>/) || [])[1] || '';
     const text = app.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (text.length < 200) {
+    if (text.length < (route.minText ?? 200)) {
       problems.push(`${route.hash}: #app is essentially empty (${text.length} chars) — a script error?`);
     }
     for (const needle of route.expect) {
       if (!dom.includes(needle)) problems.push(`${route.hash}: expected to find ${JSON.stringify(needle)}`);
+    }
+    /* A needle that has to appear in the rendered view itself, not anywhere in
+     * the document. The head and the footer name the fifteen languages, so a
+     * whole-document check would be satisfied by the meta description even
+     * when the page lost the data file behind it. */
+    for (const needle of route.expectInView || []) {
+      if (!app.includes(needle)) {
+        problems.push(`${route.hash}: the rendered view does not contain ${JSON.stringify(needle)}`);
+      }
+    }
+    /* A route that must narrow the page states how many snippet cards it is
+     * allowed to render. Without this, a filter that stopped filtering would
+     * still pass: every language's example would simply appear. */
+    if (route.snippetCards !== undefined) {
+      const cards = (app.match(/<article class="snippet/g) || []).length;
+      if (cards !== route.snippetCards) {
+        problems.push(`${route.hash}: rendered ${cards} snippet card(s), expected ${route.snippetCards}`);
+      }
     }
     console.log(`browser: ${route.hash.padEnd(28)} ${String(text.length).padStart(6)} chars of text rendered`);
 

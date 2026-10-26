@@ -95,7 +95,7 @@ node tools/verify.mjs        # runs every configured runner available; exits non
 node tools/verify.mjs --only graph
 node tools/verify.mjs --portable --no-write   # what CI runs: skips the arm64-macOS-only
                                               # assembly, and does not rewrite the manifest
-node tools/check-ui.mjs      # identity + evidence + tokenizer invariants, then renders all task, language and concept routes in headless Chrome
+node tools/check-ui.mjs      # identity + evidence + tokenizer invariants, then renders every navigation, task, language and concept route in headless Chrome
 node tools/check-ui.mjs --shots
 # Optional: POL_CHROME=/absolute/path/to/chrome node tools/check-ui.mjs
 ```
@@ -116,7 +116,12 @@ green. Where no browser is available it reports the skip and still runs the data
 command in `run`, and compares stdout to `expect` after trimming boundary newlines and trailing whitespace. On a successful full run it rewrites `data/verification.js`; partial `--only` checks do not rewrite it. This file
 is what the `✓ runs` badge in the UI reads. `check-ui.mjs` checks that the highlighter neither
 loses text nor leaks markup, and that each route renders content in a real browser (a thrown
-error leaves the app empty, which the DOM check catches). The checker prefers an already-installed Playwright headless Chromium binary, falls back to desktop Chrome, and accepts a `POL_CHROME` override. Each browser invocation uses a temporary profile, and a timed-out check is terminated without touching the user’s browser profile.
+error leaves the app empty, which the DOM check catches). The navigation routes are read from
+`index.html` itself rather than listed by hand, so every entry in the top navigation is rendered
+before the gate is green — a new link cannot be shipped unverified, and a stale one is reported.
+Where a route has to show something that only its own data file can provide, the check looks for
+that text in the rendered view rather than anywhere in the document, so the head and the footer
+cannot satisfy it by accident. The checker prefers an already-installed Playwright headless Chromium binary, falls back to desktop Chrome, and accepts a `POL_CHROME` override. Each browser invocation uses a temporary profile, and a timed-out check is terminated without touching the user’s browser profile.
 
 It also holds the identity contract, because a title that lives in two files will eventually
 disagree with itself. The page is titled `POL - Programming Languages` — the portfolio convention
