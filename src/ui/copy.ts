@@ -43,10 +43,6 @@ export const copy = {
   keyInvalid: { en: 'That key was rejected. Check that it starts with sk-or- and is still active.', tr: 'Anahtar kabul edilmedi. sk-or- ile başladığını ve etkin olduğunu denetle.' },
 
   quotaHeading: { en: 'Today’s free quota', tr: 'Bugünün ücretsiz kotası' },
-  quotaNote: {
-    en: '20 requests per minute, 50 per UTC day. Two requests a seat to argue, plus one more for each seat that refused to join the leading position, plus the agenda round when the panel picks the topic.',
-    tr: 'Dakikada 20, UTC gününde 50 istek. Koltuk başına iki istek, öne çıkan konuma katılmayı reddeden her koltuk için bir istek daha, konuyu panel seçerse bir gündem turu.',
-  },
   quotaChipUnknown: { en: 'quota unknown', tr: 'kota bilinmiyor' },
   // The unit is spelled out rather than left to the eyebrow: a bare number with a bar
   // above it reads as a percentage somewhere else in the family.
@@ -81,7 +77,6 @@ export const copy = {
     tr: 'Ücretsiz katman bir araştırma enstrümanıdır, bedava bir katman değil.',
   },
   contextLabel: { en: 'Context (optional)', tr: 'Bağlam (isteğe bağlı)' },
-  seatsLabel: { en: 'Seats', tr: 'Koltuk' },
   seatsQuestion: { en: 'How many models sit on the panel?', tr: 'Panelde kaç model otursun?' },
   seatsPerChoice: { en: 'seats · requests', tr: 'koltuk · istek' },
   seatedFor: {
