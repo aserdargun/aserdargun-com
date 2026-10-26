@@ -12,6 +12,14 @@ import {
 
 export const ENGINE_VERSION = "1.1.0";
 
+/* The two day windows the engine enforces, and the catalog publishes both of
+   them to the reader in both locales — "within 365 days" for stale evidence,
+   "within 30 days" for an approaching review. They live here, named, so the
+   published text can be bound to the enforced value instead of repeating a
+   literal that can drift away from it. */
+export const EVIDENCE_STALE_DAYS = 365;
+export const REVIEW_DUE_SOON_DAYS = 30;
+
 type RuleContext = Readonly<{
   contract: ContractDraft;
   target: EvaluationTarget;
@@ -99,7 +107,7 @@ const staleEvidenceRule: EvaluationRule = ({
     .filter(({ id }) => referenced.has(id))
     .filter(({ verifiedAt }) => {
       const ageInDays = (currentDate.getTime() - dateOnly(verifiedAt).getTime()) / DAY_MS;
-      return ageInDays > 365;
+      return ageInDays > EVIDENCE_STALE_DAYS;
     })
     .map(({ id }) => id);
 
@@ -109,7 +117,7 @@ const staleEvidenceRule: EvaluationRule = ({
         finding(
           "evidence-stale",
           "blocker",
-          `Evidence has not been verified within 365 days: ${staleIds.join(", ")}.`,
+          `Evidence has not been verified within ${EVIDENCE_STALE_DAYS} days: ${staleIds.join(", ")}.`,
         ),
       ];
 };
@@ -209,7 +217,7 @@ const reviewDueSoonRule: EvaluationRule = ({ contract, evaluatedAt }) => {
   const daysUntilReview =
     (dateOnly(contract.reviewDate).getTime() - asUtcDate(evaluatedAt).getTime()) /
     DAY_MS;
-  return daysUntilReview >= 0 && daysUntilReview <= 30
+  return daysUntilReview >= 0 && daysUntilReview <= REVIEW_DUE_SOON_DAYS
     ? [
         finding(
           "review-due-soon",

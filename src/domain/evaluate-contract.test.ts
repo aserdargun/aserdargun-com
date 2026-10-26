@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { evaluateContract } from "./evaluate-contract";
+import { evaluateContract, EVIDENCE_STALE_DAYS, REVIEW_DUE_SOON_DAYS } from "./evaluate-contract";
+import { en } from "../i18n/en";
+import { tr } from "../i18n/tr";
 import {
   parseContract,
   type EvidenceSource,
@@ -235,6 +237,76 @@ describe("evaluateContract", () => {
 
     expect(result.gate).toBe("hold");
     expect(result.findings.map(({ code }) => code)).toContain("evidence-stale");
+  });
+
+  it("the day windows the catalog publishes are the windows the engine enforces", () => {
+    /* The reader is told, in both locales, that evidence is stale once it has
+       not been verified "within 365 days" and that a review is due "within 30
+       days". Those sentences live in the message catalog; the windows they
+       describe live in the engine. Nothing connected the two, so changing the
+       engine left the published claim wrong and every test green — and the two
+       locales could disagree with each other about it as well. */
+    const numbers = (text: string) =>
+      [...text.matchAll(/\d+/g)].map((match) => Number(match[0]));
+
+    for (const [locale, catalog] of [
+      ["en", en],
+      ["tr", tr],
+    ] as const) {
+      expect(
+        numbers(catalog["finding.evidence-stale.details"]),
+        `${locale} evidence-stale details vs the enforced window`,
+      ).toEqual([EVIDENCE_STALE_DAYS]);
+      expect(
+        numbers(catalog["finding.review-due-soon.details"]),
+        `${locale} review-due-soon details vs the enforced window`,
+      ).toEqual([REVIEW_DUE_SOON_DAYS]);
+    }
+  });
+
+  it("enforces the published windows at their boundaries", () => {
+    /* The rule and the sentence have to agree on where the window ends, not
+       only on how long it is: evidence verified exactly EVIDENCE_STALE_DAYS
+       ago is still current, and a review that falls due on the last day of
+       the window is still "due soon", not overdue. */
+    const daysBefore = (days: number) =>
+      new Date(Date.parse(NOW) - days * 86_400_000).toISOString().slice(0, 10);
+
+    const fresh = sources.map((item) => ({
+      ...item,
+      verifiedAt: daysBefore(EVIDENCE_STALE_DAYS),
+    }));
+    expect(
+      evaluateContract(readyFixture(), agentTarget, fresh, NOW).findings.map(
+        ({ code }) => code,
+      ),
+    ).not.toContain("evidence-stale");
+
+    const stale = sources.map((item) => ({
+      ...item,
+      verifiedAt: daysBefore(EVIDENCE_STALE_DAYS + 1),
+    }));
+    expect(
+      evaluateContract(readyFixture(), agentTarget, stale, NOW).findings.map(
+        ({ code }) => code,
+      ),
+    ).toContain("evidence-stale");
+
+    const dueSoon = readyFixture();
+    dueSoon.reviewDate = daysBefore(-REVIEW_DUE_SOON_DAYS);
+    expect(
+      evaluateContract(dueSoon, agentTarget, sources, NOW).findings.map(
+        ({ code }) => code,
+      ),
+    ).toContain("review-due-soon");
+
+    const later = readyFixture();
+    later.reviewDate = daysBefore(-(REVIEW_DUE_SOON_DAYS + 1));
+    expect(
+      evaluateContract(later, agentTarget, sources, NOW).findings.map(
+        ({ code }) => code,
+      ),
+    ).not.toContain("review-due-soon");
   });
 
   it("returns ready only for complete current evidence", () => {
