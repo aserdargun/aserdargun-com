@@ -12,6 +12,25 @@ import { txt, type Copy } from "../core/types";
  * - Claims that no consulted primary source supports stay listed as unsupported
  *   instead of being attached to a loosely related citation.
  */
+const notVerified = [
+  txt(
+    "No real agent, model, sandbox, identity provider or production system was executed, measured or compared. Every number, duration and unit on this site is synthetic.",
+    "Gerçek bir ajan, model, korumalı alan, kimlik sağlayıcı veya üretim sistemi çalıştırılmadı, ölçülmedi ve karşılaştırılmadı. Bu sitedeki her sayı, süre ve birim sentetiktir.",
+  ),
+  txt(
+    "The sources below were read as concept support. None of them reviewed, tested, audited or certifies this simulator, and none of them validates a result, a number or a check displayed here.",
+    "Aşağıdaki kaynaklar kavram desteği olarak okundu. Hiçbiri bu simülatörü incelemedi, test etmedi, denetlemedi veya onaylamadı; hiçbiri burada gösterilen bir sonucu, sayıyı ya da denetimi doğrulamaz.",
+  ),
+  txt(
+    "The retrieval ranking, the 30-unit default execution budget (3 units in the budget scenario), the 30-second grant expiry and the 25% expected change are parameters of this educational model. They are not measurements and they are not claims about any real tool or dataset.",
+    "Getirme sıralaması, 30 birimlik varsayılan yürütme bütçesi (bütçe senaryosunda 3 birim), 30 saniyelik izin süresi ve %25 beklenen değişim bu eğitsel modelin parametreleridir. Ölçüm değildir ve gerçek bir araç ya da veri kümesi hakkında iddia değildir.",
+  ),
+  txt(
+    "Publication dates of the cited documents are not restated here, so no date is implied for them. Only the link check date above and the dated acceptance record are stated.",
+    "Kaynak gösterilen belgelerin yayım tarihleri burada tekrarlanmaz; dolayısıyla onlar için hiçbir tarih ima edilmez. Yalnız yukarıdaki bağlantı denetleme tarihi ve tarihli kabul kaydı belirtilir.",
+  ),
+];
+
 export const reviewSurface = {
   /** Date on which every URL below was opened and answered HTTP 200. */
   linkCheckDate: "2026-09-30",
@@ -21,25 +40,18 @@ export const reviewSurface = {
     "Reviewed: the four behavior areas this site actually simulates — human approval and authority limits, prompt injection from retrieved content, verification separated from evaluation, and the isolated/consequential boundary. Also reviewed: the chapter-to-scenario map, which is authored here and not taken from any curriculum.",
     "İncelenen: bu sitede gerçekten simüle edilen dört davranış alanı — insan onayı ve yetki sınırları, getirilen içerikten gelen istem enjeksiyonu, doğrulamanın değerlendirmeden ayrılması ve yalıtılmış/sonuç doğuran sınır. Ayrıca incelendi: bölüm-senaryo haritası; bu harita burada yazılmıştır, hiçbir müfredattan alınmamıştır.",
   ),
-  notVerified: [
-    txt(
-      "No real agent, model, sandbox, identity provider or production system was executed, measured or compared. Every number, duration and unit on this site is synthetic.",
-      "Gerçek bir ajan, model, korumalı alan, kimlik sağlayıcı veya üretim sistemi çalıştırılmadı, ölçülmedi ve karşılaştırılmadı. Bu sitedeki her sayı, süre ve birim sentetiktir.",
-    ),
-    txt(
-      "The sources below were read as concept support. None of them reviewed, tested, audited or certifies this simulator, and none of them validates a result, a number or a check displayed here.",
-      "Aşağıdaki kaynaklar kavram desteği olarak okundu. Hiçbiri bu simülatörü incelemedi, test etmedi, denetlemedi veya onaylamadı; hiçbiri burada gösterilen bir sonucu, sayıyı ya da denetimi doğrulamaz.",
-    ),
-    txt(
-      "The retrieval ranking, the 30-unit budget, the 30-second grant expiry and the 25% figure are parameters of this educational model. They are not measurements and they are not claims about any real tool or dataset.",
-      "Getirme sıralaması, 30 birimlik bütçe, 30 saniyelik izin süresi ve %25 değeri bu eğitsel modelin parametreleridir. Ölçüm değildir ve gerçek bir araç ya da veri kümesi hakkında iddia değildir.",
-    ),
-    txt(
-      "Publication dates of the cited documents are not restated here, so no date is implied for them. Only the link check date above and the dated acceptance record are stated.",
-      "Kaynak gösterilen belgelerin yayım tarihleri burada tekrarlanmaz; dolayısıyla onlar için hiçbir tarih ima edilmez. Yalnız yukarıdaki bağlantı denetleme tarihi ve tarihli kabul kaydı belirtilir.",
-    ),
-  ],
+  notVerified,
 };
+
+/**
+ * The entry that names the synthetic parameters a reader meets on this site.
+ *
+ * It is exported by name so the gate that binds its numbers to the runtime
+ * cannot be pointed at the wrong paragraph if the list is ever reordered, and
+ * so the numbers it publishes cannot drift away from the run that produces
+ * them. See tests/parameters.test.ts.
+ */
+export const parameterStatement = notVerified[2];
 
 export interface EvidenceSource {
   id: string;
