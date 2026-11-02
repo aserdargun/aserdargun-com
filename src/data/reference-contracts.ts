@@ -199,7 +199,11 @@ const layerNames: Record<Locale, Record<LayerId, string>> = {
   },
 };
 
-function makeContract(targetId: TargetId, locale: Locale): EvaluationContract {
+function makeContract(
+  targetId: TargetId,
+  locale: Locale,
+  now: Date,
+): EvaluationContract {
   const config = targetConfig[targetId];
   const copy = targetCopy[locale][targetId];
   const layers = Object.fromEntries(
@@ -268,23 +272,45 @@ function makeContract(targetId: TargetId, locale: Locale): EvaluationContract {
     ],
     evidenceTier: "official_guidance",
     evidenceSourceIds: config.sources,
-    reviewDate: "2026-12-01",
+    reviewDate: referenceReviewDate(now),
     uncertaintyAcknowledged: true,
     layers,
   });
 }
 
+/* A reference contract is the example a reader starts from, so it has to be in
+   the "ready" state whenever the page is opened — not on the day it was
+   written. A review date written as a literal rots: the engine treats a
+   review that falls inside its due-soon window as a warning, so the shipped
+   example silently slid from ready to conditional on its own, and the page
+   that explains the workbench opened on a warning it never made.
+
+   The date is therefore derived from the clock the reader arrives on. It sits
+   a full review cycle beyond the engine's due-soon window, so the example
+   reads as ready when it is opened and keeps doing so for as long as the
+   reader is looking at it. The reader can still move the date; that is what
+   the field is for. */
+export const REFERENCE_REVIEW_DAYS = 90;
+
+function referenceReviewDate(now: Date): string {
+  const due = new Date(
+    now.getTime() + REFERENCE_REVIEW_DAYS * 24 * 60 * 60 * 1000,
+  );
+  return due.toISOString().slice(0, 10);
+}
+
 export function referenceContractFor(
   targetId: TargetId,
   locale: Locale,
+  now: Date = new Date(),
 ): EvaluationContract {
-  return makeContract(targetId, locale);
+  return makeContract(targetId, locale, now);
 }
 
 export const referenceContracts = (Object.keys(targetConfig) as TargetId[]).map(
-  (targetId) => makeContract(targetId, "en"),
+  (targetId) => makeContract(targetId, "en", new Date()),
 );
 
 export const turkishReferenceContracts = (
   Object.keys(targetConfig) as TargetId[]
-).map((targetId) => makeContract(targetId, "tr"));
+).map((targetId) => makeContract(targetId, "tr", new Date()));

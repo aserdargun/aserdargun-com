@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { evaluateContract } from "../domain/evaluate-contract";
-import { LAYER_IDS, parseContract } from "../domain/schemas";
+import { evaluateContract, REVIEW_DUE_SOON_DAYS } from "../domain/evaluate-contract";
+import { LAYER_IDS, parseContract, TARGET_IDS } from "../domain/schemas";
 import { evidenceSources } from "./evidence";
 import { patterns } from "./patterns";
 import { portfolioApps } from "./portfolio";
-import { referenceContracts } from "./reference-contracts";
+import {
+  REFERENCE_REVIEW_DAYS,
+  referenceContractFor,
+  referenceContracts,
+} from "./reference-contracts";
 import { targets } from "./targets";
 
 describe("bundled EVL data", () => {
@@ -91,6 +95,61 @@ describe("bundled EVL data", () => {
         ).gate,
       ).toBe("ready");
     }
+  });
+
+  it("keeps the shipped example out of the review window whatever day it is read", () => {
+    /* A review date written as a literal in the reference contract rots. The
+       engine treats a review inside its due-soon window as a warning, so the
+       example the reader opens slid from ready to conditional on its own, and
+       every test that froze the clock before that date kept it green. The
+       contract is now dated from the day it is read, so the review the
+       example carries never falls inside the window it is judged against.
+
+       Only the review findings are asserted here. The bundled evidence has
+       its own honesty — a source verified on a date goes stale after a year,
+       and the engine is right to say so — and that is a different mechanism
+       with its own maintenance, not something the example's review date
+       controls. */
+    for (const offsetDays of [0, 30, 300, 1000]) {
+      const readAt = new Date(
+        Date.UTC(2026, 0, 1) + offsetDays * 24 * 60 * 60 * 1000,
+      );
+      for (const targetId of TARGET_IDS) {
+        const contract = referenceContractFor(targetId, "en", readAt);
+        const target = targets.find(({ id }) => id === targetId);
+        const { findings } = evaluateContract(
+          contract,
+          target!,
+          evidenceSources,
+          readAt.toISOString(),
+        );
+        expect(findings.map(({ code }) => code)).not.toContain("review-due-soon");
+        expect(findings.map(({ code }) => code)).not.toContain("review-overdue");
+      }
+    }
+  });
+
+  it("opens the shipped example in the ready state on the day it is read", () => {
+    const readAt = new Date();
+    for (const targetId of TARGET_IDS) {
+      const contract = referenceContractFor(targetId, "en", readAt);
+      const target = targets.find(({ id }) => id === targetId);
+      expect(
+        evaluateContract(contract, target!, evidenceSources, readAt.toISOString())
+          .gate,
+      ).toBe("ready");
+    }
+  });
+
+  it("dates the shipped review beyond the engine's due-soon window", () => {
+    const readAt = new Date("2026-11-02T00:00:00.000Z");
+    const contract = referenceContractFor("agent", "en", readAt);
+    const daysUntilReview =
+      (new Date(`${contract.reviewDate}T00:00:00.000Z`).getTime() -
+        readAt.getTime()) /
+      (24 * 60 * 60 * 1000);
+    expect(daysUntilReview).toBe(REFERENCE_REVIEW_DAYS);
+    expect(daysUntilReview).toBeGreaterThan(REVIEW_DUE_SOON_DAYS);
   });
 
   it("marks CTX active and every active relationship link as HTTPS", () => {

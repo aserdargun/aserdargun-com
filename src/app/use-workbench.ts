@@ -28,7 +28,11 @@ type WorkbenchOptions = {
 
 const currentTime = () => new Date();
 
-function initialState(storage: Storage | undefined, locale: Locale): {
+function initialState(
+  storage: Storage | undefined,
+  locale: Locale,
+  now: () => Date,
+): {
   state: PersistedWorkbench;
   notice: PersistenceNotice;
 } {
@@ -38,7 +42,7 @@ function initialState(storage: Storage | undefined, locale: Locale): {
     state: {
       schemaVersion: 1,
       selectedTargetId: "agent",
-      contract: referenceContractFor("agent", locale),
+      contract: referenceContractFor("agent", locale, now()),
     },
     notice:
       loaded.status === "invalid" || loaded.status === "unsupported" || loaded.status === "unavailable"
@@ -64,7 +68,7 @@ export function useWorkbench(locale: Locale, options: WorkbenchOptions = {}) {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
-  const [initial] = useState(() => initialState(storage, locale));
+  const [initial] = useState(() => initialState(storage, locale, now));
   const [state, setState] = useState(initial.state);
   const [persistenceNotice, setPersistenceNotice] =
     useState<PersistenceNotice>(initial.notice);
@@ -110,7 +114,7 @@ export function useWorkbench(locale: Locale, options: WorkbenchOptions = {}) {
       ...state,
       selectedTargetId: targetId,
       drafts: { ...state.drafts, [state.selectedTargetId]: state.contract },
-      contract: state.drafts?.[targetId] ?? referenceContractFor(targetId, locale),
+      contract: state.drafts?.[targetId] ?? referenceContractFor(targetId, locale, now()),
     });
   }
 
@@ -118,7 +122,7 @@ export function useWorkbench(locale: Locale, options: WorkbenchOptions = {}) {
     persist({
       ...state,
       selectedTargetId: state.selectedTargetId,
-      contract: referenceContractFor(state.selectedTargetId, locale),
+      contract: referenceContractFor(state.selectedTargetId, locale, now()),
     });
   }
 
