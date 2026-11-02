@@ -1,4 +1,5 @@
 import { readTflContext } from "./context";
+import { guidedLesson } from "./catalog";
 import { scenarios } from "../core/scenarios";
 import { lessons } from "../lessons/lessons";
 import { gpuLandingChapter } from "../lessons/gpu";
@@ -21,25 +22,44 @@ export function readChapter(raw: string | null, total: number): number | null {
   return index < total ? index : null;
 }
 
+/**
+ * The address that names a chapter.
+ *
+ * The manifest publishes one route for the lesson, and the chapter parameter is
+ * the only address that identifies a position inside it. This builds that
+ * address from the URL the reader is on, so the address bar keeps naming the
+ * chapter that is open: a link copied from the address bar shares the chapter
+ * being read, and a reload restores it. An index outside the lesson list has
+ * no address, so none is built.
+ */
+export function chapterUrl(url: URL, index: number): URL | null {
+  if (!Number.isInteger(index) || index < 0 || index >= lessons.length)
+    return null;
+  const next = new URL(url.href);
+  next.searchParams.set("lesson", guidedLesson.id);
+  next.searchParams.set("chapter", String(index));
+  return next;
+}
+
 export function readEntry(url: URL): {
   experiment: ScenarioId;
   chapter: number | null;
 } {
+  // The chapter this address names, when the address names one at all.
+  const named =
+    url.searchParams.get("lesson") === guidedLesson.id
+      ? readChapter(url.searchParams.get("chapter"), lessons.length)
+      : null;
   const context = readTflContext(url);
   if (context)
     return {
       experiment: "single",
       // The chapter is chosen by the phase the returning learner was reading,
-      // not by a literal chapter number.
-      chapter: gpuLandingChapter(context.payload.workload),
+      // not by a literal chapter number — unless the reader has since moved to
+      // another chapter, in which case the address they carry names that one.
+      chapter: named ?? gpuLandingChapter(context.payload.workload),
     };
   const raw = url.searchParams.get("experiment");
   const experiment = scenarios.find((x) => x.id === raw)?.id ?? "single";
-  return {
-    experiment,
-    chapter:
-      url.searchParams.get("lesson") === "token-flow-101"
-        ? readChapter(url.searchParams.get("chapter"), lessons.length)
-        : null,
-  };
+  return { experiment, chapter: named };
 }

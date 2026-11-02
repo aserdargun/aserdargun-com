@@ -41,7 +41,7 @@ import type { Locale } from "./components/i18n";
 import { LabShell, LearningContextNotice } from "@aserdargun/lab-ui";
 import { manifest, experiments } from "./ils/catalog";
 import { readTflContext, contextExplanation, gpuHandoff } from "./ils/context";
-import { readEntry } from "./ils/routing";
+import { readEntry, chapterUrl } from "./ils/routing";
 import { portfolioLink } from "./integrations/links";
 type Mode = "follow" | "load" | "memory" | "scheduler" | "metrics" | "labs";
 const modes: { id: Mode; name: [string, string] }[] = [
@@ -624,6 +624,11 @@ export default function App() {
             play(false);
             setChapter(i);
             setGuided(false);
+            // The address bar names the chapter the reader is on, so a link
+            // copied from it opens the chapter that was read and a reload
+            // restores it. The chapter index stays the one the lesson owns.
+            const url = chapterUrl(new URL(location.href), i);
+            if (url) history.replaceState(null, "", url);
           }}
           onCheckpoint={checkpoint}
           t={t}

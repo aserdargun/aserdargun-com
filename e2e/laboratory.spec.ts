@@ -149,6 +149,24 @@ test('the chapter that teaches a phase links to the scene that teaches it', asyn
   expect(await scene()).toBe('/gex/memory');
 });
 
+test('the address bar names the chapter the reader is on', async ({ page }) => {
+  // The chapter parameter is the only address that identifies a position
+  // inside the lesson, and the manifest publishes a route for it. A reader who
+  // moves between chapters must end up with an address that names the chapter
+  // on screen, or a link copied from the address bar opens a different chapter
+  // than the one that was read.
+  await page.goto('/?lesson=token-flow-101&chapter=4');
+  await expect(page.locator('.lesson-top .mono')).toHaveText('05 / 10');
+
+  await page.locator('.lesson-top button[aria-label="Next chapter"]').click();
+  await expect(page.locator('.lesson-top .mono')).toHaveText('06 / 10');
+  await expect(page).toHaveURL(/[?&]chapter=5(&|$)/);
+
+  // The address alone restores the chapter that was read.
+  await page.reload();
+  await expect(page.locator('.lesson-top .mono')).toHaveText('06 / 10');
+});
+
 test('desktop and mobile viewports render without horizontal overflow', async ({ page }) => {
   for (const size of [
     { width: 1440, height: 900 },
