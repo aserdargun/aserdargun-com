@@ -208,9 +208,12 @@ const routes = [
   { hash: '#/concept/types', expect: ['How much is inferred', 'Generics'] },
   { hash: '#/concept/universals', expect: ['The eight things every language here has'] },
   { hash: '#/matrix', expect: ['Capability matrix', 'Guaranteed tail calls', 'not applicable by design'] },
-  { hash: '#/compare?langs=python,rust', expect: ['Compare', 'Same task, side by side', 'borrow'] },
+  { hash: '#/compare?langs=python,rust', expect: ['Compare', 'Same task, side by side', 'borrow'], compareLangs: ['Python', 'Rust'], axisColumns: 3 },
   { hash: '#/scope', expect: ['Coverage scope', 'Deliberately out of scope', 'programming-languages.md'], expectInView: ['Adequate', 'Absent', 'Assembly', 'Datalog', 'embedded and real-time', 'programming-language theory and type systems', 'Lisp macros and metaprogramming depth'] },
-  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'] },
+  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'], searchHits: 21 },
+  /* A search that matches nothing still has to say so, and it must not fall
+   * back to listing everything. */
+  { hash: '#/search?q=zzznotathingmatches', expect: ['matches for'], searchHits: 0, minText: 40 },
   /* A hash that matches nothing is still a page a visitor can reach. It is
    * legitimately short, so it carries its own floor instead of the 200
    * characters that mean "the script threw and left #app empty". */
@@ -303,6 +306,56 @@ if (!fs.existsSync(CHROME)) {
       const cards = (app.match(/<article class="snippet/g) || []).length;
       if (cards !== route.snippetCards) {
         problems.push(`${route.hash}: rendered ${cards} snippet card(s), expected ${route.snippetCards}`);
+      }
+    }
+    /* The compare view is reached by a URL that names the languages to compare,
+     * and it renders one column per language across twelve axes. A filter that
+     * stopped filtering would leave the page rendering all fifteen languages
+     * side by side, which still looks like a working comparison table — so the
+     * gate names the languages it expects and the width of the header. */
+    if (route.compareLangs !== undefined) {
+      const header = (app.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || '';
+      const headers = [...header.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)]
+        .map((match) => match[1].replace(/<[^>]*>/g, '').trim());
+      /* The first column names the axis; the ones after it are the languages
+       * being compared, one per pick. */
+      const columns = headers.slice(1);
+      const missing = route.compareLangs.filter((lang) => !columns.includes(lang));
+      if (missing.length) {
+        problems.push(`${route.hash}: the comparison table is missing the ${missing.join(', ')} column(s) — got ${columns.join(', ')}`);
+      }
+      const extra = columns.filter((column) => !route.compareLangs.includes(column));
+      if (extra.length) {
+        problems.push(`${route.hash}: the comparison table rendered the unexpected ${extra.join(', ')} column(s) — the language filter is not narrowing`);
+      }
+    }
+    if (route.axisColumns !== undefined) {
+      const header = (app.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || '';
+      const columns = (header.match(/<th/g) || []).length;
+      if (columns !== route.axisColumns) {
+        problems.push(`${route.hash}: the axes table has ${columns} header column(s), expected ${route.axisColumns}`);
+      }
+    }
+    /* A search has to actually filter. The page states how many matches it
+     * found, so the gate reads that number back and compares it against the
+     * number of result cards it rendered. A search that stopped consulting
+     * the corpus would list everything, and the two counts would still agree
+     * with each other — so the stated count is also checked against the count
+     * the route expects, and a query that matches nothing is expected to find
+     * nothing. */
+    if (route.searchHits !== undefined) {
+      const stated = (app.match(/<b>(\d+)<\/b>\s*matches for/) || [])[1];
+      const cards = (app.match(/<a class="concept-card"/g) || []).length;
+      if (stated === undefined) {
+        problems.push(`${route.hash}: the search page does not state how many matches it found`);
+      } else if (Number(stated) !== route.searchHits) {
+        problems.push(`${route.hash}: the search page states ${stated} match(es), expected ${route.searchHits} — the search is not filtering`);
+      }
+      if (cards !== route.searchHits) {
+        problems.push(`${route.hash}: rendered ${cards} search result card(s), expected ${route.searchHits}`);
+      }
+      if (stated !== undefined && Number(stated) !== cards) {
+        problems.push(`${route.hash}: the search page states ${stated} match(es) but rendered ${cards} result card(s)`);
       }
     }
     console.log(`browser: ${route.hash.padEnd(28)} ${String(text.length).padStart(6)} chars of text rendered`);
