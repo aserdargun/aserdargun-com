@@ -9,7 +9,7 @@ import {
   tally,
   verdictText,
 } from '../src/core/engine'
-import { AGREEMENT_THRESHOLD, estimateRequests, type FloorTurn, type Position, type Proposal, type RoundKind, type RosterEntry, type Vote } from '../src/core/types'
+import { AGREEMENT_THRESHOLD, estimateRequests, topicChosenBy, type FloorTurn, type Position, type Proposal, type RoundKind, type RosterEntry, type Vote } from '../src/core/types'
 
 const member = (slug: string, overrides: Partial<RosterEntry> = {}): RosterEntry => ({
   id: `${slug}:free`,
@@ -57,6 +57,25 @@ describe('estimateRequests', () => {
   it('quotes a range, because the final round is only spent on dissenters', () => {
     expect(estimateRequests(5)).toEqual({ min: 10, max: 15 })
     expect(estimateRequests(3, { agenda: true })).toEqual({ min: 9, max: 12 })
+  })
+})
+
+describe('topicChosenBy', () => {
+  it('gives the visitor the topic they picked out of the panel’s own proposals', () => {
+    expect(topicChosenBy('given', 'The euro will devalue before 2030', 'The euro will devalue before 2030')).toBe('user')
+    // The proposal is text a model wrote, so it can arrive with whitespace on it.
+    expect(topicChosenBy('given', 'The euro will devalue before 2030', '  The euro will devalue before 2030  ')).toBe('user')
+  })
+
+  it('never claims the visitor chose a topic the panel’s cluster won', () => {
+    expect(topicChosenBy('panel', 'The euro will devalue before 2030', 'The euro will devalue before 2030')).toBe('cluster')
+    expect(topicChosenBy('panel', 'The euro will devalue before 2030', null)).toBe('cluster')
+  })
+
+  it('gives a topic the visitor typed back to them as given', () => {
+    expect(topicChosenBy('given', 'Something the visitor wrote', null)).toBe('given')
+    // The wording no longer matches the proposal, so it is the visitor’s own text.
+    expect(topicChosenBy('given', 'Something the visitor wrote', 'A proposal they picked')).toBe('given')
   })
 })
 

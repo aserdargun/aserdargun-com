@@ -193,3 +193,22 @@ export const estimateRequests = (seatCount: number, options: { agenda?: boolean 
 
 /** Share of the deciding seats on the leading position that counts as agreement. */
 export const AGREEMENT_THRESHOLD = 2 / 3
+
+/**
+ * Who chose the topic a session debates.
+ *
+ * A topic the visitor picked out of the panel's own proposals is theirs, and the record
+ * has to say so: handing it back to the panel would claim the visitor chose something
+ * the cluster won. A topic they typed or edited is given, and the panel's cluster only
+ * ever chooses when the panel chose its own topic.
+ */
+export const topicChosenBy = (
+  mode: Agenda['mode'],
+  proposition: string,
+  picked: string | null,
+): Agenda['chosenBy'] => {
+  if (mode === 'panel') return 'cluster'
+  // A proposal arrives from a model as text, so it can carry the whitespace the model
+  // wrote; the topic is compared as the visitor saw it.
+  return picked !== null && picked.trim() === proposition.trim() ? 'user' : 'given'
+}

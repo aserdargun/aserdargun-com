@@ -38,6 +38,7 @@ import { clearSessions, forgetKey, loadKey, loadSessions, localeFromSearch, save
 import { toArchiveRecord, toTimelineRecord, validateForArchive, type TimelineRecord } from '../core/archive-schema'
 import { fetchSharedTimeline, storeRecord, type StoreState } from '../core/cloud-archive'
 import shared from '../data/timeline.generated.json'
+import { topicChosenBy } from '../core/types'
 import type { FloorTurn, Locale, Proposal, Quota, Roster, RoundKind, SessionRecord, Vote } from '../core/types'
 
 type Phase = 'idle' | 'agenda' | 'blind' | 'floor' | 'convergence' | 'done'
@@ -192,7 +193,9 @@ export default function App() {
     setStore({ phase: 'idle' })
     setProposals([])
     setClusters([])
-    setPicked(null)
+    // A new agenda round replaces every proposal the visitor could have chosen, so a pick
+    // only survives a run whose topic is given rather than proposed.
+    if (mode === 'panel') setPicked(null)
     setPanel(seats)
     setProgress({ stage: mode === 'panel' ? 'agenda' : 'blind', called: [], answers: [] })
     setTab('panel')
@@ -288,6 +291,10 @@ export default function App() {
         motion = { proposition: chosen }
       } else {
         chosen = proposition.trim()
+        // A topic the visitor chose out of the panel's own proposals is theirs, and the
+        // record has to say so: attributing it to the panel would claim the visitor
+        // picked something the cluster won.
+        chosenBy = topicChosenBy('given', chosen, picked)
         motion = { proposition: chosen, context }
       }
 
@@ -309,7 +316,7 @@ export default function App() {
           mode,
           proposals: agendaProposals,
           chosen,
-          chosenBy: mode === 'panel' && picked !== null ? 'user' : chosenBy,
+          chosenBy,
           clusterSize,
         },
         panel: seats,
@@ -490,7 +497,11 @@ export default function App() {
               setProposals([])
               setPicked(null)
             }}
-            onProposition={setProposition}
+            onProposition={(next) => {
+              setProposition(next)
+              // An edited topic is the visitor's own wording, not the proposal they picked.
+              setPicked(null)
+            }}
             onContext={setContext}
             onSeats={setSeatCount}
             onRun={() => void run()}
@@ -552,16 +563,23 @@ export default function App() {
       <TabPanel id="transcript" active={tab === 'transcript'}>
         <div className="ag-stack">
           {/* The agenda stays on screen after the session: what the panel proposed, and
-              which proposal was actually debated, are part of the record. */}
-          {mode === 'panel' && proposals.length > 0 ? (
+              which proposal was actually debated, are part of the record. It stays when
+              the visitor answers it too, because a pick is made from this list. */}
+          {proposals.length > 0 ? (
             <AgendaPanel
               locale={locale}
               proposals={proposals}
               clusters={clusters}
               pick={picked}
               onPick={(value) => {
+                // The pick is an instruction, not a highlight: the proposal the visitor
+                // chose is the topic the panel debates next. It is armed in the given-topic
+                // mode so the cost is on screen before a single request is spent.
                 setPicked(value)
                 setProposition(value)
+                setMode('given')
+                setTab('panel')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
             />
           ) : null}

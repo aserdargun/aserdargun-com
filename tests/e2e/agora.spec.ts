@@ -308,6 +308,30 @@ test('lets the panel choose its own topic and groups similar proposals', async (
   await expect(page.getByRole('button', { name: 'Debate this' }).first()).toBeVisible()
 })
 
+test('debates the proposal the visitor picked, not the cluster the panel preferred', async ({ page }) => {
+  await page.goto('/?seats=3')
+  await openWithKey(page)
+  await page.getByRole('button', { name: 'The panel chooses' }).click()
+  await page.getByRole('button', { name: 'Convene the panel' }).click()
+  await settled(page)
+  await useTab(page, 'Transcript')
+
+  // The panel's own pick is the cluster of two. The singleton is the proposal a visitor
+  // can answer with their own choice, so that is the one picked here.
+  const row = page.locator('.ag-agenda li', { hasText: 'The euro will devalue before 2030' })
+  await expect(row).toBeVisible({ timeout: 30000 })
+  await row.getByRole('button', { name: 'Debate this' }).click()
+
+  // The pick is armed as the topic of the next session, with its cost on screen.
+  await expect(page.getByLabel('Proposition')).toHaveValue('The euro will devalue before 2030')
+
+  await page.getByRole('button', { name: 'Convene the panel' }).click()
+  await settled(page)
+
+  // The session that was paid for debated the picked proposal, not the cluster's.
+  await expect(page.locator('.ag-motion')).toHaveText('The euro will devalue before 2030')
+})
+
 test('marks a prose answer as non-compliant instead of hiding it', async ({ page }) => {
   await stubOpenRouter(page, {
     ...defaultScript,
