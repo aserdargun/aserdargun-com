@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
 import { defaultConfig } from '../src/experiments/config';
 import { Simulation } from '../src/simulation/simulation';
+import { learningCopy } from '../src/ui/learning';
 
 test('rejected imports preserve selected ant, follow state and parameter drafts in both languages', async ({
   page,
@@ -164,6 +166,31 @@ test('every lesson destination link lands on the control it names, in both langu
   // to exactly where an English reader is sent.
   expect(destinations.size).toBe(3);
   for (const reached of destinations.values()) expect(reached).toEqual(['EN', 'TR']);
+});
+
+test('every published lesson route opens the exercise it names, in both languages', async ({
+  page,
+}) => {
+  const manifest = JSON.parse(await readFile('lab.manifest.json', 'utf8')) as {
+    lessons: { id: string; route: string; title: { en: string; tr: string } }[];
+  };
+  expect(manifest.lessons.length).toBeGreaterThan(0);
+  await page.goto('/');
+  for (const language of ['en', 'tr'] as const) {
+    await page.getByRole('button', { name: language.toUpperCase(), exact: true }).click();
+    for (const lesson of manifest.lessons) {
+      // The route is published in the manifest and is what a reader is sent.
+      // It has to open the exercise that carries the same id, not a neighbour.
+      await page.goto(lesson.route);
+      await expect(page.locator('#learning')).toBeVisible();
+      await expect(page.locator('#lesson-title')).toHaveText(lesson.title[language]);
+      await expect(page.locator('.lesson-picker button[aria-pressed="true"]')).toContainText(
+        lesson.title[language],
+      );
+      const copy = learningCopy[language].lessons.find((item) => item.id === lesson.id)!;
+      await expect(page.locator('.lesson-steps li p').first()).toHaveText(copy.steps[0].body);
+    }
+  }
 });
 
 test('keyboard camera controls redraw a paused world without changing the experiment', async ({

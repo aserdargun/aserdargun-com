@@ -6,14 +6,14 @@ import { TermHelp } from './TermHelp';
 
 export const LearningGuide = memo(function LearningGuide({
   language,
-  initialLesson = 0,
+  initialLessonId,
 }: {
   language: Language;
-  initialLesson?: number;
+  initialLessonId?: string;
 }) {
-  const [selected, setSelected] = useState(initialLesson);
+  const [selectedId, setSelectedId] = useState(initialLessonId);
   const t = learningCopy[language];
-  const lesson = t.lessons[selected];
+  const lesson = t.lessons.find((item) => item.id === selectedId) ?? t.lessons[0];
   return (
     <section
       className="learning-guide"
@@ -35,10 +35,10 @@ export const LearningGuide = memo(function LearningGuide({
         {t.lessons.map((item, index) => (
           <button
             type="button"
-            key={index}
-            aria-pressed={selected === index}
+            key={item.id}
+            aria-pressed={lesson.id === item.id}
             aria-controls="active-lesson"
-            onClick={() => setSelected(index)}
+            onClick={() => setSelectedId(item.id)}
           >
             <span className="lesson-number" aria-hidden="true">
               0{index + 1}
@@ -79,7 +79,7 @@ export const LearningGuide = memo(function LearningGuide({
             <p className="learning-eyebrow">{t.questionLabel}</p>
             <h4>{lesson.question}</h4>
           </div>
-          <details key={selected}>
+          <details key={lesson.id}>
             <summary>
               {t.reveal}
               <ChevronDown aria-hidden="true" />

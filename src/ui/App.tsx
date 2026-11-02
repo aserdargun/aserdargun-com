@@ -222,7 +222,7 @@ export default function App() {
             <TermHelp term="abstraction" label={t.abstraction} />
           </span>
         </section>
-        <LearningGuide language={language} initialLesson={route.lesson} />
+        <LearningGuide language={language} initialLessonId={route.lesson} />
         <Evidence language={language} copy={t} />
         <LabShell manifest={manifest} experiment={experiments[0]} locale={language}>
           <p>

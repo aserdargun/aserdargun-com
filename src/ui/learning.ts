@@ -458,7 +458,9 @@ export const termGroups: TermId[][] = [
   ],
 ];
 
-interface Lesson {
+export interface Lesson {
+  /** The published manifest id. A lesson's identity travels with its copy. */
+  id: string;
   title: string;
   goal: string;
   steps: { title: string; body: string }[];
@@ -514,6 +516,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
       'Trail laying and following motivate the local-to-collective question. These exercises describe ANT’s rules; they do not reproduce or validate a biological experiment.',
     lessons: [
       {
+        id: 'read-trail',
         title: 'Read the first trail',
         goal: 'Distinguish finding food, carrying it and reinforcing a path.',
         steps: [
@@ -542,6 +545,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
         terms: ['foodSignal', 'feedback', 'emergence'],
       },
       {
+        id: 'evaporation',
         title: 'Change one parameter',
         goal: 'Test what happens when the colony’s chemical trace fades faster.',
         steps: [
@@ -571,6 +575,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
         terms: ['hypothesis', 'evaporation', 'seed', 'tick'],
       },
       {
+        id: 'local-decisions',
         title: 'Follow one ant',
         goal: 'Explain an individual decision using only the information that ant has.',
         steps: [
@@ -623,6 +628,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
       'İz bırakma ve iz takip etme, bireyden ortak davranışa geçiş sorusuna temel oluşturur. Bu çalışmalar ANT’in kurallarını açıklar; biyolojik bir deneyi yeniden üretmez veya doğrulamaz.',
     lessons: [
       {
+        id: 'read-trail',
         title: 'İlk izi okuyun',
         goal: 'Besin bulmayı, taşımayı ve bir yolu güçlendirmeyi birbirinden ayırın.',
         steps: [
@@ -651,6 +657,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
         terms: ['foodSignal', 'feedback', 'emergence'],
       },
       {
+        id: 'evaporation',
         title: 'Tek parametreyi değiştirin',
         goal: 'Koloninin kimyasal izi daha hızlı silinirse ne olduğunu sınayın.',
         steps: [
@@ -679,6 +686,7 @@ export const learningCopy: Record<Language, LearningCopy> = {
         terms: ['hypothesis', 'evaporation', 'seed', 'tick'],
       },
       {
+        id: 'local-decisions',
         title: 'Bir karıncayı izleyin',
         goal: 'Bireysel bir kararı yalnızca karıncanın elindeki bilgiyle açıklayın.',
         steps: [
