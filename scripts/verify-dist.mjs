@@ -19,6 +19,21 @@ else {
   for (const required of ["release.json", "schemas"]) {
     if (!existsSync(path.join(dist, required))) problems.push(`dist/${required} is missing`);
   }
+  // The run schema is the contract this laboratory publishes beside its
+  // measurements, so the artifact has to carry the file itself and not only
+  // the directory that holds it.
+  const schemaPath = path.join(dist, "schemas", "experiment-run.schema.json");
+  if (!existsSync(schemaPath)) problems.push("dist/schemas/experiment-run.schema.json is missing");
+  else {
+    try {
+      const schema = JSON.parse(readFileSync(schemaPath, "utf8"));
+      if (schema.$id !== "https://cvl.aserdargun.com/schemas/experiment-run.schema.json") {
+        problems.push("the published schema names a different address");
+      }
+    } catch {
+      problems.push("the published schema is not valid JSON");
+    }
+  }
   const assets = path.join(dist, "assets");
   if (!existsSync(assets)) problems.push("dist/assets is missing");
   else {

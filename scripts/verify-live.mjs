@@ -41,6 +41,22 @@ if (expectedCommit) {
   if (deployed && expectedCommit && deployed !== expectedCommit) problems.push(`deployed commit ${deployed} is not ${expectedCommit}`);
 }
 
+// The run schema is published beside the measurements, so a reader who wants to
+// check a run has to be able to fetch it. A build that dropped it would still
+// look healthy from the home page alone.
+const schema = await get(`${baseUrl}/schemas/experiment-run.schema.json`);
+if (schema.status !== 200) problems.push(`the run schema returned ${schema.status}`);
+else {
+  try {
+    const parsed = JSON.parse(schema.body);
+    if (parsed.$id !== "https://cvl.aserdargun.com/schemas/experiment-run.schema.json") {
+      problems.push("the published schema names a different address");
+    }
+  } catch {
+    problems.push("the address served for the run schema is not the published schema");
+  }
+}
+
 if (problems.length > 0) {
   console.error("verify-live failed:");
   for (const problem of problems) console.error(`  - ${problem}`);

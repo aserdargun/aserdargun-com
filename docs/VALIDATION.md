@@ -9,10 +9,32 @@
 | Operators | `npm test` | Edge recall and precision, region recovery, Hough recall, flow recovery, depth ordering, training. |
 | Lint and types | `npm run lint`, `npm run build` | No unused code, no unsafe type escape. |
 | Artifact | `npm run build` | `dist/` carries the identity, the mount point, the schema and the release record. |
+| Published schema | `npm test` | Every run this engine produces satisfies `schemas/experiment-run.schema.json`, and the schema names the layers the engine actually measures. |
 | Browser flows | `npm run test:ui` | The page renders, measures, reproduces and survives a phone viewport. |
 | WebGPU parity | `npm run test:ui` | A real adapter agrees with the CPU within 1e-3, or the run fails. |
 | The split | `npm run test:ui` | Every layer links out to VIS for its reading, and no method, boundary statement or source is duplicated here. |
-| Published build | `npm run verify:live` | The deployed address serves this identity and this commit. |
+| Published build | `npm run verify:live` | The deployed address serves this identity, this commit and the run schema. |
+
+## The published run schema is a contract, so it is checked
+
+`schemas/experiment-run.schema.json` is served from
+`https://cvl.aserdargun.com/schemas/experiment-run.schema.json` and is the shape a reader has to be
+able to rely on when they want to check a measurement. It was published without being checked: the
+file was never opened by a test or by a script, so its `experimentId` enum could drift away from the
+layers this engine measures — it is a third copy of that vocabulary, next to the type in
+`engine/types.ts` and the list in `engine/pipeline.ts` — and the runs themselves could stop
+satisfying it without any gate noticing.
+
+`tests/schema.test.ts` now reads the published file and validates the run every layer produces
+against it, so the expectations come from the schema rather than from a second restatement of it.
+Two details are worth naming. A mask is a typed array in the running application and an object with
+a `length` in the published document, because a typed array serialises as an object of numbered keys
+with no `length` at all; the document is that projection, and the test measures the length rather
+than assuming it. And a keyword the gate does not read is reported instead of ignored, so a schema
+that grows a constraint nothing checks cannot pass unnoticed.
+
+The artifact and the deployed address are checked too: the build has to carry the file itself, not
+only the directory that holds it, and the live check has to fetch it.
 
 ## The split with VIS, and why it is tested
 
