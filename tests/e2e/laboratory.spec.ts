@@ -1,6 +1,7 @@
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect } from '@playwright/test'
+import { COST_WEIGHTS } from '../../src/core'
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
   errors.length = 0
@@ -21,6 +22,13 @@ test('flagship: plan, act, compare, restore and branch into a collision', async 
   await expect(page.getByTestId('world-time')).toContainText('0.00')
   await expect(page.locator('.candidate')).toHaveCount(4)
   await expect(page.locator('.candidate.selected')).toContainText('Left detour')
+  // The score panel publishes the planner cost beside those scores, so the
+  // sentence the reader reads has to state the weights the code scored with.
+  // The whole sentence is matched, because the glossary entry the help button
+  // opens repeats the same weights with a different closing clause.
+  await expect(page.locator('.score-formula')).toContainText(
+    `Cost = ${COST_WEIGHTS.goalDistance} × goal distance + ${COST_WEIGHTS.collision} if collision + ${COST_WEIGHTS.pathLength} × path length. Lower is better.`,
+  )
   await page.screenshot({
     path: join(tmpdir(), 'wml-desktop-plan.png'),
     fullPage: true,

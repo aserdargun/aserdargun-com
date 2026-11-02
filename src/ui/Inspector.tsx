@@ -1,4 +1,5 @@
 import { TermHelp } from '../education/TermHelp'
+import { plannerCostLine } from '../education/terms'
 import { useState } from 'react'
 import { ArrowUpRight, Check, Eye, EyeOff } from 'lucide-react'
 import type { LabEngine, ModelId, ActionId } from '../core'
@@ -150,11 +151,7 @@ export function Inspector({
             )}
             <p className="score-formula">
               <TermHelp id="planner" locale={locale} />
-              {say(
-                locale,
-                'Cost = 10 × goal distance + 30 if collision + 0.08 × path length. Lower is better.',
-                'Maliyet = 10 × hedef mesafesi + çarpışma varsa 30 + 0,08 × yol uzunluğu. Düşük olan seçilir.',
-              )}
+              {plannerCostLine(locale)}
             </p>
             <div className="model-note">
               <span className="section-label">

@@ -171,3 +171,20 @@ export const term = (id: TermId, l: Locale) =>
       ),
     },
   })[id]
+
+/**
+ * The planner cost the score panel publishes beside the candidate scores.
+ *
+ * This sentence states the same weights as the glossary's planner term, in the
+ * one place the reader compares the scores the laboratory computed. It used to
+ * be a literal in the inspector component, so the glossary copy was checked
+ * against the code and this one was not: retuning a weight would have left the
+ * score panel stating a formula the laboratory no longer computes, next to the
+ * numbers that use the new one.
+ */
+export const plannerCostLine = (l: Locale) =>
+  say(
+    l,
+    'Cost = 10 × goal distance + 30 if collision + 0.08 × path length. Lower is better.',
+    'Maliyet = 10 × hedef mesafesi + çarpışma varsa 30 + 0,08 × yol uzunluğu. Düşük olan seçilir.',
+  )

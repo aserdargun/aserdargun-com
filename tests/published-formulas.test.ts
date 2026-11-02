@@ -15,7 +15,7 @@ import {
   type TrajectorySample,
   type WorldObject,
 } from '../src/core'
-import { term } from '../src/education/terms'
+import { term, plannerCostLine } from '../src/education/terms'
 
 /**
  * The glossary states formulas a reader can check against the laboratory.
@@ -138,6 +138,26 @@ describe('the published planner cost is the cost that is computed', () => {
         travelled * COST_WEIGHTS.pathLength,
       6,
     )
+  })
+
+  it('states the same weights in the score panel the reader compares', () => {
+    // The score panel publishes the planner cost next to the candidate scores.
+    // That sentence used to be a literal in the inspector component, so the
+    // glossary copy was compared with the code and this one was not.
+    for (const locale of ['en', 'tr'] as const) {
+      const stated = numbers(plannerCostLine(locale), locale)
+      // "Cost = 10 × goal distance + 30 if collision + 0.08 × path length."
+      expect(stated, `planner cost (${locale})`).toHaveLength(3)
+      expect(stated[0], `goal distance weight (${locale})`).toBe(
+        COST_WEIGHTS.goalDistance,
+      )
+      expect(stated[1], `collision penalty (${locale})`).toBe(
+        COST_WEIGHTS.collision,
+      )
+      expect(stated[2], `path length weight (${locale})`).toBe(
+        COST_WEIGHTS.pathLength,
+      )
+    }
   })
 })
 
