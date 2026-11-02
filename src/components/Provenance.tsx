@@ -1,4 +1,5 @@
 import { hypotheses } from '../engine/scenarios';
+import { MAX_OBSERVATION_AGE } from '../engine/sensors';
 import type { Recommendation } from '../engine/types';
 import type { Language } from '../i18n';
 import { text as tx, local, number, qualityText } from '../i18n';
@@ -46,15 +47,15 @@ export function Provenance({
           H₀={c.twin.model.parameters.shutoff} m; R={c.twin.model.parameters.resistance} m/(m³/h)²;
           η={c.twin.model.parameters.efficiency}; τ={c.twin.model.parameters.tau} s.{' '}
           {t(
-            'Parametreler ve aday hızı 60 s boyunca sabit. Gelecek gizli bozucu etkiler bilinmiyor.',
-            'Parameters and candidate speed stay fixed for 60 s. Future hidden disturbances are unknown.',
+            `Parametreler ve aday hızı ${c.horizon} s boyunca sabit. Gelecek gizli bozucu etkiler bilinmiyor.`,
+            `Parameters and candidate speed stay fixed for ${c.horizon} s. Future hidden disturbances are unknown.`,
           )}
         </dd>
         <dt>{t('Kısıtlar ve tercih', 'Constraints and preference')}</dt>
         <dd>
           {t('Her adımda basınç', 'Pressure at every step')} ≤{c.pressureLimit} bar;{' '}
           {t('son debi', 'final flow')} {c.target} ±{c.tolerance} m³/h;{' '}
-          {t('ölçüm yaşı', 'observation age')} ≤2 s.{' '}
+          {t('ölçüm yaşı', 'observation age')} ≤{MAX_OBSERVATION_AGE} s.{' '}
           {t(
             'Uygunlar arasında en düşük mil enerjisi; eşitlikte en küçük hız değişimi. Ağırlıklı puan yok.',
             'Among feasible actions, lowest shaft energy; ties use smallest speed change. No weighted score.',

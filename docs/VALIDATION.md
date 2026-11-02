@@ -23,6 +23,8 @@ Son tam doğrulama `npm run validate` ile çalıştırıldı. Kalıcı ekran gö
 
 Birim dönüşümleri, elle hesaplanan Q=37.5 m³/h/H=24.875 m nominal referansı, üstel geçiş referansı, geçerli aralıkta sonlu sonuçlar, çekvalf sınırı, geçersiz parametreler, seed tekrarı, farklı seed/sabit süreç gerçeği, farklı oynatma gruplarında aynı sayısal sonuç, gizli direnç/katsayıya kapalı ikiz, sensör biası, paket kaybı/gecikmesi/geri dönüş, gürültü sınırı, bağımsız deney dalları, eşit başlangıç/ufuk/sürüm, gelecek olayı bilmeme, eski veriyle öneriden kaçınma, uygun aday yokluğu, model revizyonu, onay bağları ve geçersizleşme, ret, tarihsel onay olayının korunması, aynı zaman penceresi, başarısız gerçekleşen fayda, reset/salt okunur geçmiş, JSON tutarlılığı, koşu süresi sınırı, aday değişince onayın iptali ve model revizyonunda basınç/gücün anında güncellenmesi.
 
+Okur gördüğü karşılaştırma, kanıt ve sonuç panelleri ile dışa aktarılan deney kaydı, kopyalanmış sayılar yerine motor sabitlerinden ve çalıştığı ufuktan türetilir: karşılaştırma panelindeki tahmin ufku, aday seçim kuralındaki debi toleransı, kanıt panelindeki ölçüm yaşı sınırı ve sonuç panelindeki pencere uzunluğu. Bu sayılar testlerle motor sabitlerine bağlandığı için motor değeri değiştiğinde panel veya kayıt eski sayıyı gösteremez.
+
 ## Tarayıcı kapsamı
 
 - Altı senaryonun her biri 16 s ilerletildi; sonuçların farklı mekanizmaları JSON kayıtlarından doğrulandı.

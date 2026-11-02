@@ -52,7 +52,10 @@ export function runExperiment(input: ExperimentContext, id: string): Recommendat
       'fixed-model-parameters',
       'no-future-disturbance-information',
       'constant-speed',
-      'end-flow-tolerance-4',
+      // The exported record carries the tolerance this experiment actually
+      // ran, so a reader can check the recommendation against the same number
+      // the constraint gate used.
+      `end-flow-tolerance-${context.tolerance}`,
       'pressure-every-step',
       'energy-first-among-feasible',
     ],

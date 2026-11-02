@@ -2,6 +2,7 @@ import { Provenance } from './Provenance';
 import { ArrowUpRight, Check, X, GitBranch } from 'lucide-react';
 import { actionText, local, number, reasonText, text as tx } from '../i18n';
 import type { Language } from '../i18n';
+import { FORECAST_HORIZON, FLOW_TOLERANCE } from '../engine/run';
 import type { Recommendation } from '../engine/types';
 export function Comparison({
   recommendation,
@@ -35,7 +36,7 @@ export function Comparison({
           </p>
         </div>
         <span className="eyeline">
-          {tx(lang, 'TAHMİN UFKU', 'FORECAST HORIZON')} <b>60 s</b>
+          {tx(lang, 'TAHMİN UFKU', 'FORECAST HORIZON')} <b>{FORECAST_HORIZON} s</b>
         </span>
       </div>
       {recommendation ? (
@@ -67,7 +68,7 @@ export function Comparison({
                   </th>
                   <th>
                     {tx(lang, 'Mil enerjisi', 'Shaft energy')}
-                    <small>kWh / 60 s</small>
+                    <small>kWh / {FORECAST_HORIZON} s</small>
                   </th>
                   <th>{tx(lang, 'Uygunluk / gerekçe', 'Eligibility / reason')}</th>
                 </tr>
@@ -129,7 +130,7 @@ export function Comparison({
                     'Initial conditions changed. This result is a record only; run a new experiment before applying.',
                   )
                 : recommendation.preferred
-                  ? `${tx(lang, 'Kural tabanlı öneri', 'Rule-based recommendation')}: ${local(lang, actionText[recommendation.preferred])}. ${tx(lang, 'Önce debi ±4 m³/h, basınç ve veri geçerliliği; uygun adaylar arasında en düşük enerji, eşitlikte en küçük değişiklik.', 'First flow ±4 m³/h, pressure, and valid data; among feasible candidates, lowest energy, then smallest change.')}`
+                  ? `${tx(lang, 'Kural tabanlı öneri', 'Rule-based recommendation')}: ${local(lang, actionText[recommendation.preferred])}. ${tx(lang, `Önce debi ±${FLOW_TOLERANCE} m³/h, basınç ve veri geçerliliği; uygun adaylar arasında en düşük enerji, eşitlikte en küçük değişiklik.`, `First flow ±${FLOW_TOLERANCE} m³/h, pressure, and valid data; among feasible candidates, lowest energy, then smallest change.`)}`
                   : tx(
                       lang,
                       'Uygun aday yok. Hedef, basınç veya veri koşulları sağlanmıyor. Motor öneri üretmekten kaçındı.',

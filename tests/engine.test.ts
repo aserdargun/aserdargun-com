@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Method } from '../src/components/Method';
+import { Comparison } from '../src/components/Comparison';
+import { Outcome } from '../src/components/Outcome';
+import { Provenance } from '../src/components/Provenance';
 import {
   FORECAST_HORIZON,
   FLOW_TOLERANCE,
@@ -429,6 +432,72 @@ describe('the published method page documents the model that actually runs', () 
     expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[1])).not.toThrow();
     expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[1] + 0.01)).toThrow('range');
     expect(() => equilibrium(DEFAULT_PARAMETERS, SPEED_RANGE[0] - 0.01)).toThrow('range');
+  });
+});
+describe('the reader-facing panels state the numbers the engine actually used', () => {
+  // The method page above is pinned to the engine. The panels a reader meets
+  // after an experiment were not: they carried copied literals for the
+  // forecast horizon, the flow tolerance and the observation age limit, and
+  // the exported record carried a copied tolerance as well. Re-hardcoding a
+  // number in a panel failed nowhere, so the interface could describe a
+  // different model than the one that produced the numbers on screen.
+  const rec = experiment(nominal()).activeRecommendation!;
+  const applied = apply(approved());
+  const comparison = (lang: 'tr' | 'en') =>
+    renderToStaticMarkup(
+      createElement(Comparison, {
+        recommendation: rec,
+        selected: 'hold',
+        onSelect: () => {},
+        lang,
+        stale: false,
+      }),
+    );
+  const provenance = (lang: 'tr' | 'en') =>
+    renderToStaticMarkup(createElement(Provenance, { recommendation: rec, lang }));
+  const outcome = (lang: 'tr' | 'en') =>
+    renderToStaticMarkup(createElement(Outcome, { run: applied, lang, finish: () => {} }));
+
+  it.each(['tr', 'en'] as const)('states the forecast horizon the engine ran in %s', (lang) => {
+    const text = comparison(lang);
+    expect(text).toContain(`<b>${FORECAST_HORIZON} s</b>`);
+    expect(text).toContain(`kWh / ${FORECAST_HORIZON} s`);
+  });
+  it.each(['tr', 'en'] as const)(
+    'states the tolerance the selection policy applies in %s',
+    (lang) => {
+      // Anchored on the rule sentence of the recommendation summary: the
+      // tolerance also appears in the evidence panel, so a bare number match
+      // would be satisfied by the wrong copy.
+      expect(comparison(lang)).toContain(
+        lang === 'tr' ? `Önce debi ±${FLOW_TOLERANCE} m³/h` : `First flow ±${FLOW_TOLERANCE} m³/h`,
+      );
+    },
+  );
+  it.each(['tr', 'en'] as const)(
+    'states the horizon and staleness limit of the recommendation in %s',
+    (lang) => {
+      const text = provenance(lang);
+      expect(text).toContain(
+        lang === 'tr'
+          ? `Parametreler ve aday hızı ${rec.context.horizon} s boyunca sabit.`
+          : `Parameters and candidate speed stay fixed for ${rec.context.horizon} s.`,
+      );
+      expect(text).toContain(`≤${MAX_OBSERVATION_AGE} s`);
+    },
+  );
+  it.each(['tr', 'en'] as const)('states the outcome window the run covered in %s', (lang) => {
+    const text = outcome(lang);
+    expect(text).toContain(`/${rec.context.horizon} s`);
+    expect(text).toContain(
+      lang === 'tr'
+        ? `${rec.context.horizon} saniyelik sonucu hesapla`
+        : `Compute the ${rec.context.horizon}-second outcome`,
+    );
+  });
+  it('exports the tolerance the constraint gate applied', () => {
+    expect(rec.context.tolerance).toBe(FLOW_TOLERANCE);
+    expect(rec.assumptions).toContain(`end-flow-tolerance-${rec.context.tolerance}`);
   });
 });
 // docs/MODEL.md is the repository's numerical model contract: the coefficients,

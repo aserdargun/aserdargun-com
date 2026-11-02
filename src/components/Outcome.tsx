@@ -8,6 +8,8 @@ export function Outcome({ run, lang, finish }: { run: Run; lang: Language; finis
   const n = outcome.actual.length,
     last = outcome.actual.at(-1),
     pred = outcome.predicted[n - 1];
+  // The window this outcome actually covers, not a copied forecast length.
+  const window = outcome.end - outcome.start;
   const record = run.experiments.find((e) => e.id === outcome.recommendationId)!;
   const actualPeak = n ? Math.max(...outcome.actual.map((p) => p.pressure)) : null;
   const meetsGoal = last
@@ -32,7 +34,7 @@ export function Outcome({ run, lang, finish }: { run: Run; lang: Language; finis
             ? tx(lang, 'Pencere tamamlandı', 'Window complete')
             : outcome.interrupted
               ? tx(lang, 'Yeni müdahaleyle kesildi', 'Interrupted by new action')
-              : `${n}/60 s`}
+              : `${n}/${window} s`}
         </span>
       </div>
       <p>
@@ -90,7 +92,7 @@ export function Outcome({ run, lang, finish }: { run: Run; lang: Language; finis
       )}
       {!outcome.completed && !outcome.interrupted && (
         <button className="secondary" onClick={finish}>
-          {tx(lang, '60 saniyelik sonucu hesapla', 'Compute the 60-second outcome')}{' '}
+          {tx(lang, `${window} saniyelik sonucu hesapla`, `Compute the ${window}-second outcome`)}{' '}
           <ArrowRight size={16} />
         </button>
       )}
