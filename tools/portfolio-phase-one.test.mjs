@@ -11,7 +11,7 @@ import {
 } from "./render-living-system.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const today = new Date("2026-10-28T12:00:00Z");
+const today = new Date("2026-11-02T12:00:00Z");
 
 async function readData() {
   return JSON.parse(await readFile(path.join(rootDir, "data", "living-system.json"), "utf8"));
@@ -73,11 +73,11 @@ test("the portfolio registry is a deterministic public projection of application
       repositoryUrl: "https://github.com/aserdargun/ctx-aserdargun-com",
       researchCutoff: "2026-10-22",
       // Verification and deployment renewed by `npm run verify:applications`;
-      // deployment confirmed by the ctx-aserdargun-com deploy run for 061440c,
-      // with the new review slice verified in the served bundle.
-      lastVerified: "2026-10-22",
-      lastReleased: "2026-10-22",
-      releaseSha: "061440c356746bb16e9fde143b0a02f8f5ea164f",
+      // deployment confirmed by the ctx-aserdargun-com deploy run for 6b79019,
+      // with the served robots.txt and sitemap.xml verified in the bundle.
+      lastVerified: "2026-11-02",
+      lastReleased: "2026-11-02",
+      releaseSha: "6b790191c936004718269512471caa963b217679",
       // Counted from the live ctx workspace: content/sources.json and content/claims.json.
       sourceCount: 16,
       claimCount: 19,
@@ -227,9 +227,9 @@ test("companion learning apps connect to their research parents across both loca
     // does not establish a release date.
     const confirmedDeployments = {
       gex: ["2026-10-27", "917ffd8bc08564deb51406d1ca7c4b7797f9a7e9"],
-      wml: ["2026-10-21", "f1f3181aab3378cef2766aa247b4c8880e9f8c01"],
-      hex: ["2026-10-21", "0581b43369198391eca15642a0174ab9cc027cf9"],
-      pdt: ["2026-10-22", "ea1ddc077a08958a27d90cc5394058848f741956"],
+      wml: ["2026-11-02", "d914a8b3b1a9d6d169c8211f3501862ab4a5cfcc"],
+      hex: ["2026-11-02", "d2150bdebe7d4690c289039e6db03dfac463e810"],
+      pdt: ["2026-11-02", "a2b23db6f999259bd3e89e9ee946519092f4c04f"],
     };
     const [releasedOn, releaseSha] = confirmedDeployments[code];
     assert.equal(app.lastReleased, releasedOn, "only a confirmed deployment run establishes a release date");
@@ -288,9 +288,9 @@ test("DTR is registered once under ITL across the registry, catalog and learning
   assert.equal(app.portfolioLayer, "physical-ai");
   assert.deepEqual(app.languages, ["tr", "en"]);
   assert.equal(app.researchCutoff, undefined, "a source review is not a research cutoff");
-  assert.equal(app.lastVerified, "2026-10-22");
-  assert.equal(app.lastReleased, "2026-10-22");
-  assert.equal(app.releaseSha, "8fabcaba07bc693213e6d885397e3628ba741c4f");
+  assert.equal(app.lastVerified, "2026-11-02");
+  assert.equal(app.lastReleased, "2026-11-02");
+  assert.equal(app.releaseSha, "774f215cb86339ca5f2daad4fc3714aac12c6fb7");
   assert.match(app.summary.en, /synthetic.*human approval.*no LLM, field telemetry or machine commands/s);
   const focus = JSON.parse(await readFile(path.join(rootDir, "data/system-focus.json"), "utf8"));
   assert.equal(focus.additionalApplications.some(({ code }) => code === "dtr"), false);
