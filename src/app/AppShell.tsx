@@ -6,6 +6,7 @@ import { MenuButton } from '../components/MenuButton'
 import { uiCopy } from '../i18n/copy'
 import type { Locale } from '../research/schema'
 import { isRouteSlug } from '../routing/routes'
+import { applyPageMetadata } from './page-metadata'
 import '../styles/tokens.css'
 import '../styles/base.css'
 import '../styles/shell.css'
@@ -20,7 +21,11 @@ export function AppShell({ locale, children }: { locale: Locale; children: React
   const previousPath = useRef(pathname)
   const copy = uiCopy[locale]
   const section = pathname.split('/')[2]
-  const pageName = isRouteSlug(section) ? copy.nav[section] : copy.notFound
+  const slug = isRouteSlug(section) ? section : null
+  const pageName = slug ? copy.nav[slug] : copy.notFound
+  const description = locale === 'tr'
+    ? 'Bağlam ve bilgi mühendisliği için kaynaklara dayalı atlas.'
+    : 'A source-backed atlas for context and knowledge engineering.'
 
   useEffect(() => {
     const changed = previousPath.current !== pathname
@@ -47,13 +52,9 @@ export function AppShell({ locale, children }: { locale: Locale; children: React
   useEffect(() => {
     document.documentElement.lang = locale
     document.title = `${pageName} · CTX — ${locale === 'tr' ? 'Bağlam ve Bilgi Mühendisliği' : 'Context & Knowledge Engineering'}`
-    document.querySelector('meta[name="description"]')?.setAttribute(
-      'content',
-      locale === 'tr'
-        ? 'Bağlam ve bilgi mühendisliği için kaynaklara dayalı atlas.'
-        : 'A source-backed atlas for context and knowledge engineering.',
-    )
-  }, [locale, pageName])
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    applyPageMetadata({ locale, slug, pathname, description })
+  }, [locale, pageName, slug, pathname, description])
 
   return (
     <div className="app-shell" lang={locale}>

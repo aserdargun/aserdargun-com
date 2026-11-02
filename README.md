@@ -40,11 +40,15 @@ Atlas methods open their exact pipeline stage and selection. Each stage exposes 
 
 Filters and selections are shareable through the URL. Empty result sets offer a reset; invalid filters fall back to valid defaults. Language switching preserves section anchors as well as selections. Pipeline keyboard navigation supports arrows, Home, and End; mobile menus dismiss with Escape or an outside click.
 
+## Crawler-facing surfaces
+
+The ten public routes — five pages in two locales — are the single source of truth for what a crawler reads. Each page states its own canonical address instead of the application shell, links to its sibling translation, and the not-found route asks to stay out of the index. `robots.txt` and `sitemap.xml` are generated from the same route table, so the sitemap cannot drift away from the pages the application actually serves.
+
 ## Validation
 
 `npm run validate:codex` checks lifecycle ownership, content integrity, TypeScript, ESLint, component behavior, a production build, artifact integrity, localized routes, desktop/mobile interaction, viewport overflow, 44px mobile targets, and serious/critical axe findings.
 
-A valid `dist/` includes hashed JavaScript and CSS, local IBM Plex fonts, `staticwebapp.config.json`, and `release.json` stamped with the exact Git SHA, branch, repository, research cutoff, and build timestamp.
+A valid `dist/` includes hashed JavaScript and CSS, local IBM Plex fonts, `staticwebapp.config.json`, `release.json` stamped with the exact Git SHA, branch, repository, research cutoff, and build timestamp, and the `robots.txt` and `sitemap.xml` crawl surfaces generated from the route table.
 
 `content/active-snapshot.ts` selects the dated research snapshot for both the application and release tools. Release metadata also records `workingTreeDirty`, so a local preview with uncommitted edits cannot be mistaken for an exact commit build. Artifact validation runs the release tests on the current branch. Test workers are bounded to two to keep local validation usable alongside other projects.
 

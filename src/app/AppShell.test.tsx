@@ -36,4 +36,15 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'CTX ana sayfası' })).toBeInTheDocument()
     expect(screen.getByText('Kaynak izi')).toBeInTheDocument()
   })
+
+  it('gives the visible route its own canonical address', async () => {
+    render(
+      <MemoryRouter initialEntries={['/en/atlas']}>
+        <AppShell locale="en"><h1>Atlas</h1></AppShell>
+      </MemoryRouter>,
+    )
+    await waitFor(() => expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://ctx.aserdargun.com/en/atlas'))
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://ctx.aserdargun.com/en/atlas')
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="tr"]')).toHaveAttribute('href', 'https://ctx.aserdargun.com/tr/atlas')
+  })
 })

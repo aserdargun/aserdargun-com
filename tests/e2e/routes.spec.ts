@@ -24,9 +24,26 @@ for (const [locale, routes] of Object.entries(headings)) {
       await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
       await expect(page.locator('main')).toHaveCount(1)
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://ctx.aserdargun.com/${locale}/${route}`)
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://ctx.aserdargun.com/${locale}/${route}`)
     })
   }
 }
+
+test('serves real crawl surfaces instead of the application shell', async ({ request }) => {
+  const robots = await request.get('/robots.txt')
+  expect(robots.status()).toBe(200)
+  expect(robots.headers()['content-type']).toContain('text/plain')
+  expect(await robots.text()).toContain('Sitemap: https://ctx.aserdargun.com/sitemap.xml')
+
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.status()).toBe(200)
+  expect(sitemap.headers()['content-type']).toContain('xml')
+  const body = await sitemap.text()
+  expect(body).toContain('<loc>https://ctx.aserdargun.com/en/pipeline</loc>')
+  expect(body).toContain('<loc>https://ctx.aserdargun.com/tr/about</loc>')
+  expect(body).not.toContain('<loc>https://ctx.aserdargun.com/</loc>')
+})
 
 test('locale switch preserves route and query state', async ({ page }) => {
   await page.goto('/en/pipeline?stage=memory&method=working-memory')

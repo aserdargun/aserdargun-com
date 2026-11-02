@@ -3,9 +3,10 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import snapshot from '../content/active-snapshot.ts'
+import { publicRouteUrls, siteOrigin } from '../src/routing/routes.ts'
 
 const dist = resolve('dist')
-for (const file of ['index.html', 'release.json', 'staticwebapp.config.json']) assert.ok(existsSync(resolve(dist, file)), `Missing dist/${file}`)
+for (const file of ['index.html', 'release.json', 'staticwebapp.config.json', 'robots.txt', 'sitemap.xml']) assert.ok(existsSync(resolve(dist, file)), `Missing dist/${file}`)
 
 const config = JSON.parse(readFileSync(resolve(dist, 'staticwebapp.config.json'), 'utf8'))
 assert.deepEqual(config.navigationFallback, { rewrite: '/index.html', exclude: ['/assets/*', '/*.json'] })
@@ -30,4 +31,18 @@ const html = readFileSync(resolve(dist, 'index.html'), 'utf8')
 assert.match(html, /<div id="root"><\/div>/)
 assert.match(html, /\/assets\/index-[A-Za-z0-9_-]+\.js/)
 
-console.log(`CTX artifact valid: ${assets.length} assets, release ${release.gitSha}.`)
+// The crawl surfaces must describe the routes the application actually serves.
+// Without real files the host answers both addresses with the SPA shell, and
+// a crawler reads an HTML document where it expects a sitemap.
+const robots = readFileSync(resolve(dist, 'robots.txt'), 'utf8')
+assert.match(robots, /^User-Agent: \*$/m)
+assert.match(robots, /^Allow: \/$/m)
+assert.match(robots, new RegExp(`^Sitemap: ${siteOrigin}/sitemap\\.xml$`, 'm'))
+
+const sitemap = readFileSync(resolve(dist, 'sitemap.xml'), 'utf8')
+assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>$/m)
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+assert.deepEqual(sitemapUrls, publicRouteUrls())
+assert.ok(!sitemapUrls.includes(`${siteOrigin}/`), 'Sitemap must list routes, not the redirecting root')
+
+console.log(`CTX artifact valid: ${assets.length} assets, release ${release.gitSha}, ${sitemapUrls.length} sitemap routes.`)
