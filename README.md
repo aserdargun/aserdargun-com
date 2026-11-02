@@ -27,6 +27,8 @@ To run the same interaction suite against a deployed build, set `PDT_BASE_URL` t
 
 The build creates `dist/` with Azure Static Web Apps configuration and a commit-correlated `release.json` that also marks uncommitted local builds with `dirty: true`. A source fingerprint covers tracked and new non-ignored files; artifact verification rejects a different commit or source changed after the build. There is no backend, external model service or live telemetry. All condition traces are illustrative and synthetic.
 
+The published Azure configuration sends `script-src 'self'`, so the exhibit runs without `eval` and without WebAssembly. The model files declare no compression extension and the loader therefore runs without the Draco and Meshopt decoders, which would otherwise compile a WebAssembly module on every page load. The browser suite loads the exhibit with the published policy applied and fails on any error the policy raises.
+
 ## Editable asset
 
 Open `source/p101_master.blend` in Blender 5.1+. The default scene is the healthy assembled model with cameras and lights. Optional fault meshes remain available but hidden. Geometry uses meters and a common shaft axis.

@@ -12,6 +12,15 @@ import {
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { exhibitContent, type Locale, type View, type Condition } from "./data";
+
+// The published GLB files declare no compression extension, so the Draco and
+// Meshopt decoders are never needed. Left on, they compile a WebAssembly
+// module on every page load, which the published `script-src 'self'` policy
+// blocks: the browser then raises an unhandled error on every visit to the
+// live exhibit. tests/assets.test.mjs keeps the models uncompressed and
+// tests/e2e/security.spec.ts runs the exhibit under the published policy.
+const MODEL_PATH = "/models/p101-teaching.glb";
+const loadModel = () => useGLTF(MODEL_PATH, false, false);
 import {
   prepareModel,
   applyModelView,
@@ -136,7 +145,7 @@ function CameraRig({
   );
 }
 function Pump(props: Props) {
-  const { scene: source } = useGLTF("/models/p101-teaching.glb");
+  const { scene: source } = loadModel();
   const model = useMemo(() => prepareModel(source), [source]);
   const rotation = useRef(0);
   const meshes = useMemo(() => {
@@ -310,7 +319,7 @@ function SensorMarkers({
   locale: Locale;
 }) {
   const { sensors } = exhibitContent(locale);
-  const { scene } = useGLTF("/models/p101-teaching.glb");
+  const { scene } = loadModel();
   scene.updateMatrixWorld(true);
   return (
     <group>

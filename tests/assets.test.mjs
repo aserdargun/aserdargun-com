@@ -75,3 +75,23 @@ test("Geometry is bounded for the web and all indexed mesh primitives have POSIT
     materials: j.materials.length,
   });
 });
+test("The published models declare no compression extension", () => {
+  // The exhibit loads the model without the Draco and Meshopt decoders: the
+  // decoders compile a WebAssembly module on every page load, and the
+  // published `script-src 'self'` policy blocks it. That is only safe while
+  // the models stay uncompressed, so the asset itself is the contract.
+  for (const file of ["public/models/p101.glb", "public/models/p101-teaching.glb"]) {
+    const j = glb(file);
+    const used = j.extensionsUsed ?? [];
+    const required = j.extensionsRequired ?? [];
+    assert.ok(
+      !used.includes("KHR_draco_mesh_compression"),
+      `${file} must not use Draco compression`,
+    );
+    assert.ok(
+      !used.includes("EXT_meshopt_compression"),
+      `${file} must not use Meshopt compression`,
+    );
+    assert.deepEqual(required, [], `${file} must not require a compression extension`);
+  }
+});

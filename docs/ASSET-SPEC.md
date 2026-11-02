@@ -24,6 +24,8 @@ A local React/Vite/Three.js educational exhibit and a reproducible native Blende
 - `src/Scene.tsx`: runtime view rules, cameras, flow, vapor and selection.
 - `docs/concept.png`: generated full-screen art-direction reference, not an in-product raster UI.
 
+Both GLB files are exported without a compression extension, and the exhibit loads them without the Draco and Meshopt decoders. Those decoders compile a WebAssembly module on every page load, which the published `script-src 'self'` policy blocks, and they point at a remote decoder host that this exhibit does not otherwise depend on. `tests/assets.test.mjs` keeps the models uncompressed and `tests/e2e/security.spec.ts` runs the exhibit under the published policy.
+
 ## Asset hierarchy and coordinate contract
 
 `P101_ROOT` contains `ASM_BASE`, `ASM_MOTOR`, `ASM_COUPLING`, `ASM_BEARING`, `ASM_CASING`, `ASM_IMPELLER`, `ASM_SHAFT`, `ASM_SUCTION`, `ASM_DISCHARGE` and an empty reserved `ASM_SENSORS` group. Sensor bodies and `ANCHOR_<sensorId>` nodes belong to their physical component assembly.
