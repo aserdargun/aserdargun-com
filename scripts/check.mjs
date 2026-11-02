@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import {readFile,stat} from 'node:fs/promises';import * as data from '../src/content.mjs';import {slugs,siteOrigin} from '../src/pages.mjs';import {diagrams} from '../src/interactive.mjs';
+import assert from 'node:assert/strict';import {readFile,stat,readdir} from 'node:fs/promises';import path from 'node:path';import * as data from '../src/content.mjs';import {slugs,siteOrigin} from '../src/pages.mjs';import {diagrams} from '../src/interactive.mjs';
 let checks=0;const ok=(v,m)=>{assert(v,m);checks++;};const ids=a=>new Set(a.map(x=>x.id));const comps=ids(data.components),src=ids(data.sources),adr=ids(data.decisions),rels=ids(data.relations);
 function localized(x,p='content'){if(!x||typeof x!=='object')return;if('tr'in x||'en'in x){ok(typeof x.tr==='string'&&x.tr.trim().length>0,`${p}: missing TR`);ok(typeof x.en==='string'&&x.en.trim().length>0,`${p}: missing EN`);}else for(const[k,v]of Object.entries(x))localized(v,p+'.'+k);}
 localized(data);
@@ -34,6 +34,28 @@ ok(html.includes('<meta property="og:image:width" content="1200">')&&html.includ
  for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=match[1];if(!href.startsWith('/')&&!href.startsWith('#'))continue;links++;const u=new URL(href,'https://example.test'+route);const f='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');ok((await stat(f)).isFile(),'missing target: '+f);if(u.hash){const target=await readFile(f,'utf8');ok(target.includes(`id="${u.hash.slice(1)}"`),'missing fragment '+href);}}
 }
 for(const f of ['social-tr.png','social-en.png','sitemap.xml','robots.txt','404.html','release.json'])ok((await stat('dist/'+f)).size>0,'missing asset '+f);
+// The sitemap and robots.txt are published SEO surfaces, and this gate used to
+// assert only that the files were not empty. A sitemap that listed the wrong
+// routes, dropped a page, or still named the previous origin would publish with
+// a green build — the exact drift the release record already reports. The
+// expectation is measured from the pages that were actually built: every page's
+// own canonical URL must appear in the sitemap exactly once, and robots.txt must
+// point at that one sitemap.
+const sitemapXml=await readFile('dist/sitemap.xml','utf8');const robotsTxt=await readFile('dist/robots.txt','utf8');
+const builtFiles=[];const walk=async dir=>{for(const e of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())await walk(p);else if(e.name==='index.html')builtFiles.push(p);}};await walk('dist');
+const canonicalOf=html=>(html.match(/<link rel="canonical" href="([^"]+)">/)||[])[1];
+const expected=new Set();for(const f of builtFiles){const c=canonicalOf(await readFile(f,'utf8'));ok(c,'built page without a canonical: '+f);expected.add(c);}
+const locs=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ok(locs.length===new Set(locs).size,'sitemap lists the same route twice');
+for(const loc of locs){ok(expected.has(loc),'sitemap lists a route that is not a built page: '+loc);ok(loc.startsWith(siteOrigin+'/'),'sitemap names a URL outside the site origin: '+loc);}
+for(const c of expected)ok(locs.includes(c),'built page is missing from the sitemap: '+c);
+ok(locs.length===expected.size,'sitemap and built pages differ in count: '+locs.length+' vs '+expected.size);
+// Every sitemap entry must offer both locales of its own route, so a search engine
+// never lands on a page whose alternate points at a different document.
+for(const block of sitemapXml.split('<url>').slice(1)){const loc=(block.match(/<loc>([^<]+)<\/loc>/)||[])[1];const hrefs=[...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m=>m[2]);const route=loc.slice(siteOrigin.length);for(const lang of ['tr','en'])ok(hrefs.includes(siteOrigin+route.replace(/^\/(tr|en)\//,'/'+lang+'/')),'sitemap entry misses its '+lang+' alternate: '+loc);}
+const sitemapRefs=[...robotsTxt.matchAll(/^Sitemap:\s*(\S+)/gm)].map(m=>m[1]);
+ok(sitemapRefs.length===1,'robots.txt must name exactly one sitemap');
+ok(sitemapRefs[0]===siteOrigin+'/sitemap.xml','robots.txt must name this origin\'s sitemap: '+sitemapRefs[0]);
 // The 404 page is served from one host rewrite for every unknown path, so it must
 // carry both locales itself and pick the right one from the requested path. These
 // files were previously never opened by this gate, which is how a Turkish-only page

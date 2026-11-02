@@ -20,6 +20,18 @@ const missing=await fetch(origin+'/en/aos-release-404-check/');assert.equal(miss
 const missingHtml=await missing.text();
 for(const[l,heading]of[['tr','Bu yol burada bitiyor.'],['en','This path ends here.']]){assert(missingHtml.includes(`data-error-lang="${l}"`),'404 page is missing the '+l+' block');assert(missingHtml.includes(heading),'404 page is missing the '+l+' message');assert(missingHtml.includes(`href="/${l}/"`),'404 page is missing the '+l+' return link');}
 assert(missingHtml.includes('<meta name="robots" content="noindex">'),'404 page must be noindex');
+// The sitemap is a published SEO surface. A sitemap left over from the previous
+// origin was a real failure on this site, so the live file is measured instead of
+// trusted: every route it names must sit under this origin, and robots.txt must
+// point at exactly that one file.
+const robotsText=await (await fetch(origin+'/robots.txt',{signal:AbortSignal.timeout(15000)})).text();
+const sitemapRefs=[...robotsText.matchAll(/^Sitemap:\s*(\S+)/gm)].map(m=>m[1]);
+assert.equal(sitemapRefs.length,1,'robots.txt must name exactly one sitemap');
+assert.equal(sitemapRefs[0],origin+'/sitemap.xml','robots.txt must name this origin\'s sitemap');
+const sitemapText=await (await fetch(origin+'/sitemap.xml',{signal:AbortSignal.timeout(15000)})).text();
+const sitemapLocs=[...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert(sitemapLocs.length>0,'sitemap must list routes');
+for(const loc of sitemapLocs)assert(loc.startsWith(origin+'/'),'sitemap names a URL outside this origin: '+loc);
 }
 // A release manifest can reach an edge before its previously cached assets expire.
 for(let attempt=0;attempt<12;attempt++){try{await verifyAssets();break;}catch(error){if(attempt===11)throw error;await new Promise(resolve=>setTimeout(resolve,5000));}}
