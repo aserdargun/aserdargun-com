@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CONCEPTS } from '../src/content/library.ts';
 
 // VIS explains. CVL measures. Everything asserted here is asserted against the
 // surface a reader actually sees, and the split between the two applications is
@@ -151,6 +152,31 @@ test('a card links out to the laboratory instead of measuring here', async ({ pa
   await expect(link).toHaveAttribute('href', /^https:\/\/cvl\.aserdargun\.com\/#katman-[a-z]+$/);
   // Following it must not stay on this page pretending to measure.
   await expect(page.getByTestId('metrics')).toHaveCount(0);
+});
+
+test('the review deck serves every queued card in order and skips none', async ({ page }) => {
+  // Answering a card takes it out of the queue — it is due tomorrow, not today —
+  // so the next unanswered card moves into its place. A pointer that stepped
+  // over the card it had just graded landed two places further in and skipped
+  // every second card, pushing the skipped ones to another day.
+  await page.goto('/');
+  await page.getByTestId('view-learn').click();
+  const answers: string[] = [];
+  for (let i = 0; i < 4; i += 1) {
+    await page.getByTestId('learn-reveal').click();
+    answers.push(await page.getByTestId('learn-answer').innerText());
+    await page.getByTestId('learn-grade-5').click();
+  }
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('vis.learn.v1.progress') ?? '{}'),
+  );
+  // The first cards of the deck are the first concepts of the knowledge bank,
+  // in order. Nothing between them may be missing.
+  expect(Object.keys(stored.cards ?? {})).toEqual(
+    CONCEPTS.slice(0, 4).map((c) => `${c.id}-term`),
+  );
+  // And the reader saw a different card each time.
+  expect(new Set(answers).size).toBe(4);
 });
 
 test('the review surface stays bilingual', async ({ page }) => {

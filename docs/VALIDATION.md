@@ -19,6 +19,21 @@ than cosmetic:
 | No numbers in prose | `tests/library.test.ts` | A claim the reader cannot recompute is rejected |
 | No laboratory view | `tests/browser.spec.ts` asserts `view-laboratory` does not exist | The third surface is gone, not merely hidden |
 | Every concept links out | `tests/browser.spec.ts`, `tests/library.test.ts` | "Measure this" leaves for `cvl.aserdargun.com/#katman-*` |
+| Review deck serves the queue in order | `tests/browser.spec.ts` | A graded card is followed by the next one, not by the one after it |
+
+## The review deck used to skip every second card
+
+The deck answered a card by pointing the index one place further into the queue. An answered card
+leaves the queue — it is due tomorrow, not today — so the list moved left while the pointer moved
+right, and the reader landed two places further in. Measured on a fresh deck, the reader was served
+`aliasing`, `convolution-kernel`, `gradient-magnitude`, `canny-criteria`… while `noise-floor`,
+`separable-blur`, `hysteresis` and `otsu-threshold` were skipped and pushed to another day. With
+cards already due, the same mechanism skipped one and offered a brand-new card in its place.
+
+The deck now takes the head of one ordered list — what is due, then the day's new cards — and stops
+after the day's quota of new cards, which is what "new cards open tomorrow" promises. The browser
+suite asserts the served order, and restoring the old pointer behaviour fails it with the skipped
+card named.
 
 ## Knowledge bank sources, checked rather than recalled
 
@@ -63,8 +78,8 @@ declared `LaboratoryLayer` and that the link is well-formed.
 
 | Suite | Count | What it covers |
 |---|---:|---|
-| `npm test` (vitest) | 46 | 18 knowledge-bank invariants (layer order and boundaries, source binding and reachability, TR/EN parity, concept-to-laboratory links, the ban on numeric claims in prose) and 22 review invariants (card-to-concept binding, bilingual parity, the no-numbers rule on cards, the SM-2 ladder, ease-factor floor, queue separation, rejection of corrupt stored progress), plus the family favicon checks |
-| `npm run test:ui` browser | 12 | the knowledge bank is the landing surface and no laboratory is offered; seven sourced layers each stating its boundary; a primary source opening in a new tab; the explicit statement that its own numbers are not measurements; a concept linking out to the laboratory layer that measures it; every knowledge layer linking out; language switching in both directions; parent links including the laboratory; no console errors; and the review surface: derived deck, reader-graded, progress surviving a reload, a card linking out instead of measuring, bilingual |
+| `npm test` (vitest) | 48 | 21 knowledge-bank invariants (layer order and boundaries, source binding and reachability, TR/EN parity, concept-to-laboratory links, the ban on numeric claims in prose) and 22 review invariants (card-to-concept binding, bilingual parity, the no-numbers rule on cards, the SM-2 ladder, ease-factor floor, queue separation, rejection of corrupt stored progress), plus 5 family favicon checks |
+| `npm run test:ui` browser | 14 | the knowledge bank is the landing surface and no laboratory is offered; seven sourced layers each stating its boundary; a primary source opening in a new tab; the explicit statement that its own numbers are not measurements; a concept linking out to the laboratory layer that measures it; every knowledge layer linking out; language switching in both directions; parent links including the laboratory; no console errors; and the review surface: derived deck, reader-graded, progress surviving a reload, a card linking out instead of measuring, the queue served in order without a skipped card, bilingual |
 
 The measurement tests — determinism, engine parity, GPU probing — were removed with the engine
 they exercised. They live in CVL now, where the answer key that gives them meaning does.
@@ -74,6 +89,6 @@ they exercised. They live in CVL now, where the answer key that gives them meani
 ```
 npm run lint      clean
 npm run build     dist verified, 256 kB js / 10 kB css
-npm test          46 passed
-npm run test:ui   12 passed
+npm test          48 passed
+npm run test:ui   14 passed
 ```

@@ -19,6 +19,15 @@ import type { LayerId } from './library.ts';
 export const MIN_EF = 1.3;
 export const DEFAULT_EF = 2.5;
 
+/**
+ * How many cards the reader may meet for the first time in one session.
+ *
+ * The queue offers this many new cards and the review surface stops once the
+ * quota is used, so "new cards open tomorrow" is a promise the reader can
+ * count on rather than one that depends on how long the tab stays open.
+ */
+export const NEW_CARDS_PER_SESSION = 8;
+
 export interface CardProgress {
   readonly ef: number;
   readonly interval: number;
@@ -114,7 +123,7 @@ export const buildQueue = (
   cards: readonly Card[],
   progress: Readonly<Record<string, CardProgress>>,
   now: Date,
-  newPerDay = 8,
+  newPerDay = NEW_CARDS_PER_SESSION,
 ): { due: Card[]; fresh: Card[]; later: Card[] } => {
   const today = toIsoDay(now);
   const due: Card[] = [];

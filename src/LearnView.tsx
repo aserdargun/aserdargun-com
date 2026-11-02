@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { CARDS, buildQueue, grade, initialCardProgress } from './content/flashcards.ts';
+import { CARDS, NEW_CARDS_PER_SESSION, buildQueue, grade, initialCardProgress, toIsoDay } from './content/flashcards.ts';
 import type { Card } from './content/flashcards.ts';
 import { measureLink } from './content/laboratory-link.ts';
 import { conceptById } from './content/library.ts';
@@ -17,13 +17,32 @@ import { recordReview, useProgress, useResetProgress } from './learning/progress
 export function LearnView({ lang }: { lang: Lang }) {
   const progress = useProgress();
   const reset = useResetProgress();
-  const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [session, setSession] = useState(0);
+  const [newServed, setNewServed] = useState(0);
 
   const now = useMemo(() => new Date(), [session]);
   const queue = useMemo(() => buildQueue(CARDS, progress.cards, now), [progress.cards, now]);
-  const current: Card | undefined = queue.due[index] ?? queue.fresh[index];
+  // One ordered list: what is due first, then the day's new cards.
+  const queued = useMemo(() => [...queue.due, ...queue.fresh], [queue]);
+  // An answered card leaves the queue — it is due tomorrow, not today — so the
+  // next unanswered card moves into its place. The pointer therefore stays at
+  // the head: stepping it used to land two places further into the list, which
+  // skipped every second card and pushed the skipped ones to another day.
+  const current: Card | undefined = queued[0];
+  // A card with no record is a card the reader has never met.
+  const isNew = current ? !progress.cards[current.id] : false;
+  // The session stops offering new cards once the day's quota is used, which is
+  // what the empty state promises: the rest open tomorrow.
+  const quotaUsed = newServed >= NEW_CARDS_PER_SESSION;
+
+  // A new calendar day starts a new quota.
+  const day = toIsoDay(now);
+  const [servedDay, setServedDay] = useState(day);
+  if (servedDay !== day) {
+    setServedDay(day);
+    setNewServed(0);
+  }
 
   const answer = useCallback(
     (quality: number) => {
@@ -32,10 +51,10 @@ export function LearnView({ lang }: { lang: Lang }) {
       const { next } = grade(prev, quality, now);
       recordReview(current.id, next, now);
       setRevealed(false);
-      setIndex((i) => (queue.due.length + queue.fresh.length > 1 ? i + 1 : 0));
+      if (isNew) setNewServed((n) => n + 1);
       setSession((s) => s + 1);
     },
-    [current, progress.cards, now, queue.due.length, queue.fresh.length],
+    [current, isNew, progress.cards, now],
   );
 
   const reviewed = Object.keys(progress.cards).length;
@@ -53,7 +72,7 @@ export function LearnView({ lang }: { lang: Lang }) {
         </p>
       </section>
 
-      {current ? (
+      {current && !quotaUsed ? (
         <section className="panel learn-card" data-testid="learn-card">
           <p className="learn-layer">{current.layer}</p>
           <h3 data-testid="learn-prompt">{current.prompt[lang]}</h3>
