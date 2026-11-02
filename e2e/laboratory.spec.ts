@@ -3,6 +3,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { Simulation } from '../src/simulation/kernel';
 import { defaultConfig } from '../src/simulation/config';
 import type { ExperimentRun } from '../src/simulation/types';
+import { MODEL } from '../src/simulation/types';
 
 async function english(page: Page) {
   await page.goto('/'); await page.getByRole('button', { name: 'EN', exact: true }).click();
@@ -96,6 +97,16 @@ test('invalid inputs preserve the current run and prediction starts at tick zero
   await expect(page.locator('.notice[role="status"]')).toContainText('unsupported'); await expect(page.getByTestId('tick-count')).toHaveText('1000 tick');
   await page.getByRole('radio', { name: 'The richer source' }).check();
   await expect(page.getByTestId('tick-count')).toHaveText('0 tick'); await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeVisible();
+});
+
+test('the published import limit is the limit the laboratory enforces', async ({ page }) => {
+  await english(page);
+  // The laboratory refuses a file over the model's own limit, and the notice it
+  // shows states that same limit. The file it rejects and the sentence it
+  // publishes cannot disagree.
+  const tooBig = Buffer.alloc(MODEL.maxImportBytes + 1, 0x20);
+  await page.getByLabel('Import run file', { exact: true }).setInputFiles({ name: 'too-big.json', mimeType: 'application/json', buffer: tooBig });
+  await expect(page.locator('.notice[role="status"]')).toContainText(`${MODEL.maxImportBytes / 1_000_000} MB`);
 });
 
 test('four experiments, bilingual evidence and modal keyboard dismissal', async ({ page }) => {

@@ -4,8 +4,10 @@ import { defaultConfig } from '../simulation/config';
 import {
   communicationNote,
   educationalSimplification,
+  importLimitNotice,
   modelRules,
   reproducibilityNote,
+  tickLimitNotice,
 } from './model-rules';
 import { terms } from './terms';
 
@@ -111,6 +113,22 @@ describe('the published rules describe the model that actually runs', () => {
     for (const locale of ['en', 'tr'] as const) {
       const published = numbers(educationalSimplification[locale], locale);
       expect(published[0], `tick length (${locale})`).toBe(WORLD.tickSeconds);
+    }
+  });
+
+  it('states the import limit the laboratory refuses a browser file over', () => {
+    for (const locale of ['en', 'tr'] as const) {
+      const published = numbers(importLimitNotice[locale], locale);
+      // "Maximum file size is 2 MB."
+      expect(published[0], `import size (${locale})`).toBe(MODEL.maxImportBytes / 1_000_000);
+    }
+  });
+
+  it('states the tick ceiling the laboratory stops a run at', () => {
+    for (const locale of ['en', 'tr'] as const) {
+      const published = numbers(tickLimitNotice[locale], locale);
+      // "Run complete: the 36,000-tick limit has been reached."
+      expect(published[0], `tick limit (${locale})`).toBe(MODEL.maxTicks);
     }
   });
 });

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BarChart3, Download, Eye, FlaskConical, Flower2, GitBranch, Hexagon, MessageCircle, Pause, Play, RotateCcw, StepForward, Upload } from 'lucide-react';
 import { experiments, experimentConfig, type Language } from '../experiments/catalog';
 import { sourcesCheckedCompact } from '../experiments/evidence';
+import { importLimitNotice, tickLimitNotice } from '../education/model-rules';
 import { defaultConfig } from '../simulation/config';
 import { validateRun } from '../simulation/validation';
 import { MODEL, type ExperimentRun, type SimulationConfig } from '../simulation/types';
@@ -42,7 +43,7 @@ export function Laboratory() {
       exported: t('Run exported as JSON.', 'Koşu JSON olarak dışa aktarıldı.'),
       replaying: t('Replaying the recorded run…', 'Kaydedilen koşu yeniden oynatılıyor…'),
       invalid: t('This file is invalid, too large or uses an unsupported model version.', 'Dosya geçersiz, çok büyük veya desteklenmeyen bir model sürümünde.'),
-      tooLarge: t('Maximum file size is 2 MB.', 'En büyük dosya boyutu 2 MB.'),
+      tooLarge: importLimitNotice[language],
       unreadable: t('Could not read a valid JSON run.', 'Geçerli bir JSON koşusu okunamadı.'),
     }[notice]);
   const experiment = experiments.find(e => e.id === baseConfig.experimentId) ?? experiments[2];
@@ -127,7 +128,7 @@ export function Laboratory() {
           </section>
           <ColonyInspector world={world} language={language} selected={selected} onSelect={id => { setSelected(id); if (id === null) setFollow(false); }} follow={follow} onFollow={() => setFollow(!follow)} />
         </div>
-        {world.tick >= MODEL.maxTicks && <p className="notice" role="status">{t('Run complete: the 36,000-tick limit has been reached. Export your results or reset to start again.', 'Koşu tamamlandı: 36.000 tick sınırına ulaşıldı. Sonuçları dışa aktarın veya yeniden başlamak için sıfırlayın.')}</p>}
+        {world.tick >= MODEL.maxTicks && <p className="notice" role="status">{tickLimitNotice[language]}</p>}
         <div className="learning-band"><div className="learning-steps"><span><Eye />{t('Observe', 'Gözle')}</span><ArrowRight /><span><MessageCircle />{t('Predict', 'Öngör')}</span><ArrowRight /><span><Play />{t('Run', 'Çalıştır')}</span><ArrowRight /><span><BarChart3 />{t('Measure', 'Ölç')}</span></div><div className="interpretation">{prediction !== null && <strong>{t('Your prediction: ', 'Tahmininiz: ')}{experiment.predictions[prediction][language]}</strong>}<p>{experiment.explanation[language]}</p></div></div>
         <div className="run-details"><span className="mono">Seed {world.config.seed} · {t('Model', 'Model')} 0.1.0</span><label htmlFor="population">{t('Population · new run', 'Arı sayısı · yeni koşu')}<select id="population" value={baseConfig.population} onChange={e => { setPrediction(null); reset({ ...baseConfig, population: Number(e.target.value) }); }}>{[100,160,500,1000,...(![100,160,500,1000].includes(baseConfig.population) ? [baseConfig.population] : [])].map(n => <option key={n} value={n}>{n}</option>)}</select></label><span className="control-caption"><label><input type="checkbox" checked={debug} onChange={e => setDebug(e.target.checked)} />{t('Inspect signals & performance', 'Sinyal ve performansı incele')}</label><TermHelp term="performance" language={language} /></span>{debug && <span className="mono" data-testid="worker-timing">{lab.workerTicks ? `${lab.workerMs.toFixed(2)} ms / ${lab.workerTicks} ${t(lab.workerTicks === 1 ? 'paired tick' : 'paired ticks', 'eşlenik tick')}` : t('Worker timing: awaiting step', 'İşlem süresi: adım bekleniyor')}</span>}</div>
       </>}

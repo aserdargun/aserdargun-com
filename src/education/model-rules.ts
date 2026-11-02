@@ -91,3 +91,21 @@ export const educationalSimplification: Localized = {
   tr: 'Bir tick, 0,1 model saniyesidir. Mesafe, nektar ve enerji soyut birimlerdir. Güneş pusulası, koku, yavru, metabolizma ve sıcaklık düzenleme yoktur.',
   en: 'One tick is 0.1 model seconds. Distance, nectar and energy are abstract units. There is no sun compass, odor, brood, metabolism or temperature regulation.',
 };
+
+/**
+ * The two limits the laboratory enforces on the reader rather than describes:
+ * the size a browser file may not exceed, and the tick ceiling a run stops at.
+ *
+ * These were JSX literals in the component that checks them, so the model held
+ * one copy of each limit and the sentence the reader was shown held another.
+ * They are published from here now, with the other model constants, and every
+ * number they state is asserted against `MODEL` in `model-rules.test.ts`.
+ */
+export const importLimitNotice: Localized = {
+  tr: 'En büyük dosya boyutu 2 MB.',
+  en: 'Maximum file size is 2 MB.',
+};
+export const tickLimitNotice: Localized = {
+  tr: 'Koşu tamamlandı: 36.000 tick sınırına ulaşıldı. Sonuçları dışa aktarın veya yeniden başlamak için sıfırlayın.',
+  en: 'Run complete: the 36,000-tick limit has been reached. Export your results or reset to start again.',
+};
