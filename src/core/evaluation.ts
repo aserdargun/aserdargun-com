@@ -67,6 +67,12 @@ export const contract = {
   minimumHeldOut: 65,
   maximumRetentionDrop: 5,
 };
+/** The coverage term the evaluation uses: the mean of the five task shares
+ * the reader sees in the data lab. It is read from the prepared dataset
+ * rather than restated here, so the published bars and the engine that scores
+ * them cannot drift apart. */
+export const coverageTerm = (d: PreparedDataset) =>
+  d.coverage.reduce((a, b) => a + b, 0) / d.coverage.length;
 export function checkContract(
   baseline: Scores,
   adapted: Scores,
@@ -99,7 +105,7 @@ export function checkContract(
 }
 export function evaluate(c: AdaptationConfig, d: PreparedDataset): Evaluation {
   const baseline: Scores = { ...baselineScores };
-  const coverage = d.coverage.reduce((a, b) => a + b, 0) / 5;
+  const coverage = coverageTerm(d);
   const exposure =
     1 - Math.exp(-c.epochs * (c.learningRate === "low" ? 0.08 : 0.8));
   const overfit = Math.max(0, c.epochs - (3 - d.contradiction * 3));

@@ -84,6 +84,20 @@ export const domains: Text[] = [
   { en: "Policy", tr: "Politika" },
   { en: "Sales", tr: "Satış" },
 ];
+/** An even fifth of the prepared training rows: the share a task would hold if
+ * the five support tasks were represented equally. The coverage percentage is
+ * measured against it, so 100% means the task holds as much unique training
+ * support as an even five-task split would give. */
+export const evenTaskShare = 1 / domains.length;
+/** The published reading of the coverage percentage.
+ * The number is the task's distinct training groups measured against an even
+ * fifth of the prepared training rows. The authored quota decides how the rows
+ * are distributed; it is not what 100% means. `tests/coverage.test.ts` holds the
+ * copy to the arithmetic below, so the two cannot drift apart. */
+export const coverageMeaning: Text = {
+  en: `Relative unique support per task: the task's distinct training groups measured against an equal fifth (${Math.round(evenTaskShare * 100)}%) of the prepared training rows. 100% means the task holds as much unique support as an even five-task split would give. Evaluation covers all five tasks. Narrow technical data leaves a policy mismatch.`,
+  tr: `Görev başına göreli benzersiz destek: göreve ait benzersiz eğitim grupları, hazırlanan eğitim satırlarının beşte birine (${Math.round(evenTaskShare * 100)}%) göre ölçülür. %100, görevin beş göreve eşit dağıtılmış bir eğitimde alacağı kadar benzersiz destek taşıdığı anlamına gelir. Değerlendirme beş görevi kapsar. Dar teknik veri, politika alanında uyuşmazlık bırakır.`,
+};
 const inputs: Text[] = [
   {
     en: "When is an unused subscription refunded?",
@@ -255,13 +269,14 @@ export function prepareData(c: AdaptationConfig): PreparedDataset {
   const fraction = (flag: QualityFlag) =>
     train.filter((r) => r.flag === flag).length / train.length;
   const unique = new Set(train.map((r) => r.duplicateGroup)).size;
+  /** The task's distinct training groups, against an even fifth of the rows. */
   const coverage = domains.map((_, i) => {
     const count = new Set(
       train
         .filter((r) => r.domain === i && r.flag !== "out-of-domain")
         .map((r) => r.duplicateGroup),
     ).size;
-    return Math.min(1, count / (train.length * 0.2));
+    return Math.min(1, count / (train.length * evenTaskShare));
   });
   return {
     rows: [...train, ...validation, ...test],

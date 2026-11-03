@@ -1,5 +1,15 @@
 # CORE verification — 2026-09-09
 
+## Verification record — 2026-11-03
+
+A second re-verification, after the data lab's coverage reading was corrected. Only the check that was actually repeated moved its date; the other two are unchanged and still carry 2026-10-27.
+
+- **Model specification.** The English and Turkish specifications were re-read against `src/core/evaluation.ts`, `src/core/memory.ts`, `src/core/datasets.ts`, `src/core/parameters.ts`, `src/core/models.ts` and `src/simulation/engine.ts`. Every published formula, coefficient, split ratio and contract threshold still matches the code. The data section now states the coverage reading the engine actually implements — a task's distinct training groups measured against an even fifth of the prepared training rows — and the coverage term the evaluation scores from is read from the prepared dataset rather than restated. `specReviewedAt` moved to this date.
+- **Primary sources.** Not reopened on this date. The three sources were last opened on 2026-10-27 and `sourcesCheckedAt` is unchanged.
+- **Integration routes.** Not re-read on this date. The route check was last performed on 2026-10-27 and `linksReviewedAt` is unchanged.
+
+The dates are published from `src/core/verification.ts` and bound to every copy that shows them by `tests/verification.test.ts`. The coverage reading is published from `src/core/datasets.ts` and held to the arithmetic that produces it by `tests/coverage.test.ts`.
+
 ## Verification record — 2026-10-27
 
 A re-verification of the dated claims this document carries, not a second acceptance run. The three checks below produced the dates now published in the interface, in the model specification and in the integration record.

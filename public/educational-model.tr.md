@@ -31,7 +31,7 @@ Aktivasyon baytı = mikro yığın × dizi uzunluğu × gizli boyut × katman sa
 
 Kurgusal veri %80 eğitim, %10 doğrulama, %10 test olarak ayrılır. Temsili örnekler aynı soru şablonlarını farklı vaka kimlikleriyle kullanır; ayrı kimlikler anlamsal bağımsızlık kanıtı değildir. Tekrarlar eğitim bölümünde tutulur. Filtreler yalnız eğitim satırlarını değiştirir; doğrulama ve test bankaları sabittir. Kasıtlı sızıntı, test kimliklerinin %20’sini eğitime kopyalar ve kabul kapısını başarısız kılar.
 
-Gürültü, çelişki, ilgisizlik, eksik hedef, benzersiz çeşitlilik, zorluk ve beş görevdeki kapsam ayrı özelliklerdir. Temizleme hem boyutu hem kapsamı değiştirebilir. Çelişki filtresi yalnız kurguda işaretlenmiş satırları kaldırır; gerçek veride tüm çelişkileri bulduğu iddia edilmez.
+Gürültü, çelişki, ilgisizlik, eksik hedef, benzersiz çeşitlilik, zorluk ve beş görevdeki kapsam ayrı özelliklerdir. Yayınlanan kapsam yüzdesi, göreve ait benzersiz eğitim gruplarının hazırlanan eğitim satırlarının beşte birine bölünmesidir; %100, görevin beş göreve eşit dağıtılmış bir eğitimde alacağı kadar benzersiz destek taşıdığı anlamına gelir. Kurgusal kota satırların nasıl dağıtılacağını belirler ve örnekleyici tarafından her zaman doldurulur; %100'ün ne anlama geldiği değildir. Temizleme hem boyutu hem kapsamı değiştirebilir. Çelişki filtresi yalnız kurguda işaretlenmiş satırları kaldırır; gerçek veride tüm çelişkileri bulduğu iddia edilmez.
 
 Her örnek için temsili ortalama uzunluk 2048 tokendır. Hesaplanan token maruziyeti = hazırlanmış eğitim satırı × min(2048, dizi sınırı) × epoch. Dizi sınırının ortalamayı aşması bilgi eklemez; aktivasyon tahmini yine seçili sınırı ayırır. Gerçek tokenizer yoktur; arayüzdeki sözcük parçaları token kimlikleri değildir.
 

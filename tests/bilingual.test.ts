@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { datasets, domains, qualityFlags } from "../src/core/datasets";
+import {
+  datasets,
+  domains,
+  qualityFlags,
+  coverageMeaning,
+} from "../src/core/datasets";
 import { models } from "../src/core/models";
 import { primarySources } from "../src/core/verification";
 import { lessons } from "../src/lessons/lessons";
@@ -58,7 +63,14 @@ function collect(value: unknown, path = "$", found: Pair[] = []): Pair[] {
 const untranslatedByDesign = new Set(["USL", "EVL", "DCL", "TFL", "GEX"]);
 
 const authored: Pair[] = [
-  ...collect({ models, datasets, domains, qualityFlags, lessons }),
+  ...collect({
+    models,
+    datasets,
+    domains,
+    qualityFlags,
+    lessons,
+    coverageMeaning,
+  }),
   ...collect(manifest, "$.manifest"),
   ...collect(concepts, "$.concepts"),
   ...collect(experiments, "$.experiments"),

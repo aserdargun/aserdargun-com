@@ -1,6 +1,12 @@
 import { useContext, useMemo, useState } from "react";
 import type { AdaptationConfig, QualityFlag, Sample } from "../core/types";
-import { prepareData, domains, qualityFlags, workload } from "../core/datasets";
+import {
+  coverageMeaning,
+  prepareData,
+  domains,
+  qualityFlags,
+  workload,
+} from "../core/datasets";
 import {
   Badge,
   LocaleContext,
@@ -157,12 +163,7 @@ export function DataLab({
             </div>
           ))}
         </div>
-        <p className="caption">
-          {t(
-            "Relative unique support per task; 100% means the authored target quota is met. Evaluation covers all five tasks. Narrow technical data leaves a policy mismatch.",
-            "Görev başına göreli benzersiz destek; %100 kurgusal hedef kotasının karşılandığını gösterir. Değerlendirme beş görevi kapsar. Dar teknik veri, politika alanında uyuşmazlık bırakır.",
-          )}
-        </p>
+        <p className="caption">{t(coverageMeaning.en, coverageMeaning.tr)}</p>
         <div className="split-grid">
           {[
             [

@@ -20,7 +20,7 @@ import type { Text } from "./types";
  * date can no longer be corrected here and left stale somewhere else.
  */
 export const sourcesCheckedAt = "2026-10-27";
-export const specReviewedAt = "2026-10-27";
+export const specReviewedAt = "2026-11-03";
 export const linksReviewedAt = "2026-10-27";
 
 export type PrimarySource = {
