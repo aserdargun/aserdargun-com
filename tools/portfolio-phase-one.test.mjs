@@ -11,7 +11,7 @@ import {
 } from "./render-living-system.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const today = new Date("2026-11-02T12:00:00Z");
+const today = new Date("2026-11-03T12:00:00Z");
 
 async function readData() {
   return JSON.parse(await readFile(path.join(rootDir, "data", "living-system.json"), "utf8"));
@@ -226,7 +226,7 @@ test("companion learning apps connect to their research parents across both loca
     // deploy workflow run for that repository. A build timestamp alone still
     // does not establish a release date.
     const confirmedDeployments = {
-      gex: ["2026-10-27", "917ffd8bc08564deb51406d1ca7c4b7797f9a7e9"],
+      gex: ["2026-11-03", "40359ed763989d6660af71d5817fc1a28d02696f"],
       wml: ["2026-11-02", "d914a8b3b1a9d6d169c8211f3501862ab4a5cfcc"],
       hex: ["2026-11-02", "d2150bdebe7d4690c289039e6db03dfac463e810"],
       pdt: ["2026-11-02", "a2b23db6f999259bd3e89e9ee946519092f4c04f"],
