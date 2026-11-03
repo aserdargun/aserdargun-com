@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { statuses } from '../src/lessons/content';
+import { statuses, chapters } from '../src/lessons/content';
 
 // Expected strings come from the lab's own canonical sources, never from prose
 // invented here: the manifest owns routes, titles and the evidence policy, and
@@ -202,12 +202,12 @@ test('each guide chapter names the scenarios that demonstrate it', async ({ page
   const dialog = page.getByRole('dialog');
   await expect(dialog.locator('.chapter-count')).toBeVisible();
   const covered = new Set<string>();
-  for (let chapter = 0; chapter < 12; chapter++) {
+  for (let chapter = 0; chapter < chapters.length; chapter++) {
     const buttons = dialog.locator('.chapter-coverage-scenarios button');
     const n = await buttons.count();
     expect(n, `chapter ${chapter + 1}`).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) covered.add((await buttons.nth(i).innerText()).trim());
-    if (chapter < 11) await dialog.getByRole('button', { name: 'Next chapter' }).click();
+    if (chapter < chapters.length - 1) await dialog.getByRole('button', { name: 'Next chapter' }).click();
   }
   // Every scenario the site can run is connectable to the guide.
   for (const declared of manifest.experiments) expect(covered, declared.id).toContain(declared.title.en);
@@ -215,6 +215,27 @@ test('each guide chapter names the scenarios that demonstrate it', async ({ page
   await dialog.locator('.chapter-coverage-scenarios button').first().click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByLabel('Scenario', { exact: true })).toHaveValue('revenue');
+});
+
+test('the guide counts its own chapters and stops at the last one', async ({ page }) => {
+  await page.goto(manifest.lessons[0].route);
+  const dialog = page.getByRole('dialog');
+  // The count is read from the rendered guide, not from a literal, so the
+  // assertion survives a chapter being added or removed.
+  const shown = await dialog.locator('.chapter-nav button').count();
+  expect(shown).toBe(chapters.length);
+  // Walking to the end must not run past it: the guide used to spell its
+  // length out, and an extra chapter left the next button enabled on the
+  // last page, which took the application down rather than the dialog.
+  for (let i = 0; i < shown - 1; i++)
+    await dialog.getByRole('button', { name: 'Next chapter' }).click();
+  await expect(dialog.getByRole('button', { name: 'Next chapter' })).toBeDisabled();
+  const counter = await dialog.locator('.chapter-count').innerText();
+  expect(counter).toMatch(
+    new RegExp(`\\b${String(shown).padStart(2, '0')}\\s*/\\s*${shown}\\b`),
+  );
+  // The application is still there.
+  await expect(dialog.locator('.chapter-body')).toBeVisible();
 });
 
 /** Runs the revenue scenario to the human gate and opens the review surface. */

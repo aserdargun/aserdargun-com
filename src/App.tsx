@@ -24,7 +24,7 @@ import {
   stepPlayback,
 } from "./core/playback";
 import { getScenario, scenarios } from "./core/scenarios";
-import { chapters, lenses, statuses } from "./lessons/content";
+import { chapters, lenses, statuses, zoneLenses } from "./lessons/content";
 import type { Lens, Locale } from "./core/types";
 import Inspector, { CheckList } from "./components/Inspector";
 import Timeline from "./components/Timeline";
@@ -110,7 +110,7 @@ export default function App() {
       setLens("evl");
   }, [playback.cursor, isLive, run.events]);
   const chapterEvent = playback.history.findIndex(
-    (r) => r.events.at(-1)?.zone === chapters[chapter].zone,
+    (r) => r.events.at(-1)?.zone === chapters[chapter]?.zone,
   );
   const chapterScenarios =
     chapterCoverage.find((c) => c.chapter === chapter) ?? chapterCoverage[0];
@@ -688,7 +688,7 @@ export default function App() {
             </div>
             <span className="chapter-count">
               {t("CHAPTER", "BÖLÜM")} {String(chapter + 1).padStart(2, "0")} /
-              12
+              {chapters.length}
             </span>
             <h3>{chapters[chapter].title[lang]}</h3>
             <p className="chapter-body">{chapters[chapter].body[lang]}</p>
@@ -710,15 +710,7 @@ export default function App() {
                 onClick={() => {
                   if (chapterEvent < 0) return;
                   seek(chapterEvent);
-                  setLens(
-                    chapter === 1
-                      ? "ctx"
-                      : chapter === 4 || chapter === 9
-                        ? "sec"
-                        : chapter === 7 || chapter === 8
-                          ? "evl"
-                          : "hns",
-                  );
+                  setLens(zoneLenses[chapters[chapter].zone]);
                   setModal(null);
                 }}
               >
@@ -754,7 +746,7 @@ export default function App() {
                 {t("Previous", "Önceki")}
               </button>
               <button
-                disabled={chapter === 11}
+                disabled={chapter === chapters.length - 1}
                 className="primary"
                 onClick={() => setChapter((c) => c + 1)}
               >

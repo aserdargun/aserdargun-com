@@ -1,4 +1,6 @@
 import { expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { scenarios, documents, task, tools } from "../src/core/scenarios";
 import { createRun, runUntilStop } from "../src/core/runtime";
 import {
@@ -6,6 +8,7 @@ import {
   checkNames,
   lenses,
   statuses,
+  zoneLenses,
   zoneNames,
 } from "../src/lessons/content";
 import { chapterCoverage, coverageCopy } from "../src/lessons/coverage";
@@ -241,4 +244,49 @@ it("states the simulation boundary in both locales", () => {
   bilingual(boundaryDetail);
   expect(boundaryStatement.en).not.toMatch(/certif|guarantee/i);
   expect(boundaryStatement.tr).not.toMatch(/onayl|garanti/i);
+});
+
+it("counts the guide from the guide itself", () => {
+  // The interface used to spell the guide's structure out: "12" in the
+  // counter, "11" in the last-chapter guard and a chain of chapter-number
+  // comparisons that chose the lens. Nothing held any of it to the guide,
+  // and the chapter index is read in the render body, so a thirteenth chapter
+  // left the next button enabled on the last page and took the whole
+  // application down rather than the dialog.
+  const source = readFileSync(
+    join(import.meta.dirname, "..", "src", "App.tsx"),
+    "utf8",
+  );
+  const counter = source.slice(source.indexOf('className="chapter-count"'));
+  expect(counter.slice(0, counter.indexOf("</span>"))).toContain(
+    "chapters.length",
+  );
+  expect(source).toContain("disabled={chapter === chapters.length - 1}");
+  // The lens comes from the zone the chapter is about.
+  expect(source).toContain("zoneLenses[chapters[chapter].zone]");
+  expect(source).not.toMatch(/setLens\(\s*chapter ===/);
+  // An index that left the published list must not take the page down.
+  expect(source).toContain("chapters[chapter]?.zone");
+});
+
+it("inspects each chapter through the lens its zone declares", () => {
+  // The zone says what a chapter is about; the lens is how the run is
+  // inspected to see it.
+  expect(zoneLenses.context).toBe("ctx");
+  expect(zoneLenses.authority).toBe("sec");
+  expect(zoneLenses.approval).toBe("sec");
+  expect(zoneLenses.verify).toBe("evl");
+  expect(zoneLenses.evaluate).toBe("evl");
+  for (const zone of [
+    "intent",
+    "model",
+    "router",
+    "sandbox",
+    "world",
+    "audit",
+  ] as const)
+    expect(zoneLenses[zone], zone).toBe("hns");
+  // Every chapter the guide publishes reads a lens.
+  for (const chapter of chapters)
+    expect(zoneLenses[chapter.zone], chapter.title.en).toBeDefined();
 });

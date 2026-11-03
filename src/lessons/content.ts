@@ -55,6 +55,28 @@ export const zoneNames: Record<Zone, Copy> = {
   world: txt("Report", "Rapor"),
   audit: txt("Audit", "Denetim izi"),
 };
+/**
+ * The lens each zone is inspected through in the run.
+ *
+ * The guide used to choose the lens by chapter number, in a chain of
+ * comparisons in the interface. A chapter added or removed in the middle
+ * would have shifted that mapping silently, and nothing held the two
+ * together. The zone already says what a chapter is about, so the lens is
+ * declared once per zone here and the guide reads it.
+ */
+export const zoneLenses: Record<Zone, Lens> = {
+  intent: "hns",
+  context: "ctx",
+  model: "hns",
+  router: "hns",
+  authority: "sec",
+  sandbox: "hns",
+  verify: "evl",
+  evaluate: "evl",
+  approval: "sec",
+  world: "hns",
+  audit: "hns",
+};
 export const statuses: Record<string, Copy> = {
   ready: txt("Ready to run", "Başlamaya hazır"),
   running: txt("Execution in progress", "Yürütme sürüyor"),
