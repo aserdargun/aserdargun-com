@@ -1801,6 +1801,114 @@ export const openWeightModels = [
       "en": "Discovered automatically on 2026-10-27 in the publisher's Hugging Face repository. Pipeline tag token-classification; the checkpoint was not reviewed by hand.",
       "tr": "2026-10-27 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi token-classification; kontrol noktası elle incelenmedi."
     }
+  },
+  {
+    "id": "clef-2",
+    "name": "clef-2",
+    "cardSourceId": "ow-clef-2",
+    "weightsSourceId": "ow-clef-2-weights",
+    "licenseSourceId": "ow-clef-2-license",
+    "license": "apache-2.0",
+    "access": "public",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "image-text-to-text",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag image-text-to-text; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi image-text-to-text; kontrol noktası elle incelenmedi."
+    }
+  },
+  {
+    "id": "paddleocr-vl-1-8",
+    "name": "PaddleOCR-VL-1.8",
+    "cardSourceId": "ow-paddleocr-vl-1-8",
+    "weightsSourceId": "ow-paddleocr-vl-1-8-weights",
+    "licenseSourceId": "ow-paddleocr-vl-1-8-license",
+    "license": "apache-2.0",
+    "access": "public",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "image-text-to-text",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag image-text-to-text; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi image-text-to-text; kontrol noktası elle incelenmedi."
+    }
+  },
+  {
+    "id": "flung-8b",
+    "name": "flung-8b",
+    "cardSourceId": "ow-flung-8b",
+    "weightsSourceId": "ow-flung-8b-weights",
+    "licenseSourceId": "ow-flung-8b-license",
+    "license": "cc-by-nc-4.0",
+    "access": "public",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "text-generation",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag text-generation; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi text-generation; kontrol noktası elle incelenmedi."
+    }
+  },
+  {
+    "id": "surround",
+    "name": "surround",
+    "cardSourceId": "ow-surround",
+    "weightsSourceId": "ow-surround-weights",
+    "licenseSourceId": "ow-surround-license",
+    "license": "other",
+    "access": "gated",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "image-to-video",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag image-to-video; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi image-to-video; kontrol noktası elle incelenmedi."
+    }
+  },
+  {
+    "id": "deformer",
+    "name": "DeFormer",
+    "cardSourceId": "ow-deformer",
+    "weightsSourceId": "ow-deformer-weights",
+    "licenseSourceId": "ow-deformer-license",
+    "license": "cc-by-nc-4.0",
+    "access": "public",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "audio-to-audio",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag audio-to-audio; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi audio-to-audio; kontrol noktası elle incelenmedi."
+    }
+  },
+  {
+    "id": "magenta-realtime-3",
+    "name": "magenta-realtime-3",
+    "cardSourceId": "ow-magenta-realtime-3",
+    "weightsSourceId": "ow-magenta-realtime-3-weights",
+    "licenseSourceId": "ow-magenta-realtime-3-license",
+    "license": "cc-by-4.0",
+    "access": "public",
+    "role": "reference",
+    "parameterKind": "weights",
+    "licenseScope": "repository",
+    "pipelineTag": "audio-to-audio",
+    "discovery": "auto",
+    "context": {
+      "en": "Discovered automatically on 2026-12-26 in the publisher's Hugging Face repository. Pipeline tag audio-to-audio; the checkpoint was not reviewed by hand.",
+      "tr": "2026-12-26 tarihinde yayıncının Hugging Face deposunda otomatik keşfedildi. İşlem hattı etiketi audio-to-audio; kontrol noktası elle incelenmedi."
+    }
   }
 ] satisfies OpenWeightModel[];
 
@@ -2168,6 +2276,39 @@ export const taxonomyTasks = [
         },
         "sourceIds": [
           "ow-gemma-4-31b"
+        ]
+      },
+      {
+        "modelId": "clef-2",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag image-text-to-text, which maps to Text Generation. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu image-text-to-text işlem hattı etiketini bildiriyor; bu etiket Text Generation görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-clef-2"
+        ]
+      },
+      {
+        "modelId": "paddleocr-vl-1-8",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag image-text-to-text, which maps to Text Generation. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu image-text-to-text işlem hattı etiketini bildiriyor; bu etiket Text Generation görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-paddleocr-vl-1-8"
+        ]
+      },
+      {
+        "modelId": "flung-8b",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag text-generation, which maps to Text Generation. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu text-generation işlem hattı etiketini bildiriyor; bu etiket Text Generation görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-flung-8b"
         ]
       }
     ]
@@ -3191,6 +3332,17 @@ export const taxonomyTasks = [
         "sourceIds": [
           "ow-scail-2"
         ]
+      },
+      {
+        "modelId": "surround",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag image-to-video, which maps to Image-to-Video Generation. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu image-to-video işlem hattı etiketini bildiriyor; bu etiket Image-to-Video Generation görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-surround"
+        ]
       }
     ]
   },
@@ -3510,6 +3662,28 @@ export const taxonomyTasks = [
         },
         "sourceIds": [
           "ow-facodec"
+        ]
+      },
+      {
+        "modelId": "deformer",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag audio-to-audio, which maps to Speech Enhancement. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu audio-to-audio işlem hattı etiketini bildiriyor; bu etiket Speech Enhancement görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-deformer"
+        ]
+      },
+      {
+        "modelId": "magenta-realtime-3",
+        "evidence": "documented",
+        "rationale": {
+          "en": "The publisher's repository declares the pipeline tag audio-to-audio, which maps to Speech Enhancement. Automatic discovery from the release metadata.",
+          "tr": "Yayıncının deposu audio-to-audio işlem hattı etiketini bildiriyor; bu etiket Speech Enhancement görevine eşleniyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-magenta-realtime-3"
         ]
       }
     ]

@@ -1493,17 +1493,17 @@ export const taskModelSources = [
     "publisher": "Qwen",
     "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+    "observedAt": "2026-12-26",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
   },
   {
     "id": "ow-qwen38-weights",
     "title": "Qwen3.8-27B — checkpoint files",
     "publisher": "Qwen",
-    "url": "https://huggingface.co/Qwen/Qwen3.8-27B/tree/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "observedAt": "2026-12-26",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
@@ -1592,17 +1592,17 @@ export const taskModelSources = [
     "publisher": "deepseek-ai",
     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170"
+    "observedAt": "2026-12-26",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518"
   },
   {
     "id": "ow-deepseek41-weights",
     "title": "DeepSeek-V4.1-Flash-1017 — checkpoint files",
     "publisher": "deepseek-ai",
-    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/1bae0e1088993b9b82de08f59de5be5a34e42170",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/08c8657f02291e11b6f6b63e0e16014f8e748518",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+    "observedAt": "2026-12-26",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -2498,48 +2498,48 @@ export const taskModelSources = [
     "publisher": "stanfordnlp",
     "url": "https://huggingface.co/stanfordnlp/stanza-en",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "810dca30ddb25c30582c019dbaeb3a3e040fb958"
+    "observedAt": "2026-12-26",
+    "revision": "8436d254696f0d75ab608667147bbf7748145e3f"
   },
   {
     "id": "ow-stanza-weights",
     "title": "Stanza English models — checkpoint files",
     "publisher": "stanfordnlp",
-    "url": "https://huggingface.co/stanfordnlp/stanza-en/tree/810dca30ddb25c30582c019dbaeb3a3e040fb958",
+    "url": "https://huggingface.co/stanfordnlp/stanza-en/tree/8436d254696f0d75ab608667147bbf7748145e3f",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "810dca30ddb25c30582c019dbaeb3a3e040fb958",
+    "observedAt": "2026-12-26",
+    "revision": "8436d254696f0d75ab608667147bbf7748145e3f",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/stanfordnlp/stanza-en",
       "files": [
         {
           "name": "models/backward_charlm/1billion.pt",
-          "sizeBytes": 22743430
+          "sizeBytes": 22744917
         },
         {
           "name": "models/backward_charlm/mimic.pt",
-          "sizeBytes": 18914851
+          "sizeBytes": 18916373
         },
         {
           "name": "models/backward_charlm/pubmed.pt",
-          "sizeBytes": 19719006
+          "sizeBytes": 19720469
         },
         {
           "name": "models/constituency/ptb3_charlm.pt",
-          "sizeBytes": 113974166
+          "sizeBytes": 113978197
         },
         {
           "name": "models/constituency/ptb3_electra-large.pt",
-          "sizeBytes": 231451891
+          "sizeBytes": 231494057
         },
         {
           "name": "models/constituency/ptb3-revised_charlm.pt",
-          "sizeBytes": 112234113
+          "sizeBytes": 112238229
         },
         {
           "name": "models/constituency/ptb3-revised_electra-large.pt",
-          "sizeBytes": 129011540
+          "sizeBytes": 227705965
         },
         {
           "name": "models/coref/gum-nospeakers_roberta-large-lora.pt",
@@ -2559,514 +2559,514 @@ export const taskModelSources = [
         },
         {
           "name": "models/depparse/atis_charlm.pt",
-          "sizeBytes": 130951276
+          "sizeBytes": 130959093
         },
         {
           "name": "models/depparse/atis_electra-large.pt",
-          "sizeBytes": 150646289
+          "sizeBytes": 150654194
         },
         {
           "name": "models/depparse/atis_nocharlm.pt",
-          "sizeBytes": 97457624
+          "sizeBytes": 97466147
         },
         {
           "name": "models/depparse/childes_charlm.pt",
-          "sizeBytes": 137506643
+          "sizeBytes": 137513363
         },
         {
           "name": "models/depparse/childes_electra-large.pt",
-          "sizeBytes": 157201781
+          "sizeBytes": 157208656
         },
         {
           "name": "models/depparse/childes_nocharlm.pt",
-          "sizeBytes": 104021676
+          "sizeBytes": 104029185
         },
         {
           "name": "models/depparse/combined_charlm.pt",
-          "sizeBytes": 142384846
+          "sizeBytes": 142393751
         },
         {
           "name": "models/depparse/combined_electra-large.pt",
-          "sizeBytes": 162079623
+          "sizeBytes": 162087892
         },
         {
           "name": "models/depparse/combined_nocharlm.pt",
-          "sizeBytes": 108966985
+          "sizeBytes": 108976581
         },
         {
           "name": "models/depparse/craft_nocharlm.pt",
-          "sizeBytes": 111281963
+          "sizeBytes": 111289473
         },
         {
           "name": "models/depparse/eslspok_charlm.pt",
-          "sizeBytes": 134685052
+          "sizeBytes": 134691795
         },
         {
           "name": "models/depparse/eslspok_electra-large.pt",
-          "sizeBytes": 154380152
+          "sizeBytes": 154387088
         },
         {
           "name": "models/depparse/eslspok_nocharlm.pt",
-          "sizeBytes": 101201785
+          "sizeBytes": 101209217
         },
         {
           "name": "models/depparse/ewt_charlm.pt",
-          "sizeBytes": 139631564
+          "sizeBytes": 139640407
         },
         {
           "name": "models/depparse/ewt_electra-large.pt",
-          "sizeBytes": 159326333
+          "sizeBytes": 159335380
         },
         {
           "name": "models/depparse/ewt_nocharlm.pt",
-          "sizeBytes": 106169083
+          "sizeBytes": 106178693
         },
         {
           "name": "models/depparse/genia_nocharlm.pt",
-          "sizeBytes": 110736063
+          "sizeBytes": 110743553
         },
         {
           "name": "models/depparse/gum_charlm.pt",
-          "sizeBytes": 139768274
+          "sizeBytes": 139777175
         },
         {
           "name": "models/depparse/gum_electra-large.pt",
-          "sizeBytes": 159463150
+          "sizeBytes": 159472276
         },
         {
           "name": "models/depparse/gum_nocharlm.pt",
-          "sizeBytes": 106344202
+          "sizeBytes": 106353989
         },
         {
           "name": "models/depparse/lines_charlm.pt",
-          "sizeBytes": 135239717
+          "sizeBytes": 135248285
         },
         {
           "name": "models/depparse/lines_electra-large.pt",
-          "sizeBytes": 154934485
+          "sizeBytes": 154943130
         },
         {
           "name": "models/depparse/lines_nocharlm.pt",
-          "sizeBytes": 101766376
+          "sizeBytes": 101775691
         },
         {
           "name": "models/depparse/mimic_charlm.pt",
-          "sizeBytes": 144769247
+          "sizeBytes": 144778007
         },
         {
           "name": "models/depparse/mimic_nocharlm.pt",
-          "sizeBytes": 111351864
+          "sizeBytes": 111361477
         },
         {
           "name": "models/depparse/partut_charlm.pt",
-          "sizeBytes": 133876748
+          "sizeBytes": 133885341
         },
         {
           "name": "models/depparse/partut_electra-large.pt",
-          "sizeBytes": 153572106
+          "sizeBytes": 153580826
         },
         {
           "name": "models/depparse/partut_nocharlm.pt",
-          "sizeBytes": 100410870
+          "sizeBytes": 100420235
         },
         {
           "name": "models/forward_charlm/1billion.pt",
-          "sizeBytes": 22743428
+          "sizeBytes": 22744917
         },
         {
           "name": "models/forward_charlm/mimic.pt",
-          "sizeBytes": 18914850
+          "sizeBytes": 18916373
         },
         {
           "name": "models/forward_charlm/pubmed.pt",
-          "sizeBytes": 19719005
+          "sizeBytes": 19720469
         },
         {
           "name": "models/lemma/atis_charlm.pt",
-          "sizeBytes": 8498547
+          "sizeBytes": 8501293
         },
         {
           "name": "models/lemma/atis_nocharlm.pt",
-          "sizeBytes": 1943848
+          "sizeBytes": 1946605
         },
         {
           "name": "models/lemma/childes_charlm.pt",
-          "sizeBytes": 8550565
+          "sizeBytes": 8553325
         },
         {
           "name": "models/lemma/childes_nocharlm.pt",
-          "sizeBytes": 1995864
+          "sizeBytes": 1998637
         },
         {
           "name": "models/lemma/combined_charlm.pt",
-          "sizeBytes": 30960607
+          "sizeBytes": 34678724
         },
         {
           "name": "models/lemma/combined_nocharlm.pt",
-          "sizeBytes": 2514642
+          "sizeBytes": 6378285
         },
         {
           "name": "models/lemma/craft_nocharlm.pt",
-          "sizeBytes": 2463789
+          "sizeBytes": 2467553
         },
         {
           "name": "models/lemma/ewt_charlm.pt",
-          "sizeBytes": 8772051
+          "sizeBytes": 8774765
         },
         {
           "name": "models/lemma/ewt_nocharlm.pt",
-          "sizeBytes": 2217356
+          "sizeBytes": 2220077
         },
         {
           "name": "models/lemma/genia_nocharlm.pt",
-          "sizeBytes": 2198346
+          "sizeBytes": 2202209
         },
         {
           "name": "models/lemma/gum_charlm.pt",
-          "sizeBytes": 8865286
+          "sizeBytes": 8868013
         },
         {
           "name": "models/lemma/gum_nocharlm.pt",
-          "sizeBytes": 2310589
+          "sizeBytes": 2313325
         },
         {
           "name": "models/lemma/lines_charlm.pt",
-          "sizeBytes": 8609937
+          "sizeBytes": 8612589
         },
         {
           "name": "models/lemma/lines_nocharlm.pt",
-          "sizeBytes": 2055222
+          "sizeBytes": 2057901
         },
         {
           "name": "models/lemma/mimic_nocharlm.pt",
-          "sizeBytes": 2356874
+          "sizeBytes": 2360737
         },
         {
           "name": "models/lemma/partut_charlm.pt",
-          "sizeBytes": 8610657
+          "sizeBytes": 8613421
         },
         {
           "name": "models/lemma/partut_nocharlm.pt",
-          "sizeBytes": 2055934
+          "sizeBytes": 2058733
         },
         {
           "name": "models/mwt/atis.pt",
-          "sizeBytes": 459279
+          "sizeBytes": 460437
         },
         {
           "name": "models/mwt/childes.pt",
-          "sizeBytes": 478785
+          "sizeBytes": 480021
         },
         {
           "name": "models/mwt/combined.pt",
-          "sizeBytes": 512405
+          "sizeBytes": 513685
         },
         {
           "name": "models/mwt/ewt.pt",
-          "sizeBytes": 487533
+          "sizeBytes": 488725
         },
         {
           "name": "models/mwt/gum.pt",
-          "sizeBytes": 493026
+          "sizeBytes": 494293
         },
         {
           "name": "models/mwt/lines.pt",
-          "sizeBytes": 473638
+          "sizeBytes": 474837
         },
         {
           "name": "models/mwt/partut.pt",
-          "sizeBytes": 579578
+          "sizeBytes": 581756
         },
         {
           "name": "models/ner/anatem.pt",
-          "sizeBytes": 53084237
+          "sizeBytes": 53085833
         },
         {
           "name": "models/ner/bc4chemd.pt",
-          "sizeBytes": 65451670
+          "sizeBytes": 65453257
         },
         {
           "name": "models/ner/bc5cdr.pt",
-          "sizeBytes": 50722181
+          "sizeBytes": 50723721
         },
         {
           "name": "models/ner/bionlp13cg.pt",
-          "sizeBytes": 49044729
+          "sizeBytes": 49046345
         },
         {
           "name": "models/ner/combined_charlm.pt",
-          "sizeBytes": 69672778
+          "sizeBytes": 69674422
         },
         {
           "name": "models/ner/conll03_charlm.pt",
-          "sizeBytes": 53877899
+          "sizeBytes": 53878985
         },
         {
           "name": "models/ner/conll03_electra-large.pt",
-          "sizeBytes": 84090358
+          "sizeBytes": 84091721
         },
         {
           "name": "models/ner/i2b2.pt",
-          "sizeBytes": 49830818
+          "sizeBytes": 49832393
         },
         {
           "name": "models/ner/jnlpba.pt",
-          "sizeBytes": 54185498
+          "sizeBytes": 54187017
         },
         {
           "name": "models/ner/linnaeus.pt",
-          "sizeBytes": 54611068
+          "sizeBytes": 54612617
         },
         {
           "name": "models/ner/ncbi_disease.pt",
-          "sizeBytes": 49646881
+          "sizeBytes": 49648457
         },
         {
           "name": "models/ner/ontonotes_charlm.pt",
-          "sizeBytes": 90426468
+          "sizeBytes": 90427273
         },
         {
           "name": "models/ner/ontonotes_electra-large.pt",
-          "sizeBytes": 122277321
+          "sizeBytes": 122278537
         },
         {
           "name": "models/ner/ontonotes_nocharlm.pt",
-          "sizeBytes": 54907881
+          "sizeBytes": 54909308
         },
         {
           "name": "models/ner/ontonotes-ww-multi_charlm.pt",
-          "sizeBytes": 65726470
+          "sizeBytes": 65727487
         },
         {
           "name": "models/ner/ontonotes-ww-multi_electra-large.pt",
-          "sizeBytes": 95938650
+          "sizeBytes": 95940031
         },
         {
           "name": "models/ner/ontonotes-ww-multi_nocharlm.pt",
-          "sizeBytes": 33286100
+          "sizeBytes": 33287667
         },
         {
           "name": "models/ner/radiology.pt",
-          "sizeBytes": 45236049
+          "sizeBytes": 45237641
         },
         {
           "name": "models/ner/s800.pt",
-          "sizeBytes": 52460658
+          "sizeBytes": 52462217
         },
         {
           "name": "models/pos/atis_charlm.pt",
-          "sizeBytes": 31418005
+          "sizeBytes": 31424211
         },
         {
           "name": "models/pos/atis_electra-large.pt",
-          "sizeBytes": 41282600
+          "sizeBytes": 41288723
         },
         {
           "name": "models/pos/atis_nocharlm.pt",
-          "sizeBytes": 16385150
+          "sizeBytes": 16392065
         },
         {
           "name": "models/pos/childes_charlm.pt",
-          "sizeBytes": 34618996
+          "sizeBytes": 34623049
         },
         {
           "name": "models/pos/childes_electra-large.pt",
-          "sizeBytes": 44483467
+          "sizeBytes": 44487561
         },
         {
           "name": "models/pos/childes_nocharlm.pt",
-          "sizeBytes": 19594966
+          "sizeBytes": 19599735
         },
         {
           "name": "models/pos/combined_charlm.pt",
-          "sizeBytes": 38766335
+          "sizeBytes": 38777303
         },
         {
           "name": "models/pos/combined_electra-large.pt",
-          "sizeBytes": 48630981
+          "sizeBytes": 48641815
         },
         {
           "name": "models/pos/combined_nocharlm.pt",
-          "sizeBytes": 23809450
+          "sizeBytes": 23821189
         },
         {
           "name": "models/pos/craft_nocharlm.pt",
-          "sizeBytes": 21561426
+          "sizeBytes": 21566141
         },
         {
           "name": "models/pos/eslspok_charlm.pt",
-          "sizeBytes": 33274233
+          "sizeBytes": 33278223
         },
         {
           "name": "models/pos/eslspok_electra-large.pt",
-          "sizeBytes": 43138738
+          "sizeBytes": 43142735
         },
         {
           "name": "models/pos/eslspok_nocharlm.pt",
-          "sizeBytes": 18251787
+          "sizeBytes": 18256509
         },
         {
           "name": "models/pos/ewt_charlm.pt",
-          "sizeBytes": 37908319
+          "sizeBytes": 37916311
         },
         {
           "name": "models/pos/ewt_electra-large.pt",
-          "sizeBytes": 47772871
+          "sizeBytes": 47780823
         },
         {
           "name": "models/pos/ewt_nocharlm.pt",
-          "sizeBytes": 22906290
+          "sizeBytes": 22914949
         },
         {
           "name": "models/pos/genia_nocharlm.pt",
-          "sizeBytes": 19741285
+          "sizeBytes": 19745981
         },
         {
           "name": "models/pos/gum_charlm.pt",
-          "sizeBytes": 37729288
+          "sizeBytes": 37737431
         },
         {
           "name": "models/pos/gum_electra-large.pt",
-          "sizeBytes": 47593784
+          "sizeBytes": 47601879
         },
         {
           "name": "models/pos/gum_nocharlm.pt",
-          "sizeBytes": 22765637
+          "sizeBytes": 22774469
         },
         {
           "name": "models/pos/lines_charlm.pt",
-          "sizeBytes": 33948884
+          "sizeBytes": 33956707
         },
         {
           "name": "models/pos/lines_electra-large.pt",
-          "sizeBytes": 43813438
+          "sizeBytes": 43821219
         },
         {
           "name": "models/pos/lines_nocharlm.pt",
-          "sizeBytes": 18936457
+          "sizeBytes": 18945041
         },
         {
           "name": "models/pos/mimic_charlm.pt",
-          "sizeBytes": 39156316
+          "sizeBytes": 39164823
         },
         {
           "name": "models/pos/partut_charlm.pt",
-          "sizeBytes": 32628185
+          "sizeBytes": 32635939
         },
         {
           "name": "models/pos/partut_electra-large.pt",
-          "sizeBytes": 42492678
+          "sizeBytes": 42500451
         },
         {
           "name": "models/pos/partut_nocharlm.pt",
-          "sizeBytes": 17622932
+          "sizeBytes": 17631441
         },
         {
           "name": "models/pretrain/biomed.pt",
-          "sizeBytes": 82635104
+          "sizeBytes": 82636329
         },
         {
           "name": "models/pretrain/conll17.pt",
-          "sizeBytes": 106701210
+          "sizeBytes": 106702441
         },
         {
           "name": "models/pretrain/fasttextcrawl.pt",
-          "sizeBytes": 122564256
+          "sizeBytes": 122565481
         },
         {
           "name": "models/pretrain/glove.pt",
-          "sizeBytes": 42575224
+          "sizeBytes": 42576489
         },
         {
           "name": "models/pretrain/mimic.pt",
-          "sizeBytes": 82696384
+          "sizeBytes": 82697641
         },
         {
           "name": "models/sentiment/sstplus_charlm.pt",
-          "sizeBytes": 80440039
+          "sizeBytes": 80442288
         },
         {
           "name": "models/sentiment/sstplus_electra-large.pt",
-          "sizeBytes": 169908657
+          "sizeBytes": 169938369
         },
         {
           "name": "models/tokenize/atis_charlm.pt",
-          "sizeBytes": 2729356
+          "sizeBytes": 2731327
         },
         {
           "name": "models/tokenize/atis_nocharlm.pt",
-          "sizeBytes": 631671
+          "sizeBytes": 633599
         },
         {
           "name": "models/tokenize/childes_charlm.pt",
-          "sizeBytes": 2732628
+          "sizeBytes": 2734527
         },
         {
           "name": "models/tokenize/childes_nocharlm.pt",
-          "sizeBytes": 634907
+          "sizeBytes": 636799
         },
         {
           "name": "models/tokenize/combined_charlm.pt",
-          "sizeBytes": 2758483
+          "sizeBytes": 2760447
         },
         {
           "name": "models/tokenize/combined_nocharlm.pt",
-          "sizeBytes": 660797
+          "sizeBytes": 662719
         },
         {
           "name": "models/tokenize/craft_nocharlm.pt",
-          "sizeBytes": 648917
+          "sizeBytes": 650185
         },
         {
           "name": "models/tokenize/eslspok_charlm.pt",
-          "sizeBytes": 2731836
+          "sizeBytes": 2733257
         },
         {
           "name": "models/tokenize/eslspok_nocharlm.pt",
-          "sizeBytes": 634111
+          "sizeBytes": 635529
         },
         {
           "name": "models/tokenize/ewt_charlm.pt",
-          "sizeBytes": 2741838
+          "sizeBytes": 2743743
         },
         {
           "name": "models/tokenize/ewt_nocharlm.pt",
-          "sizeBytes": 644162
+          "sizeBytes": 646015
         },
         {
           "name": "models/tokenize/genia_nocharlm.pt",
-          "sizeBytes": 644936
+          "sizeBytes": 646217
         },
         {
           "name": "models/tokenize/gum_charlm.pt",
-          "sizeBytes": 2755991
+          "sizeBytes": 2757887
         },
         {
           "name": "models/tokenize/gum_nocharlm.pt",
-          "sizeBytes": 658306
+          "sizeBytes": 660159
         },
         {
           "name": "models/tokenize/lines_charlm.pt",
-          "sizeBytes": 2736976
+          "sizeBytes": 2738943
         },
         {
           "name": "models/tokenize/lines_nocharlm.pt",
-          "sizeBytes": 639306
+          "sizeBytes": 641215
         },
         {
           "name": "models/tokenize/mimic_nocharlm.pt",
-          "sizeBytes": 645082
+          "sizeBytes": 646345
         },
         {
           "name": "models/tokenize/partut_charlm.pt",
-          "sizeBytes": 2739491
+          "sizeBytes": 2741439
         },
         {
           "name": "models/tokenize/partut_nocharlm.pt",
-          "sizeBytes": 641826
+          "sizeBytes": 643711
         }
       ],
-      "totalBytes": 7802744791,
+      "totalBytes": 7909662235,
       "gated": false
     }
   },
@@ -3468,17 +3468,17 @@ export const taskModelSources = [
     "publisher": "PaddlePaddle",
     "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "c5630abae1d940eafe0697512a0325494b02ab42"
+    "observedAt": "2026-12-26",
+    "revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be"
   },
   {
     "id": "ow-ocr-weights",
     "title": "PaddleOCR-VL-1.6 — checkpoint files",
     "publisher": "PaddlePaddle",
-    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/tree/c5630abae1d940eafe0697512a0325494b02ab42",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/tree/806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+    "observedAt": "2026-12-26",
+    "revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
@@ -3649,17 +3649,17 @@ export const taskModelSources = [
     "publisher": "black-forest-labs",
     "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "358293da0354175698b67ec8299acf928313a78a"
+    "observedAt": "2026-12-26",
+    "revision": "7326a96224b2513681b5d97281c83af967926bb6"
   },
   {
     "id": "ow-fill-weights",
     "title": "FLUX.1 Fill dev — checkpoint files",
     "publisher": "black-forest-labs",
-    "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/tree/358293da0354175698b67ec8299acf928313a78a",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/tree/7326a96224b2513681b5d97281c83af967926bb6",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "358293da0354175698b67ec8299acf928313a78a",
+    "observedAt": "2026-12-26",
+    "revision": "7326a96224b2513681b5d97281c83af967926bb6",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
@@ -4759,17 +4759,17 @@ export const taskModelSources = [
     "publisher": "amazon",
     "url": "https://huggingface.co/amazon/chronos-2",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c"
+    "observedAt": "2026-12-26",
+    "revision": "915ec4364a8c2ad819c5cbfaf17fb092943969b0"
   },
   {
     "id": "ow-chronos-weights",
     "title": "Chronos-2 — checkpoint files",
     "publisher": "amazon",
-    "url": "https://huggingface.co/amazon/chronos-2/tree/29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "url": "https://huggingface.co/amazon/chronos-2/tree/915ec4364a8c2ad819c5cbfaf17fb092943969b0",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "observedAt": "2026-12-26",
+    "revision": "915ec4364a8c2ad819c5cbfaf17fb092943969b0",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/amazon/chronos-2",
@@ -5617,7 +5617,7 @@ export const taskModelSources = [
     "publisher": "deepseek-ai",
     "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
+    "observedAt": "2026-12-26",
     "revision": "4236a6af538feda4548eca9ab308586007567f52"
   },
   {
@@ -5626,12 +5626,12 @@ export const taskModelSources = [
     "publisher": "deepseek-ai",
     "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/tree/4236a6af538feda4548eca9ab308586007567f52",
     "kind": "weights",
-    "observedAt": "2026-10-23",
+    "observedAt": "2026-12-26",
     "revision": "4236a6af538feda4548eca9ab308586007567f52",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
-      "parameterCount": 684531386000,
+      "parameterCount": 684489845504,
       "files": [
         {
           "name": "model-00001-of-000163.safetensors",
@@ -7998,17 +7998,17 @@ export const taskModelSources = [
     "publisher": "amazon",
     "url": "https://huggingface.co/amazon/chronos-t5-large",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "0e46c9c7e2e9f74b53db0617fdfcfe42a413e54a"
+    "observedAt": "2026-12-26",
+    "revision": "8959a67124eaa6219911b50c06d832c64c541836"
   },
   {
     "id": "ow-chronos-t5-large-weights",
     "title": "chronos-t5-large — checkpoint files",
     "publisher": "amazon",
-    "url": "https://huggingface.co/amazon/chronos-t5-large/tree/0e46c9c7e2e9f74b53db0617fdfcfe42a413e54a",
+    "url": "https://huggingface.co/amazon/chronos-t5-large/tree/8959a67124eaa6219911b50c06d832c64c541836",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "0e46c9c7e2e9f74b53db0617fdfcfe42a413e54a",
+    "observedAt": "2026-12-26",
+    "revision": "8959a67124eaa6219911b50c06d832c64c541836",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/amazon/chronos-t5-large",
@@ -8038,17 +8038,17 @@ export const taskModelSources = [
     "publisher": "black-forest-labs",
     "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "337337621b8526e120f2275d250242f4a6bedd75"
+    "observedAt": "2026-12-26",
+    "revision": "3b767ff9b5261d71645e2ec49d87d298d955238d"
   },
   {
     "id": "ow-flux-3-image-klein-weights",
     "title": "flux-3-image-klein — checkpoint files",
     "publisher": "black-forest-labs",
-    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein/tree/337337621b8526e120f2275d250242f4a6bedd75",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein/tree/3b767ff9b5261d71645e2ec49d87d298d955238d",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "337337621b8526e120f2275d250242f4a6bedd75",
+    "observedAt": "2026-12-26",
+    "revision": "3b767ff9b5261d71645e2ec49d87d298d955238d",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
@@ -8150,17 +8150,17 @@ export const taskModelSources = [
     "publisher": "facebook",
     "url": "https://huggingface.co/facebook/boxer",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "bfba91291fb3f137c18eb6e45362eeda827eac7b"
+    "observedAt": "2026-12-26",
+    "revision": "bbe46a3b8546526410827f01b4e6b2e73820a6b2"
   },
   {
     "id": "ow-boxer-weights",
     "title": "boxer — checkpoint files",
     "publisher": "facebook",
-    "url": "https://huggingface.co/facebook/boxer/tree/bfba91291fb3f137c18eb6e45362eeda827eac7b",
+    "url": "https://huggingface.co/facebook/boxer/tree/bbe46a3b8546526410827f01b4e6b2e73820a6b2",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "bfba91291fb3f137c18eb6e45362eeda827eac7b",
+    "observedAt": "2026-12-26",
+    "revision": "bbe46a3b8546526410827f01b4e6b2e73820a6b2",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/facebook/boxer",
@@ -8193,17 +8193,17 @@ export const taskModelSources = [
     "publisher": "fastino",
     "url": "https://huggingface.co/fastino/GLiDE",
     "kind": "model-card",
-    "observedAt": "2026-10-25",
-    "revision": "d199b6d7e04523d87986b8b68cd62272ed1cefc0"
+    "observedAt": "2026-12-26",
+    "revision": "061c7d4312670f98261c007f5fd24851a64124dc"
   },
   {
     "id": "ow-glide-weights",
     "title": "GLiDE — checkpoint files",
     "publisher": "fastino",
-    "url": "https://huggingface.co/fastino/GLiDE/tree/d199b6d7e04523d87986b8b68cd62272ed1cefc0",
+    "url": "https://huggingface.co/fastino/GLiDE/tree/061c7d4312670f98261c007f5fd24851a64124dc",
     "kind": "weights",
-    "observedAt": "2026-10-25",
-    "revision": "d199b6d7e04523d87986b8b68cd62272ed1cefc0",
+    "observedAt": "2026-12-26",
+    "revision": "061c7d4312670f98261c007f5fd24851a64124dc",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/fastino/GLiDE",
@@ -8257,17 +8257,17 @@ export const taskModelSources = [
     "publisher": "fastino",
     "url": "https://huggingface.co/fastino/Fastino-Nemotron-3.5-Lightning-Finance",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "a6e855cdcae681d4e101aa161e0ce8f6c686405e"
+    "observedAt": "2026-12-26",
+    "revision": "2dfd98e09acbb21e89575ba8c35c16f3ba120823"
   },
   {
     "id": "ow-fastino-nemotron-3-5-lightning-finance-weights",
     "title": "Fastino-Nemotron-3.5-Lightning-Finance — checkpoint files",
     "publisher": "fastino",
-    "url": "https://huggingface.co/fastino/Fastino-Nemotron-3.5-Lightning-Finance/tree/a6e855cdcae681d4e101aa161e0ce8f6c686405e",
+    "url": "https://huggingface.co/fastino/Fastino-Nemotron-3.5-Lightning-Finance/tree/2dfd98e09acbb21e89575ba8c35c16f3ba120823",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "a6e855cdcae681d4e101aa161e0ce8f6c686405e",
+    "observedAt": "2026-12-26",
+    "revision": "2dfd98e09acbb21e89575ba8c35c16f3ba120823",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/fastino/Fastino-Nemotron-3.5-Lightning-Finance",
@@ -8349,17 +8349,17 @@ export const taskModelSources = [
     "publisher": "google",
     "url": "https://huggingface.co/google/embeddinggemma-2",
     "kind": "model-card",
-    "observedAt": "2026-10-28",
-    "revision": "26711154b641697c443124e316f3d21587f9ff5d"
+    "observedAt": "2026-12-26",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e"
   },
   {
     "id": "ow-embeddinggemma-2-weights",
     "title": "embeddinggemma-2 — checkpoint files",
     "publisher": "google",
-    "url": "https://huggingface.co/google/embeddinggemma-2/tree/26711154b641697c443124e316f3d21587f9ff5d",
+    "url": "https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e",
     "kind": "weights",
-    "observedAt": "2026-10-28",
-    "revision": "26711154b641697c443124e316f3d21587f9ff5d",
+    "observedAt": "2026-12-26",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/google/embeddinggemma-2",
@@ -8389,17 +8389,17 @@ export const taskModelSources = [
     "publisher": "google",
     "url": "https://huggingface.co/google/timesfm-3.0-pytorch",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "43046b85ec22d584a13f8098c2ed39c889e129c2"
+    "observedAt": "2026-12-26",
+    "revision": "297aa8f81ab7e152fa70c00de64e2da596d50572"
   },
   {
     "id": "ow-timesfm-3-0-pytorch-weights",
     "title": "timesfm-3.0-pytorch — checkpoint files",
     "publisher": "google",
-    "url": "https://huggingface.co/google/timesfm-3.0-pytorch/tree/43046b85ec22d584a13f8098c2ed39c889e129c2",
+    "url": "https://huggingface.co/google/timesfm-3.0-pytorch/tree/297aa8f81ab7e152fa70c00de64e2da596d50572",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "43046b85ec22d584a13f8098c2ed39c889e129c2",
+    "observedAt": "2026-12-26",
+    "revision": "297aa8f81ab7e152fa70c00de64e2da596d50572",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/google/timesfm-3.0-pytorch",
@@ -8671,17 +8671,17 @@ export const taskModelSources = [
     "publisher": "zai-org",
     "url": "https://huggingface.co/zai-org/SCAIL-2",
     "kind": "model-card",
-    "observedAt": "2026-10-23",
-    "revision": "150cc0ca4e98e50e60b9295dacde39442fdccab2"
+    "observedAt": "2026-12-26",
+    "revision": "c572a39c7213ee28737d1f380795304e19d9843e"
   },
   {
     "id": "ow-scail-2-weights",
     "title": "SCAIL-2 — checkpoint files",
     "publisher": "zai-org",
-    "url": "https://huggingface.co/zai-org/SCAIL-2/tree/150cc0ca4e98e50e60b9295dacde39442fdccab2",
+    "url": "https://huggingface.co/zai-org/SCAIL-2/tree/c572a39c7213ee28737d1f380795304e19d9843e",
     "kind": "weights",
-    "observedAt": "2026-10-23",
-    "revision": "150cc0ca4e98e50e60b9295dacde39442fdccab2",
+    "observedAt": "2026-12-26",
+    "revision": "c572a39c7213ee28737d1f380795304e19d9843e",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/zai-org/SCAIL-2",
@@ -8897,17 +8897,17 @@ export const taskModelSources = [
     "publisher": "amazon",
     "url": "https://huggingface.co/amazon/chronos-bolt-tiny",
     "kind": "model-card",
-    "observedAt": "2026-10-24",
-    "revision": "a0e552de83495b5c28c14c71c374f3e33280b340"
+    "observedAt": "2026-12-26",
+    "revision": "b2a474ce261ca45f27a2113e01fc731cf34f9095"
   },
   {
     "id": "ow-chronos-bolt-tiny-weights",
     "title": "chronos-bolt-tiny — checkpoint files",
     "publisher": "amazon",
-    "url": "https://huggingface.co/amazon/chronos-bolt-tiny/tree/a0e552de83495b5c28c14c71c374f3e33280b340",
+    "url": "https://huggingface.co/amazon/chronos-bolt-tiny/tree/b2a474ce261ca45f27a2113e01fc731cf34f9095",
     "kind": "weights",
-    "observedAt": "2026-10-24",
-    "revision": "a0e552de83495b5c28c14c71c374f3e33280b340",
+    "observedAt": "2026-12-26",
+    "revision": "b2a474ce261ca45f27a2113e01fc731cf34f9095",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/amazon/chronos-bolt-tiny",
@@ -8981,17 +8981,17 @@ export const taskModelSources = [
     "publisher": "amazon",
     "url": "https://huggingface.co/amazon/chronos-bolt-mini",
     "kind": "model-card",
-    "observedAt": "2026-10-25",
-    "revision": "251268337516a88e253628c43e1d26ec577b376b"
+    "observedAt": "2026-12-26",
+    "revision": "45d786f01ea3f5a3aa89da750b4ffc276122e111"
   },
   {
     "id": "ow-chronos-bolt-mini-weights",
     "title": "chronos-bolt-mini — checkpoint files",
     "publisher": "amazon",
-    "url": "https://huggingface.co/amazon/chronos-bolt-mini/tree/251268337516a88e253628c43e1d26ec577b376b",
+    "url": "https://huggingface.co/amazon/chronos-bolt-mini/tree/45d786f01ea3f5a3aa89da750b4ffc276122e111",
     "kind": "weights",
-    "observedAt": "2026-10-25",
-    "revision": "251268337516a88e253628c43e1d26ec577b376b",
+    "observedAt": "2026-12-26",
+    "revision": "45d786f01ea3f5a3aa89da750b4ffc276122e111",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/amazon/chronos-bolt-mini",
@@ -9105,17 +9105,17 @@ export const taskModelSources = [
     "publisher": "Strands Agents",
     "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21",
     "kind": "model-card",
-    "observedAt": "2026-10-27",
-    "revision": "2b52a6235c1b8306bbfa30b00b9d4b74b63a39f5"
+    "observedAt": "2026-12-26",
+    "revision": "5c9d44fdeb3bc2de8f0d0340f79b7b801671315b"
   },
   {
     "id": "ow-strands-decider-v21-weights",
     "title": "Strands Decider 2B · hobson-v21 — released files",
     "publisher": "Strands Agents",
-    "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/tree/2b52a6235c1b8306bbfa30b00b9d4b74b63a39f5",
+    "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/tree/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b",
     "kind": "weights",
-    "observedAt": "2026-10-27",
-    "revision": "2b52a6235c1b8306bbfa30b00b9d4b74b63a39f5",
+    "observedAt": "2026-12-26",
+    "revision": "5c9d44fdeb3bc2de8f0d0340f79b7b801671315b",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21",
@@ -9196,17 +9196,17 @@ export const taskModelSources = [
     "publisher": "Perplexity",
     "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
     "kind": "model-card",
-    "observedAt": "2026-10-25",
-    "revision": "cce0f3f80033e9d89d80831d5281fd72124aacce"
+    "observedAt": "2026-12-26",
+    "revision": "9ae201ab9bf1314b805c19ac4e8d58edcae41a0a"
   },
   {
     "id": "ow-pplx-decider-v12-weights",
     "title": "Perplexity Decider v1.2 · 27B — published weight files",
     "publisher": "Perplexity",
-    "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2/tree/cce0f3f80033e9d89d80831d5281fd72124aacce",
+    "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2/tree/9ae201ab9bf1314b805c19ac4e8d58edcae41a0a",
     "kind": "weights",
-    "observedAt": "2026-10-25",
-    "revision": "cce0f3f80033e9d89d80831d5281fd72124aacce",
+    "observedAt": "2026-12-26",
+    "revision": "9ae201ab9bf1314b805c19ac4e8d58edcae41a0a",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
@@ -9280,17 +9280,17 @@ export const taskModelSources = [
     "publisher": "Perplexity",
     "url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2",
     "kind": "model-card",
-    "observedAt": "2026-10-25",
-    "revision": "9ff7cf9838e59df461c276b7699d56b244d2af58"
+    "observedAt": "2026-12-26",
+    "revision": "281b36bf3a1107754a1c9ad5ae30851ac83579c3"
   },
   {
     "id": "ow-pplx-decider-flash-v12-weights",
     "title": "Perplexity Decider Flash v1.2 · 4B — published weight files",
     "publisher": "Perplexity",
-    "url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2/tree/9ff7cf9838e59df461c276b7699d56b244d2af58",
+    "url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2/tree/281b36bf3a1107754a1c9ad5ae30851ac83579c3",
     "kind": "weights",
-    "observedAt": "2026-10-25",
-    "revision": "9ff7cf9838e59df461c276b7699d56b244d2af58",
+    "observedAt": "2026-12-26",
+    "revision": "281b36bf3a1107754a1c9ad5ae30851ac83579c3",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2",
@@ -9328,17 +9328,17 @@ export const taskModelSources = [
     "publisher": "Cloudflare",
     "url": "https://huggingface.co/Cloudflare/clef",
     "kind": "model-card",
-    "observedAt": "2026-10-25",
-    "revision": "a30162b99d68a481d8bd75d38df069a0cf83df40"
+    "observedAt": "2026-12-26",
+    "revision": "171287b2571042abec9e7b99752aee58216b0ed0"
   },
   {
     "id": "ow-clef-27b-weights",
     "title": "Cloudflare Clef · 27B — published weight files",
     "publisher": "Cloudflare",
-    "url": "https://huggingface.co/Cloudflare/clef/tree/a30162b99d68a481d8bd75d38df069a0cf83df40",
+    "url": "https://huggingface.co/Cloudflare/clef/tree/171287b2571042abec9e7b99752aee58216b0ed0",
     "kind": "weights",
-    "observedAt": "2026-10-25",
-    "revision": "a30162b99d68a481d8bd75d38df069a0cf83df40",
+    "observedAt": "2026-12-26",
+    "revision": "171287b2571042abec9e7b99752aee58216b0ed0",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/Cloudflare/clef",
@@ -9432,17 +9432,17 @@ export const taskModelSources = [
     "publisher": "amazon",
     "url": "https://huggingface.co/amazon/chronos-bolt-small",
     "kind": "model-card",
-    "observedAt": "2026-10-27",
-    "revision": "772f3d25d38aec6d914c8949dab4462e2d46f5d8"
+    "observedAt": "2026-12-26",
+    "revision": "a910a04544e1ca518777f0ebc30f0ca2a0ea08bb"
   },
   {
     "id": "ow-chronos-bolt-small-weights",
     "title": "chronos-bolt-small — checkpoint files",
     "publisher": "amazon",
-    "url": "https://huggingface.co/amazon/chronos-bolt-small/tree/772f3d25d38aec6d914c8949dab4462e2d46f5d8",
+    "url": "https://huggingface.co/amazon/chronos-bolt-small/tree/a910a04544e1ca518777f0ebc30f0ca2a0ea08bb",
     "kind": "weights",
-    "observedAt": "2026-10-27",
-    "revision": "772f3d25d38aec6d914c8949dab4462e2d46f5d8",
+    "observedAt": "2026-12-26",
+    "revision": "a910a04544e1ca518777f0ebc30f0ca2a0ea08bb",
     "artifact": {
       "type": "hf-repository",
       "repositoryUrl": "https://huggingface.co/amazon/chronos-bolt-small",
@@ -9593,6 +9593,419 @@ export const taskModelSources = [
     "kind": "license",
     "observedAt": "2026-10-27",
     "revision": "d25c16f2e57e321f6d2527715c01df9112f956f5"
+  },
+  {
+    "id": "ow-clef-2",
+    "title": "clef-2 — model card",
+    "publisher": "Cloudflare",
+    "url": "https://huggingface.co/Cloudflare/clef-2",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "0fe0dd34811ce7402715d7f37ea48ae3147394df"
+  },
+  {
+    "id": "ow-clef-2-weights",
+    "title": "clef-2 — checkpoint files",
+    "publisher": "Cloudflare",
+    "url": "https://huggingface.co/Cloudflare/clef-2/tree/0fe0dd34811ce7402715d7f37ea48ae3147394df",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "0fe0dd34811ce7402715d7f37ea48ae3147394df",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/Cloudflare/clef-2",
+      "parameterCount": 56823261843,
+      "files": [
+        {
+          "name": "joint_head.safetensors",
+          "sizeBytes": 218363968
+        },
+        {
+          "name": "model-00001-of-00033.safetensors",
+          "sizeBytes": 3840087952
+        },
+        {
+          "name": "model-00002-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00003-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00004-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00005-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00006-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00007-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00008-of-00033.safetensors",
+          "sizeBytes": 3840087968
+        },
+        {
+          "name": "model-00009-of-00033.safetensors",
+          "sizeBytes": 3840087976
+        },
+        {
+          "name": "model-00010-of-00033.safetensors",
+          "sizeBytes": 3840087976
+        },
+        {
+          "name": "model-00011-of-00033.safetensors",
+          "sizeBytes": 3657863056
+        },
+        {
+          "name": "model-00012-of-00033.safetensors",
+          "sizeBytes": 3758097088
+        },
+        {
+          "name": "model-00013-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00014-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00015-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00016-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00017-of-00033.safetensors",
+          "sizeBytes": 3221291720
+        },
+        {
+          "name": "model-00018-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00019-of-00033.safetensors",
+          "sizeBytes": 3238003400
+        },
+        {
+          "name": "model-00020-of-00033.safetensors",
+          "sizeBytes": 3223389032
+        },
+        {
+          "name": "model-00021-of-00033.safetensors",
+          "sizeBytes": 3225420512
+        },
+        {
+          "name": "model-00022-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00023-of-00033.safetensors",
+          "sizeBytes": 3221242576
+        },
+        {
+          "name": "model-00024-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00025-of-00033.safetensors",
+          "sizeBytes": 3222274752
+        },
+        {
+          "name": "model-00026-of-00033.safetensors",
+          "sizeBytes": 3221226048
+        },
+        {
+          "name": "model-00027-of-00033.safetensors",
+          "sizeBytes": 3292529656
+        },
+        {
+          "name": "model-00028-of-00033.safetensors",
+          "sizeBytes": 3223323344
+        },
+        {
+          "name": "model-00029-of-00033.safetensors",
+          "sizeBytes": 3221291736
+        },
+        {
+          "name": "model-00030-of-00033.safetensors",
+          "sizeBytes": 3221242576
+        },
+        {
+          "name": "model-00031-of-00033.safetensors",
+          "sizeBytes": 3990681344
+        },
+        {
+          "name": "model-00032-of-00033.safetensors",
+          "sizeBytes": 3983571640
+        },
+        {
+          "name": "model-00033-of-00033.safetensors",
+          "sizeBytes": 1775812056
+        }
+      ],
+      "totalBytes": 113865086520,
+      "gated": false
+    }
+  },
+  {
+    "id": "ow-clef-2-license",
+    "title": "clef-2 — license",
+    "publisher": "Cloudflare",
+    "url": "https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/LICENSE",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "0fe0dd34811ce7402715d7f37ea48ae3147394df"
+  },
+  {
+    "id": "ow-paddleocr-vl-1-8",
+    "title": "PaddleOCR-VL-1.8 — model card",
+    "publisher": "PaddlePaddle",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "7ce6ff8e4aac449e61f6086641912161b09216ae"
+  },
+  {
+    "id": "ow-paddleocr-vl-1-8-weights",
+    "title": "PaddleOCR-VL-1.8 — checkpoint files",
+    "publisher": "PaddlePaddle",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/tree/7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+      "parameterCount": 958588736,
+      "files": [
+        {
+          "name": "model.safetensors",
+          "sizeBytes": 1917255968
+        }
+      ],
+      "totalBytes": 1917255968,
+      "gated": false
+    }
+  },
+  {
+    "id": "ow-paddleocr-vl-1-8-license",
+    "title": "PaddleOCR-VL-1.8 — license",
+    "publisher": "PaddlePaddle",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "7ce6ff8e4aac449e61f6086641912161b09216ae"
+  },
+  {
+    "id": "ow-flung-8b",
+    "title": "flung-8b — model card",
+    "publisher": "black-forest-labs",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "38e2406e4850e04e78f2032a7ad4c07e57ce81fe"
+  },
+  {
+    "id": "ow-flung-8b-weights",
+    "title": "flung-8b — checkpoint files",
+    "publisher": "black-forest-labs",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b/tree/38e2406e4850e04e78f2032a7ad4c07e57ce81fe",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "38e2406e4850e04e78f2032a7ad4c07e57ce81fe",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/black-forest-labs/flung-8b",
+      "parameterCount": 9032087168,
+      "files": [
+        {
+          "name": "model.safetensors",
+          "sizeBytes": 18064204440
+        }
+      ],
+      "totalBytes": 18064204440,
+      "gated": false
+    }
+  },
+  {
+    "id": "ow-flung-8b-license",
+    "title": "flung-8b — license",
+    "publisher": "black-forest-labs",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b/blob/38e2406e4850e04e78f2032a7ad4c07e57ce81fe/LICENSE",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "38e2406e4850e04e78f2032a7ad4c07e57ce81fe"
+  },
+  {
+    "id": "ow-surround",
+    "title": "surround — model card",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/surround",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "f1d7eb0e6b90a7bbf0671b603b105d767b89537b"
+  },
+  {
+    "id": "ow-surround-weights",
+    "title": "surround — checkpoint files",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/surround/tree/f1d7eb0e6b90a7bbf0671b603b105d767b89537b",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "f1d7eb0e6b90a7bbf0671b603b105d767b89537b",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/facebook/surround",
+      "files": [
+        {
+          "name": "surround-ar-1440/model.safetensors",
+          "sizeBytes": 61837369832
+        },
+        {
+          "name": "surround-ar-960/model.safetensors",
+          "sizeBytes": 61837369832
+        },
+        {
+          "name": "surround-bidir-1440/model.safetensors",
+          "sizeBytes": 61837369832
+        },
+        {
+          "name": "surround-bidir-960/model.safetensors",
+          "sizeBytes": 61837369832
+        }
+      ],
+      "totalBytes": 247349479328,
+      "gated": true
+    }
+  },
+  {
+    "id": "ow-surround-license",
+    "title": "surround — license",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/surround/blob/f1d7eb0e6b90a7bbf0671b603b105d767b89537b/LICENSE",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "f1d7eb0e6b90a7bbf0671b603b105d767b89537b"
+  },
+  {
+    "id": "ow-deformer",
+    "title": "DeFormer — model card",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/DeFormer",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "5e8783ca563f997dc697bc10c0241a1e42d63ee7"
+  },
+  {
+    "id": "ow-deformer-weights",
+    "title": "DeFormer — checkpoint files",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/DeFormer/tree/5e8783ca563f997dc697bc10c0241a1e42d63ee7",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "5e8783ca563f997dc697bc10c0241a1e42d63ee7",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/facebook/DeFormer",
+      "files": [
+        {
+          "name": "deformer_m.pt",
+          "sizeBytes": 610106807
+        },
+        {
+          "name": "deformer_paper_adv.pt",
+          "sizeBytes": 623319872
+        },
+        {
+          "name": "deformer_paper.pt",
+          "sizeBytes": 623316505
+        },
+        {
+          "name": "deformer_s.pt",
+          "sizeBytes": 184163829
+        }
+      ],
+      "totalBytes": 2040907013,
+      "gated": false
+    }
+  },
+  {
+    "id": "ow-deformer-license",
+    "title": "DeFormer — license",
+    "publisher": "facebook",
+    "url": "https://huggingface.co/facebook/DeFormer/blob/5e8783ca563f997dc697bc10c0241a1e42d63ee7/LICENSE",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "5e8783ca563f997dc697bc10c0241a1e42d63ee7"
+  },
+  {
+    "id": "ow-magenta-realtime-3",
+    "title": "magenta-realtime-3 — model card",
+    "publisher": "google",
+    "url": "https://huggingface.co/google/magenta-realtime-3",
+    "kind": "model-card",
+    "observedAt": "2026-12-26",
+    "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b"
+  },
+  {
+    "id": "ow-magenta-realtime-3-weights",
+    "title": "magenta-realtime-3 — checkpoint files",
+    "publisher": "google",
+    "url": "https://huggingface.co/google/magenta-realtime-3/tree/d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+    "kind": "weights",
+    "observedAt": "2026-12-26",
+    "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+    "artifact": {
+      "type": "hf-repository",
+      "repositoryUrl": "https://huggingface.co/google/magenta-realtime-3",
+      "files": [
+        {
+          "name": "checkpoints/mrt3_base.safetensors",
+          "sizeBytes": 9473004112
+        },
+        {
+          "name": "models/mrt3_base/mrt3_base_state.safetensors",
+          "sizeBytes": 23084305
+        },
+        {
+          "name": "resources/spectrostream/decoder.safetensors",
+          "sizeBytes": 209853216
+        },
+        {
+          "name": "resources/spectrostream/encoder.safetensors",
+          "sizeBytes": 37013392
+        },
+        {
+          "name": "resources/spectrostream/quantizer.safetensors",
+          "sizeBytes": 67108984
+        },
+        {
+          "name": "resources/spectrostream/spectrostream_encoder_step_state.safetensors",
+          "sizeBytes": 1650941
+        }
+      ],
+      "totalBytes": 9811714950,
+      "gated": false
+    }
+  },
+  {
+    "id": "ow-magenta-realtime-3-license",
+    "title": "magenta-realtime-3 — license",
+    "publisher": "google",
+    "url": "https://huggingface.co/google/magenta-realtime-3",
+    "kind": "license",
+    "observedAt": "2026-12-26",
+    "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b"
   }
 ] satisfies TaskModelSource[];
 

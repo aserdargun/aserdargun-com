@@ -4017,7 +4017,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "part-of-speech-tagging",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "stanza",
       "udpipe-ewt"
@@ -4039,7 +4039,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "syntactic-parsing",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "stanza",
       "udpipe-ewt"
@@ -4061,7 +4061,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "text-generation",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -4112,7 +4112,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "text-summarization",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "deepseek41",
@@ -4182,7 +4182,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "question-answering",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -4205,7 +4205,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "dialogue-response-generation",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -4320,7 +4320,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "query-expansion",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "r1-qwen14"
@@ -4556,7 +4556,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "optical-character-recognition",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -4579,7 +4579,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "image-captioning",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "florence-base-ft",
@@ -4601,7 +4601,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "visual-question-answering",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36"
@@ -4622,7 +4622,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "document-question-answering",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen2vl72",
@@ -4698,7 +4698,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "image-inpainting",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "moebius",
       "fill"
@@ -5093,7 +5093,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "text-to-code-generation",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -5143,7 +5143,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "code-repair",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "deepseek41",
       "kimi3",
@@ -5351,7 +5351,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "time-series-forecasting",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "timestral",
       "timestral28",
@@ -5653,7 +5653,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "math-word-problem-solving",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "r1",
       "deepseek41"
@@ -5791,7 +5791,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "function-calling",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "kimi3",
       "glm53",
@@ -5816,7 +5816,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "web-task-execution",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -5839,7 +5839,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "desktop-task-execution",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "qwen38",
       "qwen36",
@@ -5862,7 +5862,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "action-selection",
-    "checkedAt": "2026-10-27",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "strands-decider-v21",
       "pplx-decider-v12",
@@ -5887,7 +5887,7 @@ export const taskBenchmarkReviews: TaskBenchmarkReview[] = [
   },
   {
     "taskId": "rubric-based-scoring",
-    "checkedAt": "2026-10-27",
+    "checkedAt": "2026-12-26",
     "candidateIds": [
       "strands-decider-v21",
       "pplx-decider-v12",

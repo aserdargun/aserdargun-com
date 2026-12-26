@@ -1325,6 +1325,28 @@ export const modelFamilies = [
         "sourceIds": [
           "ow-glm-ocr"
         ]
+      },
+      {
+        "modelId": "paddleocr-vl-1-8",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Convolutional Networks. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Convolutional Networks ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-paddleocr-vl-1-8"
+        ]
+      },
+      {
+        "modelId": "flung-8b",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Convolutional Networks. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Convolutional Networks ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-flung-8b"
+        ]
       }
     ]
   },
@@ -1971,6 +1993,39 @@ export const modelFamilies = [
         "sourceIds": [
           "ow-tabfm-1-1-0-pytorch"
         ]
+      },
+      {
+        "modelId": "surround",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Transformers. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Transformers ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-surround"
+        ]
+      },
+      {
+        "modelId": "deformer",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Transformers. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Transformers ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-deformer"
+        ]
+      },
+      {
+        "modelId": "magenta-realtime-3",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Transformers. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Transformers ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-magenta-realtime-3"
+        ]
       }
     ]
   },
@@ -2484,6 +2539,17 @@ export const modelFamilies = [
         },
         "sourceIds": [
           "ow-pii-tracer"
+        ]
+      },
+      {
+        "modelId": "clef-2",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Decoder-Only. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Decoder-Only ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-clef-2"
         ]
       }
     ]
@@ -5279,6 +5345,28 @@ export const modelFamilies = [
         },
         "sourceIds": [
           "ow-gemma-4-31b"
+        ]
+      },
+      {
+        "modelId": "clef-2",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Multimodal Models. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Multimodal Models ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-clef-2"
+        ]
+      },
+      {
+        "modelId": "paddleocr-vl-1-8",
+        "relation": "member",
+        "rationale": {
+          "en": "The repository's architecture and library metadata place this checkpoint in Multimodal Models. Automatic discovery from the release metadata.",
+          "tr": "Deponun mimari ve kütüphane verileri bu kontrol noktasını Multimodal Models ailesine yerleştiriyor. Sürüm verilerinden otomatik keşif."
+        },
+        "sourceIds": [
+          "ow-paddleocr-vl-1-8"
         ]
       }
     ]
