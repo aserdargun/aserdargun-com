@@ -131,8 +131,14 @@ function repositoryLabel(repository) {
   return new URL(repository).pathname.split("/").filter(Boolean).at(-1);
 }
 
+function relatedAppUrl(app, locale) {
+  // Keep existing subdomain references intact. Portal-hosted lessons need an explicit language.
+  return app.address.startsWith("https://aserdargun.com/") ? applicationUrl(app, locale) : app.address;
+}
+
 function addressLabel(address) {
-  return new URL(address).hostname;
+  const url = new URL(address);
+  return url.hostname + url.pathname.replace(/\/$/, "");
 }
 
 function freshnessLabel(locale, state) {
@@ -266,7 +272,7 @@ function addNewTabAccessibilityText(html, locale) {
     if (namespace === "svg") {
       content = content.replace(/\s*<span\s+class=["']sr-only["']>[\s\S]*?<\/span>\s*/gi, "\n");
       const href = attributes.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
-      const code = href.match(/^https:\/\/([a-z]{3})\.aserdargun\.com\//i)?.[1]?.toLowerCase() ?? String(anchorIndex);
+      const code = attributes.match(/\bdata-learning-app="([a-z]{3})"/)?.[1] ?? href.match(/^https:\/\/([a-z]{3})\.aserdargun\.com\//i)?.[1]?.toLowerCase() ?? String(anchorIndex);
       const titleId = `ld-new-tab-${code}-${locale}`;
       const visibleName = Array.from(content.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi), (match) => match[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean).join(" ");
       if (!/\baria-(?:label|labelledby)\s*=/i.test(attributes) && visibleName) {
@@ -425,7 +431,7 @@ export function renderApplicationMap({ locale, data, today, page }) {
     "          <div class=\"app-map-intro\">",
     `            <p class="app-map-kicker">${label(locale, "Application map · explore the portfolio", "Uygulama haritası · portföyü keşfet")}</p>`,
     `            <${page === "applications" ? "h1" : "h2"} id="app-map-title">${label(locale, "One portfolio. Focused applications.", "Tek portföy. Odaklı uygulamalar.")}</${page === "applications" ? "h1" : "h2"}>`,
-    `            <p id="app-map-description">${escapeHtml(summary)} ${label(locale, "The three-letter code is the permanent key between each application, repository, and", "Üç harfli kod; her uygulama, repo ve")} <code>aserdargun.com</code> ${label(locale, "subdomain.", "alt alan adı arasındaki kalıcı anahtardır.")}</p>`,
+    `            <p id="app-map-description">${escapeHtml(summary)} ${label(locale, "Each three-letter code links the application to its repository and its address on", "Üç harfli kod, her uygulamayı kaynak kodu deposuyla ve")} <code>aserdargun.com</code>${label(locale, ".", " üzerindeki adresiyle eşleştirir.")}</p>`,
     "          </div>",
     `          <div class="app-discovery" data-app-controls hidden>
             <div class="app-discovery__search"><label for="app-search-${locale}">${label(locale, "Find an application", "Uygulama bul")}</label><input id="app-search-${locale}" data-app-search type="search" placeholder="${label(locale, "Name, code, or topic", "Ad, kod veya konu")}" autocomplete="off" aria-controls="app-table-${locale}"></div>
@@ -480,7 +486,7 @@ export function renderPracticeLabs({ locale, data }) {
         `            <h4>${escapeHtml(app.guidingQuestion[locale])}</h4>`,
         `            <p>${escapeHtml(app.summary[locale])}</p>`,
         ...parents.map((parent) => `            <a class="learning-horizon-link" href="${escapeHtml(parent.address)}" target="_blank" rel="noreferrer">${label(locale, "Research", "Araştırma")} · ${parent.code.toUpperCase()} ↗</a>`),
-        `            <a class="learning-horizon-link" href="${escapeHtml(app.address)}" target="_blank" rel="noreferrer">${label(locale, "Explore", "Keşfet")} · ${app.code.toUpperCase()} ↗</a>`,
+        `            <a class="learning-horizon-link" href="${escapeHtml(relatedAppUrl(app, locale))}" target="_blank" rel="noreferrer">${label(locale, "Explore", "Keşfet")} · ${app.code.toUpperCase()} ↗</a>`,
         "          </article>",
       ].join("\n");
     }),
@@ -491,7 +497,7 @@ export function renderPracticeLabs({ locale, data }) {
 
 export function renderCompanionLinks({ locale, data, parentCode }) {
   const labs = data.applications.filter((app) => applicationParents(app).includes(parentCode));
-  return labs.map((app) => `<p class="learning-companion" data-companion-of="${parentCode}"><strong>${label(locale, app.kind === "tool" ? "Explore the companion learning tool" : "Try the companion lab", app.kind === "tool" ? "Eşlikçi öğrenme aracını keşfet" : "Eşlikçi laboratuvarı dene")}</strong> · <a href="${escapeHtml(app.address)}" target="_blank" rel="noreferrer">${app.code.toUpperCase()} ↗</a><br>${escapeHtml(app.guidingQuestion[locale])}${app.kind === "tool" ? `<br>${escapeHtml(app.summary[locale])}` : ""}</p>`).join("\n");
+  return labs.map((app) => `<p class="learning-companion" data-companion-of="${parentCode}"><strong>${label(locale, app.kind === "tool" ? "Explore the companion learning tool" : "Try the companion lab", app.kind === "tool" ? "Eşlikçi öğrenme aracını keşfet" : "Eşlikçi laboratuvarı dene")}</strong> · <a href="${escapeHtml(relatedAppUrl(app, locale))}" target="_blank" rel="noreferrer">${app.code.toUpperCase()} ↗</a><br>${escapeHtml(app.guidingQuestion[locale])}${app.kind === "tool" ? `<br>${escapeHtml(app.summary[locale])}` : ""}</p>`).join("\n");
 }
 
 export function renderDeploymentLab({ locale, data }) {
@@ -632,7 +638,7 @@ export function renderPublicMemory({ locale, data }) {
       "          <ul>",
       ...memory.relatedApplicationCodes.map((code) => {
         const application = applications.get(code);
-        return `            <li><a href="${escapeHtml(application.address)}" target="_blank" rel="noreferrer"><code>${escapeHtml(code)}</code> <span>${escapeHtml(application.title[locale])}</span> ${externalArrow}</a></li>`;
+        return `            <li><a href="${escapeHtml(relatedAppUrl(application, locale))}" target="_blank" rel="noreferrer"><code>${escapeHtml(code)}</code> <span>${escapeHtml(application.title[locale])}</span> ${externalArrow}</a></li>`;
       }),
       "          </ul>",
       "        </section>",
@@ -736,7 +742,7 @@ export function renderJourneyEvidence({ locale, data, documentHtml }) {
       "          <ul>",
       ...evidence.relatedApplicationCodes.map((code) => {
         const application = applications.get(code);
-        return `            <li><a href="${escapeHtml(application.address)}" target="_blank" rel="noreferrer"><code>${escapeHtml(code)}</code> ${escapeHtml(application.title[locale])} ${externalArrow}</a></li>`;
+        return `            <li><a href="${escapeHtml(relatedAppUrl(application, locale))}" target="_blank" rel="noreferrer"><code>${escapeHtml(code)}</code> ${escapeHtml(application.title[locale])} ${externalArrow}</a></li>`;
       }),
       "          </ul>",
       "        </section>",

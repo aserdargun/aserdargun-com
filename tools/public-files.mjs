@@ -15,6 +15,9 @@ export function isPublicFile(relativePath) {
   const parts = relativePath.split('/');
   if (parts.some(part => !part || part.startsWith('.') || part.includes('\\'))) return false;
   if (rootFiles.has(relativePath)) return true;
+  if (relativePath.startsWith('jpa/')) {
+    return /^jpa\/(?:index\.html|release\.json|licenses\.txt|mark\.svg|media\/(?:train|sail|balloon)\.webp|assets\/(?:index-[\w-]+\.(?:js|css)|(?:inter|source-serif-4)-[\w-]+\.woff2))$/.test(relativePath);
+  }
   if (/^(?:tr\/)?(?:(?:about|applications|journey|memory|now)\/)?index\.html$/.test(relativePath)) return true;
   if (/^(?:tr\/)?now\/archive\/\d{4}-W\d{2}\/index\.html$/.test(relativePath)) return true;
   if (relativePath === 'schemas/aserdargun-app.schema.json') return true;
@@ -23,7 +26,7 @@ export function isPublicFile(relativePath) {
 
 export async function publicFiles(root) {
   const result = [];
-  const directories = new Set(['tr', 'about', 'applications', 'journey', 'memory', 'now', 'schemas', ...Object.keys(assetExtensions)]);
+  const directories = new Set(['jpa', 'tr', 'about', 'applications', 'journey', 'memory', 'now', 'schemas', ...Object.keys(assetExtensions)]);
   async function visit(directory = '') {
     for (const entry of await readdir(path.join(root, directory), {withFileTypes: true})) {
       if (entry.name.startsWith('.')) continue;

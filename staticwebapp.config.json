@@ -11,6 +11,14 @@
       "redirect": "/"
     },
     {
+      "route": "/jpa/release.json",
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "route": "/jpa/assets/*",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" }
+    },
+    {
       "route": "/styles.css",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

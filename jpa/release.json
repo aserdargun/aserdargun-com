@@ -1,0 +1,63 @@
+{
+  "application": "JPA",
+  "repository": "aserdargun/jpa-aserdargun-com",
+  "commit": "bab4c51deb6e440bb9ac96a49bd3d1444e5464ad",
+  "files": {
+    "index.html": {
+      "sha256": "3b4380169148497657a7563f2ad6043ed7a062cea1128e5c053c9f9f62ea7a88",
+      "bytes": 1942
+    },
+    "licenses.txt": {
+      "sha256": "fd3a0e0624f70a55bae3e5230a0dd45b5cb4590ba62ba4e25194739dfbc4631e",
+      "bytes": 15402
+    },
+    "mark.svg": {
+      "sha256": "a25a276f658012776a1fa44710a340941f5507e32d240ab27085746ad621bfc0",
+      "bytes": 513
+    },
+    "assets/index-Cm24ZFMD.css": {
+      "sha256": "f84198f09e999afe990c336747741daf6502cbb72d1fe4c08ab23076b9f06d0f",
+      "bytes": 21527
+    },
+    "assets/index-VnzLItAh.js": {
+      "sha256": "6e3602f0aa48105a139d537b41c4648d8dd1eeea750268bb4d186badd0d37376",
+      "bytes": 290457
+    },
+    "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2": {
+      "sha256": "94a98d06adb9dec204fdd3e93b5f4358959297d6757c6643a48b780ee71ffe4b",
+      "bytes": 81768
+    },
+    "assets/inter-latin-wght-normal-CYcOjjCb.woff2": {
+      "sha256": "547e20084dd8c790810ed9d511253308763e1843eaf701fcb2119e6f317074fc",
+      "bytes": 49084
+    },
+    "assets/source-serif-4-latin-ext-standard-italic-CCUlpScH.woff2": {
+      "sha256": "91a05d95987985e7b6c1c71b74e4605504efdb216709ab4f44b5c56cd512f0de",
+      "bytes": 109084
+    },
+    "assets/source-serif-4-latin-ext-standard-normal-DC-f0ei-.woff2": {
+      "sha256": "e7c68ae2ca1ea557b5a9b014144903ea5a7db75cee45d68965a6cfcb7f912eaf",
+      "bytes": 99668
+    },
+    "assets/source-serif-4-latin-standard-italic-CDtCeEtX.woff2": {
+      "sha256": "9a29439bd3e2e16289d84e5f86824bfffc63ee2412cc265b2cdc4437ec9b2ae5",
+      "bytes": 138052
+    },
+    "assets/source-serif-4-latin-standard-normal-CD59LRpS.woff2": {
+      "sha256": "81c2952e416e6aab51c415abaf182f39b934d434fae2ed34d5ac5af303b0e7b1",
+      "bytes": 128284
+    },
+    "media/balloon.webp": {
+      "sha256": "76c2d85962279bc680736cec5fc9b70826d84c2b5d52a4ae0e9b396f8d5b6d31",
+      "bytes": 186354
+    },
+    "media/sail.webp": {
+      "sha256": "04577f5da1f6434f4cea3bee20f932c9f85bbadcc99ac7867edeb154dbaca10c",
+      "bytes": 272520
+    },
+    "media/train.webp": {
+      "sha256": "d6b236bead3885bd97369bc6c724f4cf5cef3f44506b5cf97538f7a3394cd249",
+      "bytes": 504908
+    }
+  }
+}

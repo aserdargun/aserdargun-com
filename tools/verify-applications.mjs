@@ -20,6 +20,7 @@
 // repositories (for example an authenticated `gh` CLI). Without one they are
 // reported as "repository-check-unavailable" instead of failing the run.
 
+import { readJpaRelease } from "./portal-release.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { access } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -217,6 +218,16 @@ async function confirmDeploymentDrift(slug, run) {
 }
 
 async function checkRepository(application) {
+  if (application.code === "jpa") {
+    try {
+      const { sha, url } = await readJpaRelease();
+      const matches = application.releaseSha === sha;
+      return { state: matches ? "release-matches" : "release-drifted", deployedSha: sha,
+        detail: `${url} · ${sha.slice(0, 8)}` };
+    } catch (error) {
+      return { state: "release-unconfirmed", detail: error.message };
+    }
+  }
   const slug = repositorySlug(application.repository);
   if (!slug) return { state: "repository-check-unavailable", detail: "unrecognized repository URL" };
   try {

@@ -23,7 +23,7 @@ import {
 const expectedPublicApplicationCodes = [
   "aia", "cpu", "rtx", "llm", "hns", "dpl", "cul", "aos", "sec", "ctx", "mem", "evl", "usl", "gpu",
   "pol", "cld", "lcl", "wfm", "swi", "ant", "bee", "itl", "eng", "gex", "tfl", "arl",
-  "adp", "wml", "dtr", "pdt", "hex", "dcl", "agr", "vis", "cvl", "ilm",
+  "adp", "wml", "jpa", "dtr", "pdt", "hex", "dcl", "agr", "vis", "cvl", "ilm",
 ].sort();
 // Copy that describes a structure the site no longer has must not come back.
 const retiredOverviewCopy = /five connected layers|five\s*[—-]\s*layer|beş katman/i;
@@ -88,12 +88,12 @@ const expectedAssetVersion = "20260921-personal-tools-final";
 const expectedStylesheetHref = "/styles.css?v=20260921-personal-tools-final";
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
-  const external = ["aos", "dtr"].includes(code);
+  const external = ["aos", "dtr", "jpa"].includes(code);
   const repository = external ? `${code}-aserdargun-com` : `apps/${code}`;
   return {
     code, repository,
     repositoryUrl: `https://github.com/aserdargun/${external ? repository : "aserdargun-com/tree/main/" + repository}`,
-    productLabel: `${code}.aserdargun.com`,
+    productLabel: code === "jpa" ? "aserdargun.com/jpa" : `${code}.aserdargun.com`,
   };
 }).map((row) => ({
   code: row.code,
@@ -380,7 +380,7 @@ function validateLearningSystem(locale, html) {
     `${locale}: LCL must be parallel to CLD in the learning diagram`,
   );
   const nodeRoles = Array.from(
-    diagram.matchAll(/<a href="https:\/\/([a-z]{3})\.aserdargun\.com\/[^\"]*"[^>]*data-learning-role="([^"]+)"[^>]*>/g),
+    diagram.matchAll(/<a href="https:\/\/[^"]+"[^>]*data-learning-app="([a-z]{3})"[^>]*data-learning-role="([^"]+)"[^>]*>/g),
     (match) => `${match[1]}:${match[2]}`,
   );
   check(
@@ -407,6 +407,7 @@ function validateLearningSystem(locale, html) {
       "pol:learning-tool",
       "gex:practice-lab",
       "wml:practice-lab",
+      "jpa:practice-lab",
       "pdt:practice-lab",
       "hex:practice-lab",
       "tfl:practice-lab",
@@ -879,8 +880,13 @@ for (const document of publicIndexDocuments) {
   const html = await readFile(document.absolutePath, "utf8");
   validatedPublicIndexPaths.push(document.relativePath);
   check(isPublicFile(document.relativePath), `Public index is outside the deployment allowlist: ${document.relativePath}`);
-  check(html.includes(`href="${expectedStylesheetHref}"`), `${document.relativePath}: stylesheet cache version is stale`);
-  check(html.includes(`src="${expectedScriptSrc}"`), `${document.relativePath}: script cache version is stale`);
+  if (document.relativePath === "jpa/index.html") {
+    check(/href="\/jpa\/assets\/index-[\w-]+\.css"/.test(html), "JPA stylesheet must be versioned");
+    check(/src="\/jpa\/assets\/index-[\w-]+\.js"/.test(html), "JPA module must be versioned");
+  } else {
+    check(html.includes(`href="${expectedStylesheetHref}"`), `${document.relativePath}: stylesheet cache version is stale`);
+    check(html.includes(`src="${expectedScriptSrc}"`), `${document.relativePath}: script cache version is stale`);
+  }
   for (const diagnostic of validatePublicAccessibilityDocument({ html, relativePath: document.relativePath })) {
     failures.push(`Public HTML accessibility validation failed: file=${diagnostic.relativePath} code=${diagnostic.code} ${diagnostic.message}`);
   }
@@ -1120,7 +1126,7 @@ for (const destination of localDestinations) {
 }
 
 const externalAnchorPattern = /<a[^>]+href="(https:\/\/[^"#]+)"/g;
-const normalizeDestination = (href) => { const url = new URL(href); return applicationLocaleRoutes[url.hostname.split(".")[0]] && url.hostname.endsWith(".aserdargun.com") ? url.origin : href; };
+const normalizeDestination = (href) => { const url = new URL(href); if (url.origin === "https://aserdargun.com" && url.pathname === "/jpa/") return url.origin + url.pathname; return applicationLocaleRoutes[url.hostname.split(".")[0]] && url.hostname.endsWith(".aserdargun.com") ? url.origin : href; };
 const enExternalLinks = matches(pages.en, externalAnchorPattern).map(normalizeDestination).sort();
 const trExternalLinks = matches(pages.tr, externalAnchorPattern).map(normalizeDestination).sort();
 check(JSON.stringify(enExternalLinks) === JSON.stringify(trExternalLinks), "TR/EN external links differ");

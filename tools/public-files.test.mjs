@@ -21,3 +21,31 @@ test('artifact excludes private files and symlinks, preserves public bytes, and 
   for (const file of artifact.files) assert.equal(await readFile(path.join(artifact.output,file),'utf8'),fixtures[file]);
   for (const file of ['images/private.svg','images/source.js','images/.private/hidden.svg','data/private-applications.json','stale.txt']) await assert.rejects(stat(path.join(artifact.output,file)),{code:'ENOENT'});
 });
+
+test('the JPA release is pinned, complete, and isolated from source files', async () => {
+  const { createHash } = await import('node:crypto');
+  const { fileURLToPath } = await import('node:url');
+  const { publicFiles } = await import('./public-files.mjs');
+  const { readJpaRelease } = await import('./portal-release.mjs');
+  const root = fileURLToPath(new URL('../',import.meta.url));
+  const snapshot = name => readFile(path.join(root,'jpa',name));
+  const catalog = JSON.parse(await readFile(path.join(root,'data/living-system.json')));
+  const app = catalog.applications.find(item=>item.code==='jpa');
+  const release = JSON.parse(await snapshot('release.json'));
+  assert.equal(app.address,'https://aserdargun.com/jpa/');
+  assert.equal(app.repository,'https://github.com/'+release.repository);
+  assert.equal(app.releaseSha,release.commit);
+  const paths = (await publicFiles(root)).filter(p=>p.startsWith('jpa/')).map(p=>p.slice(4));
+  assert.deepEqual(paths,[...Object.keys(release.files),'release.json'].sort());
+  for(const [name,file] of Object.entries(release.files)){
+    const content = await snapshot(name);
+    assert.equal(content.byteLength,file.bytes);
+    assert.equal(createHash('sha256').update(content).digest('hex'),file.sha256);
+  }
+  const html = (await snapshot('index.html')).toString();
+  for (const [,file] of html.matchAll(/(?:src|href)="\/jpa\/([^"]+)"/g)) assert.ok(paths.includes(file),file);
+  for (const file of ['jpa/.env','jpa/src/main.tsx','jpa/package.json','jpa/assets/private.js','jpa/../data/private-applications.json']) assert.equal(isPublicFile(file),false);
+  const request = async url => new Response(await snapshot(new URL(url).pathname.split('/').at(-1) || 'index.html'));
+  assert.equal((await readJpaRelease(request)).sha,app.releaseSha);
+  await assert.rejects(readJpaRelease(url=>url.endsWith('.json')?request(url):new Response('stale')),/do not match/);
+});
