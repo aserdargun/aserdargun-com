@@ -184,7 +184,12 @@ test("all published apps use a single Azure deployment", async () => {
   const deployers = [];
   for (const file of await readdir(workflowsDirectory)) {
     const source = await readFile(path.join(workflowsDirectory, file), "utf8");
-    if (source.includes("Azure/static-web-apps-deploy@")) deployers.push(file);
+    if (file === "legacy-addresses.yml") {
+      assert.equal(setting(source, "app_location"), "legacy-output");
+      assert.match(source, /node tools\/legacy-redirect\.mjs/);
+      assert.doesNotMatch(source, /RED_TREE|^  push:|pull_request/m);
+      assert.ok(source.includes("AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_{0}_ASERDARGUN_COM"));
+    } else if (source.includes("Azure/static-web-apps-deploy@")) deployers.push(file);
   }
   assert.deepEqual(deployers, [path.basename(targetWorkflowPath)]);
   const batches = [...targetWorkflow.matchAll(/^          - '([a-z ]+)'$/gm)].flatMap(m => m[1].split(" "));
