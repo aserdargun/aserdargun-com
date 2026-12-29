@@ -54,14 +54,13 @@
   /* ------------------------------ helpers -------------------------------- */
   const familyOf = (id) => (BY_ID[id] && BY_ID[id].family) || 'systems';
   const familyLabel = (fam) => (FAMILIES[fam] && FAMILIES[fam].label) || fam;
-  const familyColor = (fam) => (FAMILIES[fam] && FAMILIES[fam].color) || '#888';
 
   function chip(id, opts) {
     if (!BY_ID[id]) return '';
     const f = familyOf(id);
     const cls = 'chip' + (opts && opts.active ? ' active' : '') + (opts && opts.small ? ' small' : '');
     const action = opts && opts.action ? ` data-act="${opts.action}"` : '';
-    return `<a class="${cls}" style="--c:${familyColor(f)}" href="#/language/${id}"${action} title="${esc(
+    return `<a class="${cls}" data-family="${esc(f)}" href="#/language/${id}"${action} title="${esc(
       BY_ID[id].tagline)}">${esc(BY_ID[id].name)}</a>`;
   }
 
@@ -140,8 +139,8 @@
     const all = !filter || filter.size === 0;
     return `<div class="filterbar">
       <span class="k">only</span>
-      <button class="chip ${all ? 'active' : ''}" data-act="filter" data-lang="all" aria-pressed="${all}" style="--c:#888">all ${ids.length}</button>
-      ${order.map((id) => `<button class="chip small ${filter && filter.has(id) ? 'active' : ''}" style="--c:${familyColor(familyOf(id))}" data-act="filter" data-lang="${id}" aria-pressed="${!!(filter && filter.has(id))}">${esc(BY_ID[id].name)}</button>`).join('')}
+      <button class="chip ${all ? 'active' : ''}" data-act="filter" data-lang="all" aria-pressed="${all}" data-family="all">all ${ids.length}</button>
+      ${order.map((id) => `<button class="chip small ${filter && filter.has(id) ? 'active' : ''}" data-family="${esc(familyOf(id))}" data-act="filter" data-lang="${id}" aria-pressed="${!!(filter && filter.has(id))}">${esc(BY_ID[id].name)}</button>`).join('')}
       <span class="spacer"></span>
       <button class="btn ghost" data-act="copy-all" data-task="${task.id}">copy visible languages</button>
     </div>`;
@@ -257,7 +256,7 @@
       <h2>The fifteen, in the order this app compares them</h2>
       <div class="lang-grid">
         ${LANGUAGES.map((l) => `
-          <a class="lang-card" href="#/language/${l.id}" style="--c:${familyColor(l.family)}">
+          <a class="lang-card" href="#/language/${l.id}" data-family="${esc(l.family)}">
             <div class="lang-top"><b>${esc(l.name)}</b><span class="year">${esc(String(l.year))}</span></div>
             <span class="fam">${esc(familyLabel(l.family))}</span>
             <p>${esc(l.tagline)}</p>
@@ -331,7 +330,7 @@
       compared rather than just read. The axes are shown in the same order for all fifteen.</p>
       <div class="lang-grid">
         ${LANGUAGES.map((l) => `
-          <a class="lang-card" href="#/language/${l.id}" style="--c:${familyColor(l.family)}">
+          <a class="lang-card" href="#/language/${l.id}" data-family="${esc(l.family)}">
             <div class="lang-top"><b>${esc(l.name)}</b><span class="year">${esc(String(l.year))}</span></div>
             <span class="fam">${esc(familyLabel(l.family))}</span>
             <p>${esc(l.tagline)}</p>
@@ -358,7 +357,7 @@
 
     return `
     <nav class="crumbs"><a href="#/languages">languages</a> <span class="sep">/</span> <span>${esc(l.name)}</span></nav>
-    <h1>${esc(l.name)} <span class="fam-pill" style="--c:${familyColor(l.family)}">${esc(familyLabel(l.family))}</span></h1>
+    <h1>${esc(l.name)} <span class="fam-pill" data-family="${esc(l.family)}">${esc(familyLabel(l.family))}</span></h1>
     <p class="lede">${esc(l.tagline)}</p>
     <div class="stats small">
       <div><b>${esc(String(l.year))}</b><span>first appeared</span></div>
@@ -436,7 +435,7 @@
       </div>
       <div class="matrix-wrap">
         <table class="matrix">
-          <thead><tr><th class="cap">capability</th>${LANGUAGES.map((l) => `<th style="--c:${familyColor(l.family)}">${esc(l.name)}</th>`).join('')}</tr></thead>
+          <thead><tr><th class="cap">capability</th>${LANGUAGES.map((l) => `<th data-family="${esc(l.family)}">${esc(l.name)}</th>`).join('')}</tr></thead>
           <tbody>
             ${MATRIX.map((row) => `<tr><th class="cap"><span>${esc(row.capability)}</span><small>${esc(row.why)}</small></th>${LANGUAGES.map((l) => cell(row, l.id)).join('')}</tr>`).join('')}
           </tbody>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useLoader } from "@react-three/fiber";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as THREE from "three";
 import type { ComponentId, ExplorerState } from "../data/types";
 import { components } from "../data/components";
@@ -40,7 +41,10 @@ export function Hardware({
   state: ExplorerState;
   onSelect: (id: ComponentId) => void;
 }) {
-  const gltf = useGLTF(
+  // These local models need no compression decoder. Avoid initializing a
+  // WebAssembly decoder on pages with a script-src self policy.
+  const gltf = useLoader(
+    GLTFLoader,
     `${import.meta.env.BASE_URL}models/gex-${kind}.glb?v=${contract.versions.world}`,
   );
   const scene = useMemo(() => {

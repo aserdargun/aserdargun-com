@@ -517,3 +517,14 @@ p, li, .axis, .position, .lang-card { overflow-wrap: anywhere; }
   .code-wrap, .axis, .lang-card { break-inside: avoid; }
   a { text-decoration: underline; }
 }
+
+/* Family accents for pages served under style-src self. */
+[data-family] { --c: #888; }
+[data-family="machine"] { --c: #e0603a; }
+[data-family="systems"] { --c: #d8a02a; }
+[data-family="managed"] { --c: #3f9d6f; }
+[data-family="dynamic"] { --c: #3f86c9; }
+[data-family="shell"] { --c: #8a7fd0; }
+[data-family="relational"] { --c: #c0609c; }
+[data-family="functional"] { --c: #4fa3b8; }
+[data-family="logic"] { --c: #b07d2a; }
