@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.codex/server.json
+.codex/server.log
+test-results/
+playwright-report/
+.DS_Store

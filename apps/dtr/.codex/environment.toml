@@ -1,0 +1,15 @@
+version = 1
+[setup]
+script = "npm ci"
+[[actions]]
+name = "Run"
+icon = "run"
+command = "npm start"
+[[actions]]
+name = "Validate"
+icon = "test"
+command = "npm run validate"
+[[actions]]
+name = "Stop"
+icon = "stop"
+command = "npm stop"
