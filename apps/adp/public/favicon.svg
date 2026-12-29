@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="adp">
+  <rect width="320" height="320" rx="64" fill="#121310"/>
+  <circle cx="160" cy="142" r="108" fill="#c8ff36"/>
+  <g transform="translate(96 78) scale(0.8)">
+    <g fill="#0c0d0a">
+      <rect x="0" y="0" width="16" height="16" rx="2"/>
+      <rect x="36" y="0" width="16" height="16" rx="2"/>
+      <rect x="72" y="0" width="16" height="16" rx="2"/>
+      <rect x="108" y="0" width="16" height="16" rx="2"/>
+      <rect x="144" y="0" width="16" height="16" rx="2"/>
+      <rect x="0" y="36" width="16" height="16" rx="2"/>
+      <rect x="36" y="36" width="16" height="16" rx="2"/>
+      <rect x="72" y="36" width="16" height="16" rx="2"/>
+      <rect x="108" y="36" width="16" height="16" rx="2"/>
+      <rect x="144" y="36" width="16" height="16" rx="2"/>
+      <rect x="0" y="72" width="16" height="16" rx="2"/>
+      <rect x="36" y="72" width="16" height="16" rx="2"/>
+      <rect x="72" y="72" width="16" height="16" rx="2"/>
+      <rect x="108" y="72" width="16" height="16" rx="2"/>
+      <rect x="144" y="72" width="16" height="16" rx="2"/>
+      <rect x="0" y="108" width="16" height="16" rx="2"/>
+      <rect x="36" y="108" width="16" height="16" rx="2"/>
+      <rect x="72" y="108" width="16" height="16" rx="2"/>
+      <rect x="108" y="108" width="16" height="16" rx="2"/>
+      <rect x="144" y="108" width="16" height="16" rx="2"/>
+      <rect x="0" y="144" width="16" height="16" rx="2"/>
+      <rect x="36" y="144" width="16" height="16" rx="2"/>
+      <rect x="72" y="144" width="16" height="16" rx="2"/>
+      <rect x="108" y="144" width="16" height="16" rx="2"/>
+      <rect x="144" y="144" width="16" height="16" rx="2"/>
+    </g>
+    <rect x="50" y="50" width="60" height="60" rx="6" fill="#c8ff36" stroke="#0c0d0a" stroke-width="6"/>
+    <g fill="#0c0d0a">
+      <rect x="58" y="58" width="44" height="6" rx="1"/>
+      <rect x="58" y="72" width="44" height="6" rx="1"/>
+      <rect x="58" y="86" width="44" height="6" rx="1"/>
+      <rect x="58" y="100" width="44" height="6" rx="1"/>
+    </g>
+  </g>
+  <text x="160" y="296" text-anchor="middle" fill="#c8ff36"
+    font-family="Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="800"
+    letter-spacing="-2">ADP</text>
+</svg>
