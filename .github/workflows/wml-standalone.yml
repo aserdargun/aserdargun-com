@@ -3,7 +3,7 @@ name: Validate WML standalone export
 on:
   push:
     branches: [main]
-    paths: ['apps/wml/**']
+    paths: ['apps/wml/**', 'tools/lab-release/**']
   workflow_dispatch:
 
 permissions:

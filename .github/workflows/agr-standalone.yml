@@ -3,7 +3,7 @@ name: Validate AGR standalone export
 on:
   push:
     branches: [main]
-    paths: ['apps/agr/**']
+    paths: ['apps/agr/**', 'tools/lab-release/**']
   workflow_dispatch:
 
 permissions:
