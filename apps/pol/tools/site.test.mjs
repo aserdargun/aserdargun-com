@@ -54,7 +54,7 @@ const localRefs = () => {
       const value = attr(tag, name);
       if (!value) continue;
       if (/^(#|https?:|mailto:|data:|javascript:)/i.test(value)) continue;
-      out.push(value);
+      out.push(value.split(/[?#]/)[0]);
     }
   }
   return out;
@@ -298,4 +298,14 @@ test('printed pages drop the chrome that only makes sense on screen', () => {
   assert.match(css, /\[data-act\^=["']copy["']\]\s*\{[^}]*display:\s*none/, 'the copy actions still print');
   // Table headers belong on every sheet, not only the first one.
   assert.match(css, /thead\s*\{[^}]*display:\s*table-header-group/, 'table headers are not repeated on each printed page');
+});
+
+test('family accents work under the production style policy', () => {
+  const scope = { window: {} };
+  vm.runInNewContext(read('data/languages.js'), scope);
+  const css = read('assets/styles.css');
+  for (const [id, {color}] of Object.entries(scope.window.FAMILIES)) {
+    assert.ok(css.includes(`[data-family="${id}"] { --c: ${color}; }`), id);
+  }
+  assert.doesNotMatch(read('app.js'), /\sstyle=/i);
 });
