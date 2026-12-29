@@ -146,7 +146,7 @@ test("homepage establishes the operating thesis in the approved reading order", 
     page
       .getByRole("navigation", { name: "Primary" })
       .getByRole("link", { name: "Manifesto" }),
-  ).toHaveAttribute("href", "/manifesto");
+  ).toHaveAttribute("href", "/manifesto/");
   await expect(
     page.getByRole("link", { name: "Continue to the manifesto" }),
   ).toHaveAttribute("href", "/manifesto");
