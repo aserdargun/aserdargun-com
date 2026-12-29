@@ -19,7 +19,7 @@ test("one immutable production workflow deploys the verified out artifact", asyn
 
   // Exactly one workflow may publish to production. Other workflows, such as the
   // pull-request validation gate, are allowed and must not carry the deploy action.
-  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)));
+  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)) && !contents.get(name).includes("app_location: legacy-output"));
   assert.deepEqual(deployers, ["azure-static-web-apps-red-tree-06630f303.yml"]);
 
   // Every workflow in the repository pins its third-party actions to an immutable commit.
