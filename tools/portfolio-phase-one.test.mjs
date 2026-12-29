@@ -226,7 +226,7 @@ test("companion learning apps connect to their research parents across both loca
     // deploy workflow run for that repository. A build timestamp alone still
     // does not establish a release date.
     const confirmedDeployments = {
-      gex: ["2026-12-29", "e7dd274ea9cd53a747215272be56c2e8b4a74856"],
+      gex: ["2026-12-29", "dc9b3d49eb52eded94c06238aab9659b600f2e5b"],
       wml: ["2026-12-29", "831f51121673a02b5e4e518ce3e8d56e8f0b1a64"],
       hex: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
       pdt: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
