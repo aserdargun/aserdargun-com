@@ -915,3 +915,34 @@ test("the system-focus inner padding stays bounded on wide viewports", async () 
     "desktop padding-inline must bound the calc() expression with a 120px ceiling via clamp()",
   );
 });
+
+test("mobile map keeps links still for taps and enlarges small keyboard targets", async () => {
+  const source = await readFile(path.join(rootDir, "scripts.js"), "utf8");
+  const listeners = {};
+  const viewport = {
+    clientWidth: 390, scrollWidth: 390, scrollLeft: 0,
+    addEventListener(type, fn) { listeners[type] = fn; },
+    style: { setProperty(_, width) { viewport.scrollWidth = Number.parseFloat(width); } },
+    querySelector() { return { viewBox: { baseVal: { width: 1440 } } }; },
+  };
+  vm.runInNewContext(source + "\ninitializeMobileMaps();", {
+    ResizeObserver: class { observe() {} },
+    window: { addEventListener() {}, matchMedia: () => ({ matches: true, addEventListener() {} }) },
+    document: { documentElement: { classList: { add() {} } }, addEventListener() {}, querySelector: () => viewport },
+  });
+  let keyboard = false;
+  let scrolls = 0;
+  const link = {
+    closest: () => link,
+    matches: (selector) => keyboard && selector === ":focus-visible",
+    getBoundingClientRect: () => ({ height: 14 }),
+    scrollIntoView() { scrolls += 1; },
+  };
+  listeners.focusin({ target: link });
+  assert.equal(viewport.scrollWidth, 390);
+  assert.equal(scrolls, 0);
+  keyboard = true;
+  listeners.focusin({ target: link });
+  assert.equal(viewport.scrollWidth, 1440);
+  assert.equal(scrolls, 1);
+});
