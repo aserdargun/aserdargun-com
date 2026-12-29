@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.runtime/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Generated: the archive contract is copied into the Functions app by
+# scripts/sync-api-contract.mjs so the endpoint runs the same rule. Never committed.
+api/lib/
