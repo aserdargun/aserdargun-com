@@ -1,0 +1,552 @@
+[
+  {
+    "schemaVersion": "0.1",
+    "id": "explore",
+    "title": {
+      "en": "Explore",
+      "tr": "Keşfet"
+    },
+    "guidingQuestion": {
+      "en": "What systems are inside?",
+      "tr": "İçinde hangi sistemler var?"
+    },
+    "description": {
+      "en": "Explore the engineering behind embodied intelligence.",
+      "tr": "Bedensel zekânın ardındaki mühendisliği keşfet."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Describe how its role connects to sensing, power or motion. Visible placement alone does not prove performance.",
+        "tr": "Görevinin ölçüm, güç veya hareketle ilişkisini açıkla. Görünür yerleşim tek başına performans kanıtlamaz."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Move the exploded-view slider, then select a named component from the catalogue.",
+          "tr": "Ayrıştırma sürgüsünü hareket ettir, ardından katalogdan adlandırılmış bir bileşen seç."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "explore"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "structure",
+    "title": {
+      "en": "Structure",
+      "tr": "Yapı"
+    },
+    "guidingQuestion": {
+      "en": "What carries the load?",
+      "tr": "Yükü ne taşır?"
+    },
+    "description": {
+      "en": "Follow the frame from the torso to the ground.",
+      "tr": "Gövdeden zemine taşıyıcı yapıyı takip et."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Trace the proposed load path through links and bearings. No stresses or allowable loads are calculated.",
+        "tr": "Öngörülen yük yolunu bağlar ve rulmanlar üzerinden takip et. Gerilmeler veya izin verilen yükler hesaplanmaz."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Compare the torso and a leg using Body region; inspect a frame component.",
+          "tr": "Beden bölgesi ile gövdeyi ve bir bacağı karşılaştır; bir iskelet bileşenini incele."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "structure"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "joints",
+    "title": {
+      "en": "Joints",
+      "tr": "Eklemler"
+    },
+    "guidingQuestion": {
+      "en": "How can rigid links move?",
+      "tr": "Rijit bağlar nasıl hareket eder?"
+    },
+    "description": {
+      "en": "Separate a joint. Discover where movement begins.",
+      "tr": "Bir eklemi ayır. Hareketin nerede başladığını keşfet."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Identify the moving link and rotation axis. Slider limits are teaching ranges, not certified joint limits.",
+        "tr": "Hareket eden bağı ve dönme eksenini belirle. Sürgü sınırları eğitim aralıklarıdır; onaylı eklem sınırları değildir."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Compare knee and shoulder axes. Change the illustrative angle in degrees and separate the selected joint.",
+          "tr": "Diz ve omuz eksenlerini karşılaştır. Derece cinsinden temsili açıyı değiştir ve seçili eklemi ayrıştır."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "joints"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "actuation",
+    "title": {
+      "en": "Actuation",
+      "tr": "Tahrik"
+    },
+    "guidingQuestion": {
+      "en": "Where does motion come from?",
+      "tr": "Hareket nereden gelir?"
+    },
+    "description": {
+      "en": "Every actuator is part of a mechanical chain.",
+      "tr": "Her eyleyici, mekanik bir zincirin parçasıdır."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Explain the motor → reduction → output chain. Size and color do not establish torque or gear ratio.",
+        "tr": "Motor → redüktör → çıkış zincirini açıkla. Boyut ve renk, tork veya dişli oranını belirlemez."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Select an actuator and compare its placement with the transmission in the exploded view.",
+          "tr": "Bir eyleyici seç ve ayrıştırılmış görünümde yerleşimini aktarma bileşeniyle karşılaştır."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "actuation"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "sensors",
+    "title": {
+      "en": "Sensors",
+      "tr": "Sensörler"
+    },
+    "guidingQuestion": {
+      "en": "How is the body measured?",
+      "tr": "Beden nasıl ölçülür?"
+    },
+    "description": {
+      "en": "Discover how a robot observes itself and its surroundings.",
+      "tr": "Robotun kendisini ve çevresini nasıl gözlediğini keşfet."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Distinguish what each sensor would measure from an estimated state. HEX supplies no sensor readings.",
+        "tr": "Her sensörün ölçebileceği büyüklüğü kestirilen durumdan ayır. HEX sensör okuması sağlamaz."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Select the camera, torso IMU, knee encoder and foot sensing in turn.",
+          "tr": "Sırayla kamerayı, gövde IMU’sunu, diz enkoderini ve ayak ölçümünü seç."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "sensors"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "power",
+    "title": {
+      "en": "Power",
+      "tr": "Güç"
+    },
+    "guidingQuestion": {
+      "en": "Where does energy go?",
+      "tr": "Enerji nereye gider?"
+    },
+    "description": {
+      "en": "Trace the path from the battery to the body.",
+      "tr": "Bataryadan bedene enerji yolunu takip et."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Separate the drive branch from compute and sensing. Animated flow is not current, power or battery runtime data.",
+        "tr": "Sürücü kolunu hesaplama ve ölçüm kolundan ayır. Akış animasyonu akım, güç veya batarya çalışma süresi verisi değildir."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Inspect the battery, distribution and DC conversion components; trace the orange routes.",
+          "tr": "Batarya, dağıtım ve DC dönüşümü bileşenlerini incele; turuncu yolları takip et."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "power"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "compute",
+    "title": {
+      "en": "Compute",
+      "tr": "Hesaplama"
+    },
+    "guidingQuestion": {
+      "en": "Which decisions happen where?",
+      "tr": "Hangi karar nerede verilir?"
+    },
+    "description": {
+      "en": "From task reasoning to the motor’s current loop.",
+      "tr": "Görev akıl yürütmesinden motorun akım döngüsüne."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Explain their different responsibilities. The diagram assigns no measured latency or control frequency.",
+        "tr": "Farklı sorumluluklarını açıkla. Şema ölçülmüş gecikme veya kontrol frekansı atamaz."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Compare main compute, realtime control and a motor drive using the component buttons.",
+          "tr": "Bileşen düğmeleriyle ana hesaplamayı, gerçek zamanlı kontrolü ve motor sürücüsünü karşılaştır."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "compute"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "perception",
+    "title": {
+      "en": "Perception",
+      "tr": "Algı"
+    },
+    "guidingQuestion": {
+      "en": "How is a world state estimated?",
+      "tr": "Dünya durumu nasıl kestirilir?"
+    },
+    "description": {
+      "en": "Perception builds an estimate, with uncertainty.",
+      "tr": "Algı, belirsizlik içeren bir tahmin oluşturur."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Separate scripted labels from actual recognition. The target and obstacle are authored scene objects.",
+        "tr": "Önceden tanımlı etiketleri gerçek tanımadan ayır. Hedef ve engel, hazırlanmış sahne nesneleridir."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Step through the four perception stages and select the reach target.",
+          "tr": "Dört algı aşamasını sırayla incele ve uzanma hedefini seç."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "perception"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "control",
+    "title": {
+      "en": "Control",
+      "tr": "Kontrol"
+    },
+    "guidingQuestion": {
+      "en": "How does motion become feedback?",
+      "tr": "Hareket nasıl geri beslemeye dönüşür?"
+    },
+    "description": {
+      "en": "Sense. Estimate. Plan. Act. Measure again.",
+      "tr": "Algıla. Kestir. Planla. Harekete geç. Yeniden ölç."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Explain where feedback would enter a real controller. HEX does not close a measured control loop.",
+        "tr": "Gerçek bir kontrolcüde geri beslemenin nereden gireceğini açıkla. HEX ölçüme dayalı kontrol döngüsü çalıştırmaz."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Follow the conceptual loop, then open Physical AI architecture to inspect the full chain.",
+          "tr": "Kavramsal döngüyü takip et, ardından tüm zinciri incelemek için Fiziksel Yapay Zekâ mimarisini aç."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "control"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "behavior",
+    "title": {
+      "en": "Behavior",
+      "tr": "Davranış"
+    },
+    "guidingQuestion": {
+      "en": "How does feedback support stance?",
+      "tr": "Geri besleme duruşu nasıl destekler?"
+    },
+    "description": {
+      "en": "Connect sensing and control to an embodied action.",
+      "tr": "Ölçüm ve kontrolü bedensel bir eylemle ilişkilendir."
+    },
+    "concepts": [
+      "concept:embodied-systems",
+      "concept:kinematics",
+      "concept:feedback-control"
+    ],
+    "learningObjectives": [
+      {
+        "en": "Describe the authored joint coordination. COM/CoP markers do not measure balance and never drive the motion.",
+        "tr": "Hazırlanmış eklem eşgüdümünü açıkla. COM/CoP işaretleri dengeyi ölçmez ve hareketi yönlendirmez."
+      }
+    ],
+    "observations": [
+      {
+        "id": "local-inspection",
+        "label": {
+          "en": "Try and observe",
+          "tr": "Dene ve gözlemle"
+        },
+        "explanation": {
+          "en": "Compare Stand, Lean & recover and Reach; use manual sequence progress to inspect a pose.",
+          "tr": "Dur, Eğil ve toparlan ile Uzan dizilerini karşılaştır; bir pozu incelemek için elle dizi ilerlemesini kullan."
+        },
+        "evidenceRefs": [
+          "motion",
+          "controls"
+        ]
+      }
+    ],
+    "assumptionRefs": [
+      "teaching-geometry",
+      "kinematic-only"
+    ],
+    "evidenceRefs": [
+      "motion",
+      "controls"
+    ],
+    "config": {
+      "mode": "behavior"
+    }
+  }
+]
