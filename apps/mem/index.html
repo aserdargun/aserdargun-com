@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111512" />
+    <!-- The default page is English (html lang="en", default state language
+         "en"), so its description is English. The app swaps in the Turkish
+         description when the page is opened in Turkish, so the description
+         always matches the language the visitor is reading. -->
+    <meta
+      name="description"
+      content="CTX agent memory laboratory in the aserdargun.com learning system: six synthetic scenarios, three memory policies and deterministic TR/EN experiments."
+    />
+    <link rel="canonical" href="https://mem.aserdargun.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MEM — Agent Memory Laboratory" />
+    <meta
+      property="og:description"
+      content="Explore agent memory across six synthetic scenarios and three memory policies: recall, source and version links, correction, expiry, deletion and JSON export."
+    />
+    <meta property="og:url" content="https://mem.aserdargun.com/" />
+    <meta property="og:site_name" content="aserdargun.com" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MEM — Agent Memory Laboratory" />
+    <meta
+      name="twitter:description"
+      content="Explore agent memory across six synthetic scenarios and three memory policies: recall, source and version links, correction, expiry, deletion and JSON export."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>MEM — Agent Memory Laboratory</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div lang="en">
+        <h1>MEM — Agent Memory Laboratory</h1>
+        <p>
+          A deterministic laboratory for agent memory. The same candidate
+          records are written, recalled, corrected, expired and deleted under
+          three memory policies, so the difference between them stays visible.
+        </p>
+        <ul>
+          <li>Six synthetic scenarios covering preferences, projects, conflicts, expiry, noise and untrusted scope.</li>
+          <li>Three memory policies: session, simple and selective.</li>
+          <li>Recall with source and version links back to every record.</li>
+          <li>Correction, expiry, deletion and a memory inspector.</li>
+          <li>Policy comparison and JSON export of the run.</li>
+        </ul>
+        <p>
+          This interactive laboratory needs JavaScript. Every record is
+          synthetic teaching data; nothing here describes a real person.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
