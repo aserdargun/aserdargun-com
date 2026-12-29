@@ -1,9 +1,10 @@
 // The portal serves JEPA Lab from a pinned snapshot. A successful CI run in
 // the source validation workflow alone gives no evidence of publication.
-import { createHash } from "node:crypto";
+import { matchesMarker, sha256 } from "./portfolio/artifact.mjs";
+import { repository, site } from "./portfolio/config.mjs";
 
 export async function readJpaRelease(request = fetch) {
-  const address = "https://aserdargun.com/jpa/";
+  const address = site + "/jpa/";
   const get = async (path) => {
     const result = await request(address + path, {
       cache: "no-store", redirect: "error", signal: AbortSignal.timeout(20000),
@@ -13,16 +14,13 @@ export async function readJpaRelease(request = fetch) {
   };
   const [response, page] = await Promise.all([get("release.json"), get("")]);
   const marker = await response.json();
-  const digest = createHash("sha256").update(Buffer.from(await page.arrayBuffer())).digest("hex");
-  if (marker.application !== "JPA" || marker.repository !== "aserdargun/aserdargun-com"
+  const digest = sha256(Buffer.from(await page.arrayBuffer()));
+  if (marker.application !== "JPA" || marker.repository !== repository
       || !/^[a-f0-9]{40}$/.test(marker.commit) || digest !== marker.files?.["index.html"]?.sha256) {
     throw new Error("JPA live index and release manifest do not match");
   }
   return { sha: marker.commit, url: address + "release.json" };
 }
-
-const site = "https://aserdargun.com";
-const repository = "aserdargun/aserdargun-com";
 
 export async function readPortfolio(request = fetch, token = process.env.GH_TOKEN) {
   const result = await request(site + "/portfolio-release.json", {
@@ -58,11 +56,7 @@ export async function readApplicationRelease(code, release, request = fetch) {
   const [marker, page] = await Promise.all([
     get(url).then(r => r.json()), get(site + path + "index.html").then(r => r.arrayBuffer()),
   ]);
-  const indexHash = createHash("sha256").update(Buffer.from(page)).digest("hex");
-  if (marker.repository !== repository || marker.code !== code || marker.path !== path ||
-      !/^[a-f0-9]{40}$/.test(marker.sha) || !/^[a-f0-9]{64}$/.test(marker.sha256) ||
-      marker.indexSha256 !== indexHash || ["sha", "sha256", "indexSha256", "path", "repository"]
-        .some(key => marker[key] !== expected[0][key])) {
+  if (!matchesMarker(marker, expected[0]) || marker.indexSha256 !== sha256(Buffer.from(page))) {
     throw Error(code + " does not match the portal release");
   }
   return { sha: marker.sha, url };

@@ -40,6 +40,9 @@ try {
   run("node",["tools/portfolio-build.mjs","compose"],releaseDir,{...process.env,GITHUB_RUN_ID:deployed.runId});
   assert.deepEqual(JSON.parse(readFileSync(join(releaseDir,".site-dist/portfolio-release.json"))),deployed);
   cpSync(join(root,"cloudflare"),join(releaseDir,"cloudflare"),{recursive:true,filter:file=>!file.includes("/.wrangler")});
+  // The deployed checkout can predate the current mirror adapter. Bring its
+  // shared helpers along only after reproducing the original release.
+  cpSync(join(root,"tools/portfolio"),join(releaseDir,"tools/portfolio"),{recursive:true});
   run("node",["cloudflare/prepare.mjs"],releaseDir);
   assert.deepEqual(await read(url),deployed);
   const args=["deploy","-c","cloudflare/wrangler.jsonc","--keep-vars"];
