@@ -128,3 +128,11 @@ CLD, aserdargun.com öğrenme sisteminin bulut maliyeti aracıdır. LCL yerel ç
 2026-09-21 içerik düzenlemesi, tüm katalog fiyatlarının yeniden doğrulandığı anlamına gelmez. Sürümlü fiyat fotoğrafı 2026-09-04 olarak korunur; kayıtların çoğunun doğrulama tarihi 2026-08-13’tür. Güncel kullanımda 30 günü aşan kayıtlar sıralanmaz. `validate:data` ve sabit tarihli tarayıcı testleri bu tarihli fotoğrafın bütünlüğünü sınar; güncel ticari doğrulama kanıtı değildir. `validate:data` ayrıca aynı 30 günlük pencereyi gerçek duvar saatine karşı sınar: pencere aşılmışsa hangi kaydın kaç gün gecikmeyle yeniden doğrulanması gerektiğini satır satır listeleyip hata koduyla durur. Güncel tarihle tarayıcı kontrolü ayrıca yapılmalıdır.
 
 EUR dönüşümlerinde ECB kurunun tarihi ve kaynağı da kontrol edilir. 30 günden eski veya ileri tarihli kur, güncel bir EUR teklifini dahi USD sıralamasına sokamaz. Davranış sürümü 2026-09-21, eğitim içeriği sürümü 2026-09-21’dir. Mevcut arayüz senaryo dışa aktarımı sunmaz.
+
+## Monorepo geçişi
+
+Normal yayınlarda `npm run check` fiyat ve kur bilgilerinin son 30 gün içinde
+doğrulanmış olmasını gerektirir. Eski kayıtlar sıralama dışında kalır.
+Elle başlatılan `reproduce_import` seçeneği yalnızca 2b21b7de sürümünün yedi
+dosyasını birebir geri yükleyebilir. Ek veya farklı bir dosya varsa işlem
+durur. Bu işlem fiyatları, döviz kurlarını ve doğrulama tarihlerini yenilemez.

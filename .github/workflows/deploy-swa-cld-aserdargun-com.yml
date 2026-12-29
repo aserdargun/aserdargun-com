@@ -1,10 +1,15 @@
-name: Deploy Azure Static Web App
+name: Deploy CLD to Azure Static Web Apps
 
 on:
   push:
     branches: [main]
     paths: ['apps/cld/**', '.github/workflows/deploy-swa-cld-aserdargun-com.yml']
   workflow_dispatch:
+    inputs:
+      reproduce_import:
+        description: Reproduce the exact original static release without refreshing prices
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,7 +51,17 @@ jobs:
             ${{ runner.os }}-playwright-
 
       - name: Run release checks
+        if: ${{ !inputs.reproduce_import }}
         run: npm run check
+
+      - name: Verify unchanged migration artifact and stale-price safeguards
+        if: github.event_name == 'workflow_dispatch' && inputs.reproduce_import
+        run: |
+          npm run lint
+          npm test
+          npm run build
+          npm run verify:dist
+          node scripts/verify-import.mjs
 
       - name: Install Playwright Chromium
         run: npx playwright install chromium
