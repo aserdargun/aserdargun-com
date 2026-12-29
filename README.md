@@ -51,6 +51,21 @@ node tools/portfolio-build.mjs compose
 (cd apps/agr && node scripts/sync-api-contract.mjs)
 ```
 
+### Hosting and legacy addresses
+
+The public hostname stays on Azure. The 36 former app hosts serve small
+redirect pages from their existing Azure resources. Browser navigation
+preserves paths, query parameters and fragments. With JavaScript disabled,
+a refresh and link lead to the application home. The first response is HTML
+with status 200. AGR retains its original archive endpoint for older clients.
+The manual `legacy-addresses.yml` workflow accepts a space-separated list of
+codes and checks the destination before publishing. Use it only when the
+redirect itself changes. Keep these resources while DNS still points at them.
+
+[The Cloudflare mirror](https://aserdargun-com.aserdargun.workers.dev/) serves
+the same static release from Workers and shares AGR's append-only data store.
+The [release guide](cloudflare/README.md) explains how to sync a verified build.
+
 ### JEPA Lab under /jpa/
 
 [JEPA Lab](https://aserdargun.com/jpa/) is a companion to WFM alongside WML. Its [public source](apps/jpa/) lives in this repository. The root site deploys only its verified static snapshot. The catalog release SHA identifies the source revision in jpa/release.json. The portal workflow publishes that revision.
@@ -244,12 +259,11 @@ DTR appears in the application map, Journey companion labs, homepage and registr
 Its six synthetic scenarios, independent twin, explicit human approval and JSON
 records are browser-only learning tools. ITL ownership and the PDT relationship
 describe learning context, not shared state, field connectivity or ILS adoption.
-DTR release metadata records the September 21 successful deployment and matching
-public release manifest, asset hashes and production browser tests.
+The release catalog records the monorepo source revision for DTR and links to its public source under `apps/dtr`.
 
 ## Navigation and application language
 
 The primary navigation contains Home, Applications and About. Home is the entry
-page and links to the full 36-application catalog. Application entry URLs are
+page and links to the full 37-application catalog. Application entry URLs are
 centralized in `tools/application-links.mjs`, using each app’s supported locale
 path or query parameter. CLD supports both Turkish and English.
