@@ -1,0 +1,15 @@
+.superpowers/
+.worktrees/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+.DS_Store
+work/
+outputs/
