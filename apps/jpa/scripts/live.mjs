@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const base = new URL(process.env.JPA_BASE_URL || 'https://aserdargun.com/jpa/')
 assert.equal(base.protocol, 'https:')
 assert.equal(base.pathname, '/jpa/')
-const expected = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+const expected = execFileSync('git', ['log', '-1', '--format=%H', '--', '.'], { encoding: 'utf8' }).trim()
 const local = JSON.parse(readFileSync('dist/release.json', 'utf8'))
 assert.equal(local.commit, expected, 'Build from a clean checkout at the intended commit')
 const types = {

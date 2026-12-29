@@ -26,9 +26,9 @@ On Linux use `npx playwright install --with-deps chromium` for missing system li
 
 ## Release
 
-The portfolio hosts this application under `/jpa/` on its existing Azure Static Web App. The workflow here validates source only. Run `npm run validate` on a clean tree after committing. The build stamps `dist/release.json` with the exact source revision and SHA-256 of every public file. A dirty checkout is stamped `local`.
+The portfolio hosts this application under `/jpa/` on its existing Azure Static Web App. The JPA workflow validates the source in `apps/jpa`. Run `npm run validate` on a clean tree after committing. The build stamps `dist/release.json` with the latest commit that changed `apps/jpa` and SHA-256 of every public file. A dirty checkout is stamped `local`.
 
-The [portfolio](https://github.com/aserdargun/aserdargun-com) carries an explicit copy of the verified `dist/` tree in `jpa/`. Update that copy together with its catalog source revision and dates. The parent site validates this snapshot and deploys it alongside the bilingual diagram and application map. No Azure secret belongs in this repository.
+The [portal](../../README.md) carries an explicit copy of the verified `dist/` tree in the top-level `jpa/` directory. Update that copy together with its catalog source revision and dates. The parent site validates this snapshot and deploys it alongside the bilingual diagram and application map. JPA uses the portal deployment credential.
 
 After publication, run `npm run verify:live` from a matching production build. Use `JPA_BASE_URL=https://aserdargun.com/jpa/ npm run test:e2e` for browser checks. Set `EVIDENCE` to an external directory to save screenshots.
 

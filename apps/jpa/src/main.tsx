@@ -124,7 +124,7 @@ function App() {
         <External href={t('https://aserdargun.com/tr/applications/', 'https://aserdargun.com/applications/')}>
           {t('Uygulamalar', 'Applications')}
         </External>
-        <External href="https://github.com/aserdargun/jpa-aserdargun-com">GitHub</External>
+        <External href="https://github.com/aserdargun/aserdargun-com/tree/main/apps/jpa">GitHub</External>
       </footer>
     </>
   )
