@@ -17,9 +17,18 @@ Run one local preview at a time when projects use the same port.
 The active workflows live in the root [workflows directory](../.github/workflows).
 App-specific workflows validate the source and standalone build.
 The [portal workflow](../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml)
-publishes all 37 live apps as one deployment, including AGR's archive API.
+publishes all 39 live apps as one deployment, including AGR's archive API.
 CTM runs its checks without publication. JPA ships as a
 [pinned snapshot](../README.md#jepa-lab-under-jpa).
+
+## New lessons
+
+| Source | Live lesson | Validation |
+| --- | --- | --- |
+| [PRH · Platonic Representation Theorem](prh/) | [aserdargun.com/prh](https://aserdargun.com/prh/) | [Validate](../.github/workflows/learning-labs.yml) |
+| [RSI · Recursive Self-Improvement](rsi/) | [aserdargun.com/rsi](https://aserdargun.com/rsi/) | [Validate](../.github/workflows/learning-labs.yml) |
+
+These two applications started in the monorepo and share [the lesson UI](../packages/lab-ui/).
 
 ## Source and deployment index
 

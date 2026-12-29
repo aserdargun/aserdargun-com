@@ -30,7 +30,7 @@ current page. Existing application names remain their canonical product names;
 ## Application source
 
 [The application index](apps/README.md) links the source, validation workflows
-and original Git history. The portal publishes 36 application builds including
+and original Git history. The portal publishes 38 application builds including
 [AOS](apps/aos/) and [DTR](apps/dtr/) under their three-letter paths, plus the
 pinned JEPA Lab snapshot. CTM stays unpublished. INF, NXT and STK remain separate.
 
@@ -84,7 +84,7 @@ the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
 MEM under CTX, POL under GPU, and DTR under ITL alongside PDT. The registered
-catalog and the diagram both contain 37 applications.
+catalog and the diagram both contain 39 applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
 application, or the three-letter code of its owner for a sub-application.
@@ -108,8 +108,9 @@ Extend the layout if a growing family needs more space; never hide an applicatio
 to make it fit. Regenerate with `npm run generate:site` and verify both languages.
 The detailed learning path remains in the Journey pages.
 
-The public catalog currently contains 37 applications. ADP belongs to USL, TFL
-to LLM, and ARL, DPL, CUL and AOS to HNS; MEM belongs to CTX. DCL is an independent deployment decision laboratory
+The public catalog currently contains 39 applications. ADP belongs to USL, TFL
+to LLM, and ARL, DPL, CUL, AOS, AGR and RSI to HNS. MEM belongs to CTX.
+PRH joins WML and JPA under WFM. DCL is an independent deployment decision laboratory
 that builds on both LCL and CLD; it is not owned by either one. These relationships
 appear in both languages on the homepage, diagram, Journey and application map.
 The ILS package repository is shared infrastructure, not a deployed application.
@@ -264,6 +265,6 @@ The release catalog records the monorepo source revision for DTR and links to it
 ## Navigation and application language
 
 The primary navigation contains Home, Applications and About. Home is the entry
-page and links to the full 37-application catalog. Application entry URLs are
+page and links to the full 39-application catalog. Application entry URLs are
 centralized in `tools/application-links.mjs`, using each app’s supported locale
 path or query parameter. CLD supports both Turkish and English.

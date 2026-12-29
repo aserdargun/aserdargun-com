@@ -23,7 +23,7 @@ import {
 const expectedPublicApplicationCodes = [
   "aia", "cpu", "rtx", "llm", "hns", "dpl", "cul", "aos", "sec", "ctx", "mem", "evl", "usl", "gpu",
   "pol", "cld", "lcl", "wfm", "swi", "ant", "bee", "itl", "eng", "gex", "tfl", "arl",
-  "adp", "wml", "jpa", "dtr", "pdt", "hex", "dcl", "agr", "vis", "cvl", "ilm",
+  "adp", "wml", "jpa", "prh", "rsi", "dtr", "pdt", "hex", "dcl", "agr", "vis", "cvl", "ilm",
 ].sort();
 // Copy that describes a structure the site no longer has must not come back.
 const retiredOverviewCopy = /five connected layers|five\s*[—-]\s*layer|beş katman/i;
@@ -407,6 +407,8 @@ function validateLearningSystem(locale, html) {
       "gex:practice-lab",
       "wml:practice-lab",
       "jpa:practice-lab",
+      "prh:practice-lab",
+      "rsi:practice-lab",
       "pdt:practice-lab",
       "hex:practice-lab",
       "tfl:practice-lab",

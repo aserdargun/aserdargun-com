@@ -3,10 +3,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { applicationLocaleRoutes } from "./application-links.mjs";
+import { legacyApplicationCodes } from "./application-links.mjs";
 
 const [code, output] = process.argv.slice(2);
-if (!Object.hasOwn(applicationLocaleRoutes,code) || code === "jpa" || !output) throw Error("Invalid legacy hostname");
+if (!legacyApplicationCodes.includes(code) || !output) throw Error("Invalid legacy hostname");
 const home = "https://aserdargun.com/" + code + "/";
 const script = `const target = new URL("${home}");
 const path = location.pathname.replace(/\\/index\\.html$/, "/");

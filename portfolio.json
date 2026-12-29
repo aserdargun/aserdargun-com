@@ -242,6 +242,7 @@
         "cul",
         "aos",
         "agr",
+        "rsi",
         "ilm"
       ],
       "tracks": [
@@ -894,6 +895,7 @@
         "itl",
         "wml",
         "jpa",
+        "prh",
         "ilm"
       ],
       "tracks": [
@@ -1352,6 +1354,51 @@
       "focusState": "active"
     },
     {
+      "code": "rsi",
+      "parentApp": "hns",
+      "name": {
+        "en": "Recursive Self-Improvement",
+        "tr": "Özyinelemeli Kendini Geliştirme"
+      },
+      "shortName": "RSI",
+      "description": {
+        "en": "Sort marbles, then change the method that proposes new settings. Compare two searches on the same budget and test the winning setting on fresh examples.",
+        "tr": "Bilyeleri ayır, ardından yeni ayarları öneren yöntemi değiştir. Eşit deneme hakkıyla iki aramayı karşılaştır ve seçtiğin ayarı yeni örneklerle sına."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/rsi/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rsi",
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "lastReleased": "2026-12-29",
+      "releaseSha": "64ffda476ef5943c5b67d0aa8202687172eb6e04",
+      "sourceCount": 5,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "hns"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "agent",
+        "evaluation",
+        "search",
+        "self-improvement"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "agent-system",
+      "focusState": "active"
+    },
+    {
       "code": "adp",
       "parentApp": "usl",
       "name": {
@@ -1487,6 +1534,53 @@
         "self-supervised-learning",
         "prediction",
         "planning"
+      ],
+      "entityIds": [
+        "entity:world-model"
+      ],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active"
+    },
+    {
+      "code": "prh",
+      "parentApp": "wfm",
+      "name": {
+        "en": "Platonic Representation Theorem",
+        "tr": "Platonik Temsil Teoremi"
+      },
+      "shortName": "PRH",
+      "description": {
+        "en": "Compare two views of one world in JEPA. Align two scenes and test the other six. Change the pairs, try a reflection and see where the theorem’s assumptions matter.",
+        "tr": "Aynı dünyanın iki görünümünü JEPA ile karşılaştır. İki sahneyi hizalayıp kalan altısını sına. Çiftleri değiştir, yansımayı dene ve teoremin hangi koşullara dayandığını gör."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/prh/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/prh",
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "lastReleased": "2026-12-29",
+      "releaseSha": "64ffda476ef5943c5b67d0aa8202687172eb6e04",
+      "sourceCount": 7,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "wfm"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "world-model",
+        "representation-learning",
+        "jepa",
+        "alignment"
       ],
       "entityIds": [
         "entity:world-model"

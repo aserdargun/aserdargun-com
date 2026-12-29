@@ -289,6 +289,7 @@
         "cul",
         "aos",
         "agr",
+        "rsi",
         "ilm"
       ],
       "tracks": [
@@ -1089,6 +1090,7 @@
         "itl",
         "wml",
         "jpa",
+        "prh",
         "ilm"
       ],
       "tracks": [
@@ -1661,6 +1663,64 @@
       ]
     },
     {
+      "code": "rsi",
+      "parentApp": "hns",
+      "diagramLabel": {
+        "en": "Recursive Self-Improvement",
+        "tr": "Özyinelemeli Kendini Geliştirme"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "Recursive Self-Improvement",
+        "tr": "Özyinelemeli Kendini Geliştirme"
+      },
+      "summary": {
+        "en": "Sort marbles, then change the method that proposes new settings. Compare two searches on the same budget and test the winning setting on fresh examples.",
+        "tr": "Bilyeleri ayır, ardından yeni ayarları öneren yöntemi değiştir. Eşit deneme hakkıyla iki aramayı karşılaştır ve seçtiğin ayarı yeni örneklerle sına."
+      },
+      "guidingQuestion": {
+        "en": "Can a system improve the way it searches for improvements?",
+        "tr": "Bir sistem kendi geliştirme yöntemini nasıl iyileştirebilir?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rsi",
+      "address": "https://aserdargun.com/rsi/",
+      "updatedAt": "2026-12-29",
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "lastReleased": "2026-12-29",
+      "releaseSha": "64ffda476ef5943c5b67d0aa8202687172eb6e04",
+      "sourceCount": 5,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "hns"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "agent",
+        "evaluation",
+        "search",
+        "self-improvement"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "agent-system",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ]
+    },
+    {
       "code": "adp",
       "parentApp": "usl",
       "diagramLabel": {
@@ -1832,6 +1892,66 @@
         "self-supervised-learning",
         "prediction",
         "planning"
+      ],
+      "entityIds": [
+        "entity:world-model"
+      ],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ]
+    },
+    {
+      "code": "prh",
+      "parentApp": "wfm",
+      "diagramLabel": {
+        "en": "Platonic Representation Theorem",
+        "tr": "Platonik Temsil Teoremi"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "Platonic Representation Theorem",
+        "tr": "Platonik Temsil Teoremi"
+      },
+      "summary": {
+        "en": "Compare two views of one world in JEPA. Align two scenes and test the other six. Change the pairs, try a reflection and see where the theorem’s assumptions matter.",
+        "tr": "Aynı dünyanın iki görünümünü JEPA ile karşılaştır. İki sahneyi hizalayıp kalan altısını sına. Çiftleri değiştir, yansımayı dene ve teoremin hangi koşullara dayandığını gör."
+      },
+      "guidingQuestion": {
+        "en": "When can a single rotation or reflection align two representations?",
+        "tr": "İki temsili hizalamak için tek bir döndürme veya yansıma ne zaman yeterli?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/prh",
+      "address": "https://aserdargun.com/prh/",
+      "updatedAt": "2026-12-29",
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "lastReleased": "2026-12-29",
+      "releaseSha": "64ffda476ef5943c5b67d0aa8202687172eb6e04",
+      "sourceCount": 7,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "wfm"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "world-model",
+        "representation-learning",
+        "jepa",
+        "alignment"
       ],
       "entityIds": [
         "entity:world-model"
@@ -2910,7 +3030,9 @@
         "mem",
         "tfl",
         "vis",
-        "wml"
+        "wml",
+        "prh",
+        "rsi"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",

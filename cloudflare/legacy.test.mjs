@@ -6,10 +6,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
-import { applicationLocaleRoutes } from "../tools/application-links.mjs";
+import { legacyApplicationCodes } from "../tools/application-links.mjs";
 const builder = new URL("../tools/legacy-redirect.mjs",import.meta.url);
 test("legacy pages preserve the requested path, query and fragment for exactly 36 applications", () => {
-  const codes=Object.keys(applicationLocaleRoutes).filter(c=>c!=="jpa");
+  const codes=legacyApplicationCodes;
   assert.equal(codes.length,36);
   const dir=mkdtempSync(join(tmpdir(),"legacy-pages-"));
   const build=code=>execFileSync(process.execPath,[builder.pathname,code,dir],{stdio:"pipe"});
@@ -32,6 +32,6 @@ test("legacy pages preserve the requested path, query and fragment for exactly 3
         assert.equal(result,"https://aserdargun.com"+prefix+path+location.search+location.hash);
       }
     }
-    for(const code of ["inf","nxt","stk","ctm","jpa","www","../"]) assert.throws(()=>build(code));
+    for(const code of ["inf","nxt","stk","ctm","jpa","prh","rsi","www","../"]) assert.throws(()=>build(code));
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });

@@ -591,8 +591,10 @@ test("loads and validates the committed canonical manifest", async () => {
   // application cascades into relationship-unresolved.
   const canonicalToday = new Date("2026-12-29T12:00:00+03:00");
 
-  assert.equal(data.applications.length, 37);
+  assert.equal(data.applications.length, 39);
   const expectedCanonicalApplications = {
+    prh: ["lab", "Platonic Representation Theorem", "https://aserdargun.com/prh/"],
+    rsi: ["lab", "Recursive Self-Improvement", "https://aserdargun.com/rsi/"],
     hns: ["observatory", "Harness Engineering Observatory", "https://aserdargun.com/hns/"],
     ctx: ["observatory", "Context & Knowledge Engineering", "https://aserdargun.com/ctx/"],
     evl: ["lab", "AI Evaluation & Reliability Lab", "https://aserdargun.com/evl/"],

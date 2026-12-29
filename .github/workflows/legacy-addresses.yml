@@ -24,9 +24,8 @@ jobs:
           CODES: ${{ inputs.codes }}
         run: |
           node --input-type=module <<'NODE'
-          import { applicationLocaleRoutes } from './tools/application-links.mjs';
+          import { legacyApplicationCodes as allowed } from './tools/application-links.mjs';
           import { appendFileSync } from 'node:fs';
-          const allowed = Object.keys(applicationLocaleRoutes).filter(code => code !== 'jpa').sort();
           const selected = process.env.CODES.trim() === 'all' ? allowed : process.env.CODES.trim().split(/\s+/);
           if (selected.some(c => !allowed.includes(c)) || new Set(selected).size !== selected.length) throw Error('Invalid selection');
           const release = await fetch('https://aserdargun.com/portfolio-release.json').then(r => r.json());

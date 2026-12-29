@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const staging = path.join(root,'.portfolio-build');
 const output = path.join(root,'.site-dist');
-const all = 'adp agr aia ant aos arl bee cld cpu ctx cul cvl dcl dpl dtr eng evl gex gpu hex hns ilm itl lcl llm mem pdt pol rtx sec swi tfl usl vis wfm wml'.split(' ');
+const all = 'adp agr aia ant aos arl bee cld cpu ctx cul cvl dcl dpl dtr eng evl gex gpu hex hns ilm itl lcl llm mem pdt pol prh rsi rtx sec swi tfl usl vis wfm wml'.split(' ');
 const next = ['aia','bee','itl','swi','usl'];
 const singlePage = ['ctx','evl','hns','lcl','llm','sec'];
 const rootAssets = new Set(['assets','images','textures','fonts','licenses','art','models','examples','renders','sim','physical','programs','source','evidence','schemas','data','_next']);
@@ -29,6 +29,7 @@ function build(c,install) {
   if(c==='aos') env.SITE_ORIGIN='https://aserdargun.com/aos';
   const run=(cmd,...args)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit'});
   if(install)run('npm','ci','--no-audit','--no-fund',...(['agr','adp','gex','wml'].includes(c)?['--legacy-peer-deps']:[]));
+  if(['prh','rsi'].includes(c))run('npm','test');
   if(c==='pol') {
     run('node','tools/verify.mjs','--portable','--no-write');
     rmSync(path.join(cwd,'dist'),{recursive:true,force:true});

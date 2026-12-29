@@ -180,7 +180,7 @@ test("Azure serves AVIF portraits with the browser image MIME type", () => {
 test("all published apps use a single Azure deployment", async () => {
   const apps = (await readdir(path.join(root, "apps"))).filter(code => /^[a-z]{3}$/.test(code));
   for (const code of ["inf", "nxt", "stk"]) assert.ok(!apps.includes(code));
-  for (const code of ["aos", "dtr", "jpa"]) assert.ok(apps.includes(code));
+  for (const code of ["aos", "dtr", "jpa", "prh", "rsi"]) assert.ok(apps.includes(code));
   const deployers = [];
   for (const file of await readdir(workflowsDirectory)) {
     const source = await readFile(path.join(workflowsDirectory, file), "utf8");

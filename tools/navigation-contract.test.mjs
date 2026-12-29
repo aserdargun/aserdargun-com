@@ -492,7 +492,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.ok(harnessCard, "the detailed learning flow must expose the HNS harness card");
     assert.equal(harnessCard.includes(expectedQuestion), true);
     // The card links the observatory itself and every lab registered under it,
-    // in canonical catalog order: DPL, CUL, AOS, ARL, then AGR.
+    // in canonical catalog order: DPL, CUL, AOS, ARL, AGR, then RSI.
     assert.deepEqual(
       anchors(harnessCard).map(({ openingTag }) => attribute(openingTag, "href")),
       [
@@ -502,6 +502,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
         `https://aserdargun.com/aos/${document.locale}/`,
         `https://aserdargun.com/arl/?lang=${document.locale}`,
         `https://aserdargun.com/agr/?lang=${document.locale}`,
+        `https://aserdargun.com/rsi/?lang=${document.locale}`,
       ],
     );
     assert.ok(
@@ -575,6 +576,8 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       ["https://aserdargun.com/gex/", "GEX"],
       ["https://aserdargun.com/wml/", "WML"],
       ["https://aserdargun.com/jpa/", "JPA"],
+      ["https://aserdargun.com/prh/", "PRH"],
+      ["https://aserdargun.com/rsi/", "RSI"],
       ["https://aserdargun.com/pdt/", "PDT"],
       ["https://aserdargun.com/hex/", "HEX"],
       ["https://aserdargun.com/tfl/", "TFL"],

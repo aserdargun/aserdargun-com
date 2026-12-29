@@ -200,10 +200,10 @@ test("shared ownership validates both parents and detects cycles through either 
 });
 
 
-test("the approved diagram has 37 unique nodes and eleven non-overlapping frames", () => {
+test("the approved diagram has 39 unique nodes and eleven non-overlapping frames", () => {
   const { nodes, families, edges } = learningDiagramLayout(data.applications);
-  assert.equal(nodes.length, 37);
-  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 37);
+  assert.equal(nodes.length, 39);
+  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 39);
   assert.deepEqual(families.map(({ code }) => code), ["llm", "gpu", "vis", "usl", "hns", "ctx", "deployment", "wfm", "swi", "itl", "eng"]);
   for (const [i, frame] of families.entries()) {
     for (const other of families.slice(i + 1)) {
@@ -307,10 +307,10 @@ const LANE_CONTENT = [
   ["ARCHITECT", ["aia"], []],
   ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "gpu", "pol", "gex", "vis", "cvl"], ["llm", "gpu", "vis"]],
   ["RUNTIME", ["usl", "adp"], ["usl"]],
-  ["AGENT SYSTEM", ["hns", "arl", "dpl", "cul", "agr", "aos"], ["hns"]],
+  ["AGENT SYSTEM", ["hns", "arl", "dpl", "cul", "agr", "aos", "rsi"], ["hns"]],
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],
-  ["PHYSICAL AI", ["wfm", "wml", "jpa", "swi", "ant", "bee"], ["wfm", "swi"]],
+  ["PHYSICAL AI", ["wfm", "wml", "jpa", "prh", "swi", "ant", "bee"], ["wfm", "swi"]],
   ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr"], ["itl"]],
   ["EMBODIED AI", ["eng", "hex"], ["eng"]],
   ["LEARNING GAME", ["ilm"], []],
