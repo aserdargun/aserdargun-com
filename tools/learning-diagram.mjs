@@ -1,9 +1,7 @@
+import { escapeHtml as escape, label as localized } from "./site-markup.mjs";
 import { applicationUrl } from "./application-links.mjs";
 import { applicationParents, applicationOwnership } from "./application-hierarchy.mjs";
 import { systemFocusApplications } from "./system-focus.mjs";
-
-const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
-const localized = (locale, en, tr) => locale === "tr" ? tr : en;
 
 // Geometry follows the approved nine-stage reference. A family is an ownership
 // boundary; inter-family arrows attach to its exterior. Arrows between framed

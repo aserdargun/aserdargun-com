@@ -4,7 +4,8 @@ import {
   activeDocumentScope,
   elements as activeHtmlElements,
   isActive as isActiveHtmlNode,
-  isDescendantOf as isActiveDescendantOf,
+  classTokens,
+  isDescendantOf,
   parseActiveHtml,
   semanticText,
 } from "./active-html-model.mjs";
@@ -21,9 +22,6 @@ export const PUBLIC_INDEX_EXCLUDED_DIRECTORIES = Object.freeze([
 ]);
 
 const excludedDirectoryNames = new Set(PUBLIC_INDEX_EXCLUDED_DIRECTORIES);
-const HTML_VOID_ELEMENTS = new Set([
-  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr",
-]);
 const DECORATIVE_CLASSES = new Set([
   "status-dot",
   "app-live-dot",
@@ -67,61 +65,6 @@ export async function discoverPublicIndexDocuments(rootDir) {
   return documents.sort((left, right) => left.relativePath.localeCompare(right.relativePath));
 }
 
-function parseAttributes(source) {
-  const attributes = new Map();
-  for (const match of source.matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
-    attributes.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "");
-  }
-  return attributes;
-}
-
-function parseDocumentElementsLegacy(html) {
-  const source = html
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
-  const elements = [];
-  const stack = [];
-  const tokens = source.matchAll(/<\/?([a-z][\w:-]*)\b([^>]*)>|([^<]+)/gi);
-
-  for (const token of tokens) {
-    if (token[3] !== undefined) {
-      if (stack.at(-1)?.active) {
-        for (const ancestor of stack) {
-          if (ancestor.active) ancestor.text += token[3];
-        }
-      }
-      continue;
-    }
-
-    const tagName = token[1].toLowerCase();
-    const closing = token[0].startsWith("</");
-    if (closing) {
-      const matchingIndex = stack.findLastIndex((element) => element.tagName === tagName);
-      if (matchingIndex >= 0) stack.splice(matchingIndex);
-      continue;
-    }
-
-    const attributes = parseAttributes(token[2]);
-    const parent = stack.at(-1) ?? null;
-    const active = (parent?.active ?? true)
-      && !attributes.has("hidden")
-      && !attributes.has("inert")
-      && attributes.get("aria-hidden")?.toLowerCase() !== "true";
-    const element = {
-      active,
-      attributes,
-      parent,
-      sourceIndex: token.index,
-      tagName,
-      text: "",
-    };
-    elements.push(element);
-    if (!HTML_VOID_ELEMENTS.has(tagName) && !token[0].endsWith("/>")) stack.push(element);
-  }
-
-  return elements;
-}
-
 function parseDocumentElements(html) {
   const tree = parseActiveHtml(html);
   const skeleton = activeDocumentScope(tree);
@@ -129,13 +72,9 @@ function parseDocumentElements(html) {
   const uniqueNodes = [...new Set(nodes)];
   for (const node of uniqueNodes) {
     node.active = isActiveHtmlNode(node)
-      && (node === skeleton.html || node === skeleton.head || node === skeleton.body || isActiveDescendantOf(node, skeleton.body));
+      && (node === skeleton.html || node === skeleton.head || node === skeleton.body || isDescendantOf(node, skeleton.body));
   }
   return uniqueNodes;
-}
-
-function classTokens(element) {
-  return (element.attributes.get("class") ?? "").split(/\s+/).filter(Boolean);
 }
 
 function textContent(element) {
@@ -144,13 +83,6 @@ function textContent(element) {
 
 function relationshipReferences(element, name) {
   return (element.attributes.get(name) ?? "").trim().split(/\s+/).filter(Boolean);
-}
-
-function isDescendantOf(element, ancestor) {
-  for (let parent = element.parent; parent; parent = parent.parent) {
-    if (parent === ancestor) return true;
-  }
-  return false;
 }
 
 function accessibleName(element, ids) {
