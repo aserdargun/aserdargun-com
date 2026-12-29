@@ -104,8 +104,8 @@ test('package lock contains the native Rollup package required by the Linux CI r
 })
 
 test('Azure production workflow validates and uploads only the prebuilt dist artifact', () => {
-  const workflowPath = path.join(root, '../../.github/workflows/deploy-swa-lcl-aserdargun-com.yml')
-  assert.ok(existsSync(workflowPath), 'Azure production workflow is missing')
+  const workflowPath = path.join(root, '../../.github/workflows/lcl-standalone.yml')
+  assert.ok(existsSync(workflowPath), 'Standalone validation workflow is missing')
 
   const workflow = readFileSync(workflowPath, 'utf8')
   const actionReferences = [...workflow.matchAll(/^\s+(?:- )?uses: ([^\s#]+)/gm)].map((match) => match[1])
@@ -115,16 +115,18 @@ test('Azure production workflow validates and uploads only the prebuilt dist art
   assert.match(workflow, /group: swa-lcl-aserdargun-com-production/)
   assert.match(workflow, /cancel-in-progress: false/)
   assert.match(workflow, /permissions:\n\s+contents: read/)
-  assert.ok(actionReferences.length >= 3)
+  assert.ok(actionReferences.length >= 2)
   assert.ok(actionReferences.every((reference) => /@[0-9a-f]{40}$/.test(reference)))
   assert.match(workflow, /run: npm ci/)
   assert.match(workflow, /run: npx playwright install --with-deps chromium/)
   assert.match(workflow, /run: npm run validate/)
-  assert.match(workflow, /azure_static_web_apps_api_token: \$\{\{ secrets\.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_LCL_ASERDARGUN_COM \}\}/)
-  assert.match(workflow, /action: upload/)
-  assert.match(workflow, /app_location: apps\/lcl\/dist/)
-  assert.match(workflow, /skip_app_build: true/)
-  assert.match(workflow, /output_location: ""/)
+  assert.doesNotMatch(workflow, /static-web-apps-deploy|secrets\./);
+  const portal = readFileSync(new URL('../../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml',import.meta.url), 'utf8');
+  assert.match(portal, /\blcl\b/);
+  assert.match(portal, /node tools\/portfolio-build\.mjs compose/);
+  assert.match(portal, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
+  assert.match(portal, /skip_app_build: true/);
+  assert.match(portal, /AZURE_STATIC_WEB_APPS_API_TOKEN_RED_TREE_06630F303/);
 })
 
 test('Stop terminates a listener owned by this checkout', async (t) => {

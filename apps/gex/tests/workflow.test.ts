@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
  */
 
 const workflow = readFileSync(
-  "../../.github/workflows/deploy-swa-gex-aserdargun-com.yml",
+  "../../.github/workflows/gex-standalone.yml",
   "utf8",
 );
 const runSteps = [...workflow.matchAll(/^\s*-\s*run:\s*(.+)$/gm)].map((m) =>

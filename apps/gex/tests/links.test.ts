@@ -9,6 +9,12 @@ afterEach(() => {
 });
 
 describe("portfolio learning destinations", () => {
+  it("keeps the GPU prefix on shared-origin deep links", () => {
+    vi.stubEnv("VITE_PORTFOLIO_BASE", "/gex/");
+    vi.stubEnv("VITE_ATLAS_ORIGIN", "https://aserdargun.com");
+    expect(atlasUrl("en", "memory")).toBe("https://aserdargun.com/gpu/en/?module=memory");
+    expect(atlasUrl("tr")).toBe("https://aserdargun.com/gpu/?lang=tr");
+  });
   it.each(["en", "tr"] as const)(
     "opens the public lesson modules in %s",
     (locale) => {

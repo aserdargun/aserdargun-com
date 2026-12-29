@@ -24,7 +24,7 @@ const revision = c=>git('log','-1','--format=%H','--','apps/'+c);
 function build(c,install) {
   const cwd=path.join(root,'apps',c);
   const env={...process.env,CI:'true',NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_COMMIT_SHA:revision(c)};
-  if(['hns','sec'].includes(c))env.VITE_PORTFOLIO_BASE='/'+c+'/';
+  if(['hns','sec','llm','gex'].includes(c))env.VITE_PORTFOLIO_BASE='/'+c+'/';
   if(next.includes(c)) env.NEXT_PUBLIC_PORTFOLIO_BASE='/'+c;
   if(c==='aos') env.SITE_ORIGIN='https://aos.aserdargun.com';
   const run=(cmd,...args)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit'});

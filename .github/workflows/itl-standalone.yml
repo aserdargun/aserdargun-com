@@ -19,7 +19,7 @@ defaults:
 
 jobs:
   validate:
-    name: Validate, build, and deploy
+    name: Validate and build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

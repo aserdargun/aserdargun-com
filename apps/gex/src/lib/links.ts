@@ -6,7 +6,8 @@ export function atlasUrl(locale: Locale, module?: string) {
   const origin =
     import.meta.env.VITE_ATLAS_ORIGIN ||
     (integrated ? window.location.origin : "https://gpu.aserdargun.com");
-  const url = new URL(locale === "tr" ? "/?lang=tr" : "/en/", origin);
+  const base = import.meta.env.VITE_PORTFOLIO_BASE ? "/gpu" : "";
+  const url = new URL(base + (locale === "tr" ? "/?lang=tr" : "/en/"), origin);
   if (module) {
     if (integrated) url.hash = `module=${module}`;
     else url.searchParams.set("module", module);

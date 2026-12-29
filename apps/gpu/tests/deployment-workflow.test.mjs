@@ -6,7 +6,7 @@ import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workflows = resolve(root, "../../.github/workflows");
-const expectedName = "deploy-swa-gpu-aserdargun-com.yml";
+const expectedName = "gpu-standalone.yml";
 
 const DEPLOY_ACTION = /Azure\/static-web-apps-deploy@/;
 const MUTABLE_ACTION = /uses:\s+[^\s]+@v\d/;
@@ -19,8 +19,8 @@ test("one immutable production workflow deploys the verified out artifact", asyn
 
   // Exactly one workflow may publish to production. Other workflows, such as the
   // pull-request validation gate, are allowed and must not carry the deploy action.
-  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)) && contents.get(name).includes("working-directory: apps/gpu"));
-  assert.deepEqual(deployers, [expectedName]);
+  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)));
+  assert.deepEqual(deployers, ["azure-static-web-apps-red-tree-06630f303.yml"]);
 
   // Every workflow in the repository pins its third-party actions to an immutable commit.
   for (const [name, body] of contents) {
@@ -35,14 +35,16 @@ test("one immutable production workflow deploys the verified out artifact", asyn
   assert.match(workflow, /cancel-in-progress: false/);
   assert.match(workflow, /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
   assert.match(workflow, /actions\/setup-node@820762786026740c76f36085b0efc47a31fe5020/);
-  assert.match(workflow, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
   assert.match(workflow, /npm ci/);
   assert.match(workflow, /npm run lint/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run verify:azure/);
-  assert.match(workflow, /AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_GPU_ASERDARGUN_COM/);
-  assert.match(workflow, /app_location: apps\/gpu\/out/);
-  assert.match(workflow, /skip_app_build: true/);
-  assert.match(workflow, /output_location: ""/);
   assert.doesNotMatch(workflow, /uses:\s+[^\s]+@v\d/);
+  assert.doesNotMatch(workflow, /static-web-apps-deploy|secrets\./);
+  const portal = contents.get(deployers[0]);
+  assert.match(portal, /\bgpu\b/);
+  assert.match(portal, /node tools\/portfolio-build\.mjs compose/);
+  assert.match(portal, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
+  assert.match(portal, /skip_app_build: true/);
+  assert.match(portal, /AZURE_STATIC_WEB_APPS_API_TOKEN_RED_TREE_06630F303/);
 });

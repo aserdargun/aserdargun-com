@@ -85,7 +85,7 @@ export async function verifyArtifact() {
 
 export async function verifyWorkflow() {
   const workflow = await readFile(
-    path.join(repositoryRoot, "../../.github/workflows/deploy-swa-evl-aserdargun-com.yml"),
+    path.join(repositoryRoot, "../../.github/workflows/evl-standalone.yml"),
     "utf8",
   );
   assert.match(workflow, /push:\n\s+branches: \[main\]/);
@@ -94,10 +94,12 @@ export async function verifyWorkflow() {
   assert.match(workflow, /cancel-in-progress: false/);
   assert.match(workflow, /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
   assert.match(workflow, /actions\/setup-node@820762786026740c76f36085b0efc47a31fe5020/);
-  assert.match(workflow, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
-  assert.match(workflow, /secrets\.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_EVL_ASERDARGUN_COM/);
-  assert.match(workflow, /app_location: apps\/evl\/dist/);
-  assert.match(workflow, /output_location: ""/);
-  assert.match(workflow, /skip_app_build: true/);
   assert.doesNotMatch(workflow, /repo_token:|deployment_action:|api_location:/);
+  assert.doesNotMatch(workflow, /static-web-apps-deploy|secrets\./);
+  const portal = await readFile(path.join(repositoryRoot, "../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml"), "utf8");
+  assert.match(portal, /\bevl\b/);
+  assert.match(portal, /node tools\/portfolio-build\.mjs compose/);
+  assert.match(portal, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
+  assert.match(portal, /skip_app_build: true/);
+  assert.match(portal, /AZURE_STATIC_WEB_APPS_API_TOKEN_RED_TREE_06630F303/);
 }
