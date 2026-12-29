@@ -73,11 +73,11 @@ test("the portfolio registry is a deterministic public projection of application
       repositoryUrl: "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       researchCutoff: "2026-10-22",
       // Verification and deployment renewed by `npm run verify:applications`;
-      // deployment confirmed by the ctx-aserdargun-com deploy run for 6b79019,
+      // deployment confirmed by the CTX workflow and the live release marker,
       // with the served robots.txt and sitemap.xml verified in the bundle.
-      lastVerified: "2026-11-02",
-      lastReleased: "2026-11-02",
-      releaseSha: "6b790191c936004718269512471caa963b217679",
+      lastVerified: "2026-12-29",
+      lastReleased: "2026-12-29",
+      releaseSha: "06140079745988ccc4e3cd87516fe65eda7b7499",
       // Counted from the live ctx workspace: content/sources.json and content/claims.json.
       sourceCount: 16,
       claimCount: 19,
@@ -105,9 +105,9 @@ test("the application map exposes distinct research, verification, and release e
   assert.match(aiaRow(english), /<dt>Kind<\/dt>\s*<dd>Atlas<\/dd>/);
   assert.match(aiaRow(english), /<dt>Status<\/dt><dd>Live<\/dd>/);
   assert.match(aiaRow(english), /<dt>Research cutoff<\/dt><dd><time datetime="2026-10-28">2026-10-28<\/time><\/dd>/);
-  assert.match(aiaRow(english), /<dt>Verified<\/dt><dd><time datetime="2026-10-28">2026-10-28<\/time><\/dd>/);
-  // AIA deployment confirmed by the 2026-10-28 release run for commit 99e5558d.
-  assert.match(aiaRow(english), /<dt>Released<\/dt><dd><time datetime="2026-10-28">2026-10-28<\/time><code>99e5558d<\/code><\/dd>/);
+  assert.match(aiaRow(english), /<dt>Verified<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><\/dd>/);
+  // AIA deployment confirmed by the 2026-12-29 release run for commit 06140079.
+  assert.match(aiaRow(english), /<dt>Released<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><code>06140079<\/code><\/dd>/);
   // The horizon row keeps its own distinct release evidence.
   assert.match(english, /<dt>Status<\/dt><dd>Horizon · English manifesto<\/dd>/);
   assert.match(turkish, /<dt>Durum<\/dt><dd>Ufuk · İngilizce manifesto<\/dd>/);
@@ -226,10 +226,10 @@ test("companion learning apps connect to their research parents across both loca
     // deploy workflow run for that repository. A build timestamp alone still
     // does not establish a release date.
     const confirmedDeployments = {
-      gex: ["2026-11-03", "40359ed763989d6660af71d5817fc1a28d02696f"],
-      wml: ["2026-11-02", "d914a8b3b1a9d6d169c8211f3501862ab4a5cfcc"],
-      hex: ["2026-11-02", "d2150bdebe7d4690c289039e6db03dfac463e810"],
-      pdt: ["2026-11-02", "a2b23db6f999259bd3e89e9ee946519092f4c04f"],
+      gex: ["2026-12-29", "dd38d5ad2d0909eef64a95e0b733e9a7e2168eb5"],
+      wml: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
+      hex: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
+      pdt: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
     };
     const [releasedOn, releaseSha] = confirmedDeployments[code];
     assert.equal(app.lastReleased, releasedOn, "only a confirmed deployment run establishes a release date");
@@ -288,7 +288,7 @@ test("DTR is registered once under ITL across the registry, catalog and learning
   assert.equal(app.portfolioLayer, "physical-ai");
   assert.deepEqual(app.languages, ["tr", "en"]);
   assert.equal(app.researchCutoff, undefined, "a source review is not a research cutoff");
-  assert.equal(app.lastVerified, "2026-11-02");
+  assert.equal(app.lastVerified, "2026-12-29");
   assert.equal(app.lastReleased, "2026-11-02");
   assert.equal(app.releaseSha, "774f215cb86339ca5f2daad4fc3714aac12c6fb7");
   assert.match(app.summary.en, /synthetic.*human approval.*no LLM, field telemetry or machine commands/s);

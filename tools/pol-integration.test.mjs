@@ -32,9 +32,9 @@ test("POL is one public canonical record parented under gpu with truthful metada
   assert.equal(pol.address, "https://pol.aserdargun.com/");
   // Confirmed deployment: aserdargun/pol-aserdargun-com, head commit 8fd7991 of
   // the 2 November deploy run, reproduced by `npm run verify:applications`.
-  assert.equal(pol.lastVerified, "2026-11-02", "POL verification date records the reproduced public identity check");
-  assert.equal(pol.lastReleased, "2026-11-02", "POL release date records its newest successful deployment run");
-  assert.equal(pol.releaseSha, "8fd79917bd2b1d26c0256e97da67c1d7c0b523f1", "POL release SHA must match the deployed commit");
+  assert.equal(pol.lastVerified, "2026-12-29", "POL verification date records the reproduced public identity check");
+  assert.equal(pol.lastReleased, "2026-12-29", "POL release date records its newest successful deployment run");
+  assert.equal(pol.releaseSha, "dd38d5ad2d0909eef64a95e0b733e9a7e2168eb5", "POL release SHA must match the deployed commit");
   assert.equal(pol.researchCutoff, undefined, "a deployment is not a research cutoff");
 });
 

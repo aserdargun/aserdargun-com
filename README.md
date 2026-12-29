@@ -37,9 +37,9 @@ AOS and DTR use separate private repositories.
 
 ### JEPA Lab under /jpa/
 
-[JEPA Lab](https://aserdargun.com/jpa/) is a companion to WFM alongside WML. Its [public source](https://github.com/aserdargun/jpa-aserdargun-com) stays in a separate project. The root site deploys only its verified static snapshot. The catalog release SHA identifies the source revision in jpa/release.json. The portal workflow publishes that revision.
+[JEPA Lab](https://aserdargun.com/jpa/) is a companion to WFM alongside WML. Its [public source](apps/jpa/) lives in this repository. The root site deploys only its verified static snapshot. The catalog release SHA identifies the source revision in jpa/release.json. The portal workflow publishes that revision.
 
-For an update, run npm ci and npm run validate from a clean, committed source checkout. Replace the jpa/ snapshot with its dist/ output. Update the JPA entry in data/living-system.json, regenerate the portal and run npm test. The artifact tests check the file set, byte counts and hashes against the release manifest.
+For an update, run npm ci and npm run validate inside `apps/jpa` from a clean, committed source checkout. Replace the jpa/ snapshot with its dist/ output. Update the JPA entry in data/living-system.json, regenerate the portal and run npm test. The artifact tests check the file set, byte counts and hashes against the release manifest.
 
 ## Extending the learning system
 

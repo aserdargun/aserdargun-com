@@ -203,7 +203,7 @@ test("only the portal workflow deploys the portal, app workflows stay isolated",
     assert.equal(setting(source, "api_location") || "", code === "agr" ? "apps/agr/api" : "");
   }
   assert.deepEqual(deployers, [path.basename(targetWorkflowPath)]);
-  assert.deepEqual([...apps].sort(), ["ctm"], "CTM has CI only");
+  assert.deepEqual([...apps].sort(), ["ctm", "jpa"], "CTM has CI only and JPA ships with the portal");
 });
 
 test('deployment artifact contains only allowlisted public files', async () => {

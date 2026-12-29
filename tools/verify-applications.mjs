@@ -92,10 +92,8 @@ async function defaultBranch(slug) {
   return branch || "main";
 }
 
-// The deployed branch is the repository's own default branch, never an assumed
-// name: ILMEK publishes from master, and querying main there returns no runs at
-// all, which used to read as a permanent "release-unconfirmed" rather than as
-// the branch mismatch it actually was.
+// Standalone projects may have a different default branch. All monorepo
+// deployments target main and each has its own workflow.
 const defaultBranchCache = new Map();
 
 async function latestSuccessfulDeployment(slug) {
@@ -107,13 +105,15 @@ async function latestSuccessfulDeployment(slug) {
     "api",
     `repos/${endpoint}/runs?branch=${encodeURIComponent(branch)}&status=success&per_page=30`,
     "--jq",
+    // GitHub may update old runs long after deployment, for instance on log expiration.
+    // Use the start of the latest successful attempt, including a manual rerun.
     // Only a deploy workflow publishes. A validation or quality workflow on the
     // same branch is not a release, so it must not be reported as one. Fall back
     // to the newest successful run if a repository names none of its workflows
     // with "deploy", so an unusual naming convention cannot orphan it.
     "[.workflow_runs[] | select(.name | test(\"deploy\"; \"i\"))] as $deploys "
     + "| (if ($deploys | length) > 0 then $deploys else .workflow_runs end) "
-    + "| [.[] | {id, head_sha, updated_at, name}] | sort_by(.updated_at) | last",
+    + "| [.[] | {id, head_sha, created_at, run_started_at, name}] | sort_by(.run_started_at // .created_at) | last",
   ], { timeout: 30000 });
   const run = JSON.parse(stdout);
   return run && run.head_sha ? run : null;
@@ -236,7 +236,8 @@ async function checkRepository(application) {
     if (application.releaseSha && run.head_sha !== application.releaseSha) {
       run = await confirmDeploymentDrift(slug, run);
     }
-    const releasedOn = run.updated_at.slice(0, 10);
+    const startedAt = run.run_started_at ?? run.created_at;
+    const releasedOn = startedAt.slice(0, 10);
     if (slug.includes("/actions/workflows/")) {
       const url = new URL("/portfolio-deployment.json", application.address);
       const marker = await fetch(url, { signal: AbortSignal.timeout(20000) })
@@ -249,17 +250,17 @@ async function checkRepository(application) {
     if (!application.releaseSha) {
       return {
         state: "release-unrecorded",
-        detail: `deployed ${run.head_sha.slice(0, 8)} · ${run.updated_at} is not recorded in the catalog`,
+        detail: `deployed ${run.head_sha.slice(0, 8)} · ${startedAt} is not recorded in the catalog`,
         deployedSha: run.head_sha,
         releasedOn,
       };
     }
     if (run.head_sha === application.releaseSha) {
-      return { state: "release-matches", detail: `${run.name} · ${run.updated_at}`, deployedSha: run.head_sha, releasedOn };
+      return { state: "release-matches", detail: `${run.name} · ${startedAt}`, deployedSha: run.head_sha, releasedOn };
     }
     return {
       state: "release-drifted",
-      detail: `recorded ${application.releaseSha.slice(0, 8)} · deployed ${run.head_sha.slice(0, 8)} · ${run.updated_at}`,
+      detail: `recorded ${application.releaseSha.slice(0, 8)} · deployed ${run.head_sha.slice(0, 8)} · ${startedAt}`,
       deployedSha: run.head_sha,
       releasedOn,
     };

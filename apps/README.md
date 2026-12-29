@@ -19,7 +19,8 @@ A push to `main` that changes an app or its deployment workflow runs the
 corresponding checks and publishes only that app's verified output. Each Azure
 target keeps its own domain, token and deployment queue. The AGR workflow
 also builds the archive API. CTM runs its scientific and browser checks without
-publishing a site.
+publishing a site. JPA runs its own checks, then ships in the portal as a
+[pinned snapshot](../README.md#jepa-lab-under-jpa).
 
 ## Source and deployment index
 
@@ -53,6 +54,7 @@ branch and USL version tag are preserved under `refs/tags/import/`.
 | [HNS · Harness Engineering Observatory](hns/) | [hns.aserdargun.com](https://hns.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-hns-aserdargun-com.yml) | [`999a9f0c3`](https://github.com/aserdargun/aserdargun-com/commit/999a9f0c3217515a9d90d309db8778d35eb34785) |
 | [ILM · ILMEK — A World Rewoven](ilm/) | [ilm.aserdargun.com](https://ilm.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-ilm-aserdargun-com.yml) | [`ae237cf81`](https://github.com/aserdargun/aserdargun-com/commit/ae237cf819e314d037e603b63d8aeb1aec094887) |
 | [ITL · Industrial Twin Lab](itl/) | [itl.aserdargun.com](https://itl.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-itl-aserdargun-com.yml) | [`20e032389`](https://github.com/aserdargun/aserdargun-com/commit/20e032389eb04ef40c6904340ae8d0c0d6a9b7bc) |
+| [JPA · JEPA Lab](jpa/) | [aserdargun.com/jpa](https://aserdargun.com/jpa/) | [Validate](../.github/workflows/jpa-validate.yml) | [`bab4c51de`](https://github.com/aserdargun/aserdargun-com/commit/bab4c51deb6e440bb9ac96a49bd3d1444e5464ad) |
 | [LCL · Local Compute Lab](lcl/) | [lcl.aserdargun.com](https://lcl.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-lcl-aserdargun-com.yml) | [`8c36b3d9a`](https://github.com/aserdargun/aserdargun-com/commit/8c36b3d9a7c056d742efaab8749da164b6981873) |
 | [LLM · LLM Runtime & Serving Atlas](llm/) | [llm.aserdargun.com](https://llm.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-llm-aserdargun-com.yml) | [`c30e80968`](https://github.com/aserdargun/aserdargun-com/commit/c30e8096856409145e97610a77bd60c67b43574c) |
 | [MEM · MEM — Agent Memory Laboratory](mem/) | [mem.aserdargun.com](https://mem.aserdargun.com/) | [Deploy](../.github/workflows/deploy-swa-mem-aserdargun-com.yml) | [`cbd101ff5`](https://github.com/aserdargun/aserdargun-com/commit/cbd101ff5e52340ddff4864b0addcd3036052376) |

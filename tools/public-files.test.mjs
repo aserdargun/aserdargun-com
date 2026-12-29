@@ -33,7 +33,7 @@ test('the JPA release is pinned, complete, and isolated from source files', asyn
   const app = catalog.applications.find(item=>item.code==='jpa');
   const release = JSON.parse(await snapshot('release.json'));
   assert.equal(app.address,'https://aserdargun.com/jpa/');
-  assert.equal(app.repository,'https://github.com/'+release.repository);
+  assert.equal(app.repository,'https://github.com/'+release.repository+'/tree/main/apps/jpa');
   assert.equal(app.releaseSha,release.commit);
   const paths = (await publicFiles(root)).filter(p=>p.startsWith('jpa/')).map(p=>p.slice(4));
   assert.deepEqual(paths,[...Object.keys(release.files),'release.json'].sort());

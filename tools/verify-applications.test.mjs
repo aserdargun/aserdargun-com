@@ -16,8 +16,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 test("the release selector keeps only deploy workflows before taking the newest run", async () => {
   const source = await readFile(resolve(root, "tools/verify-applications.mjs"), "utf8");
 
-  const jqIndex = source.indexOf("sort_by(.updated_at) | last");
+  const jqIndex = source.indexOf("sort_by(.run_started_at // .created_at) | last");
   assert.ok(jqIndex > 0, "the verifier must still order runs before taking the last one");
+  assert.ok(!source.includes("sort_by(.updated_at)"), "late metadata updates must not change release ordering");
   const selector = source.slice(0, jqIndex);
   assert.match(selector, /select\(\.name \| test\(.+deploy.+;.+i.+\)\)/,
     "only workflows named for deployment may count as a release");
@@ -35,5 +36,5 @@ test("the verifier never treats a validation run as a release", async () => {
   }
   // The reported detail names the workflow, so a future reader can tell which run
   // was consulted instead of trusting an opaque hash.
-  assert.match(source, /detail: `\$\{run\.name\} · \$\{run\.updated_at\}`/);
+  assert.match(source, /detail: `\$\{run\.name\} · \$\{startedAt\}`/);
 });

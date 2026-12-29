@@ -88,7 +88,7 @@ const expectedAssetVersion = "20260921-personal-tools-final";
 const expectedStylesheetHref = "/styles.css?v=20260921-personal-tools-final";
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
-  const external = ["aos", "dtr", "jpa"].includes(code);
+  const external = ["aos", "dtr"].includes(code);
   const repository = external ? `${code}-aserdargun-com` : `apps/${code}`;
   return {
     code, repository,
