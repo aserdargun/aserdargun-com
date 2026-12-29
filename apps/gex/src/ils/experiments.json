@@ -1,0 +1,476 @@
+[
+  {
+    "schemaVersion": "0.1",
+    "id": "anatomy",
+    "title": {
+      "en": "GPU Anatomy",
+      "tr": "GPU Anatomisi"
+    },
+    "guidingQuestion": {
+      "en": "How do GPU components cooperate to execute a kernel?",
+      "tr": "GPU bileşenleri bir kerneli yürütmek için nasıl birlikte çalışır?"
+    },
+    "description": {
+      "en": "Explore the structures that turn a kernel into parallel work. Select a part, then move closer.",
+      "tr": "Bir kerneli paralel işe dönüştüren yapıları keşfet. Bir parça seç ve yakından incele."
+    },
+    "concepts": ["concept:gpu-anatomy", "concept:gpu-memory"],
+    "learningObjectives": [
+      {
+        "en": "Compute needs data. The distance and relationships between resources help explain why a GPU is more than a core count.",
+        "tr": "Hesaplama veriye ihtiyaç duyar. Kaynakların konumu ve ilişkileri, GPU’nun çekirdek sayısından fazlası olduğunu açıklar."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "GPU Anatomy",
+          "tr": "GPU Anatomisi"
+        },
+        "explanation": {
+          "en": "Select the die, SM and global memory. Trace which parts store data and which execute instructions, then follow a kernel.",
+          "tr": "Yongayı, SM’yi ve global belleği seç. Hangi parçanın veri tuttuğunu, hangisinin komut yürüttüğünü izle; ardından bir kerneli takip et."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=visual",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=visual",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=visual"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "anatomy"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "sm",
+    "title": {
+      "en": "Inside an SM",
+      "tr": "SM’nin İçinde"
+    },
+    "guidingQuestion": {
+      "en": "How do an SM’s schedulers, registers and execution resources cooperate?",
+      "tr": "Bir SM’nin zamanlayıcıları, yazmaçları ve yürütme kaynakları nasıl birlikte çalışır?"
+    },
+    "description": {
+      "en": "Inspect the resources of a conceptual streaming multiprocessor. Step through a scheduler example.",
+      "tr": "Kavramsal bir streaming multiprocessor’ın kaynaklarını incele. Bir zamanlama örneğini adım adım izle."
+    },
+    "concepts": ["concept:sm", "concept:simt"],
+    "learningObjectives": [
+      {
+        "en": "A waiting warp can leave room for another ready warp to issue. Registers and shared memory limit the work that can reside here.",
+        "tr": "Bekleyen warp varken hazır başka bir warp komut başlatabilir. Yazmaçlar ve paylaşılan bellek, burada bulunabilecek işi sınırlar."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "Inside an SM",
+          "tr": "SM’nin İçinde"
+        },
+        "explanation": {
+          "en": "Step from Wait A to Issue B. A remains resident while B issues; waiting does not release A’s registers or shared memory.",
+          "tr": "A bekle adımından B başlat adımına geç. B ilerlerken A yerleşik kalır; beklemek A’nın yazmaçlarını veya paylaşılan belleğini serbest bırakmaz."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=architecture",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=architecture",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=architecture"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "sm"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "kernel",
+    "title": {
+      "en": "Kernel Launch",
+      "tr": "Kernel Başlatma"
+    },
+    "guidingQuestion": {
+      "en": "How do grid and block sizes change the distribution of kernel work?",
+      "tr": "Grid ve blok boyutları kernel işinin dağılımını nasıl değiştirir?"
+    },
+    "description": {
+      "en": "Follow C[i] = A[i] + B[i] from the host to a result. Every highlighted object has a job in this story.",
+      "tr": "C[i] = A[i] + B[i] işlemini ana işlemciden sonuca kadar izle. Vurgulanan her nesnenin bu akışta bir görevi var."
+    },
+    "concepts": ["concept:kernel-execution", "concept:simt"],
+    "learningObjectives": [
+      {
+        "en": "The launch describes the work. Scheduling, memory access and execution determine how that work progresses.",
+        "tr": "Başlatma, işi tanımlar. Zamanlama, bellek erişimi ve yürütme, işin nasıl ilerlediğini belirler."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "Kernel Launch",
+          "tr": "Kernel Başlatma"
+        },
+        "explanation": {
+          "en": "Compare 4 and 5 blocks: the teaching model needs 1 and 2 waves. Then select 32 threads per block and inspect the waiting step: this SM has no second resident warp.",
+          "tr": "4 ve 5 bloğu karşılaştır: eğitim modeli sırasıyla 1 ve 2 dalga kullanır. Ardından blok başına 32 thread seçip bekleme adımını incele: bu SM’de ikinci yerleşik warp yoktur."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=architecture",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=architecture",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=architecture"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "kernel"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "warp",
+    "title": {
+      "en": "Warp / SIMT",
+      "tr": "Warp / SIMT"
+    },
+    "guidingQuestion": {
+      "en": "What happens to active lanes when a warp takes different branches?",
+      "tr": "Bir warp farklı dalları izlediğinde etkin şeritlere ne olur?"
+    },
+    "description": {
+      "en": "Explore 32 logical lanes. Change the branch, step the masks, and select a lane to inspect its state.",
+      "tr": "32 mantıksal şeridi keşfet. Dallanmayı değiştir, maskeleri adımla ve durumunu incelemek için bir şerit seç."
+    },
+    "concepts": ["concept:simt", "concept:warp-divergence"],
+    "learningObjectives": [
+      {
+        "en": "Different control-flow paths within one warp can require separate masked execution. Inactive lanes remain present.",
+        "tr": "Bir warp’taki farklı kontrol akışları ayrı maskeli yürütmeler gerektirebilir. Etkin olmayan şeritler varlıklarını korur."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "Warp / SIMT",
+          "tr": "Warp / SIMT"
+        },
+        "explanation": {
+          "en": "Compare Path A and Path B: divergent branches use 16/32 lanes each; uniform A uses 32/32, then skips the empty B path. This does not imply a measured 2× slowdown.",
+          "tr": "A ve B yollarını karşılaştır: dallanan durumda her yol 16/32 şerit kullanır; tek tip A’da 32/32 şerit çalışır ve boş B yolu atlanır. Buradan ölçülmüş 2 kat yavaşlama sonucu çıkarılamaz."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=architecture",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=architecture",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=architecture"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "warp"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "memory",
+    "title": {
+      "en": "Memory Journey",
+      "tr": "Bellek Yolculuğu"
+    },
+    "guidingQuestion": {
+      "en": "How does an address pattern change the groups of memory accesses?",
+      "tr": "Adres deseni bellek erişim gruplarını nasıl değiştirir?"
+    },
+    "description": {
+      "en": "The arithmetic is unchanged. Change where lanes read and watch the address groups spread apart.",
+      "tr": "Aritmetik aynı. Şeritlerin nereden okuduğunu değiştir ve adres gruplarının nasıl dağıldığını gör."
+    },
+    "concepts": ["concept:gpu-memory"],
+    "learningObjectives": [
+      {
+        "en": "Useful bytes and transferred bytes can differ. Locality and reuse help reduce unnecessary data movement.",
+        "tr": "Kullanılan baytlarla taşınan baytlar farklı olabilir. Yerellik ve yeniden kullanım gereksiz veri hareketini azaltabilir."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "Memory Journey",
+          "tr": "Bellek Yolculuğu"
+        },
+        "explanation": {
+          "en": "Try strides of 1, 2, 4 and 8 elements: the model touches 4, 8, 16 and 32 groups while requesting 128 B each time. An L1 hit changes the path, not these address counts.",
+          "tr": "1, 2, 4 ve 8 elemanlık adres adımlarını dene: model her seferinde 128 B isterken 4, 8, 16 ve 32 gruba erişir. L1 isabeti yolu değiştirir; bu adres sayılarını değiştirmez."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=memory",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=memory",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=memory"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "memory"
+    }
+  },
+  {
+    "schemaVersion": "0.1",
+    "id": "tensor",
+    "title": {
+      "en": "Tensor / Tiled GEMM",
+      "tr": "Tensor / Döşemeli GEMM"
+    },
+    "guidingQuestion": {
+      "en": "How do matrix tiles accumulate an output cell?",
+      "tr": "Matris döşemeleri bir çıktı hücresinin toplamını nasıl oluşturur?"
+    },
+    "description": {
+      "en": "Follow one output tile of C = A × B. Accumulate contributions along K, then write the finished tile.",
+      "tr": "C = A × B işleminin bir çıktı döşemesini izle. K boyunca katkıları biriktir, ardından döşemeyi yaz."
+    },
+    "concepts": ["concept:tensor-compute", "concept:gpu-memory"],
+    "learningObjectives": [
+      {
+        "en": "Tiling exposes reusable working sets. Specialized matrix resources accelerate supported operations; they are not better general-purpose cores.",
+        "tr": "Döşemeleme, yeniden kullanılabilen çalışma kümeleri oluşturur. Özel matris kaynakları desteklenen işlemleri hızlandırır; daha iyi genel amaçlı çekirdekler değildir."
+      }
+    ],
+    "controls": [
+      {
+        "id": "timeline",
+        "label": {
+          "en": "Execution events",
+          "tr": "Yürütme olayları"
+        },
+        "description": {
+          "en": "Step through the existing educational timeline.",
+          "tr": "Mevcut eğitim zaman çizelgesinde adımla."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "mechanism",
+        "label": {
+          "en": "Tensor / Tiled GEMM",
+          "tr": "Tensor / Döşemeli GEMM"
+        },
+        "explanation": {
+          "en": "Select C[0,0]. With tile size 2 the first partial sum is 7; with size 4 it is 17. Both finish at 39 after all K tiles. Scalar and MMA views share this mathematical reference, without a timing comparison.",
+          "tr": "C[0,0] öğesini seç. Döşeme boyutu 2 iken ilk kısmi toplam 7, boyut 4 iken 17 olur. Tüm K döşemeleri tamamlandığında ikisi de 39’a ulaşır. Skaler ve MMA görünümleri bu matematiksel referansı paylaşır; süre karşılaştırması yapılmaz."
+        },
+        "evidenceRefs": ["conceptual-execution", "numerical-reference"]
+      }
+    ],
+    "assumptionRefs": ["conceptual-gpu", "cuda-scope"],
+    "evidenceRefs": ["conceptual-execution", "numerical-reference"],
+    "relatedTheory": [
+      {
+        "id": "gpu",
+        "label": {
+          "en": "Learn the theory · GPU Kernel Atlas",
+          "tr": "Kuramı öğren · GPU Kernel Atlas"
+        },
+        "url": "https://gpu.aserdargun.com/en/?module=cutlass",
+        "localizedUrls": {
+          "en": "https://gpu.aserdargun.com/en/?module=cutlass",
+          "tr": "https://gpu.aserdargun.com/?lang=tr&module=cutlass"
+        }
+      }
+    ],
+    "relatedLabs": [
+      {
+        "id": "tfl",
+        "label": {
+          "en": "Explore serving · TFL",
+          "tr": "Model sunumunu keşfet · TFL"
+        },
+        "url": "https://tfl.aserdargun.com/"
+      }
+    ],
+    "config": {
+      "mode": "tensor"
+    }
+  }
+]
