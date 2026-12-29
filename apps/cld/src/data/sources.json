@@ -1,0 +1,618 @@
+[
+  {
+    "id": "azure-purchase-methods",
+    "owner": "azure",
+    "title": "Azure payment methods by country and region",
+    "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/supported-payment-methods",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-regions",
+    "owner": "azure",
+    "title": "Azure geographies and regions",
+    "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-free-account",
+    "owner": "azure",
+    "title": "Azure free account and free services",
+    "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-functions-flex-free-grants",
+    "owner": "azure",
+    "title": "Azure Functions Flex Consumption pricing and free grants",
+    "url": "https://azure.microsoft.com/en-us/pricing/details/functions/",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-retail-vm-b2s",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Standard B2s in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20armSkuName%20eq%20%27Standard_B2s%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-b-series-specs",
+    "owner": "azure",
+    "title": "Azure B-series virtual machine size specifications",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-retail-vm-d4as-v5",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Standard D4as v5 Linux in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20productName%20eq%20%27Virtual%20Machines%20Dasv5%20Series%27%20and%20skuName%20eq%20%27Standard_D4as_v5%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-retail-vm-d8as-v5",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Standard D8as v5 Linux in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20productName%20eq%20%27Virtual%20Machines%20Dasv5%20Series%27%20and%20skuName%20eq%20%27Standard_D8as_v5%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-dasv5-specs",
+    "owner": "azure",
+    "title": "Azure Dasv5 virtual machine size specifications",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dasv5-series",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-retail-gpu-t4",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Standard NC4as T4 v3 in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20armSkuName%20eq%20%27Standard_NC4as_T4_v3%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-gpu-specs",
+    "owner": "azure",
+    "title": "NCasT4 v3-series size specifications",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ncast4v3-series",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-retail-gpu-a100",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Standard NC24ads A100 v4 Linux in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20productName%20eq%20%27NCads%20A100%20v4%20Series%20Linux%27%20and%20skuName%20eq%20%27Standard_NC24ads_A100_v4%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-a100-specs",
+    "owner": "azure",
+    "title": "Azure NC A100 v4 virtual machine size specifications",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nca100v4-series",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-retail-blob-hot",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Hot LRS block blob storage in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20productName%20eq%20%27General%20Block%20Blob%20v2%27%20and%20skuName%20eq%20%27Hot%20LRS%27%20and%20meterName%20eq%20%27Hot%20LRS%20Data%20Stored%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-retail-postgres-b1ms",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: PostgreSQL Flexible Server B1MS in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20serviceName%20eq%20%27Azure%20Database%20for%20PostgreSQL%27%20and%20skuName%20eq%20%27B1MS%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-postgres-compute-specs",
+    "owner": "azure",
+    "title": "Azure Database for PostgreSQL Flexible Server compute options",
+    "url": "https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-compute",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "azure-retail-functions",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Flex Consumption executions in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20serviceName%20eq%20%27Functions%27%20and%20meterName%20eq%20%27On%20Demand%20Total%20Executions%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-retail-front-door",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: Front Door Standard transfer out in Zone 1",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=serviceName%20eq%20%27Azure%20Front%20Door%20Service%27%20and%20meterName%20eq%20%27Standard%20Data%20Transfer%20Out%27%20and%20armRegionName%20eq%20%27Zone%201%27%20and%20priceType%20eq%20%27Consumption%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "azure-retail-aks",
+    "owner": "azure",
+    "title": "Azure Retail Prices API: AKS Standard Uptime SLA in West Europe",
+    "url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&currencyCode=USD&$filter=armRegionName%20eq%20%27westeurope%27%20and%20serviceName%20eq%20%27Azure%20Kubernetes%20Service%27%20and%20meterName%20eq%20%27Standard%20Uptime%20SLA%27",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-purchase-currency",
+    "owner": "gcp",
+    "title": "Google Cloud billing currencies and payment methods by country",
+    "url": "https://docs.cloud.google.com/billing/docs/resources/currency",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "gcp-regions",
+    "owner": "gcp",
+    "title": "Google Cloud global locations",
+    "url": "https://cloud.google.com/about/locations",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "gcp-free-program",
+    "owner": "gcp",
+    "title": "Google Cloud Free Program",
+    "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-compute-pricing",
+    "owner": "gcp",
+    "title": "Compute Engine general-purpose VM pricing",
+    "url": "https://cloud.google.com/products/compute/pricing/general-purpose",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-gpu-pricing",
+    "owner": "gcp",
+    "title": "Compute Engine GPU pricing",
+    "url": "https://cloud.google.com/products/compute/gpus-pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-storage-pricing",
+    "owner": "gcp",
+    "title": "Cloud Storage pricing",
+    "url": "https://cloud.google.com/storage/pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-sql-pricing",
+    "owner": "gcp",
+    "title": "Cloud SQL pricing",
+    "url": "https://cloud.google.com/sql/pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-run-pricing",
+    "owner": "gcp",
+    "title": "Cloud Run pricing",
+    "url": "https://cloud.google.com/run/pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-cdn-pricing",
+    "owner": "gcp",
+    "title": "Cloud CDN pricing",
+    "url": "https://cloud.google.com/cdn/pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "gcp-gke-pricing",
+    "owner": "gcp",
+    "title": "Google Kubernetes Engine pricing",
+    "url": "https://cloud.google.com/kubernetes-engine/pricing",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-turkey-purchase",
+    "owner": "aws",
+    "title": "AWS Türkiye tax and billing FAQs",
+    "url": "https://aws.amazon.com/tax-help/turkey/faqs/",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "aws-regions",
+    "owner": "aws",
+    "title": "AWS Regions and Availability Zones",
+    "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "aws-cloudfront-network",
+    "owner": "aws",
+    "title": "Amazon CloudFront global edge network features",
+    "url": "https://aws.amazon.com/cloudfront/features/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "aws-lightsail-pricing",
+    "owner": "aws",
+    "title": "Amazon Lightsail pricing",
+    "url": "https://aws.amazon.com/lightsail/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-cloudfront-pricing",
+    "owner": "aws",
+    "title": "Amazon CloudFront flat-rate CDN pricing",
+    "url": "https://aws.amazon.com/cloudfront/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-lambda-pricing",
+    "owner": "aws",
+    "title": "AWS Lambda pricing",
+    "url": "https://aws.amazon.com/lambda/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-free-program",
+    "owner": "aws",
+    "title": "AWS Free Tier for new customers",
+    "url": "https://aws.amazon.com/free/",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-lambda-free-tier",
+    "owner": "aws",
+    "title": "AWS Lambda free tier",
+    "url": "https://aws.amazon.com/lambda/pricing/",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-eks-pricing",
+    "owner": "aws",
+    "title": "Amazon EKS pricing",
+    "url": "https://aws.amazon.com/eks/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-sagemaker-price-list",
+    "owner": "aws",
+    "title": "AWS Price List: SageMaker in Europe Frankfurt",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/eu-central-1/index.json",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-g5-specs",
+    "owner": "aws",
+    "title": "AWS accelerated computing instance specifications",
+    "url": "https://aws.amazon.com/ec2/instance-types/accelerated-computing/",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "aws-dynamodb-pricing",
+    "owner": "aws",
+    "title": "Amazon DynamoDB pricing and free tier",
+    "url": "https://aws.amazon.com/dynamodb/pricing/",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "aws-sqs-pricing",
+    "owner": "aws",
+    "title": "Amazon SQS pricing and free tier",
+    "url": "https://aws.amazon.com/sqs/pricing/",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "hetzner-payment",
+    "owner": "hetzner",
+    "title": "Hetzner payment overview",
+    "url": "https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "hetzner-regions",
+    "owner": "hetzner",
+    "title": "Hetzner Cloud locations",
+    "url": "https://docs.hetzner.com/cloud/general/locations/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "hetzner-price-adjustment",
+    "owner": "hetzner",
+    "title": "Hetzner price adjustment effective 15 June 2026",
+    "url": "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-13"
+  },
+  {
+    "id": "hetzner-cloud-specs",
+    "owner": "hetzner",
+    "title": "Hetzner Cloud server plans and specifications",
+    "url": "https://www.hetzner.com/cloud/",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "oracle-purchase-free-faq",
+    "owner": "oracle",
+    "title": "Oracle Cloud Free Tier FAQ and signup requirements",
+    "url": "https://www.oracle.com/cloud/free/faq/",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "oracle-regions",
+    "owner": "oracle",
+    "title": "Oracle Cloud public regions",
+    "url": "https://www.oracle.com/cloud/public-cloud-regions/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "oracle-price-list",
+    "owner": "oracle",
+    "title": "Oracle Cloud price list",
+    "url": "https://www.oracle.com/cloud/price-list/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "oracle-price-json",
+    "owner": "oracle",
+    "title": "Oracle Cloud machine-readable price list",
+    "url": "https://www.oracle.com/a/ocom/docs/pricing/cloud-price-list.json",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "oracle-a1-flex-shape",
+    "owner": "oracle",
+    "title": "Oracle Compute shape specifications for Ampere A1 Flex",
+    "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm",
+    "kind": "pricing",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "oracle-always-free",
+    "owner": "oracle",
+    "title": "Oracle Cloud Always Free resources",
+    "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "kind": "free-tier",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "cloudflare-billing-profile",
+    "owner": "cloudflare",
+    "title": "Cloudflare billing profile and payment methods",
+    "url": "https://developers.cloudflare.com/billing/get-started/create-billing-profile/",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "cloudflare-network",
+    "owner": "cloudflare",
+    "title": "Cloudflare global network",
+    "url": "https://www.cloudflare.com/network/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "cloudflare-workers-pricing",
+    "owner": "cloudflare",
+    "title": "Cloudflare Workers pricing",
+    "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "cloudflare-r2-pricing",
+    "owner": "cloudflare",
+    "title": "Cloudflare R2 pricing",
+    "url": "https://developers.cloudflare.com/r2/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "digitalocean-payment",
+    "owner": "digitalocean",
+    "title": "DigitalOcean payment methods",
+    "url": "https://docs.digitalocean.com/platform/billing/manage-payment-methods/",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "digitalocean-regions",
+    "owner": "digitalocean",
+    "title": "DigitalOcean regional availability",
+    "url": "https://docs.digitalocean.com/platform/regional-availability/",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "digitalocean-droplets-pricing",
+    "owner": "digitalocean",
+    "title": "DigitalOcean Droplet pricing",
+    "url": "https://www.digitalocean.com/pricing/droplets",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "digitalocean-spaces-pricing",
+    "owner": "digitalocean",
+    "title": "DigitalOcean Spaces pricing",
+    "url": "https://docs.digitalocean.com/products/spaces/details/pricing/",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "vultr-payment",
+    "owner": "vultr",
+    "title": "Vultr accepted payment methods",
+    "url": "https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept",
+    "kind": "purchase",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "vultr-regions-api",
+    "owner": "vultr",
+    "title": "Vultr public regions API",
+    "url": "https://api.vultr.com/v2/regions",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "vultr-object-clusters-api",
+    "owner": "vultr",
+    "title": "Vultr public Object Storage clusters API",
+    "url": "https://api.vultr.com/v2/object-storage/clusters",
+    "kind": "regions",
+    "accessedAt": "2026-08-13"
+  },
+  {
+    "id": "vultr-plans-api",
+    "owner": "vultr",
+    "title": "Vultr public plans API",
+    "url": "https://api.vultr.com/v2/plans?type=vc2&per_page=100",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "vultr-object-pricing",
+    "owner": "vultr",
+    "title": "Vultr Object Storage billing",
+    "url": "https://docs.vultr.com/support/platform/billing/how-is-object-storage-billed",
+    "kind": "pricing",
+    "accessedAt": "2026-10-03"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-19",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 19 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-19&endPeriod=2026-10-19&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-20",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 20 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-20&endPeriod=2026-10-20&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-21",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 21 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-21&endPeriod=2026-10-21&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-22",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 22 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-22&endPeriod=2026-10-22&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-23",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 23 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-23&endPeriod=2026-10-23&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-16",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 16 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-16&endPeriod=2026-10-16&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-13",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 13 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-13&endPeriod=2026-10-13&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-15",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 15 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-15&endPeriod=2026-10-15&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-14",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 14 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-14&endPeriod=2026-10-14&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-12",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 12 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-12&endPeriod=2026-10-12&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr-2026-10-26",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 26 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-26&endPeriod=2026-10-26&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  },
+  {
+    "id": "ecb-daily-exr",
+    "owner": "ecb",
+    "title": "ECB daily EUR reference exchange rate for USD on 27 October 2026",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-27&endPeriod=2026-10-27&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-10-28"
+  }
+]

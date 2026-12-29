@@ -1,0 +1,232 @@
+.filter-bar {
+  margin-bottom: 12px;
+}
+
+.filter-bar__summary,
+.filter-bar__actions button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--navy-900);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.filter-bar__summary {
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.filter-bar__summary:hover,
+.filter-bar__actions button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-bar__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 20px;
+  align-items: end;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-bar__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filter-bar__actions button {
+  padding: 8px 12px;
+  font-size: var(--font-helper);
+}
+
+.filter-bar__group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-bar__group legend {
+  padding: 0;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: var(--font-helper);
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+}
+
+.filter-bar__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-bar__button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--navy-900);
+  cursor: pointer;
+  font-size: var(--font-helper);
+  font-weight: 650;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.filter-bar__button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-accent);
+}
+
+.filter-bar__hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: var(--font-helper);
+  line-height: 1.5;
+}
+
+.filter-bar__toggles {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.filter-bar__regions {
+  grid-column: 1 / -1;
+}
+
+.filter-bar__region-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.filter-bar__region-provider {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.filter-bar__region-provider > p {
+  margin-bottom: 7px;
+  color: var(--navy-900);
+  font-size: var(--font-helper);
+  font-weight: 700;
+}
+
+.filter-bar__toggles label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--navy-900);
+  font-size: var(--font-helper);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.filter-bar__toggles input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+@media (max-width: 899px) {
+  .filter-bar__panel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .filter-bar__actions {
+    justify-content: flex-start;
+  }
+
+  .filter-bar__button,
+  .filter-bar__toggles label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .filter-bar__regions,
+  .filter-bar__toggles {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .filter-bar__button {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .filter-bar__choices {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .filter-bar__button {
+    flex: 0 1 auto;
+  }
+
+  .filter-bar__region-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-bar__toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    white-space: normal;
+  }
+
+  .filter-bar__toggles label {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 699px) {
+  .filter-bar__panel {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .filter-bar__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-bar__actions button,
+  .filter-bar__button {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-bar__region-groups {
+    grid-template-columns: 1fr;
+  }
+}
