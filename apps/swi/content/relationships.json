@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ant-exhibits-stigmergy",
+    "sourceEntityId": "ant",
+    "targetEntityId": "stigmergy",
+    "relationType": "exhibits",
+    "claimIds": [
+      "claim-ant-stigmergy"
+    ],
+    "status": "evidence",
+    "note": {
+      "tr": "Arjantin karıncasının feromon aracılı besin arama bağlamında.",
+      "en": "Within Argentine-ant pheromone-mediated foraging."
+    },
+    "reviewedAt": "2026-10-24"
+  },
+  {
+    "id": "stigmergy-inspires-aco",
+    "sourceEntityId": "stigmergy",
+    "targetEntityId": "ant-colony-optimization",
+    "relationType": "inspires",
+    "claimIds": [
+      "claim-stigmergy-aco-synthesis"
+    ],
+    "status": "synthesis",
+    "note": {
+      "tr": "İlke ile Ant System arasındaki kavramsal eşleme SWI sentezidir.",
+      "en": "The conceptual mapping between the principle and Ant System is SWI synthesis."
+    },
+    "reviewedAt": "2026-10-24"
+  },
+  {
+    "id": "aco-applies-to-agent-coordination",
+    "sourceEntityId": "ant-colony-optimization",
+    "targetEntityId": "artificial-agent-coordination",
+    "relationType": "applies-to",
+    "claimIds": [
+      "claim-aco-coordination-synthesis"
+    ],
+    "status": "synthesis",
+    "note": {
+      "tr": "Ant System ve AntNet üzerinden kurulan tasarım bağlantısı; genel performans sonucu değildir.",
+      "en": "A design connection through Ant System and AntNet; not a general performance result."
+    },
+    "reviewedAt": "2026-10-24"
+  }
+]

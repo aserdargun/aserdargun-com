@@ -1,0 +1,15 @@
+.worktrees/
+.superpowers/sdd/
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.codex/runtime/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log

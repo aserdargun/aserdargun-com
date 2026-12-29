@@ -1,0 +1,183 @@
+[
+  {
+    "id": "evidence-ant-trails",
+    "claimId": "claim-ant-stigmergy",
+    "sourceId": "source-goss-1989",
+    "relation": "supports",
+    "locator": "pp. 579–580, bridge experiment and choice-and-mark model. Reviewed author-uploaded original: https://www.researchgate.net/publication/215444190_Self-organized_shortcuts_in_the_Argentine_Ant_Naturwissenschaften_76_579-581",
+    "note": {
+      "tr": "Arjantin karıncasının köprü deneyine özgüdür; bütün karıncalara veya her zaman en kısa yola genellenmez.",
+      "en": "Specific to the Argentine-ant bridge experiment; not generalized to all ants or guaranteed shortest paths."
+    }
+  },
+  {
+    "id": "evidence-ant-stigmergy-definition",
+    "claimId": "claim-ant-stigmergy",
+    "sourceId": "source-theraulaz-bonabeau-1999",
+    "relation": "supports",
+    "locator": "Section 4, p. 111. Reviewed original PDF: https://static.ias.edu/pitp/archive/2012files/29.pdf#page=15",
+    "note": {
+      "tr": "Feromon izleri çevresel geri bildirim örneğidir.",
+      "en": "Pheromone trails exemplify environmental feedback."
+    }
+  },
+  {
+    "id": "evidence-stigmergy-definition",
+    "claimId": "claim-stigmergy-definition",
+    "sourceId": "source-theraulaz-bonabeau-1999",
+    "relation": "supports",
+    "locator": "Section 4, p. 111. Reviewed original PDF: https://static.ias.edu/pitp/archive/2012files/29.pdf#page=15",
+    "note": {
+      "tr": "Tanım, çevre değişikliklerinin sonraki davranışı etkilemesine dayanır.",
+      "en": "The definition concerns environmental changes influencing subsequent behavior."
+    }
+  },
+  {
+    "id": "evidence-ant-system-formulation",
+    "claimId": "claim-ant-system-formulation",
+    "sourceId": "source-dorigo-maniezzo-colorni-1996",
+    "relation": "supports",
+    "locator": "Sections I–II, equations (1)–(4); reviewed manuscript PDF pp. 2–6: https://jmvidal.cse.sc.edu/library/dorigo96a.pdf#page=2",
+    "note": {
+      "tr": "Ant System formülasyonu; tüm ACO çeşitleri için performans iddiası değildir.",
+      "en": "The Ant System formulation; not a performance claim for every ACO variant."
+    }
+  },
+  {
+    "id": "evidence-stigmergy-aco-principle",
+    "claimId": "claim-stigmergy-aco-synthesis",
+    "sourceId": "source-theraulaz-bonabeau-1999",
+    "relation": "contextualizes",
+    "locator": "Section 4, p. 111. https://static.ias.edu/pitp/archive/2012files/29.pdf#page=15",
+    "note": {
+      "tr": "Kavramsal eşlemenin biyolojik tarafı.",
+      "en": "The biological side of the conceptual mapping."
+    }
+  },
+  {
+    "id": "evidence-stigmergy-aco-formulation",
+    "claimId": "claim-stigmergy-aco-synthesis",
+    "sourceId": "source-dorigo-maniezzo-colorni-1996",
+    "relation": "supports",
+    "locator": "Sections I–II; reviewed manuscript PDF pp. 2–6: https://jmvidal.cse.sc.edu/library/dorigo96a.pdf#page=2",
+    "note": {
+      "tr": "Çalışma karınca davranışından esinlendiğini belirtir; stigmerji eşlemesi SWI yorumudur.",
+      "en": "The paper states its ant-behavior inspiration; the stigmergy mapping is SWI interpretation."
+    }
+  },
+  {
+    "id": "evidence-antnet-coordination",
+    "claimId": "claim-antnet-coordination",
+    "sourceId": "source-di-caro-dorigo-1998",
+    "relation": "supports",
+    "locator": "Publisher abstract, https://jair.org/index.php/jair/article/view/10217",
+    "note": {
+      "tr": "Yayıncı özeti ağ aracılı iletişimi açıkça belirtir; kapsam AntNet'tir.",
+      "en": "The publisher abstract explicitly identifies network-mediated communication; the scope is AntNet."
+    }
+  },
+  {
+    "id": "evidence-coordination-ant-system",
+    "claimId": "claim-aco-coordination-synthesis",
+    "sourceId": "source-dorigo-maniezzo-colorni-1996",
+    "relation": "contextualizes",
+    "locator": "Section II; reviewed manuscript PDF pp. 5–6: https://jmvidal.cse.sc.edu/library/dorigo96a.pdf#page=5",
+    "note": {
+      "tr": "Yapay iz değişkenleri, sentezin optimizasyon örneğini sağlar.",
+      "en": "Artificial trail variables provide the optimization example for the synthesis."
+    }
+  },
+  {
+    "id": "evidence-coordination-antnet",
+    "claimId": "claim-aco-coordination-synthesis",
+    "sourceId": "source-di-caro-dorigo-1998",
+    "relation": "supports",
+    "locator": "Publisher abstract, https://jair.org/index.php/jair/article/view/10217",
+    "note": {
+      "tr": "AntNet karşılaştırmanın yönlendirme örneğidir; modern LLM ajanlarına aktarım test edilmemiştir.",
+      "en": "AntNet supplies the routing example; transfer to modern LLM agents is untested."
+    }
+  },
+  {
+    "id": "evidence-seeley-2012",
+    "claimId": "claim-bee-quorum-decision",
+    "sourceId": "source-seeley-2012",
+    "relation": "supports",
+    "note": {
+      "tr": "Dansçı sayısı ve yuva kalitesinin o saha koşullarına bağlıdır; genel bir doğruluk garantisi değildir.",
+      "en": "Scout count and nest quality depend on the field conditions; this is not a general guarantee of accuracy."
+    }
+  },
+  {
+    "id": "evidence-bassler-2003",
+    "claimId": "claim-bacteria-quorum-sensing",
+    "sourceId": "source-bassler-2003",
+    "relation": "supports",
+    "note": {
+      "tr": "Kimyasal yoğunluk bir güven puanı değildir; eşik sayıları ortama göre değişir.",
+      "en": "Chemical density is not a confidence score; thresholds vary with the environment."
+    }
+  },
+  {
+    "id": "evidence-sarfati-2021",
+    "claimId": "claim-firefly-synchronization",
+    "sourceId": "source-sarfati-2021",
+    "relation": "supports",
+    "note": {
+      "tr": "Gözlenen desen, küresel bir saat veya hata toleransı protokolü sağlamaz.",
+      "en": "The observed pattern does not imply a global clock or a fault-tolerance protocol."
+    }
+  },
+  {
+    "id": "evidence-boids-1987",
+    "claimId": "claim-starling-local-rules",
+    "sourceId": "source-boids-1987",
+    "relation": "supports",
+    "note": {
+      "tr": "Bu bir davranışsal modeldir; gerçek kuş etkileşim kurallarının keşfi değildir.",
+      "en": "This is a behavioural model, not a discovery of the real interaction rules of birds."
+    }
+  },
+  {
+    "id": "evidence-tero-2010",
+    "claimId": "claim-physarum-network-design",
+    "sourceId": "source-tero-2010",
+    "relation": "supports",
+    "note": {
+      "tr": "Physarum tek çekirdekli çok hücreli bir organizmadır; bağımsız ajanlardan oluşan bir koloni değildir.",
+      "en": "Physarum is a single multi-nucleate organism, not a colony of independent agents."
+    }
+  },
+  {
+    "id": "evidence-werfel-2014",
+    "claimId": "claim-termite-construction",
+    "sourceId": "source-werfel-2014",
+    "relation": "supports",
+    "note": {
+      "tr": "Robotik sonuç kısıtlı yapı kuralları altında geçerlidir; serbest biçimli kod üretimi aynı garantiyi taşımaz.",
+      "en": "The robotic result holds under constrained construction rules; free-form code generation carries no such guarantee."
+    }
+  },
+  {
+    "id": "evidence-couzin-2005",
+    "claimId": "claim-fish-interaction-range",
+    "sourceId": "source-couzin-2005",
+    "relation": "supports",
+    "note": {
+      "tr": "Model bir davranışsal açıklamadır; gerçek balık okulunun tüm kurallarını kapsamaz.",
+      "en": "The model is a behavioural explanation and does not cover every rule of real fish schooling."
+    }
+  },
+  {
+    "id": "evidence-boids-1987-interaction-radius",
+    "claimId": "claim-fish-interaction-range",
+    "sourceId": "source-boids-1987",
+    "relation": "supports",
+    "locator": "SIGGRAPH '87 paper, \"Flocks, Herds, and Schools\", the neighbourhood-definition and flock-size passages: https://www.cs.toronto.edu/~dt/siggraph97-course/cwr87/",
+    "excerpt": "In the current implementation, the neighborhood is defined as a spherical zone of sensitivity centered at the boid's local origin. The magnitude of the sensitivity is defined as an inverse exponential of distance. Hence the neighborhood is defined by two parameters: a radius and exponent. [...] These speculations about the \"computational complexity\" of flocking are meant to suggest that birds can flock with any number of flockmates because they are using what would be called in formal computer science a constant time algorithm.",
+    "note": {
+      "tr": "Yarıçap model parametresidir ve duyarlılık mesafeyle ters üstel azalır; ölçülmüş gerçek bir etkileşim eşiği değildir.",
+      "en": "The radius is a model parameter and sensitivity falls off as an inverse exponential of distance; it is not a measured real-world interaction threshold."
+    }
+  }
+]

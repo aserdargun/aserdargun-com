@@ -1,0 +1,219 @@
+[
+  {
+    "id": "claim-ant-stigmergy",
+    "kind": "evidence",
+    "statement": {
+      "tr": "İncelenen Arjantin karıncası besin arama deneyinde feromon izleri yol seçimini çevre üzerinden etkiler; bu, stigmerjik koordinasyon örneğidir.",
+      "en": "In the studied Argentine-ant foraging experiment, pheromone trails influence path choice through the environment, an instance of stigmergic coordination."
+    },
+    "subjectEntityIds": [
+      "ant",
+      "stigmergy"
+    ],
+    "confidence": "high",
+    "evidenceIds": [
+      "evidence-ant-trails",
+      "evidence-ant-stigmergy-definition"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-stigmergy-definition",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Stigmerjide bireylerin çevrede bıraktığı değişiklikler sonraki eylemleri etkileyerek dolaylı koordinasyona aracılık eder.",
+      "en": "In stigmergy, environmental changes left by individuals influence subsequent actions, mediating indirect coordination."
+    },
+    "subjectEntityIds": [
+      "stigmergy"
+    ],
+    "confidence": "high",
+    "evidenceIds": [
+      "evidence-stigmergy-definition"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-ant-system-formulation",
+    "kind": "evidence",
+    "statement": {
+      "tr": "1996 Ant System formülasyonunda yapay karıncalar, kombinatoryal aramada olasılıklı seçimler ve güncellenen ortak iz değerleri kullanır.",
+      "en": "In the 1996 Ant System formulation, artificial ants use probabilistic choices and updated shared trail values in combinatorial search."
+    },
+    "subjectEntityIds": [
+      "ant-colony-optimization"
+    ],
+    "confidence": "high",
+    "evidenceIds": [
+      "evidence-ant-system-formulation"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-stigmergy-aco-synthesis",
+    "kind": "synthesis",
+    "statement": {
+      "tr": "SWI, stigmerjinin çevresel geri bildirim ilkesini Ant System'in yapay izleriyle eşleştirerek ACO'ya uzanan bir esin bağlantısı kurar.",
+      "en": "SWI maps stigmergy's environmental feedback principle to Ant System's artificial trails, forming an inspiration link to ACO."
+    },
+    "subjectEntityIds": [
+      "stigmergy",
+      "ant-colony-optimization"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-stigmergy-aco-principle",
+      "evidence-stigmergy-aco-formulation"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-antnet-coordination",
+    "kind": "evidence",
+    "statement": {
+      "tr": "AntNet'te yapay ajanlar, ağ üzerinden dolaylı ve eşzamansız iletişim kurarak yönlendirme bilgisi paylaşır.",
+      "en": "In AntNet, artificial agents share routing information through indirect, asynchronous communication mediated by the network."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "high",
+    "evidenceIds": [
+      "evidence-antnet-coordination"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-aco-coordination-synthesis",
+    "kind": "synthesis",
+    "statement": {
+      "tr": "SWI, Ant System ve AntNet'i birlikte okuyarak ortak çevresel durumun yapay ajan koordinasyonu için bir tasarım örüntüsü olabileceğini çıkarır.",
+      "en": "Reading Ant System and AntNet together, SWI infers that shared environmental state can serve as a design pattern for artificial-agent coordination."
+    },
+    "subjectEntityIds": [
+      "ant-colony-optimization",
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-coordination-ant-system",
+      "evidence-coordination-antnet"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-bee-quorum-decision",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Yuva seçiminde dansçı kovanlara dur sinyalleri gönderdi; kovan adaylar arasında karşı-olgusal bir karşılaştırmadır.",
+      "en": "Scouts sent stop signals to competing hives during nest selection; a hive is a counterfactual comparison among candidates."
+    },
+    "subjectEntityIds": [
+      "ant",
+      "stigmergy"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-seeley-2012"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-bacteria-quorum-sensing",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Vibrio harveyi, iki otoindükleyicinin eşzamanlı sinyalini bir tutucu olarak kullanarak gen ifadesini düzenler.",
+      "en": "Vibrio harveyi regulates gene expression by using the coincidence of two autoinducer signals as a detector."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-bassler-2003"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-firefly-synchronization",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Doğal Photinus carolinus sürülerinde flaş kümelemesi, bitki örtüsünün biçimlendirdiği bir ortamda yerel aktarımla açıklanır.",
+      "en": "Flash clustering in natural Photinus carolinus swarms is explained by local transmission in a structured environment."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-sarfati-2021"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-starling-local-rules",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Yerel etkileşim kuralları, her bireyin yolunu tek tek yazmadan kolektif sürü davranışı üretir.",
+      "en": "Local interaction rules produce collective flocking without specifying any individual's path."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-boids-1987"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-physarum-network-design",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Physarum ağları, verimlilik, maliyet ve hata dayanıklılığı arasındaki ödünleşmeyi karşılaştırılabilir kılar.",
+      "en": "Physarum networks make the trade-off between efficiency, cost and fault tolerance comparable."
+    },
+    "subjectEntityIds": [
+      "ant-colony-optimization",
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-tero-2010"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-termite-construction",
+    "kind": "evidence",
+    "statement": {
+      "tr": "TERMES, istenen yapıdan yerel kurallar türetip otonom bir robot ekibinin paylaşılan çevrede koordinasyonunu sağlar.",
+      "en": "TERMES derives local rules from a target structure and lets an autonomous robot team coordinate in a shared environment."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-werfel-2014"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "claim-fish-interaction-range",
+    "kind": "evidence",
+    "statement": {
+      "tr": "Yalnızca komşularıyla etkileşen bireyler, sabit bir etkileşim yarıçapıyla büyük sürüler oluşturabilir.",
+      "en": "Individuals interacting only with neighbours can form large schools at a fixed interaction radius."
+    },
+    "subjectEntityIds": [
+      "artificial-agent-coordination"
+    ],
+    "confidence": "medium",
+    "evidenceIds": [
+      "evidence-couzin-2005",
+      "evidence-boids-1987-interaction-radius"
+    ],
+    "reviewedAt": "2026-10-28"
+  }
+]
