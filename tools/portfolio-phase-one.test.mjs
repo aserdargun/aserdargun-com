@@ -78,7 +78,7 @@ test("the portfolio registry is a deterministic public projection of application
       // with the served robots.txt and sitemap.xml verified in the bundle.
       lastVerified: "2026-12-29",
       lastReleased: "2026-12-29",
-      releaseSha: "831f51121673a02b5e4e518ce3e8d56e8f0b1a64",
+      releaseSha: "f0aa9503f0b84a77563f3784db3067de963f607e",
       // Counted from the live ctx workspace: content/sources.json and content/claims.json.
       sourceCount: 16,
       claimCount: 19,
