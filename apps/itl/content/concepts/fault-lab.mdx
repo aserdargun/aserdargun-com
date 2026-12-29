@@ -1,0 +1,34 @@
+import {
+  CONTENT_META,
+  SYNTHETIC_EVIDENCE_WARNING,
+  SYNTHETIC_FIXTURE_DISCLAIMER,
+} from "../../lib/content/registry.ts";
+import { SENSOR_AND_COMMUNICATION_FAULTS } from "../../lib/data/methods.ts";
+import { P101_TWIN } from "../../lib/data/p101.ts";
+
+export const contentMeta = CONTENT_META["fault-lab"];
+
+# Synthetic Fault Laboratory
+
+Rare failures are difficult to study from operating history alone. The proposed Fault Lab would introduce controlled modifications into a twin or its inputs so detection behavior can be examined without damaging P-101 or disrupting production.
+
+```text
+Normal Twin → Fault Injection → Synthetic Operating Scenario
+→ AI Model → Detection Capability
+```
+
+Candidate scenarios are limited to the canonical P-101 failure modes—{P101_TWIN.failureModes.map((failure) => failure.name).join(", ")}—plus {SENSOR_AND_COMMUNICATION_FAULTS.map((fault) => fault.name).join(", ")}. Bearing-degradation injection may test explicitly declared friction increases of 5%, 10%, or 20%; these are assumptions, not observed events. Each scenario requires a mechanism, magnitude, affected signals, operating regime, duration, seed or deterministic configuration, twin version, and expected limitations.
+
+This page defines a fault-study method. It does not inject faults, execute a simulator, or evaluate a detector; the ITL demonstrator displays authored fixture metrics.
+
+## Simulation validity comes first
+
+> {SYNTHETIC_EVIDENCE_WARNING}
+
+A model can learn an artifact of the simulator, a convenient injection shape, or a boundary condition that never occurs in service. Detection on a synthetic P-101 bearing-friction ramp shows sensitivity to that scenario—not proven sensitivity to real bearing degradation. Evidence must be labeled by origin and triangulated with physical reasoning, historical observations, maintenance findings, or separately validated tests.
+
+Useful fault studies include negative controls and sensitivity analysis. The lab should vary load, flow, ambient temperature, sensor noise, missingness, and model parameters to ask whether a candidate detects the mechanism or merely the scenario template. Simulation uncertainty propagates into every resulting confidence statement.
+
+Fault injection never occurs in the physical control system in Phase 1. The lab is isolated, read-oriented, and conceptual. Human engineering review decides whether a synthetic finding merits inspection, data collection, a safer test, or no action.
+
+> {SYNTHETIC_FIXTURE_DISCLAIMER}

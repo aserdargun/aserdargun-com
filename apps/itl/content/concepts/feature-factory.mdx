@@ -1,0 +1,57 @@
+import {
+  CONTENT_META,
+  SYNTHETIC_FIXTURE_DISCLAIMER,
+} from "../../lib/content/registry.ts";
+import { P101_TWIN } from "../../lib/data/p101.ts";
+
+export const contentMeta = CONTENT_META["feature-factory"];
+
+# Feature Factory
+
+Raw signals acquire meaning through units, locations, operating context, time windows, and physical relationships. The Feature Factory records those transformations so sensors and engineered features can compete as carefully as algorithms.
+
+```text
+bearing_temperature
+├── rolling_mean_5m      ├── delta_load
+├── rolling_mean_30m     ├── z_score
+├── gradient             ├── rate_of_change
+├── delta_ambient        └── twin_residual
+```
+
+For vibration, a waveform can yield RMS, peak, kurtosis, crest factor, FFT, spectral energy, envelope spectrum, order components, and bearing frequencies. For process equipment, measurements combine with engineering relationships to produce pressure ratio, efficiency, heat rate, normalized power, ΔP, ΔT, flow per speed, power per flow, measured minus expected, and measured minus twin prediction.
+
+Phase 1 publishes feature definitions and lineage records. It does not ingest waveforms, compute these transformations, or measure their diagnostic performance.
+
+## P-101 feature lineage
+
+{P101_TWIN.features.map((feature) => (
+
+  <section aria-labelledby={`${feature.id}-title`} key={feature.id} id={feature.id}>
+    <h3 id={`${feature.id}-title`}>{feature.name}</h3>
+    <p className="feature-lineage__description">{feature.description}</p>
+    <dl className="feature-lineage__details technical-ledger">
+      <div><dt>Feature ID</dt><dd>{feature.id}</dd></div>
+      <div><dt>Feature group</dt><dd>{feature.featureSet}</dd></div>
+      <div><dt>Source signals</dt><dd>{feature.sourceSignalIds.join(", ")}</dd></div>
+      <div><dt>Unit</dt><dd>{feature.unit}</dd></div>
+      <div><dt>Formula / transformation</dt><dd>{feature.transformation}</dd></div>
+      <div><dt>Window</dt><dd>{feature.window}</dd></div>
+      <div><dt>Applicable regime</dt><dd>{feature.applicableRegime}</dd></div>
+      <div><dt>Provenance</dt><dd>{feature.provenance}</dd></div>
+      <div><dt>Leakage assessment</dt><dd>{feature.leakageAssessment}</dd></div>
+      <div><dt>Validation status</dt><dd>{feature.validationStatus}</dd></div>
+    </dl>
+  </section>
+))}
+
+## Residual Intelligence
+
+```text
+Residual = Physical Measurement - Digital Twin Prediction
+```
+
+A residual asks whether P-101 behaves as the current twin expects under the same flow, speed, pressure, and ambient conditions. That deviation may carry more diagnostic information than a raw value because ordinary regime changes are represented explicitly. It is not automatically an anomaly: residual usefulness depends on twin validity, sensor quality, alignment, calibration, and the uncertainty of both measurement and prediction.
+
+Feature competition must therefore record source signals, transformations, windows, units, missing-data behavior, software version, and leakage controls. A candidate that gains accuracy by using unavailable future data, a maintenance label, or a regime proxy has failed even if its metric improves. A smaller feature set may be preferred when it preserves detection performance with fewer sensors, lower inference cost, and clearer physical interpretation.
+
+> {SYNTHETIC_FIXTURE_DISCLAIMER} P-101 feature definitions are illustrative and require validation before any physical-machine use.

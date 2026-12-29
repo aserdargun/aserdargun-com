@@ -1,0 +1,27 @@
+import { CONTENT_META } from "../lib/content/registry.ts";
+import { GLOSSARY_TERMS } from "../lib/data/glossary.ts";
+import { SITE_NAVIGATION } from "../lib/data/navigation.ts";
+
+export const contentMeta = CONTENT_META.glossary;
+
+# Glossary
+
+The glossary fixes a shared vocabulary for the publication. Definitions are deliberately narrower than marketing usage: each term must be useful when specifying an experiment, reviewing evidence, or assigning authority.
+
+{[...GLOSSARY_TERMS].sort((left, right) => left.term.localeCompare(right.term)).map((item) => (
+
+  <section className="glossary-entry" key={item.id} id={item.id}>
+    <h2>{item.term}</h2>
+    <p>{item.definition}</p>
+    <p>
+      Related: {item.relatedHrefs.map((href, index) => {
+        const navigationItem = SITE_NAVIGATION.find((item) => item.href === href);
+        return (
+          <span key={href}>{index > 0 ? ", " : ""}<a href={href}>{navigationItem?.label ?? href}</a></span>
+        );
+      })}
+    </p>
+  </section>
+))}
+
+The distinctions matter. **Verification** asks whether an implementation conforms to its design; **validation** asks whether the result is fit for the intended engineering decision. A **Champion Model** is selected only under stated evidence and constraints, while a **Challenger Model** remains comparable under the same conditions. Neither title grants operational authority.

@@ -1,0 +1,63 @@
+import { CONTENT_META } from "../../lib/content/registry.ts";
+import { ARCHITECTURE_CATALOGUE } from "../../lib/data/architecture.ts";
+
+export const contentMeta = CONTENT_META.architecture;
+
+# Industrial AI Safety Architecture
+
+Industrial Twin Lab separates observation, experimentation, validation, and operational authority. Information may move from a physical asset into a controlled digital environment; an experimental result does not travel back as a control command. The full reasoning path is longer than a dashboard pipeline:
+
+<p className="architecture-source-flow">
+  {ARCHITECTURE_CATALOGUE.flow.join(" → ")}
+</p>
+
+<ArchitectureAtlas />
+
+The 28 October 2026 editorial review maps this publication to the <a href="https://www.digitaltwinconsortium.org/press-room/digital-twin-consortium-announces-the-digital-twin-system-framework/" rel="noopener noreferrer" target="_blank">Digital Twin System Framework<span className="sr-only"> (opens in a new tab)</span></a>, published on 25 August 2026: data, context, decision and process orchestration, and actuation are connected by a digital thread. Industrial Twin Lab Phase 1 deliberately stops before actuation. It studies how evidence can inform a named human decision; it does not provide an automated control path.
+
+The diagram describes a target architecture. Phase 1 renders its records and boundaries with fictional data; it does not acquire machine signals, run a twin solver, or execute an AI Scientist.
+
+## Zoned boundary
+
+<div
+  aria-label="Architecture zone catalogue, scroll horizontally to inspect all columns"
+  className="diagram-table-region architecture-catalogue-region"
+  role="region"
+  tabIndex="0"
+>
+  <table
+    aria-label="Architecture zone catalogue"
+    className="diagram-table architecture-catalogue"
+  >
+    <thead>
+      <tr>
+        <th scope="col">Zone</th>
+        <th scope="col">Boundary role</th>
+        <th scope="col">Representative elements</th>
+        <th scope="col">Permitted role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {ARCHITECTURE_CATALOGUE.zones.map((zone) => (
+        <tr key={zone.id}>
+          <th scope="row">{zone.title}</th>
+          <td>{zone.boundaryRole}</td>
+          <td>{zone.representativeElements.join(", ")}</td>
+          <td>{zone.permittedRole}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+The separation is both logical and architectural. Access credentials, networks, software lifecycles, data paths, and approval records should make it difficult to confuse a research experiment with a production control change. Cloud resources may extend the lab, but must not become an undeclared dependency for critical local data, knowledge, experiments, or inference.
+
+> Training an AI model and granting an AI system authority over machinery are completely different activities.
+
+For the fictional P-101 teaching asset, suction pressure, discharge pressure, flow, power, temperature, speed, and vibration can be copied into a bounded Twin Capsule. The twin may replay history or simulate a hypothesis about bearing degradation. The AI Scientist may request experiments and compare Evidence Packages. None of these actions changes a setpoint, starts a pump, bypasses an interlock, or certifies safety. An identified engineer decides whether further testing, maintenance inspection, or a separately validated inference deployment is justified.
+
+## Evidence crosses the gate, not authority
+
+A candidate crosses the Validation Gate only with a reproducible record: asset and twin versions, dataset and feature versions, experiment configuration, validation strategy, performance by operating regime, uncertainty, limitations, explainability, and provenance. Approval is scoped. Evidence for detecting P-101 bearing degradation under a known envelope does not authorize control, another failure mode, another machine, or an unseen regime.
+
+See the [Twin Capsule](/twin-capsule), [Experiment Fabric](/experiment-fabric), and [AI Scientist](/ai-scientist) for the records on each side of this boundary.

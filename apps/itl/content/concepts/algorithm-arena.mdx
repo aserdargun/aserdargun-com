@@ -1,0 +1,52 @@
+import {
+  CONTENT_META,
+  SYNTHETIC_FIXTURE_DISCLAIMER,
+} from "../../lib/content/registry.ts";
+import { METHOD_FAMILIES } from "../../lib/data/methods.ts";
+
+export const contentMeta = CONTENT_META["algorithm-arena"];
+
+# Algorithm Arena
+
+The Algorithm Arena compares candidates against the same dataset, feature definition, operating regimes, validation strategy, and operational constraint. No family is best in the abstract; suitability depends on the failure mechanism, evidence available, computational budget, need for explanation, and cost of error.
+
+<div
+  aria-label="Problem-dependent method family comparison, scroll horizontally to inspect all columns"
+  className="diagram-table-region methods-table-region"
+  role="region"
+  tabIndex="0"
+>
+  <table
+    aria-label="Problem-dependent method family comparison"
+    className="diagram-table methods-family-table"
+  >
+    <thead>
+      <tr>
+        <th scope="col">Family</th>
+        <th scope="col">Candidates</th>
+        <th scope="col">Useful questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {METHOD_FAMILIES.map((family) => (
+        <tr key={family.id}>
+          <th scope="row">{family.name}</th>
+          <td>{family.candidates.join(", ")}</td>
+          <td>{family.evidenceQuestion}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+For P-101 bearing degradation, Isolation Forest, XGBoost, Autoencoder, and Physics Residual candidates can be evaluated using time split, walk-forward, or leave-one-regime-out validation. The comparison reports detection rate, false alarms, lead time, inference cost, sensor count, robustness, and explainability. A higher detection rate does not win automatically: the operational constraint of at most one false alert per month may disqualify it.
+
+Phase 1 compares authored fixture values. Candidate names describe the intended comparison contract; no listed algorithm is trained or executed here.
+
+## Champion and challenger
+
+A Champion Model is the currently selected candidate under a stated Evidence Package. Challenger Models remain comparable under identical conditions and may replace it only through the same validation gate. The titles are versioned and conditional. Drift in P-101 instrumentation, envelope, maintenance state, or twin fidelity can invalidate the comparison and trigger a new experiment.
+
+Fair competition also includes a no-model or simple-rule baseline. Hyperparameter search is nested inside validation, not allowed to tune against the held-out evidence. Report distributions and regime-specific failures; do not hide them behind a leaderboard rank. Physics plausibility and uncertainty remain review criteria even when a statistical metric improves.
+
+> {SYNTHETIC_FIXTURE_DISCLAIMER} Arena scores describe deterministic teaching fixtures, not benchmark claims or production evidence.

@@ -1,0 +1,47 @@
+import {
+  CONTENT_META,
+  SYNTHETIC_FIXTURE_DISCLAIMER,
+} from "../../lib/content/registry.ts";
+import { FLEET_INTELLIGENCE_CATALOGUE } from "../../lib/data/intelligence.ts";
+
+export const contentMeta = CONTENT_META["fleet-intelligence"];
+
+# Fleet Intelligence
+
+Fleet Intelligence asks whether knowledge survives beyond the machine on which it was learned. The hierarchy expands carefully from a component through its machine, system, plant, fleet, and enterprise context:
+
+```text
+fleet-intelligence-hierarchy-figure
+```
+
+Cross-asset validation, transfer learning, fleet benchmarking, model and feature portability, failure-signature reuse, operating-regime clustering, leave-one-asset-out validation, federated learning, and organizational learning are candidate methods—not assumptions of equivalence.
+
+```text
+leave-one-asset-out-protocol-figure
+```
+
+> {FLEET_INTELLIGENCE_CATALOGUE.researchQuestion}
+
+Phase 1 presents the protocol and a conceptual hierarchy. It does not aggregate asset data, perform federated training, or transfer a model between applications.
+
+## Population evidence is not local evidence
+
+Population evidence can show that a relationship recurs across a declared group. Local evidence asks whether that relationship survives the target asset’s data semantics, duty, instrumentation, operating regime, maintenance history, and acceptance criteria. Evidence from one asset does not automatically generalize to another.
+
+Answering requires comparable asset metadata, sensor semantics, units, maintenance labels, operating envelopes, twin fidelity, and provenance. P-101 evidence can form a hypothesis for another centrifugal pump, but it cannot be copied as validation. Regime and configuration differences in driver, hydraulic design, instrumentation, environment, and maintenance practice may dominate the learned signature.
+
+Leave-one-asset-out validation tests portability more honestly than randomly mixing samples from every machine. A held-out asset can reveal negative transfer risk: a population model may perform worse than an asset-local baseline when mechanisms or data contracts differ. A portable feature is often more valuable than a portable model when its physical meaning can be reviewed locally.
+
+Federated learning may reduce raw-data centralization, but it does not remove semantic mismatch, label quality, security, privacy, or governance concerns. Every target asset still requires local evidence, its own validation gate, and named human decision authority.
+
+## Knowledge Flywheel
+
+```text
+knowledge-flywheel-figure
+```
+
+The flywheel advances through traceable evidence, including failed replications. Organizational memory records where a hypothesis worked, where it failed, and what changed. Human owners decide whether fleet findings warrant a local experiment, and each asset retains its own validation gate and operational authority. Fleet learning creates a testable next hypothesis; it never creates automatic deployment or control authority.
+
+> <span>{SYNTHETIC_FIXTURE_DISCLAIMER}</span>
+>
+> P-101 and the P01–P50 fleet notation are conceptual fixtures, not an actual fleet dataset or field result.

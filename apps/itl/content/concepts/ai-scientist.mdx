@@ -1,0 +1,77 @@
+import {
+  CONTENT_META,
+  SYNTHETIC_FIXTURE_DISCLAIMER,
+} from "../../lib/content/registry.ts";
+import { AI_SCIENTIST_CATALOGUE } from "../../lib/data/intelligence.ts";
+
+export const contentMeta = CONTENT_META["ai-scientist"];
+
+# AI Scientist
+
+The AI Scientist is a reasoning and experimentation layer operating on digital representations. It is **not an autonomous machine controller** and it remains outside the control loop.
+
+Phase 1 illustrates this proposed workflow with authored hypotheses and evidence rows. No language model, tool orchestration, historical-data retrieval, or engineering computation runs on this page.
+
+```text
+hypothesis-to-evidence-flow-figure
+```
+
+An engineer may ask: “{AI_SCIENTIST_CATALOGUE.investigation}” The AI Scientist can make the ambiguity explicit:
+
+<ol aria-label="Canonical P-101 hypotheses" className="intelligence-hypotheses">
+  {AI_SCIENTIST_CATALOGUE.hypotheses.map((hypothesis) => (
+    <li key={hypothesis.id}>
+      <span>{hypothesis.catalogueLabel}</span>{" "}
+      <strong>— {hypothesis.statement}</strong>
+    </li>
+  ))}
+</ol>
+
+In the proposed workflow, it would retrieve the Twin Capsule, check data quality, identify discriminating signals, define experiments, call engineering computations, and compare outcomes. The final surface is an evidence matrix rather than a confident chat response.
+
+```text
+hypothesis-evidence-matrix-figure
+```
+
+The source matrix uses **Sensor drift** as the evidence-row label. Sensor drift is the supplied evidence-row wording for Hypothesis 03 — Sensor calibration drift.
+
+Hypothesis 04 — Increasing mechanical losses: unevaluated — no evidence row or confidence was supplied.
+
+> The LLM does not replace engineering computation.
+
+A language model may structure hypotheses, retrieve records, define experiment requests, and explain evidence. It cannot alter machinery, cannot validate its own result, and does not replace simulation, physics, statistics, or engineering review. Solvers, signal-processing pipelines, validation code, and versioned evidence perform the engineering work.
+
+## Scientific record and authority
+
+Every hypothesis and tool result retains provenance. Limitations and uncertainty remain visible, and reproducibility requires the exact asset, twin, dataset, feature, model, code, and experiment versions. The safety boundary prevents any recommendation or Evidence Package from becoming a control instruction. Explicit human decision authority decides whether to reject, repeat, constrain, inspect, or stop the work.
+
+The AI Scientist may recommend a measurement check or inspection. It cannot validate itself, certify safety, change a setpoint, start P-101, bypass an interlock, or replace accountable engineering review.
+
+## 2026 governance update
+
+The <a href="https://www.digitaltwinconsortium.org/2026/02/the-industrial-ai-agent-manifesto-governance-requirements-for-trustworthy-autonomous-operations/" rel="noopener noreferrer" target="_blank">Industrial AI Agent Manifesto<span className="sr-only"> (opens in a new tab)</span></a> sharpens the research contract for agentic systems: operational context must be reproducible, domain constraints must be hard boundaries, validation must precede execution, and every recommendation must leave a complete audit trail. Multi-agent work does not multiply authority. Every agent remains under the same safety hierarchy, fleet policy, progressive-autonomy limits, and named human override.
+
+## Digital Triplet as a research direction
+
+```text
+Physical Machine + Digital Twin + AI Scientist = Digital Triplet
+```
+
+The physical machine is reality. The digital twin is a computational representation of relevant behavior. The AI Scientist is a reasoning and experimentation layer over that representation. “Digital Triplet” is a research direction, not a marketing claim, and its value depends on verifiable computation, valid models, and an enforceable safety boundary.
+
+### Explore the decision sequence in DTR
+
+<a href="https://dtr.aserdargun.com/" rel="noopener noreferrer" target="_blank">
+  DTR — Digital Triplet Laboratory
+  <span className="sr-only"> (opens in a new tab)</span>
+</a>
+makes part of this research direction interactive: observe a synthetic process,
+compare alternatives in an independent twin, review constraints, approve, apply
+to the simulation, and compare prediction with outcome. Its deterministic
+decision logic does not implement the AI Scientist described here. The simulated
+process is not a physical plant, and its human-approval interface grants no
+authority outside the browser.
+
+> <span>{SYNTHETIC_FIXTURE_DISCLAIMER}</span>
+>
+> The investigation, matrix, and confidence values are illustrative fixtures, not measurements or validated conclusions about a physical pump.

@@ -1,0 +1,48 @@
+import { CONTENT_META, RESEARCH_DISCLAIMER } from "../lib/content/registry.ts";
+import { TECHNOLOGIES } from "../lib/data/technologies.ts";
+
+export const contentMeta = CONTENT_META.technology;
+
+# Technology Atlas
+
+> Possible implementation ecosystem — not a prescribed stack.
+
+Architecture comes before product selection. Industrial connectivity, twin semantics, simulation, data systems, learning libraries, experiment tracking, local AI, infrastructure, and observability solve different problems and carry different operational burdens. A tool belongs only when it supports an explicit requirement and can preserve local operation, isolation, reproducibility, evidence, and maintainability.
+
+Named technologies are candidates, not endorsements or fixed architecture decisions. They are not installed runtime capabilities of this static publication.
+
+<TechnologyMap
+  caption="The map is a candidate catalogue for requirement-led evaluation. Inclusion does not endorse a product or fix an architecture decision."
+  technologies={TECHNOLOGIES}
+  title="Candidate implementation ecosystem"
+/>
+
+For the fictional P-101 teaching asset, an OPC UA connector could provide controlled read-oriented access while an FMU represents selected pump behavior, Parquet preserves a versioned dataset, and MLflow records experiments. That is one possible composition, not a requirement and not evidence that any candidate is fit for production. Selection must consider failure modes, offline operation, attack surface, license and lifecycle risk, engineering competence, and the ability to reproduce a result after the original tool session has ended.
+
+<a
+  href="https://modelica.org/news/release-modelica-specification-3.7/"
+  rel="noopener noreferrer"
+  target="_blank"
+>
+  Modelica 3.7
+  <span className="sr-only"> (opens in a new tab)</span>
+</a>
+is the language revision referenced by this publication, with clearer
+variability and improved unit and generated-FMU license handling.
+<a
+  href="https://modelica.org/news/2025-01-08-ssp-20-released/"
+  rel="noopener noreferrer"
+  target="_blank"
+>
+  SSP 2.0
+  <span className="sr-only"> (opens in a new tab)</span>
+</a>
+addresses a different layer: packaging composite simulation architectures across
+FMI 3.0 and Modelica components. Their inclusion is a research prompt, not an
+endorsement. A package is useful here only if it preserves versions, parameters,
+interfaces, execution assumptions, and enough provenance to repeat the evidence
+across tools.
+
+Local LLM runtimes and tool-using agents may support the [AI Scientist](/ai-scientist), but language generation is not a substitute for a solver, a historian query, a validation protocol, or engineering judgment. Any multi-agent composition remains subordinate to a shared constraint hierarchy, deterministic validation, a complete audit trail, and named human authority. Kubernetes is not required merely because the architecture may one day scale. The least complex implementation that preserves the safety and evidence contracts is preferred.
+
+> {RESEARCH_DISCLAIMER}

@@ -1,0 +1,34 @@
+import { CONTENT_META, RESEARCH_DISCLAIMER } from "../lib/content/registry.ts";
+import {
+  RESEARCH_MATURITY_LEVELS,
+  RESEARCH_QUESTIONS,
+} from "../lib/data/research.ts";
+
+export const contentMeta = CONTENT_META.research;
+
+# Open Research Questions
+
+Industrial Twin Lab publishes uncertainty instead of hiding it behind a product narrative. The catalogue is deliberately bounded to fifteen questions. Each question can accumulate hypotheses, experiments, negative results, replications, and revisions without being mistaken for a solved claim.
+
+The 2026 frontier adds five questions about governed agent systems, reproducible context, simulation-system packaging, connected-product data contracts, and evidence for high-risk industrial AI. They respond to the <a href="https://www.digitaltwinconsortium.org/press-room/digital-twin-consortium-announces-the-digital-twin-system-framework/" rel="noopener noreferrer" target="_blank">Digital Twin System Framework<span className="sr-only"> (opens in a new tab)</span></a>, the <a href="https://www.digitaltwinconsortium.org/2026/02/the-industrial-ai-agent-manifesto-governance-requirements-for-trustworthy-autonomous-operations/" rel="noopener noreferrer" target="_blank">Industrial AI Agent Manifesto<span className="sr-only"> (opens in a new tab)</span></a>, <a href="https://modelica.org/news/2025-01-08-ssp-20-released/" rel="noopener noreferrer" target="_blank">SSP 2.0<span className="sr-only"> (opens in a new tab)</span></a>, and European data and AI obligations without treating any framework as a solved engineering method.
+
+The 28 October 2026 review re-reads two evidence dependencies. <a href="https://modelica.org/news/release-modelica-specification-3.7/" rel="noopener noreferrer" target="_blank">Modelica 3.7<span className="sr-only"> (opens in a new tab)</span></a> is the language revision used for this research snapshot. <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener noreferrer" target="_blank">Regulation (EU) 2026/1744<span className="sr-only"> (opens in a new tab)</span></a> amended the AI Act schedule: the relevant high-risk provisions apply from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I product systems. These dates are versioned research context, not legal advice or evidence that an industrial system is compliant.
+
+{RESEARCH_QUESTIONS.map((researchQuestion) => (
+
+  <article key={researchQuestion.id} id={researchQuestion.id.toLowerCase()}>
+    <h2>{researchQuestion.id}</h2>
+    <p>{researchQuestion.question}</p>
+    <p><strong>Status:</strong> {researchQuestion.status}. A useful answer must state its asset class, operating envelope, evidence sources, uncertainty, and conditions under which it fails.</p>
+  </article>
+))}
+
+<MaturityModel
+  caption="Each level inherits the evidence, traceability, uncertainty, and human-authority obligations below it. Maturity is earned for a stated engineering use; it is not a software purchase."
+  levels={RESEARCH_MATURITY_LEVELS}
+  title="Industrial Twin Lab maturity model"
+/>
+
+Maturity is not a software purchase. P-101 does not advance because a model was trained; it advances only when evidence supports a defined engineering decision across relevant regimes. A higher level also inherits every lower-level obligation: data quality, traceability, simulation validity, uncertainty, and human authority.
+
+> {RESEARCH_DISCLAIMER}
