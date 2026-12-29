@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - main
-    paths-ignore: ['apps/ctm/**']
+    paths-ignore: ['apps/ctm/**', 'cloudflare/**', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   pull_request:
     branches: [main]
-    paths-ignore: ['apps/ctm/**']
+    paths-ignore: ['apps/ctm/**', 'cloudflare/**', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   workflow_dispatch:
 
 permissions:
