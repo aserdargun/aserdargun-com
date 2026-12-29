@@ -1278,7 +1278,8 @@ function initializeMobileMaps() {
   });
   viewport.addEventListener("focusin", (event) => {
     const node = event.target.closest(".ld-node");
-    if (node && mobile.matches && node.getBoundingClientRect().height < 44) {
+    // Pointer focus happens before click. Moving the link here would cancel the tap.
+    if (node && mobile.matches && node.matches(":focus-visible") && node.getBoundingClientRect().height < 44) {
       renderZoom(viewport.querySelector(".ld-svg").viewBox.baseVal.width / viewport.clientWidth);
       node.scrollIntoView({ block: "nearest", inline: "nearest" });
     }

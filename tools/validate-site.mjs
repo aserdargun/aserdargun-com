@@ -84,8 +84,8 @@ const expectedTurkishBridges = [
   "Madde ve mekanik",
 ];
 const expectedAnchors = ["top", "learning"];
-const expectedAssetVersion = "20260921-personal-tools-final";
-const expectedStylesheetHref = "/styles.css?v=20260921-personal-tools-final";
+const expectedAssetVersion = "20261229-map-focus";
+const expectedStylesheetHref = "/styles.css?v=20261229-map-focus";
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
   const external = ["aos", "dtr"].includes(code);
