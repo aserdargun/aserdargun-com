@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { isPublicFile } from "../tools/public-files.mjs";
 import { verifyArtifact } from "../tools/portfolio/artifact.mjs";
 import { buildCodes, repository } from "../tools/portfolio/config.mjs";
-import { files, readJson, replaceDirectory, write } from "../tools/portfolio/files.mjs";
+import { files, isMain, readJson, replaceDirectory, write } from "../tools/portfolio/files.mjs";
 import { largeAsset } from "../tools/portfolio/routes.mjs";
 
 const maxBytes = 25 * 1024 * 1024;
@@ -77,7 +77,7 @@ export function prepare(root, codes = buildCodes) {
   });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta)) {
   const { count, commit } = prepare(fileURLToPath(new URL("../", import.meta.url)));
   console.log("Prepared", count, "static files for", commit);
 }

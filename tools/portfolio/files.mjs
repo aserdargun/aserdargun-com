@@ -1,7 +1,15 @@
 import {
-  lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync,
+  existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+export function isMain(meta) {
+  if (typeof meta.main === "boolean") return meta.main;
+  // Node 20 lacks import.meta.main. Resolve aliases such as /var on macOS.
+  const script = process.argv[1];
+  return Boolean(script && existsSync(script) && pathToFileURL(realpathSync(script)).href === meta.url);
+}
 
 export function files(directory) {
   if (!lstatSync(directory).isDirectory()) throw new Error("Expected a real directory: " + directory);

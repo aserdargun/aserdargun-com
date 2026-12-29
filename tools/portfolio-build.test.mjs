@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -38,6 +39,15 @@ function fixture(t) {
   const assemble = (...codes) => compose({ root, revision, codes, commit: "b".repeat(40) });
   return { root, put, stage, assemble };
 }
+
+test("running the CLI via a symlink still checks arguments before opening an export", t => {
+  const { root } = fixture(t);
+  const alias = path.join(root, "alias.mjs");
+  symlinkSync(path.join(repo, "tools/portfolio-build.mjs"), alias);
+  const result = spawnSync(process.execPath, [alias, "stage", "ctm"], { encoding: "utf8" });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Unknown app ctm/);
+});
 
 test("every published build uses a locked package and an existing script or the POL static export", () => {
   const apps = readJson(path.join(repo, "data/living-system.json")).applications;
