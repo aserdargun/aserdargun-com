@@ -228,8 +228,11 @@ describe("production deployment workflow", () => {
         const workflow = parseYaml(
           readFileSync(`../../.github/workflows/${file}`, "utf8"),
         );
-        return collectStrings(workflow).some((value) =>
-          value.startsWith("Azure/static-web-apps-deploy@"),
+        return (
+          !collectStrings(workflow).includes("legacy-output") &&
+          collectStrings(workflow).some((value) =>
+            value.startsWith("Azure/static-web-apps-deploy@"),
+          )
         );
       });
 
