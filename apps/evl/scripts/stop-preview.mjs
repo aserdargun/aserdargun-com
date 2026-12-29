@@ -70,8 +70,7 @@ export async function stopPreview({ port, repositoryRoot }) {
 async function main() {
   const portFlag = process.argv.indexOf("--port");
   const port = portFlag === -1 ? 4178 : Number(process.argv[portFlag + 1]);
-  const { stdout } = await execFile("git", ["rev-parse", "--show-toplevel"]);
-  const result = await stopPreview({ port, repositoryRoot: stdout.trim() });
+  const result = await stopPreview({ port, repositoryRoot: fileURLToPath(new URL("../", import.meta.url)) });
   if (result.status === "foreign") {
     console.error(`Refusing to stop port ${String(port)} because its listener belongs to another working directory.`);
     process.exitCode = 2;

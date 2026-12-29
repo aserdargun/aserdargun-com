@@ -12,7 +12,7 @@ test('release metadata matches the current Git revision', () => {
   assert.ok(existsSync(releasePath), 'Missing dist/release.json')
   const release = JSON.parse(readFileSync(releasePath, 'utf8'))
   assert.equal(release.gitSha, execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim())
-  assert.equal(release.repository, 'aserdargun/ctx-aserdargun-com')
+  assert.equal(release.repository, 'aserdargun/aserdargun-com')
   assert.equal(release.branch, process.env.GITHUB_REF_NAME || execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim())
   assert.equal(release.snapshotCutoff, snapshot.cutoff)
   assert.equal(typeof release.workingTreeDirty, 'boolean')

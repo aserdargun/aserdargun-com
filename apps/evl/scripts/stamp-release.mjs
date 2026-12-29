@@ -24,4 +24,4 @@ const builtAt = option("--built-at") ?? new Date().toISOString();
 if (Number.isNaN(new Date(builtAt).getTime())) throw new Error("Release timestamp must be valid ISO-8601");
 
 await mkdir(path.dirname(output), { recursive: true });
-await writeFile(output, `${JSON.stringify({ repository: "aserdargun/evl-aserdargun-com", sha, builtAt }, null, 2)}\n`, "utf8");
+await writeFile(output, `${JSON.stringify({ repository: "aserdargun/aserdargun-com", sha, builtAt }, null, 2)}\n`, "utf8");

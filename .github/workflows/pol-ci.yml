@@ -1,0 +1,39 @@
+name: POL · CI
+
+# Pull-request gate for the language atlas. The site ships as committed, so
+# the cheapest possible failure — a missing data file, a dangling asset
+# reference, a head that lost its share metadata — is worth catching here
+# instead of on the live site. No build step: check runs on Node's built-in
+# runner, and the only install is the dev-only lint toolchain that `npm run
+# check` invokes as its first step.
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['apps/pol/**', '.github/workflows/pol-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pol-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/pol
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/pol/package-lock.json
+      - run: npm ci
+      - run: npm run check

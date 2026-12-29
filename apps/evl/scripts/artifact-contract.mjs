@@ -78,14 +78,14 @@ export async function verifyArtifact() {
   }
 
   const release = JSON.parse(releaseText);
-  assert.equal(release.repository, "aserdargun/evl-aserdargun-com");
+  assert.equal(release.repository, "aserdargun/aserdargun-com");
   assert.match(release.sha, /^[0-9a-f]{40}$/);
   assert.equal(Number.isNaN(new Date(release.builtAt).getTime()), false);
 }
 
 export async function verifyWorkflow() {
   const workflow = await readFile(
-    path.join(repositoryRoot, ".github/workflows/deploy-swa-evl-aserdargun-com.yml"),
+    path.join(repositoryRoot, "../../.github/workflows/deploy-swa-evl-aserdargun-com.yml"),
     "utf8",
   );
   assert.match(workflow, /push:\n\s+branches: \[main\]/);
@@ -96,7 +96,7 @@ export async function verifyWorkflow() {
   assert.match(workflow, /actions\/setup-node@820762786026740c76f36085b0efc47a31fe5020/);
   assert.match(workflow, /Azure\/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1/);
   assert.match(workflow, /secrets\.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_EVL_ASERDARGUN_COM/);
-  assert.match(workflow, /app_location: dist/);
+  assert.match(workflow, /app_location: apps\/evl\/dist/);
   assert.match(workflow, /output_location: ""/);
   assert.match(workflow, /skip_app_build: true/);
   assert.doesNotMatch(workflow, /repo_token:|deployment_action:|api_location:/);

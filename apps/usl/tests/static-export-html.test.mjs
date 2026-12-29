@@ -30,7 +30,7 @@ test("publishes canonical and source links for the usl deployment contract", asy
   for (const html of pages) {
     assert.match(html, /https:\/\/usl\.aserdargun\.com/);
     assert.doesNotMatch(html, /https:\/\/unsloth\.aserdargun\.com/);
-    assert.match(html, /https:\/\/github\.com\/aserdargun\/usl-aserdargun-com/);
+    assert.match(html, /https:\/\/github\.com\/aserdargun\/aserdargun-com\/tree\/main\/apps\/usl/);
   }
 });
 

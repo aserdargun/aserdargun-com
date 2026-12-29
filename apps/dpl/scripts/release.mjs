@@ -24,7 +24,7 @@ writeFileSync(
     {
       schemaVersion: "1.0.0",
       application: "DPL",
-      repository: "aserdargun/dpl-aserdargun-com",
+      repository: "aserdargun/aserdargun-com",
       commit: sha,
       builtAt: new Date().toISOString(),
       files,

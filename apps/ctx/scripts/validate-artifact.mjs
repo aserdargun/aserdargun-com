@@ -17,7 +17,7 @@ assert.doesNotMatch(config.globalHeaders['Content-Security-Policy'], /unsafe-inl
 const release = JSON.parse(readFileSync(resolve(dist, 'release.json'), 'utf8'))
 const expectedSha = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 assert.equal(release.gitSha, expectedSha)
-assert.equal(release.repository, 'aserdargun/ctx-aserdargun-com')
+assert.equal(release.repository, 'aserdargun/aserdargun-com')
 assert.equal(release.snapshotCutoff, snapshot.cutoff)
 assert.equal(typeof release.workingTreeDirty, 'boolean')
 assert.ok(!Number.isNaN(Date.parse(release.builtAt)), 'release builtAt is not a valid timestamp')

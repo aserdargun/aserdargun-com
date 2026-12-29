@@ -11,7 +11,7 @@ assert.ok([...assets].some(path => path.endsWith('.js')), 'Missing static JavaSc
 assert.ok([...assets].some(path => path.endsWith('.css')), 'Missing static stylesheet');
 for (const path of assets) await access(`out${path}`);
 const release = JSON.parse(await readFile('out/release.json', 'utf8'));
-assert.equal(release.repository, 'aserdargun/bee-aserdargun-com');
+assert.equal(release.repository, 'aserdargun/aserdargun-com');
 assert.equal(JSON.parse(await readFile('out/lab.manifest.json', 'utf8')).code, 'bee');
 assert.ok(Object.keys(release.assets).length >= assets.size, 'Missing public asset inventory');
 for (const [path, expected] of Object.entries(release.assets)) {

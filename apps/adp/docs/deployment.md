@@ -1,6 +1,6 @@
 # Azure deployment contract
 
-ADP publishes a browser-only static build from the public [GitHub repository](https://github.com/aserdargun/adp-aserdargun-com).
+ADP publishes a browser-only static build from the public [GitHub repository](https://github.com/aserdargun/aserdargun-com/tree/main/apps/adp).
 
 | Setting             | Value                                                 |
 | ------------------- | ----------------------------------------------------- |

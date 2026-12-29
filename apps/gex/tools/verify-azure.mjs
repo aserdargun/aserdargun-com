@@ -78,7 +78,7 @@ for (const [path, hash] of Object.entries(release.files)) {
   );
 }
 assert.match(release.commit, /^[0-9a-f]{40}$/);
-assert.equal(release.repository, "aserdargun/gex-aserdargun-com");
+assert.equal(release.repository, "aserdargun/aserdargun-com");
 assert.equal(config.mimeTypes[".glb"], "model/gltf-binary");
 assert.equal(config.mimeTypes[".cu"], "text/plain");
 const normalizedRoutes = config.routes.map(

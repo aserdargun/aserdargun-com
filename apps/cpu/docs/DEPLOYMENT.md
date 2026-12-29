@@ -1,6 +1,6 @@
 # GitHub / Azure deployment
 
-Public repository: https://github.com/aserdargun/cpu-aserdargun-com
+Public repository: https://github.com/aserdargun/aserdargun-com/tree/main/apps/cpu
 
 Production URL: https://cpu.aserdargun.com
 

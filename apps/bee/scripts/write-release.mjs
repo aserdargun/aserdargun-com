@@ -27,7 +27,7 @@ async function inventory(directory = '') {
 }
 await inventory();
 const release = {
-  repository: 'aserdargun/bee-aserdargun-com',
+  repository: 'aserdargun/aserdargun-com',
   commit,
   branch: process.env.GITHUB_REF_NAME || git('branch', '--show-current') || null,
   dirty: Boolean(git('status', '--porcelain')),

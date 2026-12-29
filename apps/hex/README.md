@@ -22,7 +22,7 @@ The production artifact is `dist/`. It uses relative asset paths and can be host
 
 Live app: [hex.aserdargun.com](https://hex.aserdargun.com/).
 
-Source and authoring files: [aserdargun/hex-aserdargun-com](https://github.com/aserdargun/hex-aserdargun-com). GitHub Actions validates each `main` commit and publishes the prebuilt `dist/` directory to Azure Static Web Apps Free. See [deployment details](docs/deployment.md) and [publication runs](https://github.com/aserdargun/hex-aserdargun-com/actions/workflows/deploy-swa-hex-aserdargun-com.yml). HEX is the interactive companion linked from ENG’s Platform section; ENG’s English curriculum remains the parent learning path. A link is not an embedded runtime or shared robot state.
+Source and authoring files: [aserdargun-com/apps/hex](https://github.com/aserdargun/aserdargun-com/tree/main/apps/hex). GitHub Actions validates each `main` commit and publishes the prebuilt `dist/` directory to Azure Static Web Apps Free. See [deployment details](docs/deployment.md) and [publication runs](https://github.com/aserdargun/aserdargun-com/actions/workflows/deploy-swa-hex-aserdargun-com.yml). HEX is the interactive companion linked from ENG’s Platform section; ENG’s English curriculum remains the parent learning path. A link is not an embedded runtime or shared robot state.
 
 ## Explore
 

@@ -44,7 +44,7 @@ const release = {
     { encoding: "utf8" },
   ).trim(),
   files,
-  repository: "aserdargun/gex-aserdargun-com",
+  repository: "aserdargun/aserdargun-com",
   commit:
     process.env.GITHUB_SHA ||
     execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),

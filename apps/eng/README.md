@@ -8,7 +8,7 @@ The proposed four-year core follows a deliberate sequence:
 
 Biomechanics and neuroengineering remain a continuous human reference across every year. Every course is a team project, every claim is expected to carry evidence, and specialization begins only after the shared foundation.
 
-The public website is the evolving expression of this idea: [github.com/aserdargun/eng-aserdargun-com](https://github.com/aserdargun/eng-aserdargun-com).
+The public website is the evolving expression of this idea: [github.com/aserdargun/aserdargun-com/tree/main/apps/eng](https://github.com/aserdargun/aserdargun-com/tree/main/apps/eng).
 
 ## The four-year spine
 

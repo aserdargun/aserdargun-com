@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const workflows = resolve(root, ".github/workflows");
+const workflows = resolve(root, "../../.github/workflows");
 const expectedName = "deploy-swa-gpu-aserdargun-com.yml";
 
 const DEPLOY_ACTION = /Azure\/static-web-apps-deploy@/;
@@ -19,7 +19,7 @@ test("one immutable production workflow deploys the verified out artifact", asyn
 
   // Exactly one workflow may publish to production. Other workflows, such as the
   // pull-request validation gate, are allowed and must not carry the deploy action.
-  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)));
+  const deployers = files.filter((name) => DEPLOY_ACTION.test(contents.get(name)) && contents.get(name).includes("working-directory: apps/gpu"));
   assert.deepEqual(deployers, [expectedName]);
 
   // Every workflow in the repository pins its third-party actions to an immutable commit.
@@ -41,7 +41,7 @@ test("one immutable production workflow deploys the verified out artifact", asyn
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run verify:azure/);
   assert.match(workflow, /AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_GPU_ASERDARGUN_COM/);
-  assert.match(workflow, /app_location: out/);
+  assert.match(workflow, /app_location: apps\/gpu\/out/);
   assert.match(workflow, /skip_app_build: true/);
   assert.match(workflow, /output_location: ""/);
   assert.doesNotMatch(workflow, /uses:\s+[^\s]+@v\d/);

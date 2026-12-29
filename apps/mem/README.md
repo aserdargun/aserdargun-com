@@ -75,7 +75,7 @@ Yerel JSON tarayıcı kullanıcısı tarafından değiştirilebilir; kapsam dene
 
 ## Azure dağıtımı
 
-Birincil adres: [mem.aserdargun.com](https://mem.aserdargun.com/). Azure uygulama adresi: [MEM](https://yellow-pebble-060d84e03.1.azurestaticapps.net). Dağıtım ve canlı kontroller [GitHub Actions](https://github.com/aserdargun/mem-aserdargun-com/actions/workflows/deploy-swa-mem-aserdargun-com.yml) üzerinden izlenir.
+Birincil adres: [mem.aserdargun.com](https://mem.aserdargun.com/). Azure uygulama adresi: [MEM](https://yellow-pebble-060d84e03.1.azurestaticapps.net). Dağıtım ve canlı kontroller [GitHub Actions](https://github.com/aserdargun/aserdargun-com/actions/workflows/deploy-swa-mem-aserdargun-com.yml) üzerinden izlenir.
 
 `npm run build` sonucu **dist/** statik pakettir; `release.json` commit kimliğini ve dosya SHA-256 değerlerini içerir. `main` push ve `workflow_dispatch`, `.github/workflows/deploy-swa-mem-aserdargun-com.yml` üzerinden kilitli bağımlılıklar, alan testleri, derleme/paket kontrolü ve tarayıcı testlerini çalıştırır. Başarılı paketi Free Azure Static Web Apps uygulamasına gönderir; ardından canlı commit/dosya eşleşmesini ve aynı tarayıcı testlerini üretim URL’sinde doğrular. Dağıtımlar sırayla çalışır.
 

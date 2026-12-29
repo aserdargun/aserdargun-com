@@ -58,7 +58,7 @@ This implements the approved educational MVP. It is simplified teaching geometry
 
 Production URL: [P-101 Interactive Digital Twin](https://pdt.aserdargun.com/). The Azure fallback hostname is `gray-meadow-083c04f03.3.azurestaticapps.net`; this is configuration documentation, not a fresh live-release check.
 
-Source repository: [aserdargun/pdt-aserdargun-com](https://github.com/aserdargun/pdt-aserdargun-com).
+Source repository: [aserdargun-com/apps/pdt](https://github.com/aserdargun/aserdargun-com/tree/main/apps/pdt).
 
 Azure target: `swa-pdt-aserdargun-com`, resource group `rg-pdt-aserdargun-com`, Free SKU in West Europe, explicitly under `aserdargun subscription 3`. Existing portfolio resources remain in their own subscriptions. Deployment uses prebuilt `dist/` and one GitHub Actions production workflow.
 

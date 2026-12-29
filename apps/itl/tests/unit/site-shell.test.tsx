@@ -192,7 +192,7 @@ describe("SiteFooter", () => {
       screen.getByRole("link", { name: /GitHub repository/ }),
     ).toHaveAttribute(
       "href",
-      "https://github.com/aserdargun/itl-aserdargun-com",
+      "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl",
     );
 
     const routeIndex = screen.getByRole("navigation", {

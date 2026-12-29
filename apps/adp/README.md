@@ -4,7 +4,7 @@
 
 A bilingual EN/TR, browser-only educational laboratory for Full FT, LoRA and QLoRA. The conceptual companion to [USL](https://usl.aserdargun.com): USL teaches the adaptation landscape; ADP makes the trade-offs inspectable.
 
-Public repository: [aserdargun/adp-aserdargun-com](https://github.com/aserdargun/adp-aserdargun-com).
+Public repository: [aserdargun-com/apps/adp](https://github.com/aserdargun/aserdargun-com/tree/main/apps/adp).
 
 Azure production endpoint: [Model Adaptation Laboratory](https://polite-water-0a760bd03.3.azurestaticapps.net). Pushes to `main` run validation and publish the verified static artifact through GitHub Actions. See [deployment contract](docs/deployment.md).
 

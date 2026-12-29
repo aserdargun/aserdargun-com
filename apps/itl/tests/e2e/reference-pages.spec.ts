@@ -414,11 +414,11 @@ test("about states exact project boundaries, roadmap, source, and disclaimer", a
     await expect(roadmap.getByRole("listitem").nth(index)).toContainText(phase);
   }
   const repository = page.getByRole("main").getByRole("link", {
-    name: "aserdargun/itl-aserdargun-com source repository",
+    name: "aserdargun-com/apps/itl source repository",
   });
   await expect(repository).toHaveAttribute(
     "href",
-    "https://github.com/aserdargun/itl-aserdargun-com",
+    "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl",
   );
   await expect(repository).toHaveAttribute("rel", /noopener/u);
   await expect(

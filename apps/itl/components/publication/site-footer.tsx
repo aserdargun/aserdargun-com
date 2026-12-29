@@ -4,7 +4,8 @@ import { PublicationLink } from "@/components/publication/publication-link";
 import { ResearchDisclaimer } from "@/components/publication/research-disclaimer";
 import { SITE_NAVIGATION } from "@/lib/data/navigation";
 
-const REPOSITORY_URL = "https://github.com/aserdargun/itl-aserdargun-com";
+const REPOSITORY_URL =
+  "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl";
 
 export function SiteFooter() {
   return (

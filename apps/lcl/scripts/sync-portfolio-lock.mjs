@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerates src/data/portfolio.lock.json from the canonical public application
-// manifest, which lives in the sibling `aserdargun-com` repo
+// manifest, which lives in the `aserdargun-com` monorepo
 // (data/living-system.json). The lock is committed on purpose: CI has no network
 // access, so the hand-written horizon module is verified against this committed
 // projection instead of against the live manifest.
@@ -23,7 +23,7 @@ const CODES = ['aia', 'cld', 'ctx', 'dcl', 'gpu', 'hns', 'llm', 'sec', 'swi', 'u
 // local editorial copy and is deliberately absent.
 const FIELDS = ['code', 'address', 'title']
 
-const defaultManifest = path.join(repoRoot, '..', 'aserdargun-com', 'data', 'living-system.json')
+const defaultManifest = path.join(repoRoot, '..', '..', 'data', 'living-system.json')
 const manifestPath = path.resolve(process.env.ASERDARGUN_LIVING_SYSTEM ?? process.argv[2] ?? defaultManifest)
 
 function fail(message) {
@@ -36,7 +36,7 @@ try {
   raw = await readFile(manifestPath, 'utf8')
 } catch {
   fail(
-    `canonical manifest not readable at ${manifestPath}. Clone the sibling aserdargun-com repo ` +
+    `canonical manifest not readable at ${manifestPath}. Use the monorepo root ` +
       'next to this checkout, or pass ASERDARGUN_LIVING_SYSTEM=<path to data/living-system.json>.',
   )
 }

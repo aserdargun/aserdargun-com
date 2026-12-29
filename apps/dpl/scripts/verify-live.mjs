@@ -23,7 +23,7 @@ assert.match(response.headers.get("cache-control") ?? "", /no-store/);
 const release = await response.json();
 assert.equal(release.commit, expected);
 assert.equal(release.application, "DPL");
-assert.equal(release.repository, "aserdargun/dpl-aserdargun-com");
+assert.equal(release.repository, "aserdargun/aserdargun-com");
 assert.ok(release.files["index.html"]);
 assert.ok(release.files["favicon.svg"]);
 assert.ok(Object.keys(release.files).some((p) => p.endsWith(".js")));

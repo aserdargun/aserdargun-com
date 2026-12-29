@@ -1,6 +1,6 @@
 # Standalone publication
 
-- Public source: https://github.com/aserdargun/hex-aserdargun-com
+- Public source: https://github.com/aserdargun/aserdargun-com/tree/main/apps/hex
 - Custom domain: https://hex.aserdargun.com/
 - Azure-generated URL: https://gray-moss-05c84cb03.6.azurestaticapps.net/
 - Subscription: `aserdargun subscription 3`

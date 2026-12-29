@@ -2,7 +2,7 @@
 
 **Choose where the workload should run.**
 
-[DCL](https://dcl.aserdargun.com/) · [Azure application](https://happy-rock-053a30403.6.azurestaticapps.net/) · [Public GitHub repository](https://github.com/aserdargun/dcl-aserdargun-com)
+[DCL](https://dcl.aserdargun.com/) · [Azure application](https://happy-rock-053a30403.6.azurestaticapps.net/) · [Public GitHub repository](https://github.com/aserdargun/aserdargun-com/tree/main/apps/dcl)
 
 A bilingual EN/TR, browser-local decision laboratory for AI workloads. DCL is the shared deployment laboratory of LCL and CLD within the [AI Learning System](https://aserdargun.com/). Canonical address: `https://dcl.aserdargun.com/`. This repository contains the working CORE implementation. Production publishes from `main` through GitHub Actions to Azure Static Web Apps (Free, West Europe). Domain availability and source release verification are separate checks.
 

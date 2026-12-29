@@ -50,7 +50,7 @@ This slice covers the foundation, living colony, chemical behavior, guided inter
 
 ## Publication
 
-Source repository: [aserdargun/ant-aserdargun-com](https://github.com/aserdargun/ant-aserdargun-com).
+Source repository: [aserdargun-com/apps/ant](https://github.com/aserdargun/aserdargun-com/tree/main/apps/ant).
 
 Canonical address: [ANT](https://ant.aserdargun.com/). Azure hostname: [ANT on Azure](https://ambitious-pebble-0ec95b303.3.azurestaticapps.net).
 

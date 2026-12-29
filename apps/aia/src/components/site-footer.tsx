@@ -23,7 +23,7 @@ export function SiteFooter() {
           explanations are editorial material; follow their linked primary sources.
         </p>
         <a
-          href="https://github.com/aserdargun/aia-aserdargun-com#updating-the-atlas"
+          href="https://github.com/aserdargun/aserdargun-com/tree/main/apps/aia#updating-the-atlas"
           target="_blank"
           rel="noreferrer"
         >

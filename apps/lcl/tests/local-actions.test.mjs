@@ -104,7 +104,7 @@ test('package lock contains the native Rollup package required by the Linux CI r
 })
 
 test('Azure production workflow validates and uploads only the prebuilt dist artifact', () => {
-  const workflowPath = path.join(root, '.github/workflows/deploy-swa-lcl-aserdargun-com.yml')
+  const workflowPath = path.join(root, '../../.github/workflows/deploy-swa-lcl-aserdargun-com.yml')
   assert.ok(existsSync(workflowPath), 'Azure production workflow is missing')
 
   const workflow = readFileSync(workflowPath, 'utf8')
@@ -122,7 +122,7 @@ test('Azure production workflow validates and uploads only the prebuilt dist art
   assert.match(workflow, /run: npm run validate/)
   assert.match(workflow, /azure_static_web_apps_api_token: \$\{\{ secrets\.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_LCL_ASERDARGUN_COM \}\}/)
   assert.match(workflow, /action: upload/)
-  assert.match(workflow, /app_location: dist/)
+  assert.match(workflow, /app_location: apps\/lcl\/dist/)
   assert.match(workflow, /skip_app_build: true/)
   assert.match(workflow, /output_location: ""/)
 })

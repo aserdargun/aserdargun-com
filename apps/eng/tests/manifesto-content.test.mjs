@@ -118,5 +118,5 @@ test('navigation and public repository links expose the complete static surface'
   assert.match(html, /data-menu-toggle/);
   assert.match(html, /data-site-nav/);
   assert.match(html, /href="#specializations">Specializations<\/a>/);
-  assert.match(html, /https:\/\/github\.com\/aserdargun\/eng-aserdargun-com/);
+  assert.match(html, /https:\/\/github\.com\/aserdargun\/aserdargun-com\/tree\/main\/apps\/eng/);
 });

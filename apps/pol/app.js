@@ -173,7 +173,7 @@
           ['https://souffle-lang.github.io/types', 'Soufflé · records and algebraic data types'],
           ['https://www.swi-prolog.org/pldoc/man?section=threadcreate', 'SWI-Prolog · thread APIs']
         ].map(([url, title]) => `<li><a href="${url}">${title}</a></li>`).join('')}</ul></section>
-      <section class="panel"><h2>Further reading</h2><ul><li><a href="programming-languages.md">Programming language catalog and dated ranking sources</a></li><li><a href="cs-coverage-assessment.md">CS coverage: original ten-language assessment and current scope</a></li><li><a href="https://github.com/aserdargun/pol-aserdargun-com">Source repository and verification tools</a></li></ul></section>`;
+      <section class="panel"><h2>Further reading</h2><ul><li><a href="programming-languages.md">Programming language catalog and dated ranking sources</a></li><li><a href="cs-coverage-assessment.md">CS coverage: original ten-language assessment and current scope</a></li><li><a href="https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol">Source repository and verification tools</a></li></ul></section>`;
   }
 
   function viewScope() {

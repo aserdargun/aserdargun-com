@@ -1,6 +1,6 @@
 # DCL production deployment
 
-- Public repository: https://github.com/aserdargun/dcl-aserdargun-com
+- Public repository: https://github.com/aserdargun/aserdargun-com/tree/main/apps/dcl
 - Canonical public address: https://dcl.aserdargun.com/
 - Azure generated host: https://happy-rock-053a30403.6.azurestaticapps.net/
 - Branch: `main`

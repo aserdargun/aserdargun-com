@@ -65,7 +65,7 @@ See [architecture](docs/ARCHITECTURE.md), [scientific integrity](docs/SCIENTIFIC
 
 ## Deployment
 
-Canonical URL: [WML](https://wml.aserdargun.com/). Azure origin: [WML on Azure](https://blue-dune-0802ac003.3.azurestaticapps.net). Source: [aserdargun/wml-aserdargun-com](https://github.com/aserdargun/wml-aserdargun-com).
+Canonical URL: [WML](https://wml.aserdargun.com/). Azure origin: [WML on Azure](https://blue-dune-0802ac003.3.azurestaticapps.net). Source: [aserdargun-com/apps/wml](https://github.com/aserdargun/aserdargun-com/tree/main/apps/wml).
 
 `dist/` is a static web application. `public/staticwebapp.config.json` provides Azure Static Web Apps fallback, MIME and header configuration. The production workflow in `.github/workflows/deploy-swa-wml-aserdargun-com.yml` runs locked installation, core tests, build, artifact verification and browser acceptance tests before uploading the prebuilt artifact. Pushes to `main` and manual dispatch share one serialized deployment queue.
 

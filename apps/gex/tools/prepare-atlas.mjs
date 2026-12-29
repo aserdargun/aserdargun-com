@@ -22,12 +22,33 @@ const remote = execFileSync(
   ["-C", root, "remote", "get-url", "origin"],
   { encoding: "utf8" },
 ).trim();
-if (!/[:/]aserdargun\/gpu-aserdargun-com(?:\.git)?$/.test(remote))
+const prefix = execFileSync("git", ["-C", root, "rev-parse", "--show-prefix"], {
+  encoding: "utf8",
+}).trim();
+if (
+  !/[:/]aserdargun\/aserdargun-com(?:\.git)?$/.test(remote) ||
+  prefix !== "apps/gpu/"
+)
   throw new Error("Target is not the GPU Kernel Atlas repository.");
-execFileSync("git", ["-C", root, "apply", "--check", patch], {
-  stdio: "inherit",
-});
-execFileSync("git", ["-C", root, "apply", patch], { stdio: "inherit" });
+execFileSync(
+  "git",
+  [
+    "-C",
+    resolve(root, "../.."),
+    "apply",
+    "--directory=apps/gpu",
+    "--check",
+    patch,
+  ],
+  {
+    stdio: "inherit",
+  },
+);
+execFileSync(
+  "git",
+  ["-C", resolve(root, "../.."), "apply", "--directory=apps/gpu", patch],
+  { stdio: "inherit" },
+);
 await cp(artifact, resolve(root, "gex-dist"), { recursive: true });
 console.log(
   "Local Atlas integration prepared. Run npm run build:azure in that checkout. Nothing was published.",

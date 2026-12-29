@@ -1,0 +1,62 @@
+name: Deploy WML to Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/wml/**', '.github/workflows/deploy-swa-wml-aserdargun-com.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-wml-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/wml
+
+jobs:
+  build-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/wml/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Type-check and build production artifact
+        run: npm run build
+      # The suite asserts against the built artifact as well as the source:
+      # tests/security-headers.test.mjs checks that the policy Azure ships is
+      # the policy the source declares. Building first is what makes those
+      # assertions run at all; testing first skipped every one of them.
+      - name: Test deterministic core
+        run: npm test
+      - name: Verify artifact hashes and references
+        run: npm run verify:artifact
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Test production browser flows
+        run: npm run test:e2e:production
+      - name: Report browser failure context
+        if: failure()
+        run: find test-results -name error-context.md -exec cat {} \; 2>/dev/null || true
+      - name: Record deployment identity
+        run: node ../../tools/stamp-application.mjs dist
+
+      - name: Deploy verified artifact
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch head 2024-09-11
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_WML_ASERDARGUN_COM }}
+          action: upload
+          production_branch: main
+          app_location: apps/wml/dist
+          output_location: ''
+          skip_app_build: true

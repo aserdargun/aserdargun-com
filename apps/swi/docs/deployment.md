@@ -32,7 +32,7 @@ types, unit/component tests, the production export, static artifacts and browser
 acceptance. Review the scoped diff, fetch the production branch, and push only
 when its history still agrees with the intended release base.
 
-The [production workflow](https://github.com/aserdargun/swi-aserdargun-com/actions/workflows/deploy-swa-swi-aserdargun-com.yml)
+The [production workflow](https://github.com/aserdargun/aserdargun-com/actions/workflows/deploy-swa-swi-aserdargun-com.yml)
 repeats the release checks and uploads the prebuilt export. Completion requires
 the intended remote commit and successful upload step, a fresh Azure production
 environment in `Ready`, and HTTPS/asset and desktop/mobile interaction checks

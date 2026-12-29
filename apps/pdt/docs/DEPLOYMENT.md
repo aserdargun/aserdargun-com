@@ -1,6 +1,6 @@
 # Publication contract
 
-- Public source: https://github.com/aserdargun/pdt-aserdargun-com
+- Public source: https://github.com/aserdargun/aserdargun-com/tree/main/apps/pdt
 - Canonical public URL: https://pdt.aserdargun.com/
 - Azure fallback: https://gray-meadow-083c04f03.3.azurestaticapps.net
 - Branch: `main`

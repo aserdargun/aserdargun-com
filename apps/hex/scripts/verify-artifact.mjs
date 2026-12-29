@@ -70,7 +70,7 @@ const release = {
       ]),
   ),
   workflowRun: process.env.GITHUB_RUN_ID
-    ? `https://github.com/aserdargun/hex-aserdargun-com/actions/runs/${process.env.GITHUB_RUN_ID}`
+    ? `https://github.com/aserdargun/aserdargun-com/actions/runs/${process.env.GITHUB_RUN_ID}`
     : null,
 };
 writeFileSync(

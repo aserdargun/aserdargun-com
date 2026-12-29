@@ -43,7 +43,7 @@ CPU entry PC=0; program/data RAM 64 KiB each at 0x00000000/0x10000000; UART/GPIO
 
 ## GitHub / Azure publication
 
-Public repository: [aserdargun/cpu-aserdargun-com](https://github.com/aserdargun/cpu-aserdargun-com). Production URL: [CPU Atlas](https://cpu.aserdargun.com). Azure URL: [generated hostname](https://happy-field-0e86cdc03.1.azurestaticapps.net). See [deployment contract](docs/DEPLOYMENT.md). The single production workflow builds `dist/` on `main`, runs the 55 portable assembler/RTL-WASM/mapped-gate checks plus DEF parser tests, verifies the previously generated engineering evidence against source hashes and uploads the prebuilt site to `swa-cpu-aserdargun-com` (West Europe, Free). Native Spike/formal/OpenROAD work is reproduced locally using TOOLCHAIN.md; CI does not claim to rerun those tools. `/release.json` records the actual deployed Git commit, run ID and hashes of every asset.
+Public repository: [aserdargun-com/apps/cpu](https://github.com/aserdargun/aserdargun-com/tree/main/apps/cpu). Production URL: [CPU Atlas](https://cpu.aserdargun.com). Azure URL: [generated hostname](https://happy-field-0e86cdc03.1.azurestaticapps.net). See [deployment contract](docs/DEPLOYMENT.md). The single production workflow builds `dist/` on `main`, runs the 55 portable assembler/RTL-WASM/mapped-gate checks plus DEF parser tests, verifies the previously generated engineering evidence against source hashes and uploads the prebuilt site to `swa-cpu-aserdargun-com` (West Europe, Free). Native Spike/formal/OpenROAD work is reproduced locally using TOOLCHAIN.md; CI does not claim to rerun those tools. `/release.json` records the actual deployed Git commit, run ID and hashes of every asset.
 
 Run browser acceptance against a live deployment with:
 

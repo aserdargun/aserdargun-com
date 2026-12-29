@@ -35,7 +35,7 @@ if (process.argv[2] === "write") {
     JSON.stringify(
       {
         schemaVersion: 1,
-        repository: "aserdargun/arl-aserdargun-com",
+        repository: "aserdargun/aserdargun-com",
         gitSha: sha,
         sourceDirty,
         builtAt: new Date().toISOString(),

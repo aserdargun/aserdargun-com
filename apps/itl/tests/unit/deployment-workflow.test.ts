@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseDocument } from "yaml";
 
-const workflowPath = ".github/workflows/deploy-swa-itl-aserdargun-com.yml";
+const workflowPath =
+  "../../.github/workflows/deploy-swa-itl-aserdargun-com.yml";
 const releaseEvidencePath = "docs/validation/production-release.md";
 
 const checkoutSha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
@@ -42,6 +43,10 @@ const expectedWorkflow = {
   on: {
     push: {
       branches: ["main"],
+      paths: [
+        "apps/itl/**",
+        ".github/workflows/deploy-swa-itl-aserdargun-com.yml",
+      ],
     },
     workflow_dispatch: null,
   },
@@ -52,9 +57,11 @@ const expectedWorkflow = {
     group: "swa-itl-aserdargun-com-production",
     "cancel-in-progress": false,
   },
+  defaults: { run: { "working-directory": "apps/itl" } },
   jobs: {
     deploy: {
       name: "Validate, build, and deploy",
+      if: "github.ref == 'refs/heads/main'",
       "runs-on": "ubuntu-latest",
       steps: [
         {
@@ -70,7 +77,7 @@ const expectedWorkflow = {
           with: {
             "node-version": 22,
             cache: "npm",
-            "cache-dependency-path": "package-lock.json",
+            "cache-dependency-path": "apps/itl/package-lock.json",
           },
         },
         {
@@ -91,12 +98,17 @@ const expectedWorkflow = {
           run: artifactAssertionScript,
         },
         {
+          name: "Record deployment identity",
+          run: "node ../../tools/stamp-application.mjs out",
+        },
+        {
           name: "Deploy prebuilt static artifact",
           uses: `Azure/static-web-apps-deploy@${staticWebAppsDeploySha}`,
           with: {
             azure_static_web_apps_api_token: deploymentSecretExpression,
             action: "upload",
-            app_location: "out",
+            production_branch: "main",
+            app_location: "apps/itl/out",
             skip_app_build: true,
             output_location: "",
           },
@@ -220,15 +232,18 @@ describe("production deployment workflow", () => {
     expect(secretExpressions).toEqual([deploymentSecretExpression]);
   });
 
-  it("is the only parsed workflow that deploys to Azure Static Web Apps", () => {
-    const deploymentWorkflows = readdirSync(".github/workflows")
+  it("is the only workflow that deploys ITL to Azure Static Web Apps", () => {
+    const deploymentWorkflows = readdirSync("../../.github/workflows")
       .filter((file) => /\.ya?ml$/.test(file))
       .filter((file) => {
         const workflow = parseYaml(
-          readFileSync(`.github/workflows/${file}`, "utf8"),
+          readFileSync(`../../.github/workflows/${file}`, "utf8"),
         );
-        return collectStrings(workflow).some((value) =>
-          value.startsWith("Azure/static-web-apps-deploy@"),
+        return (
+          collectStrings(workflow).includes("apps/itl") &&
+          collectStrings(workflow).some((value) =>
+            value.startsWith("Azure/static-web-apps-deploy@"),
+          )
         );
       });
 

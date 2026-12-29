@@ -12,7 +12,7 @@ test('README documents the manifesto and complete local lifecycle', async () => 
   assert.match(readme, /npm run dev:codex/);
   assert.match(readme, /npm run validate:codex/);
   assert.match(readme, /npm run stop:codex/);
-  assert.match(readme, /https:\/\/github\.com\/aserdargun\/eng-aserdargun-com/);
+  assert.match(readme, /https:\/\/github\.com\/aserdargun\/aserdargun-com\/tree\/main\/apps\/eng/);
 });
 
 test('repository carries an MIT license', async () => {
@@ -23,7 +23,7 @@ test('repository carries an MIT license', async () => {
 });
 
 test('continuous validation runs the same local contract', async () => {
-  const workflow = await read('.github/workflows/validate.yml');
+  const workflow = await read('../../.github/workflows/eng-validate.yml');
 
   assert.match(workflow, /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
   assert.match(workflow, /actions\/setup-node@820762786026740c76f36085b0efc47a31fe5020/);
@@ -33,7 +33,7 @@ test('continuous validation runs the same local contract', async () => {
 });
 
 test('Azure deployment workflow publishes only the verified static artifact', async () => {
-  const workflow = await read('.github/workflows/deploy-swa-eng-aserdargun-com.yml');
+  const workflow = await read('../../.github/workflows/deploy-swa-eng-aserdargun-com.yml');
 
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /branches: \[main\]/);
@@ -46,7 +46,7 @@ test('Azure deployment workflow publishes only the verified static artifact', as
   assert.match(workflow, /npm ci/);
   assert.match(workflow, /npm run validate:codex/);
   assert.match(workflow, /azure_static_web_apps_api_token: \$\{\{ secrets\.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_ENG_ASERDARGUN_COM \}\}/);
-  assert.match(workflow, /app_location: dist/);
+  assert.match(workflow, /app_location: apps\/eng\/dist/);
   assert.match(workflow, /skip_app_build: true/);
   assert.match(workflow, /output_location: ""/);
 });

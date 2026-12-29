@@ -4,7 +4,7 @@ Historical release authorization: GitHub-first publication was explicitly author
 
 | Field | Target |
 |---|---|
-| Repository | [aserdargun/bee-aserdargun-com](https://github.com/aserdargun/bee-aserdargun-com), public |
+| Repository | [aserdargun-com/apps/bee](https://github.com/aserdargun/aserdargun-com/tree/main/apps/bee), public |
 | Branch | `main` |
 | Subscription | `aserdargun subscription 2` |
 | Resource group | `rg-bee-aserdargun-com` |

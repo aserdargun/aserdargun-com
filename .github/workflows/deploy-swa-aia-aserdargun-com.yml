@@ -1,0 +1,78 @@
+name: Deploy AIA to Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/aia/**', '.github/workflows/deploy-swa-aia-aserdargun-com.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-aia-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/aia
+
+jobs:
+  build-and-deploy:
+    name: Validate, build, and deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/aia/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate canonical data
+        run: npm run validate:data
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run unit and component tests
+        run: npm test
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Verify static export
+        run: npm run verify:static
+
+      - name: Install browsers for release checks
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Test production export in browser
+        run: npm run test:e2e:static
+
+      - name: Record deployment identity
+        run: node ../../tools/stamp-application.mjs out
+
+      - name: Deploy prebuilt artifact to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch head 2024-09-11
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_AIA_ASERDARGUN_COM }}
+          action: upload
+          production_branch: main
+          app_location: apps/aia/out
+          output_location: ""
+          skip_app_build: true

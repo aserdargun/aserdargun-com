@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const repository = 'aserdargun/sec-aserdargun-com'
+const repository = 'aserdargun/aserdargun-com'
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 const sha = process.env.GITHUB_SHA || head
 

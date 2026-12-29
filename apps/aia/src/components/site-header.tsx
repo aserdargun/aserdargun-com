@@ -42,7 +42,7 @@ function HeaderContent({ pathname, locale }: { pathname: string; locale: ModelLo
           <Link href={href("/learn")} aria-current={current("/learn")}>{labels.learn}</Link>
           <a
             className="site-nav__github"
-            href="https://github.com/aserdargun/aia-aserdargun-com"
+            href="https://github.com/aserdargun/aserdargun-com/tree/main/apps/aia"
             target="_blank"
             rel="noreferrer"
           >

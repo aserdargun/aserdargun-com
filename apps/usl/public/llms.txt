@@ -21,4 +21,4 @@
 Every claim is classified as verified, observed, planned, unknown, or simulation. Planning calculators do not execute a GPU. The recorded Qwen3 4B run completed 30/30 steps and saved/reloaded the adapter, but it had no evaluation split and did not prove a quality gain.
 
 Full machine-readable guide: /llms-full.txt
-Source: https://github.com/aserdargun/usl-aserdargun-com
+Source: https://github.com/aserdargun/aserdargun-com/tree/main/apps/usl

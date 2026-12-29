@@ -2,7 +2,7 @@
 
 Bal arılarında yerel keşif, dansla bilgi aktarımı ve merkezi koordinasyon olmadan kaynak dağılımını inceleyen, Türkçe/İngilizce deney laboratuvarı. V0.1, **Apis mellifera** esinli, deterministik bir eğitim modelidir; biyolojik tahmin aracı değildir.
 
-[BEE laboratuvarını aç](https://bee.aserdargun.com/) · [GitHub](https://github.com/aserdargun/bee-aserdargun-com)
+[BEE laboratuvarını aç](https://bee.aserdargun.com/) · [GitHub](https://github.com/aserdargun/aserdargun-com/tree/main/apps/bee)
 
 ## Yerelde çalıştırma
 

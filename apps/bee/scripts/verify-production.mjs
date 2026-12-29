@@ -11,7 +11,7 @@ for (let attempt = 0; attempt < 12; attempt++) {
   if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
     const release = await response.json();
     if (release.commit === expected) {
-      assert.equal(release.repository, 'aserdargun/bee-aserdargun-com');
+      assert.equal(release.repository, 'aserdargun/aserdargun-com');
       assert.equal(release.branch, 'main');
       assert.equal(release.dirty, false);
       verified = true; break;

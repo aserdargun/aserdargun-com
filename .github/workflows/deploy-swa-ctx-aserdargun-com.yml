@@ -1,0 +1,63 @@
+name: Deploy CTX to Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ctx/**', '.github/workflows/deploy-swa-ctx-aserdargun-com.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-ctx-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/ctx
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: apps/ctx/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate before deployment
+        run: npm run validate:codex
+
+      - name: Stamp exact production commit
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: npm run build && npm run artifact:check
+
+      - name: Record deployment identity
+        run: node ../../tools/stamp-application.mjs dist
+
+      - name: Deploy prebuilt artifact
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch head 2024-09-11
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_CTX_ASERDARGUN_COM }}
+          action: upload
+          production_branch: main
+          app_location: apps/ctx/dist
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
