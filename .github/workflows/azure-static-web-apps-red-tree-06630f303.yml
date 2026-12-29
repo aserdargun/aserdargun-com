@@ -45,6 +45,7 @@ jobs:
         with:
           name: portfolio-${{ strategy.job-index }}
           path: .portfolio-build/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 
