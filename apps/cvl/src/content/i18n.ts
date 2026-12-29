@@ -33,10 +33,11 @@ export const UI = {
   engine: { tr: "Motor", en: "Engine" } as Text,
   seed: { tr: "Tohum", en: "Seed" } as Text,
   notes: { tr: "Notlar", en: "Notes" } as Text,
+  map: { tr: "Harita", en: "Map" } as Text,
   language: { tr: "Türkçe", en: "English" } as Text,
   footer: {
-    tr: "CVL yalnızca ölçer. Kavramı VIS anlatır: https://vis.aserdargun.com — eğitim amaçlı, sentetik, değişmez tohum.",
-    en: "CVL only measures. VIS explains the idea: https://vis.aserdargun.com — educational, synthetic, fixed seed.",
+    tr: "CVL yalnızca ölçer. Kavramı VIS anlatır: https://aserdargun.com/vis/ — eğitim amaçlı, sentetik, değişmez tohum.",
+    en: "CVL only measures. VIS explains the idea: https://aserdargun.com/vis/ — educational, synthetic, fixed seed.",
   } as Text,
 };
 

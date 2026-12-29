@@ -570,7 +570,7 @@ function TurnCard({
         {entry.addressed.length > 0 ? (
           <span className="ag-addresses">
             {text(copy.answersTo, locale)}{' '}
-            {entry.addressed.map((label) => (
+            {[...new Set(entry.addressed)].map((label) => (
               <a key={label} href={`#turn-${label}`}>
                 {label}
               </a>
@@ -782,13 +782,13 @@ export function OutcomeCard({ locale, record }: { locale: Locale; record: Sessio
         <p className="ag-muted">{text(copy.noDissent, locale)}</p>
       ) : (
         <ul className="ag-dissent">
-          {[...record.floor, ...record.convergence]
+          {([record.floor, record.convergence] as const).flatMap((round, stage) => round
             .filter((turn) => tally.dissentingSeats.includes(turn.seat))
             .map((turn) => (
-              <li key={turn.seat}>
+              <li key={stage + '-' + turn.seat}>
                 <strong>{turn.seat}</strong> — {turn.reason || (locale === 'tr' ? 'gerekçe yok' : 'no reason given')}
               </li>
-            ))}
+            )))}
         </ul>
       )}
       <p className="ag-muted ag-small">{text(copy.tallyNote, locale)}</p>

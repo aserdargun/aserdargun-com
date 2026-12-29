@@ -1,3 +1,6 @@
+"use client";
+import { useTurkish } from "../language";
+
 import type { Category } from "@/data/schema";
 
 type CategoryRailProps = {
@@ -15,16 +18,17 @@ export function CategoryRail({
   totalCount,
   onSelect,
 }: CategoryRailProps) {
+  const tr = useTurkish();
   return (
-    <nav className="category-rail" aria-label="Capability categories">
+    <nav className="category-rail" aria-label={tr ? "Özellik kategorileri" : "Capability categories"}>
       <button
         className="category-button"
         type="button"
-        aria-label={`All categories ${totalCount}`}
+        aria-label={`${tr ? "Tüm kategoriler" : "All categories"} ${totalCount}`}
         aria-pressed={selectedCategoryId === null}
         onClick={() => onSelect(null)}
       >
-        <span>All categories</span>
+        <span>{tr ? "Tüm kategoriler" : "All categories"}</span>
         <span className="category-button__count">{totalCount}</span>
       </button>
       {categories.map((category) => (

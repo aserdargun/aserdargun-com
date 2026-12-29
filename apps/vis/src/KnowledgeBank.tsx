@@ -124,7 +124,7 @@ export function KnowledgeBank({ lang }: { lang: Lang }) {
                     <p>{concept.summary[lang]}</p>
                     <a
                       className="kb-measure"
-                      href={measureLink(concept.measures)}
+                      href={measureLink(concept.measures, lang)}
                       target="_blank"
                       rel="noreferrer"
                       data-testid={`kb-measure-${concept.id}`}

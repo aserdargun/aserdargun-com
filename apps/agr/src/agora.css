@@ -1288,3 +1288,30 @@ a:hover {
     gap: var(--space-1);
   }
 }
+
+/* The practice panel uses the same paper, ink and vote colours as the live panel. */
+.ag-lesson { border-block: 1px solid var(--line-strong); color: var(--ink); }
+.ag-head + .ag-lesson { margin-block: 1.5rem; }
+.ag-lesson > summary { display: flex; gap: .8rem 1.2rem; flex-wrap: wrap; align-items: center; padding: 1.1rem .15rem; list-style: none; cursor: pointer; }
+.ag-lesson > summary::-webkit-details-marker { display: none; }
+.ag-lesson > summary span { padding: .55rem .85rem; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); font-weight: 650; font-size: .9rem; }
+.ag-lesson > summary::after { content: '+'; font-size: 1.3rem; margin-left: auto; }
+.ag-lesson[open] > summary::after { content: '−'; }
+.ag-lesson-body { display: grid; gap: 1rem; padding: .3rem .15rem 1.5rem; }
+.ag-lesson-body p { margin: 0; max-width: 76ch; line-height: 1.55; }
+.ag-lesson-body button, .ag-lesson-body summary { cursor: pointer; color: inherit; font: inherit; }
+.ag-lesson-body button { justify-self: start; min-height: 44px; padding: .65rem 1rem; text-align: left; border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius); }
+.ag-lesson-body button:is(:hover,[aria-pressed=true]) { color: var(--accent-ink); background: var(--accent); }
+.ag-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ag-voices, .ag-counts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+.ag-voices > div { background: var(--for-soft); color: var(--for-ink); padding: 1rem; border-radius: var(--radius); }
+.ag-voices .opposed { background: var(--against-soft); color: var(--against-ink); }
+.ag-voices p { margin-top: .35rem; }
+.ag-counts { grid-template-columns: 1fr 1fr; margin-bottom: .75rem; }
+.ag-counts meter { width: 100%; display: block; height: 1.15rem; }
+.ag-lesson-body details summary { font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; padding: .55rem 0; }
+@media (max-width: 640px) {
+  .ag-voices { grid-template-columns: 1fr; }
+  .ag-lesson > summary strong { order: 1; flex-basis: 100%; }
+  .ag-voices > div { padding: .75rem; }
+}

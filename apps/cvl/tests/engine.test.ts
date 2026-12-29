@@ -223,7 +223,7 @@ describe("the boundary with the knowledge bank", () => {
 
   test("builds each reading link so the bank can resolve it", () => {
     for (const layer of KNOWLEDGE_LAYERS) {
-      expect(readingLink(layer)).toBe(`https://vis.aserdargun.com/#katman-${layer}`);
+      expect(readingLink(layer, "tr")).toBe(`https://aserdargun.com/vis/?lang=tr#katman-${layer}`);
     }
   });
 });

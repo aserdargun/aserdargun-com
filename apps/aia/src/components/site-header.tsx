@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import { TaxonomyNavigation } from "@/components/taxonomy/taxonomy-navigation";
 import { siteLabels, type ModelLocale } from "@/lib/labels";
 
@@ -26,6 +26,15 @@ function HeaderContent({ pathname, locale }: { pathname: string; locale: ModelLo
             <small>{labels.console}</small>
           </span>
         </Link>
+        <button className="aia-language" type="button" data-testid="aia-language"
+          aria-label={locale === "tr" ? "Switch to English" : "Türkçeye geç"}
+          onClick={() => {
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", locale === "tr" ? "en" : "tr");
+            window.history.replaceState(null, "", url);
+          }}>
+          {locale === "tr" ? "EN" : "TR"}
+        </button>
         <nav aria-label={labels.navigation}>
           <Link className="site-nav__atlas" href={href("/")} aria-current={current("/")}>
             Atlas
@@ -58,10 +67,6 @@ function LocalizedHeader() {
   const pathname = usePathname();
   const params = useSearchParams();
   const locale = params.get("lang") === "tr" ? "tr" : "en";
-  // Atlas and Learn currently publish English content; translated catalogues
-  // declare their actual document language for assistive technology.
-  const contentLocale = pathname === "/models" || pathname === "/open-weights" || pathname.startsWith("/taxonomy/") ? locale : "en";
-  useEffect(() => { document.documentElement.lang = contentLocale; }, [contentLocale]);
   return <HeaderContent pathname={pathname} locale={locale} />;
 }
 

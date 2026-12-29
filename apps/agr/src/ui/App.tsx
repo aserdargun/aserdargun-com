@@ -20,6 +20,7 @@ import {
   type LiveStage,
 } from './Panels'
 import { TabBar, TabPanel, type TabDef } from './Tabs'
+import { ExampleLesson, writeLanguage } from './ExampleLesson'
 import { Timeline } from './Timeline'
 import { copy, text } from './copy'
 import { applyTheme, loadTheme, resolveTheme, storeTheme, type Theme } from './theme'
@@ -446,7 +447,7 @@ export default function App() {
           <p className="ag-muted">{text(copy.tagline, locale)}</p>
         </div>
         <div className="ag-head-tools">
-          <LocaleToggle locale={locale} onChange={setLocale} />
+          <LocaleToggle locale={locale} onChange={(next) => { writeLanguage(next); setLocale(next) }} />
           <ThemeToggle
             theme={theme}
             locale={locale}
@@ -468,6 +469,7 @@ export default function App() {
 
       <TabPanel id="panel" active={tab === 'panel'}>
         <div className="ag-stack" id="panel">
+          <ExampleLesson locale={locale} />
           <KeyGate
             locale={locale}
             value={key}

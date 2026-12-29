@@ -11,7 +11,6 @@ import {
   TouchControls,
   useGlobalKeyHandlers,
 } from './ui/Screens';
-import { hydrateLang } from './i18n';
 import { closeStage, setScreen, useGame } from './game/store';
 import { input, isTouchDevice } from './game/input';
 import { STAGE_BY_ID } from './game/stages';
@@ -41,11 +40,6 @@ export default function App() {
   const game = useGame();
   const [webgl] = useState(() => hasWebGL());
   const [touch] = useState(() => isTouchDevice());
-
-  // Language defaults to Turkish on a first visit and restores afterwards.
-  useEffect(() => {
-    hydrateLang();
-  }, []);
 
   // Keep the document language in sync so assistive tech announces correctly.
   useEffect(() => {
@@ -92,6 +86,7 @@ export default function App() {
               ? 'ILMEK 3B dünya için WebGL gerektirir. Güncel bir tarayıcı dene ve donanım hızlandırmanın açık olduğundan emin ol.'
               : 'ILMEK needs WebGL for the 3D world. Try a recent browser and make sure hardware acceleration is enabled.'}
           </p>
+          <a className="return-map" href={game.lang === 'tr' ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/'}>aserdargun.com ↗</a>
         </div>
       </div>
     );
@@ -102,7 +97,7 @@ export default function App() {
     game.screen === 'playing' && game.activeStageId ? STAGE_BY_ID[game.activeStageId] : null;
 
   return (
-    <div className="app">
+    <div className="app" role="main">
       <GameCanvas />
 
       {game.screen === 'playing' && <Hud />}

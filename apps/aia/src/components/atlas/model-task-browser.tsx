@@ -1,4 +1,5 @@
 "use client";
+import { publicPath } from "@/lib/public-path";
 
 import { useSearchParams } from "next/navigation";
 import { modelTaskValues, type Model, type Source, type Vendor } from "@/data/schema";
@@ -72,8 +73,8 @@ export function ModelTaskBrowser({ catalog }: { catalog: ModelCatalog }) {
     const current = parseModelBrowserState(new URLSearchParams(window.location.search), catalog);
     const query = serializeModelBrowserState({ ...current, ...update });
     const url = query ? `/models?${query}` : "/models";
-    if (replace) window.history.replaceState(null, "", url);
-    else window.history.pushState(null, "", url);
+    if (replace) window.history.replaceState(null, "", publicPath(url));
+    else window.history.pushState(null, "", publicPath(url));
   }
 
   function reset() {

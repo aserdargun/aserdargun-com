@@ -1,3 +1,6 @@
+"use client";
+import { useTurkish } from "../language";
+
 import type { ComparisonRow as ComparisonRowModel } from "@/lib/comparison";
 import { EvidencePanel } from "@/components/atlas/evidence-panel";
 import { StatusBadge } from "@/components/atlas/status-badge";
@@ -11,14 +14,19 @@ function EntryCell({
   vendorId: string;
   vendorName: string;
 }) {
+  const tr = useTurkish();
   return (
     <td className={`vendor-cell vendor-cell--${vendorId}`}>
       <span className="comparison-cell-label" aria-hidden="true">
         {vendorName}
       </span>
       <StatusBadge kind="availability" value={entry.availability} />
-      <strong>{entry.title}</strong>
-      <p>{entry.summary}</p>
+      {tr ? <>
+        <strong>{entry.productNames.join(", ") || vendorName}</strong>
+        <details className="source-copy"><summary>Özgün kayıt · EN</summary>
+          <strong lang="en">{entry.title}</strong><p lang="en">{entry.summary}</p>
+        </details>
+      </> : <><strong>{entry.title}</strong><p lang="en">{entry.summary}</p></>}
     </td>
   );
 }
@@ -36,6 +44,7 @@ export function ComparisonRow({
   expanded: boolean;
   onToggle: (rowId: string) => void;
 }) {
+  const tr = useTurkish();
   const evidenceId = `evidence-${row.capability.id}`;
   const verifiedDates = [row.leftEntry.verifiedAt, row.rightEntry.verifiedAt].filter(
     (value): value is string => value !== null,
@@ -65,22 +74,22 @@ export function ComparisonRow({
         />
         <td className="assessment-cell">
           <span className="comparison-cell-label" aria-hidden="true">
-            Assessment
+            {tr ? "Değerlendirme" : "Assessment"}
           </span>
           <StatusBadge kind="assessment" value={row.assessment.status} />
-          <p>{row.assessment.summary}</p>
+          {tr ? <details className="source-copy"><summary>Gerekçe · EN</summary><p lang="en">{row.assessment.summary}</p></details> : <p>{row.assessment.summary}</p>}
         </td>
         <td className="verification-cell">
           <span className="comparison-cell-label" aria-hidden="true">
-            Evidence
+            {tr ? "Kanıt" : "Evidence"}
           </span>
           {mostRecentVerification ? (
             <span>
-              Checked through{" "}
+              {tr ? "Son kontrol " : "Checked through "}
               <time dateTime={mostRecentVerification}>{mostRecentVerification}</time>
             </span>
           ) : (
-            <span>No verified source</span>
+            <span>{tr ? "Doğrulanmış kaynak yok" : "No verified source"}</span>
           )}
           <button
             type="button"
@@ -88,7 +97,7 @@ export function ComparisonRow({
             aria-controls={evidenceId}
             onClick={() => onToggle(row.capability.id)}
           >
-            {expanded ? "Hide" : "Show"} evidence for {row.capability.name}
+            {tr ? (expanded ? "Kaynakları gizle" : "Kaynakları aç") + " · " : (expanded ? "Hide" : "Show") + " evidence for "}{row.capability.name}
           </button>
         </td>
       </tr>

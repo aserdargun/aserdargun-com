@@ -1,15 +1,17 @@
 "use client";
+import { useTurkish } from "../language";
 
 import { useState } from "react";
 
 import { useProgress } from "@/components/learn/progress-provider";
 
 export function StatsPanel() {
+  const tr = useTurkish();
   const { summary, ready, reset } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
 
   if (!ready) {
-    return <p className="learn-stats__loading">Loading your progress…</p>;
+    return <p className="learn-stats__loading">{tr ? "İlerlemen yükleniyor…" : "Loading your progress…"}</p>;
   }
 
   const accuracyPct = Math.round(summary.accuracy * 100);
@@ -20,61 +22,61 @@ export function StatsPanel() {
 
   return (
     <div className="learn-stats">
-      <h2 className="learn-stats__title">Your learning journey</h2>
+      <h2 className="learn-stats__title">{tr ? "Öğrenme yolculuğun" : "Your learning journey"}</h2>
       <p className="learn-stats__intro">
-        Progress lives in your browser. Resetting clears local data only.
+        {tr ? "İlerlemen tarayıcıda saklanır. Sıfırlama yalnızca bu cihazdaki ders kayıtlarını temizler." : "Progress lives in your browser. Resetting clears local data only."}
       </p>
 
       <div className="learn-stats__grid">
         <article className="learn-stats__cell">
-          <h3>Reviewed</h3>
+          <h3>{tr ? "Tekrar edilen" : "Reviewed"}</h3>
           <p className="learn-stats__big">
             {summary.reviewed} <span>/ {summary.totalConcepts}</span>
           </p>
           <div className="learn-bar" aria-hidden="true">
             <div className="learn-bar__fill" style={{ width: `${reviewedPct}%` }} />
           </div>
-          <p className="learn-stats__small">{reviewedPct}% of concepts touched</p>
+          <p className="learn-stats__small">{tr ? "İncelenen kavramlar %" + reviewedPct : reviewedPct + "% of concepts touched"}</p>
         </article>
 
         <article className="learn-stats__cell">
-          <h3>Due now</h3>
+          <h3>{tr ? "Sıradaki kartlar" : "Due now"}</h3>
           <p className="learn-stats__big">{summary.due}</p>
           <p className="learn-stats__small">
-            {summary.newCount} brand new &middot; {summary.learning} learning &middot; {summary.mastered} mastered
+            {summary.newCount} {tr ? "yeni" : "brand new"} · {summary.learning} {tr ? "öğreniliyor" : "learning"} · {summary.mastered} {tr ? "öğrenildi" : "mastered"}
           </p>
         </article>
 
         <article className="learn-stats__cell">
-          <h3>Quiz accuracy</h3>
+          <h3>{tr ? "Doğru yanıt oranı" : "Quiz accuracy"}</h3>
           <p className="learn-stats__big">
             {accuracyPct}<span>%</span>
           </p>
           <p className="learn-stats__small">
-            {summary.totalQuizCorrect} / {summary.totalQuizAnswered} answers
+            {summary.totalQuizCorrect} / {summary.totalQuizAnswered} {tr ? "yanıt" : "answers"}
           </p>
         </article>
 
         <article className="learn-stats__cell">
-          <h3>Average easiness</h3>
+          <h3>{tr ? "Ortalama kolaylık" : "Average easiness"}</h3>
           <p className="learn-stats__big">{summary.averageEasiness.toFixed(2)}</p>
-          <p className="learn-stats__small">SM-2 easiness factor across cards (floor 1.3).</p>
+          <p className="learn-stats__small">{tr ? "Kartların SM-2 kolaylık katsayısı en az 1,3 olabilir." : "SM-2 easiness factor across cards (floor 1.3)."}</p>
         </article>
       </div>
 
       {confirmReset ? (
-        <div role="group" aria-label="Confirm progress reset">
-          <p>This clears all quiz answers and review schedules in this browser.</p>
+        <div role="group" aria-label={tr ? "İlerlemeyi sıfırlamayı onayla" : "Confirm progress reset"}>
+          <p>{tr ? "Bu tarayıcıdaki tüm ders yanıtları ve tekrar tarihleri silinecek." : "This clears all quiz answers and review schedules in this browser."}</p>
           <button type="button" className="learn-stats__reset" onClick={() => { reset(); setConfirmReset(false); }}>
-            Confirm reset
+            {tr ? "Sıfırlamayı onayla" : "Confirm reset"}
           </button>{" "}
           <button type="button" className="learn-stats__reset" onClick={() => setConfirmReset(false)} autoFocus>
-            Keep my progress
+            {tr ? "İlerlememi koru" : "Keep my progress"}
           </button>
         </div>
       ) : (
         <button type="button" className="learn-stats__reset" onClick={() => setConfirmReset(true)}>
-          Reset all progress
+          {tr ? "Tüm ilerlemeyi sıfırla" : "Reset all progress"}
         </button>
       )}
     </div>

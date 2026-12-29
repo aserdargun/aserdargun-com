@@ -1,10 +1,13 @@
+"use client";
+import { useTurkish } from "../language";
+
 import type { CSSProperties } from "react";
 import type { Vendor } from "@/data/schema";
 import type { ComparisonRow } from "@/lib/comparison";
 import { ComparisonRow as ComparisonRowView } from "@/components/atlas/comparison-row";
 
-function displayDate(value: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
+function displayDate(value: string, tr: boolean): string {
+  return new Intl.DateTimeFormat(tr ? "tr" : "en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -25,6 +28,7 @@ export function ComparisonTable({
   expandedRowId: string | null;
   onToggleRow: (rowId: string) => void;
 }) {
+  const tr = useTurkish();
   const mostRecentVerification = rows.reduce((latest, row) => {
     const rowLatest = [row.leftEntry.verifiedAt, row.rightEntry.verifiedAt]
       .filter((value): value is string => value !== null)
@@ -36,11 +40,11 @@ export function ComparisonTable({
     <div className="comparison-panel">
       <div className="table-summary">
         <strong>
-          {rows.length} {rows.length === 1 ? "capability" : "capabilities"} shown
+          {rows.length} {tr ? "özellik gösteriliyor" : rows.length === 1 ? "capability shown" : "capabilities shown"}
         </strong>
         {mostRecentVerification ? (
           <span>
-            Evidence checked {displayDate(mostRecentVerification)}
+            {tr ? "Son kontrol" : "Evidence checked"} {displayDate(mostRecentVerification, tr)}
           </span>
         ) : null}
       </div>
@@ -50,13 +54,13 @@ export function ComparisonTable({
           aria-label={`${leftVendor.name} and ${rightVendor.name} ecosystem comparison`}
         >
         <caption>
-          Evidence-backed capability comparison between {leftVendor.name} and{" "}
+          {tr ? "Kaynaklı özellik karşılaştırması" : "Evidence-backed capability comparison between"} {leftVendor.name} {tr ? "ve" : "and"}{" "}
           {rightVendor.name}
         </caption>
         <thead>
           <tr>
             <th className="capability-heading" scope="col">
-              Capability
+              {tr ? "Özellik" : "Capability"}
             </th>
             <th
               className="vendor-heading"
@@ -74,8 +78,8 @@ export function ComparisonTable({
               <span>{rightVendor.name}</span>
               <small>{rightVendor.ecosystemName}</small>
             </th>
-            <th scope="col">Assessment</th>
-            <th scope="col">Verification &amp; sources</th>
+            <th scope="col">{tr ? "Değerlendirme" : "Assessment"}</th>
+            <th scope="col">{tr ? "Doğrulama ve kaynaklar" : "Verification & sources"}</th>
           </tr>
         </thead>
         <tbody>

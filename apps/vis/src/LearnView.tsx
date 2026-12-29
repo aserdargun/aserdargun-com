@@ -96,7 +96,7 @@ export function LearnView({ lang }: { lang: Lang }) {
               </div>
               <a
                 className="kb-measure"
-                href={measureLink(conceptById(current.conceptId).measures)}
+                href={measureLink(conceptById(current.conceptId).measures, lang)}
                 target="_blank"
                 rel="noreferrer"
                 data-testid="learn-measure"

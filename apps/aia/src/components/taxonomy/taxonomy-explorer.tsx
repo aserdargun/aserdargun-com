@@ -1,4 +1,5 @@
 "use client";
+import { publicPath } from "@/lib/public-path";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -64,7 +65,7 @@ export function TaxonomyExplorer({ map, svg, sources, tasks, models, modelSource
   }
 
   function selectEntry(id: string | null) {
-    window.history.pushState(null, "", selectionHref(id));
+    window.history.pushState(null, "", publicPath(selectionHref(id)));
   }
 
   function closePanel() {
@@ -99,7 +100,7 @@ export function TaxonomyExplorer({ map, svg, sources, tasks, models, modelSource
   }, [viewport]);
 
   function changeLocale(next: ModelLocale) {
-    window.history.pushState(null, "", selectionHref(taskId ?? familyId, next, window.location.hash));
+    window.history.pushState(null, "", publicPath(selectionHref(taskId ?? familyId, next, window.location.hash)));
   }
 
   function showSelectedCard() {
@@ -114,7 +115,7 @@ export function TaxonomyExplorer({ map, svg, sources, tasks, models, modelSource
     if (document.fullscreenElement === viewer.current) await document.exitFullscreen();
     if (sourceList.current) sourceList.current.open = true;
     sourceList.current?.scrollIntoView({ block: "start" });
-    window.history.replaceState(null, "", selectionHref(taskId ?? familyId, locale, "#taxonomy-sources"));
+    window.history.replaceState(null, "", publicPath(selectionHref(taskId ?? familyId, locale, "#taxonomy-sources")));
   }
 
   async function toggleFullscreen() {
@@ -186,8 +187,8 @@ export function TaxonomyExplorer({ map, svg, sources, tasks, models, modelSource
           </div>
           <div className="taxonomy-actions">
             <button type="button" onClick={toggleFullscreen}>{fullscreen ? labels.exitFullscreen : labels.fullscreen}</button>
-            <a href={map.assetPath} download>{labels.download}</a>
-            <a href={map.assetPath} target="_blank" rel="noreferrer">{labels.original} ↗</a>
+            <a href={publicPath(map.assetPath)} download>{labels.download}</a>
+            <a href={publicPath(map.assetPath)} target="_blank" rel="noreferrer">{labels.original} ↗</a>
             {!fullscreen ? <a href="#taxonomy-sources" onClick={openSources}>{labels.sourcesLink}</a> : null}
             <details ref={guide} className="taxonomy-guide" onKeyDown={(event) => {
               if (event.key === "Escape") {
@@ -248,7 +249,7 @@ export function TaxonomyExplorer({ map, svg, sources, tasks, models, modelSource
             </li>
           ))}
         </ol>
-        <a className="taxonomy-definitions" href="/assets/taxonomy/sources-and-definitions.md" download>{labels.definitions}</a>
+        <a className="taxonomy-definitions" href={publicPath("/assets/taxonomy/sources-and-definitions.md")} download>{labels.definitions}</a>
       </details>
     </div>
   );

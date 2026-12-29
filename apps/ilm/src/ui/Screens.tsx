@@ -80,6 +80,9 @@ export function TitleScreen() {
             {t('menu.settings')}
           </button>
         </nav>
+        <a className="return-map" href={lang === 'tr' ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/'}>
+          {lang === 'tr' ? 'Öğrenme haritası' : 'Learning map'} ↗
+        </a>
 
         <ControlLegend />
       </div>

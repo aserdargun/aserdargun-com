@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { t, type Lang } from './content/i18n.ts';
 import { KnowledgeBank } from './KnowledgeBank.tsx';
 import { LearnView } from './LearnView.tsx';
@@ -24,7 +24,18 @@ type View = 'knowledge' | 'learn';
 const VIEWS: readonly View[] = ['knowledge', 'learn'];
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('tr');
+  const [lang, setLang] = useState<Lang>(() => new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'tr');
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = 'VIS · ' + t('appName', lang);
+  }, [lang]);
+
+  function selectLanguage(next: Lang) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', next);
+    window.history.replaceState(window.history.state, '', url);
+    setLang(next);
+  }
   const [view, setView] = useState<View>('knowledge');
 
   const views = useMemo(() => VIEWS, []);
@@ -35,7 +46,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark">VIS</span>
           <span className="brand-text">
-            <strong>{t('appName', lang)}</strong>
+            <h1>{t('appName', lang)}</h1>
             <span>{t('tagline', lang)}</span>
           </span>
         </div>
@@ -60,7 +71,7 @@ export default function App() {
                 key={l}
                 type="button"
                 className={lang === l ? 'chip chip-active' : 'chip'}
-                onClick={() => setLang(l)}
+                onClick={() => selectLanguage(l)}
                 aria-pressed={lang === l}
                 data-testid={`lang-${l}`}
                 lang={l}
@@ -72,24 +83,24 @@ export default function App() {
         </div>
       </header>
 
-      {view === 'knowledge' ? <KnowledgeBank lang={lang} /> : <LearnView lang={lang} />}
+      <main>{view === 'knowledge' ? <KnowledgeBank lang={lang} /> : <LearnView lang={lang} />}</main>
 
       <footer className="footer">
         <p>{t('footerNote', lang)}</p>
         <p>
-          <a href="https://aserdargun.com/tr/" target="_blank" rel="noreferrer">
+          <a href={lang === 'tr' ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/'} target="_blank" rel="noreferrer">
             aserdargun.com
           </a>
           {' · '}
-          <a href="https://cvl.aserdargun.com/" target="_blank" rel="noreferrer">
+          <a href={'https://aserdargun.com/cvl/?lang=' + lang} target="_blank" rel="noreferrer">
             CVL
           </a>
           {' · '}
-          <a href="https://llm.aserdargun.com/" target="_blank" rel="noreferrer">
+          <a href={'https://aserdargun.com/llm/' + lang + '/'} target="_blank" rel="noreferrer">
             LLM
           </a>
           {' · '}
-          <a href="https://eng.aserdargun.com/" target="_blank" rel="noreferrer">
+          <a href="https://aserdargun.com/eng/" target="_blank" rel="noreferrer">
             ENG
           </a>
         </p>

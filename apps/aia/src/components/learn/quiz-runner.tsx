@@ -1,4 +1,5 @@
 "use client";
+import { useTurkish } from "../language";
 
 import { useState } from "react";
 import type { QuizItem } from "@/data/learn/schema";
@@ -21,6 +22,7 @@ function pickAllCorrect(item: QuizItem): Set<string> {
 }
 
 export function QuizRunner({ conceptId, items }: QuizRunnerProps) {
+  const tr = useTurkish();
   const { answer, ready } = useProgress();
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
 
@@ -59,7 +61,7 @@ export function QuizRunner({ conceptId, items }: QuizRunnerProps) {
 
   return (
     <div className="learn-quiz">
-      <h3 className="learn-quiz__heading">Self-check</h3>
+      <h3 className="learn-quiz__heading">{tr ? "Kendini sına" : "Self-check"}</h3>
       <ol className="learn-quiz__list">
         {items.map((item) => {
           const state = answers[item.id] ?? { selected: new Set<string>(), checked: false };
@@ -101,7 +103,7 @@ export function QuizRunner({ conceptId, items }: QuizRunnerProps) {
                       .filter((o) => (state.selected.has(o.id) || correctIds.has(o.id)))
                       .map((o) => (
                         <span key={o.id} className={correctIds.has(o.id) ? "learn-quiz__feedback--good" : "learn-quiz__feedback--bad"}>
-                          <strong>{o.correct ? "Correct." : "Not quite."}</strong> {o.explanation}
+                          <strong>{tr ? (o.correct ? "Doğru." : "Tekrar düşün.") : (o.correct ? "Correct." : "Not quite.")}</strong> {o.explanation}
                         </span>
                       ))}
                   </p>
@@ -110,7 +112,7 @@ export function QuizRunner({ conceptId, items }: QuizRunnerProps) {
                     className="learn-quiz__retry"
                     onClick={() => reset(item)}
                   >
-                    Try again
+                    {tr ? "Yeniden dene" : "Try again"}
                   </button>
                 </div>
               )}
@@ -121,7 +123,7 @@ export function QuizRunner({ conceptId, items }: QuizRunnerProps) {
                   onClick={() => check(item)}
                   disabled={!ready || state.selected.size === 0}
                 >
-                  Check answer
+                  {tr ? "Yanıtı kontrol et" : "Check answer"}
                 </button>
               )}
             </li>

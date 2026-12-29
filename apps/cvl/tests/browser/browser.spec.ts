@@ -112,7 +112,7 @@ test.describe("laboratory", () => {
       await page.getByTestId(`layer-${layer}`).click();
       const link = page.getByTestId("read-in-vis");
       // The explanation lives in the knowledge bank, so the link must leave.
-      await expect(link).toHaveAttribute("href", `https://vis.aserdargun.com/#katman-${readsIn}`);
+      await expect(link).toHaveAttribute("href", `https://aserdargun.com/vis/?lang=tr#katman-${readsIn}`);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noreferrer");
     }
@@ -156,4 +156,20 @@ test.describe("laboratory", () => {
       await expect(page.getByTestId(`layer-${layer}`)).toHaveClass(/active/);
     }
   });
+});
+
+test("layer history, reload and VIS all follow the selected language", async ({ page }) => {
+  await page.goto("/?lang=en&ref=test");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByTestId("layer-filtering").click();
+  await page.getByTestId("locale-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await page.goBack();
+  await expect(page.getByTestId("layer-edges")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+  await page.goForward();
+  await page.reload();
+  await expect(page.getByTestId("layer-filtering")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("read-in-vis")).toHaveAttribute("href", "https://aserdargun.com/vis/?lang=tr#katman-filtering");
+  expect(new URL(page.url()).searchParams.get("ref")).toBe("test");
 });

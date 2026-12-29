@@ -26,7 +26,7 @@ export interface LayerContent {
 }
 
 /** Where the knowledge bank lives. CVL never measures here, VIS never explains elsewhere. */
-export const KNOWLEDGE_BANK_URL = "https://vis.aserdargun.com/";
+export const KNOWLEDGE_BANK_URL = "https://aserdargun.com/vis/";
 
 /**
  * The layers the knowledge bank actually publishes, which is *not* the set this
@@ -47,8 +47,8 @@ export const KNOWLEDGE_LAYERS: readonly KnowledgeLayer[] = ["signal", "filtering
  * A deep link into a named knowledge-bank layer, so the reader lands on the
  * explanation of the operator they are looking at rather than on a home page.
  */
-export function readingLink(layer: KnowledgeLayer): string {
-  return `${KNOWLEDGE_BANK_URL}#katman-${layer}`;
+export function readingLink(layer: KnowledgeLayer, locale: "en" | "tr"): string {
+  return `${KNOWLEDGE_BANK_URL}?lang=${locale}#katman-${layer}`;
 }
 
 export const LAYER_CONTENT: LayerContent[] = [

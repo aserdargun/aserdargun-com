@@ -1,6 +1,8 @@
 "use client";
+import { useTurkish } from "../language";
+import { inTurkish, grades } from "@/lib/learn/turkish";
 
-import Link from "next/link";
+import { LearnLink as Link } from "./learn-link";
 import type { LearnDataset } from "@/data/learn/schema";
 import { useProgress } from "@/components/learn/progress-provider";
 import {
@@ -11,13 +13,15 @@ import {
 
 const reviewQualities: ReviewQuality[] = [0, 3, 4, 5];
 
-export function ReviewRunner({ dataset }: { dataset: LearnDataset }) {
+export function ReviewRunner({ dataset: english }: { dataset: LearnDataset }) {
+  const tr = useTurkish();
+  const dataset = tr ? inTurkish(english) : english;
   const { progress, summary, ready, review } = useProgress();
 
   if (!ready) {
     return (
       <p className="learn-review__status" role="status">
-        Loading your progress…
+        {tr ? "İlerlemen yükleniyor…" : "Loading your progress…"}
       </p>
     );
   }
@@ -35,14 +39,14 @@ export function ReviewRunner({ dataset }: { dataset: LearnDataset }) {
   if (dueConcepts.length === 0) {
     return (
       <div className="learn-review__empty">
-        <h3>You are all caught up.</h3>
+        <h3>{tr ? "Bugünlük tekrar tamam." : "You are all caught up."}</h3>
         <p>
-          {summary.totalConcepts - summary.reviewed === 0
+          {tr ? "Kavramları yeniden inceleyebilir ya da bir sonraki tekrarı bekleyebilirsin." : summary.totalConcepts - summary.reviewed === 0
             ? "Every concept has been seen at least once. Add a new concept or wait for tomorrow's review."
             : "No cards are due right now. Come back later, or pick a new concept to start."}
         </p>
         <Link href="/learn" className="learn-review__cta">
-          Browse the catalog
+          {tr ? "Kataloğu aç" : "Browse the catalog"}
         </Link>
       </div>
     );
@@ -55,7 +59,7 @@ export function ReviewRunner({ dataset }: { dataset: LearnDataset }) {
   return (
     <div className="learn-review">
       <p className="learn-review__status" role="status">
-        <strong>{dueConcepts.length}</strong> card{dueConcepts.length === 1 ? "" : "s"} due right now.
+        <strong>{dueConcepts.length}</strong> {tr ? "kart hazır." : dueConcepts.length === 1 ? "card due right now." : "cards due right now."}
       </p>
       <ol className="learn-review__list">
         {dueConcepts.map((concept) => (
@@ -66,7 +70,7 @@ export function ReviewRunner({ dataset }: { dataset: LearnDataset }) {
               </Link>
               <p className="learn-review__summary">{concept.summary}</p>
             </div>
-            <div className="learn-review__actions" role="group" aria-label={`Grade ${concept.title}`}>
+            <div className="learn-review__actions" role="group" aria-label={`${tr ? "Değerlendir" : "Grade"} ${concept.title}`}>
               {reviewQualities.map((q) => (
                 <button
                   key={q}
@@ -74,7 +78,7 @@ export function ReviewRunner({ dataset }: { dataset: LearnDataset }) {
                   className={`learn-review__btn learn-review__btn--q${q}`}
                   onClick={() => grade(concept.id, q)}
                 >
-                  {reviewQualityLabels[q]}
+                  {(tr ? grades : reviewQualityLabels)[q]}
                 </button>
               ))}
             </div>

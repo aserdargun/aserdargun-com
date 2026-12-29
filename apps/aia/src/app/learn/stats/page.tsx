@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { StatsPanel } from "@/components/learn/stats-panel";
+import { StatsPageView } from "@/components/learn/stats-home";
 
 export function generateMetadata() {
   return {
@@ -10,25 +9,5 @@ export function generateMetadata() {
 }
 
 export default function StatsPage() {
-  return (
-    <div className="learn-stats-page">
-      <header className="learn-page__hero">
-        <p className="learn-page__eyebrow">Learn · Progress</p>
-        <h1>What you have learned so far</h1>
-        <p className="learn-page__lede">
-          Your progress is stored only in this browser. Reset to wipe local
-          state without affecting the rest of the atlas.
-        </p>
-        <div className="learn-page__actions">
-          <Link href="/learn" className="learn-cta learn-cta--ghost">
-            Browse concepts
-          </Link>
-          <Link href="/learn/review" className="learn-cta learn-cta--primary">
-            Open today&rsquo;s review
-          </Link>
-        </div>
-      </header>
-      <StatsPanel />
-    </div>
-  );
+  return <StatsPageView />;
 }

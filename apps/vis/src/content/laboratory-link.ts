@@ -16,7 +16,7 @@
  */
 
 /** The laboratory that measures. VIS never measures; it points here. */
-export const LABORATORY_URL = 'https://cvl.aserdargun.com/';
+export const LABORATORY_URL = 'https://aserdargun.com/cvl/';
 
 /** The eight measured layers, named exactly as the laboratory names them. */
 export type LaboratoryLayer = 'signal' | 'filtering' | 'edges' | 'regions' | 'geometry' | 'learning' | 'depth' | 'motion';
@@ -38,8 +38,8 @@ export const LABORATORY_LAYERS: readonly LaboratoryLayer[] = [
  * The layer is named in the fragment so the reader lands on the experiment
  * behind the concept rather than on the laboratory's front page.
  */
-export function measureLink(layer: LaboratoryLayer): string {
-  return `${LABORATORY_URL}#katman-${layer}`;
+export function measureLink(layer: LaboratoryLayer, lang: 'tr' | 'en'): string {
+  return `${LABORATORY_URL}?lang=${lang}#katman-${layer}`;
 }
 
 export function isLaboratoryLayer(value: string): value is LaboratoryLayer {

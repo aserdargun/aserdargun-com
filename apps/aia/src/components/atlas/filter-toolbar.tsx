@@ -1,3 +1,9 @@
+"use client";
+import { useTurkish } from "../language";
+import { availabilityTr } from "@/lib/atlas-tr";
+import { comparisonTr } from "@/lib/atlas-tr";
+import { freshnessTr } from "@/lib/atlas-tr";
+
 import type { CSSProperties } from "react";
 import type {
   Availability,
@@ -42,6 +48,7 @@ export function FilterToolbar({
   onSwapVendors,
   onReset,
 }: PrimaryToolbarProps) {
+  const tr = useTurkish();
   const leftVendor = vendors.find(({ id }) => id === leftVendorId);
   const rightVendor = vendors.find(({ id }) => id === rightVendorId);
   const showVendorControls = view !== "all-vendors";
@@ -55,18 +62,18 @@ export function FilterToolbar({
       aria-busy={isPending}
     >
       <label className="search-control">
-        <span>Search capabilities</span>
+        <span>{tr ? "Özellik ara" : "Search capabilities"}</span>
         <input
           type="search"
           value={query}
-          placeholder="Search capabilities, products, plans…"
+          placeholder={tr ? "Özellik, ürün veya plan ara…" : "Search capabilities, products, plans…"}
           onChange={(event) => onQueryChange(event.currentTarget.value)}
         />
       </label>
       {showVendorControls ? (
-        <div className="vendor-controls" aria-label="Compared vendors">
+        <div className="vendor-controls" aria-label={tr ? "Karşılaştırılan sağlayıcılar" : "Compared vendors"}>
           <label>
-            <span>Left vendor</span>
+            <span>{tr ? "Sol sağlayıcı" : "Left vendor"}</span>
           <select
             value={leftVendorId}
             style={{ "--vendor-color": leftVendor?.accent } as CSSProperties}
@@ -84,14 +91,14 @@ export function FilterToolbar({
         <button
           className="vendor-controls__swap"
           type="button"
-          aria-label="Swap vendors"
-          title="Swap left and right vendors"
+          aria-label={tr ? "Sağlayıcıları değiştir" : "Swap vendors"}
+          title={tr ? "Sol ve sağ sağlayıcıları değiştir" : "Swap left and right vendors"}
           onClick={onSwapVendors}
         >
           <span aria-hidden="true">⇄</span>
         </button>
         <label>
-          <span>Right vendor</span>
+          <span>{tr ? "Sağ sağlayıcı" : "Right vendor"}</span>
           <select
             value={rightVendorId}
             style={{ "--vendor-color": rightVendor?.accent } as CSSProperties}
@@ -110,11 +117,11 @@ export function FilterToolbar({
       ) : null}
       <div className="result-actions">
         <p className="result-count" role="status" aria-live="polite">
-          {resultCount} {resultCount === 1 ? "capability" : "capabilities"} shown
+          {resultCount} {tr ? "özellik gösteriliyor" : resultCount === 1 ? "capability shown" : "capabilities shown"}
         </p>
         {isFiltered ? (
           <button className="clear-button" type="button" onClick={onReset}>
-            Clear filters
+            {tr ? "Filtreleri temizle" : "Clear filters"}
           </button>
         ) : null}
       </div>
@@ -164,39 +171,40 @@ export function FilterGroups({
   onStatusChange,
   onFreshnessChange,
 }: FilterGroupsProps) {
+  const tr = useTurkish();
   return (
     <div className="filter-groups">
       <fieldset>
-        <legend>Availability</legend>
+        <legend>{tr ? "Erişim" : "Availability"}</legend>
         {availabilityValues.map((value) => (
           <FilterCheckbox
             key={value}
             value={value}
-            label={availabilityLabels[value]}
+            label={(tr ? availabilityTr : availabilityLabels)[value]}
             selected={availability.includes(value)}
             onChange={onAvailabilityChange}
           />
         ))}
       </fieldset>
       {showStatuses && <fieldset>
-        <legend>Comparison status</legend>
+        <legend>{tr ? "Karşılaştırma" : "Comparison status"}</legend>
         {comparisonStatusValues.map((value) => (
           <FilterCheckbox
             key={value}
             value={value}
-            label={comparisonStatusLabels[value]}
+            label={(tr ? comparisonTr : comparisonStatusLabels)[value]}
             selected={statuses.includes(value)}
             onChange={onStatusChange}
           />
         ))}
       </fieldset>}
       <fieldset>
-        <legend>Freshness</legend>
+        <legend>{tr ? "Güncellik" : "Freshness"}</legend>
         {freshnessValues.map((value) => (
           <FilterCheckbox
             key={value}
             value={value}
-            label={freshnessLabels[value]}
+            label={(tr ? freshnessTr : freshnessLabels)[value]}
             selected={freshness.includes(value)}
             onChange={onFreshnessChange}
           />

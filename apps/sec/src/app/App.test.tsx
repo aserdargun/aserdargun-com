@@ -24,11 +24,11 @@ describe('SEC application shell', () => {
   it('redirects the root route to English brief', async () => {
     renderAt('/')
 
-    const briefHeading = await screen.findByRole('heading', { name: /Nothing moved, and the one thing that looks like it moved did not move the part that matters/i })
+    const briefHeading = await screen.findByRole('heading', { name: 'What can an AI agent do?' })
     expect(briefHeading).toBeVisible()
     // The cut names the revision it measured. A later cut that moves the pin has
     // to update this assertion rather than pass on the generic opening alone.
-    expect(briefHeading).toHaveTextContent('834f3f0')
+    expect(screen.getByText(/Nothing moved, and the one thing that looks like it moved/i)).toHaveTextContent('834f3f0')
     expect(window.location.pathname).toBe('/en')
   })
 

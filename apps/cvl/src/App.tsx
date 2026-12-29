@@ -51,32 +51,41 @@ function metricRows(run: ExperimentRun, locale: Locale): { key: string; value: s
   }));
 }
 
+function layerFromAddress(): LayerId {
+  const requested = window.location.hash.slice("#katman-".length) as LayerId;
+  return window.location.hash.startsWith("#katman-") && LAYERS.includes(requested) ? requested : "edges";
+}
+
 export default function App(): React.JSX.Element {
-  const [locale, setLocale] = useState<Locale>("tr");
+  const [locale, setLocale] = useState<Locale>(() => new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "tr");
   const [seed, setSeed] = useState(20261006);
-  const [layer, setLayer] = useState<LayerId>("edges");
+  const [layer, setLayer] = useState<LayerId>(layerFromAddress);
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<ExperimentRun | null>(null);
   const [engine, setEngine] = useState<EngineReport>(cpuReport());
 
   const scene = useMemo(() => buildScene({ seed }), [seed]);
 
-  // The knowledge bank links here as `cvl.aserdargun.com/#katman-<layer>`. This
-  // application measures one layer at a time behind a button, so the fragment is
-  // the only thing that can carry the reader's choice across the page load — and
-  // without it every "Bunu ölç" link opens the laboratory on its default layer
-  // instead of the one the concept named.
   useEffect(() => {
-    const fromHash = (): void => {
-      const id = window.location.hash.slice(1);
-      if (!id.startsWith("katman-")) return;
-      const requested = id.slice("katman-".length) as LayerId;
-      if (LAYERS.includes(requested)) setLayer(requested);
+    document.documentElement.lang = locale;
+    document.title = localized(locale, UI.title);
+    // Back and Forward navigate layers. Keep the chosen language even on older entries.
+    function syncLayer() {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("lang") !== locale) {
+        url.searchParams.set("lang", locale);
+        window.history.replaceState(window.history.state, "", url);
+      }
+      setLayer(layerFromAddress());
+    }
+    syncLayer();
+    window.addEventListener("popstate", syncLayer);
+    window.addEventListener("hashchange", syncLayer);
+    return () => {
+      window.removeEventListener("popstate", syncLayer);
+      window.removeEventListener("hashchange", syncLayer);
     };
-    fromHash();
-    window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     setBusy(true);
@@ -112,16 +121,20 @@ export default function App(): React.JSX.Element {
             <p className="tagline">{t(UI.tagline)}</p>
           </div>
         </div>
-        <button
+        <div className="language-nav">
+          <a href={locale === "tr" ? "https://aserdargun.com/tr/" : "https://aserdargun.com/"}>{t(UI.map)} ↗</a>
+          <button
           type="button"
           className="locale"
           onClick={() => setLocale(locale === "tr" ? "en" : "tr")}
           data-testid="locale-toggle"
         >
-          {locale === "tr" ? UI.language.tr : UI.language.en}
-        </button>
+          {locale === "tr" ? UI.language.en : UI.language.tr}
+          </button>
+        </div>
       </header>
 
+      <main>
       <p className="intro">{t(UI.intro)}</p>
 
       <section className="controls" aria-label={t(UI.layers)}>
@@ -136,10 +149,12 @@ export default function App(): React.JSX.Element {
                 // The fragment is kept in step with the selected layer so the URL
                 // names what is on screen: a reader who copies the address sends
                 // the measurement they are looking at, not the default one.
+                aria-pressed={layer === id}
                 id={`katman-${id}`}
                 onClick={() => {
+                  if (id === layer) return;
                   setLayer(id);
-                  window.history.replaceState(null, "", `#katman-${id}`);
+                  window.history.pushState(null, "", `#katman-${id}`);
                 }}
                 data-testid={`layer-${id}`}
               >
@@ -178,7 +193,7 @@ export default function App(): React.JSX.Element {
         <p className="reading-note">{t(UI.readingNote)}</p>
         <a
           className="read-in-vis"
-          href={readingLink(content.readsIn)}
+          href={readingLink(content.readsIn, locale)}
           target="_blank"
           rel="noreferrer"
           data-testid="read-in-vis"
@@ -228,6 +243,7 @@ export default function App(): React.JSX.Element {
         </p>
       </section>
 
+      </main>
       <footer className="footer">
         <Layers size={14} aria-hidden="true" />
         {t(UI.footer)}

@@ -1,3 +1,8 @@
+"use client";
+import { useTurkish } from "../language";
+import { availabilityTr } from "@/lib/atlas-tr";
+import { comparisonTr } from "@/lib/atlas-tr";
+
 import type { CSSProperties, ReactNode } from "react";
 import type {
   Category,
@@ -70,16 +75,17 @@ function RecordList({
   sourceById: ReadonlyMap<string, Source>;
   renderMeta: (record: SourceLinkedRecord) => ReactNode;
 }) {
+  const tr = useTurkish();
   return (
     <ul className="vendor-record-list">
       {records.map((record) => (
         <li key={record.id}>
           <strong>{record.name}</strong>
           <span>{renderMeta(record)}</span>
-          {"lifecycle" in record ? <small>Model status: {record.lifecycle}</small> : null}
+          {"lifecycle" in record ? <small>{tr ? "Model durumu" : "Model status"} · {record.lifecycle}</small> : null}
           {"pricingNote" in record && record.pricingNote ? <p>{record.pricingNote}</p> : null}
           {"billingNote" in record && record.billingNote ? <p>{record.billingNote}</p> : null}
-          <small>Evidence checked <time dateTime={record.verifiedAt}>{record.verifiedAt}</time></small>
+          <small>{tr ? "Kontrol tarihi" : "Evidence checked"} <time dateTime={record.verifiedAt}>{record.verifiedAt}</time></small>
           <SourceLinks record={record} sourceById={sourceById} />
         </li>
       ))}
@@ -96,6 +102,7 @@ function ComparisonGroup({
   title: string;
   rows: readonly ComparisonRow[];
 }) {
+  const tr = useTurkish();
   return (
     <section className="comparison-group" aria-labelledby={id}>
       <div className="comparison-group__heading">
@@ -107,13 +114,13 @@ function ComparisonGroup({
           {rows.map((row) => (
             <li key={row.capability.id}>
               <strong>{row.capability.name}</strong>
-              <p>{row.assessment.summary}</p>
+              {tr ? <details className="source-copy"><summary>Gerekçe · EN</summary><p lang="en">{row.assessment.summary}</p></details> : <p>{row.assessment.summary}</p>}
             </li>
           ))}
         </ul>
       ) : (
         <p className="comparison-group__empty">
-          No matching capabilities in the active filters.
+          {tr ? "Filtrelerle eşleşen özellik yok." : "No matching capabilities in the active filters."}
         </p>
       )}
     </section>
@@ -127,9 +134,10 @@ function CoverageBreakdown({
   vendor: Vendor;
   summary: ReturnType<typeof buildVendorSummary>;
 }) {
+  const tr = useTurkish();
   const accessibleSummary = availabilityValues
     .map((availability) => (
-      `${availabilityLabels[availability]} ${summary.availability[availability]}`
+      `${(tr ? availabilityTr : availabilityLabels)[availability]} ${summary.availability[availability]}`
     ))
     .join(", ");
 
@@ -142,7 +150,7 @@ function CoverageBreakdown({
       <span className="coverage-breakdown__vendor">{vendor.name}</span>
       {availabilityValues.map((availability) => (
         <span key={availability}>
-          <small>{availabilityLabels[availability]}</small>
+          <small>{(tr ? availabilityTr : availabilityLabels)[availability]}</small>
           <strong>{summary.availability[availability]}</strong>
         </span>
       ))}
@@ -159,6 +167,7 @@ export function VendorComparison({
   plans,
   sources,
 }: VendorComparisonProps) {
+  const tr = useTurkish();
   const leftSummary = buildVendorSummary(rows, leftVendor.id);
   const rightSummary = buildVendorSummary(rows, rightVendor.id);
   const sourceById = new Map(sources.map((source) => [source.id, source]));
@@ -194,14 +203,13 @@ export function VendorComparison({
       <header className="vendor-comparison__header">
         <div>
           <h2 id="vendor-comparison-title">
-            {leftVendor.name} and {rightVendor.name} vendor comparison
+            {leftVendor.name} {tr ? "ve" : "and"} {rightVendor.name} {tr ? "karşılaştırması" : "vendor comparison"}
           </h2>
           <p>
-            Factual coverage across the active filters, without a ranking or an
-            aggregate quality measure.
+            {tr ? "Seçilen özelliklerin kapsama oranını incele. Kalite sıralaması yapılmaz." : "Factual coverage across the active filters, without a ranking or an aggregate quality measure."}
           </p>
         </div>
-        <strong>{rows.length} filtered capabilities</strong>
+        <strong>{rows.length} {tr ? "özellik" : "filtered capabilities"}</strong>
       </header>
 
       <section
@@ -209,12 +217,12 @@ export function VendorComparison({
         aria-labelledby="category-coverage-title"
       >
         <div className="vendor-section__heading">
-          <h2 id="category-coverage-title">Category coverage</h2>
-          <p>Five-state availability breakdown for matching capabilities.</p>
+          <h2 id="category-coverage-title">{tr ? "Kategori kapsamı" : "Category coverage"}</h2>
+          <p>{tr ? "Seçili özelliklerin beş erişim durumuna göre dağılımı." : "Five-state availability breakdown for matching capabilities."}</p>
         </div>
-        <div className="coverage-table" role="table" aria-label="Category coverage">
+        <div className="coverage-table" role="table" aria-label={tr ? "Kategori kapsamı" : "Category coverage"}>
           <div className="coverage-table__head" role="row">
-            <span role="columnheader">Category</span>
+            <span role="columnheader">{tr ? "Kategori" : "Category"}</span>
             <span role="columnheader" style={vendorStyle(leftVendor)}>
               {leftVendor.name}
             </span>
@@ -234,8 +242,8 @@ export function VendorComparison({
 
       <section className="vendor-section" aria-labelledby="availability-title">
         <div className="vendor-section__heading">
-          <h2 id="availability-title">Availability totals</h2>
-          <p>Documented states for the same filtered capability set.</p>
+          <h2 id="availability-title">{tr ? "Erişim toplamları" : "Availability totals"}</h2>
+          <p>{tr ? "Aynı filtrelerde kaydedilen durumlar." : "Documented states for the same filtered capability set."}</p>
         </div>
         <div className="vendor-summary-columns">
           {[
@@ -247,7 +255,7 @@ export function VendorComparison({
               <dl>
                 {availabilityValues.map((availability) => (
                   <div key={availability}>
-                    <dt>{availabilityLabels[availability]}</dt>
+                    <dt>{(tr ? availabilityTr : availabilityLabels)[availability]}</dt>
                     <dd>{summary.availability[availability]}</dd>
                   </div>
                 ))}
@@ -259,12 +267,12 @@ export function VendorComparison({
 
       <section className="vendor-section vendor-section--records" aria-labelledby="records-title">
         <div className="vendor-section__heading">
-          <h2 id="records-title">Models and plans</h2>
-          <p>Reviewed models and plans, including explicitly marked historical records. Check current terms at the source.</p>
+          <h2 id="records-title">{tr ? "Modeller ve planlar" : "Models and plans"}</h2>
+          <p>{tr ? "İşaretli geçmiş kayıtlar da listelenir. Güncel koşulları kaynaktan kontrol et." : "Reviewed models and plans, including explicitly marked historical records. Check current terms at the source."}</p>
         </div>
         <div className="vendor-record-columns">
           <section aria-labelledby="models-title">
-            <h3 id="models-title">Models</h3>
+            <h3 id="models-title">{tr ? "Modeller" : "Models"}</h3>
             <RecordList
               records={filteredModels}
               sourceById={sourceById}
@@ -272,7 +280,7 @@ export function VendorComparison({
             />
           </section>
           <section aria-labelledby="plans-title">
-            <h3 id="plans-title">Plans</h3>
+            <h3 id="plans-title">{tr ? "Planlar" : "Plans"}</h3>
             <RecordList
               records={filteredPlans}
               sourceById={sourceById}
@@ -284,23 +292,23 @@ export function VendorComparison({
 
       <section className="vendor-section" aria-labelledby="comparison-groups-title">
         <div className="vendor-section__heading">
-          <h2 id="comparison-groups-title">Comparison groups</h2>
-          <p>Editorial assessments supported by the filtered evidence.</p>
+          <h2 id="comparison-groups-title">{tr ? "Karşılaştırma grupları" : "Comparison groups"}</h2>
+          <p>{tr ? "Seçilen kaynaklara dayanan editoryal değerlendirmeler." : "Editorial assessments supported by the filtered evidence."}</p>
         </div>
         <div className="comparison-groups">
           <ComparisonGroup
             id="strong-parity-title"
-            title={comparisonStatusLabels["strong-parity"]}
+            title={(tr ? comparisonTr : comparisonStatusLabels)["strong-parity"]}
             rows={parityRows}
           />
           <ComparisonGroup
             id="partial-parity-title"
-            title={comparisonStatusLabels["partial-parity"]}
+            title={(tr ? comparisonTr : comparisonStatusLabels)["partial-parity"]}
             rows={partialParityRows}
           />
           <ComparisonGroup
             id="different-approaches-title"
-            title="Different approaches"
+            title={tr ? "Farklı yaklaşımlar" : "Different approaches"}
             rows={differentApproachRows}
           />
           <ComparisonGroup
@@ -311,7 +319,7 @@ export function VendorComparison({
           {insufficientEvidenceRows.length > 0 ? (
             <ComparisonGroup
               id="insufficient-evidence-title"
-              title={comparisonStatusLabels["insufficient-evidence"]}
+              title={(tr ? comparisonTr : comparisonStatusLabels)["insufficient-evidence"]}
               rows={insufficientEvidenceRows}
             />
           ) : null}

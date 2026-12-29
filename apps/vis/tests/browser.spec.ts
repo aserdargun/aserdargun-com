@@ -41,7 +41,7 @@ test('a concept links out to the laboratory layer that measures it', async ({ pa
   const link = page.getByTestId('kb-measure-hysteresis');
   await expect(link).toBeVisible({ timeout: 20000 });
   // Hysteresis is an edge idea, so it must point at the edge layer in CVL.
-  await expect(link).toHaveAttribute('href', 'https://cvl.aserdargun.com/#katman-edges');
+  await expect(link).toHaveAttribute('href', 'https://aserdargun.com/cvl/?lang=tr#katman-edges');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noreferrer');
 });
@@ -53,7 +53,7 @@ test('every knowledge layer sends the reader to the laboratory', async ({ page }
   const count = await links.count();
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i += 1) {
-    await expect(links.nth(i)).toHaveAttribute('href', /^https:\/\/cvl\.aserdargun\.com\/#katman-[a-z]+$/);
+    await expect(links.nth(i)).toHaveAttribute('href', /^https:\/\/aserdargun\.com\/cvl\/\?lang=tr#katman-[a-z]+$/);
   }
 });
 
@@ -93,9 +93,9 @@ test('links back to the parent learning system and to the laboratory', async ({ 
   await page.goto('/');
   const footer = page.locator('footer');
   await expect(footer.getByRole('link', { name: 'aserdargun.com' })).toHaveAttribute('href', 'https://aserdargun.com/tr/');
-  await expect(footer.getByRole('link', { name: 'LLM' })).toHaveAttribute('href', 'https://llm.aserdargun.com/');
-  await expect(footer.getByRole('link', { name: 'ENG' })).toHaveAttribute('href', 'https://eng.aserdargun.com/');
-  await expect(footer.getByRole('link', { name: 'CVL' })).toHaveAttribute('href', 'https://cvl.aserdargun.com/');
+  await expect(footer.getByRole('link', { name: 'LLM' })).toHaveAttribute('href', 'https://aserdargun.com/llm/tr/');
+  await expect(footer.getByRole('link', { name: 'ENG' })).toHaveAttribute('href', 'https://aserdargun.com/eng/');
+  await expect(footer.getByRole('link', { name: 'CVL' })).toHaveAttribute('href', 'https://aserdargun.com/cvl/?lang=tr');
 });
 
 test('shows no console error during a full pass', async ({ page }) => {
@@ -149,7 +149,7 @@ test('a card links out to the laboratory instead of measuring here', async ({ pa
   await page.getByTestId('learn-reveal').click();
   const link = page.getByTestId('learn-measure');
   await expect(link).toBeVisible({ timeout: 20000 });
-  await expect(link).toHaveAttribute('href', /^https:\/\/cvl\.aserdargun\.com\/#katman-[a-z]+$/);
+  await expect(link).toHaveAttribute('href', /^https:\/\/aserdargun\.com\/cvl\/\?lang=tr#katman-[a-z]+$/);
   // Following it must not stay on this page pretending to measure.
   await expect(page.getByTestId('metrics')).toHaveCount(0);
 });
@@ -185,4 +185,14 @@ test('the review surface stays bilingual', async ({ page }) => {
   await expect(page.getByTestId('learn-view')).toContainText('Kartlar bilgi bankasındaki', { timeout: 20000 });
   await page.getByTestId('lang-en').click();
   await expect(page.getByTestId('learn-view')).toContainText('derived from the knowledge bank');
+});
+test('a shared VIS link keeps language and section on reload and hands both to CVL', async ({ page }) => {
+  await page.goto('/?lang=en&from=map#katman-edges');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#katman-edges a[href*="/cvl/"]').first()).toHaveAttribute('href', 'https://aserdargun.com/cvl/?lang=en#katman-edges');
+  await page.getByTestId('lang-tr').click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page).toHaveURL(/lang=tr&from=map#katman-edges$/);
+  await expect(page.locator('footer a').first()).toHaveAttribute('href', 'https://aserdargun.com/tr/');
 });

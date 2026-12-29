@@ -66,7 +66,8 @@ export function getLang(): Lang {
 export function hydrateLang(): Lang {
   if (hydrated) return currentLang;
   hydrated = true;
-  currentLang = readStoredLang() ?? DEFAULT_LANG;
+  const requested = typeof window === 'undefined' ? null : new URLSearchParams(window.location?.search).get('lang');
+  currentLang = isLang(requested) ? requested : readStoredLang() ?? DEFAULT_LANG;
   return currentLang;
 }
 

@@ -1,14 +1,19 @@
 "use client";
+import { useTurkish } from "../language";
+import { inTurkish, levels } from "@/lib/learn/turkish";
+import { publicPath } from "@/lib/public-path";
 
-import Link from "next/link";
+import { LearnLink as Link } from "./learn-link";
 import { useSearchParams } from "next/navigation";
 import { ConceptCard } from "@/components/learn/concept-card";
-import { learnDataset } from "@/data/learn";
+import { learnDataset as english } from "@/data/learn";
 import { listConceptsByCategory, searchConcepts } from "@/lib/learn/selectors";
 
 const difficulties = ["intro", "core", "advanced"] as const;
 
 export function LearnCatalog() {
+  const tr = useTurkish();
+  const learnDataset = tr ? inTurkish(english) : english;
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
   const requestedDifficulty = searchParams.get("difficulty");
@@ -27,32 +32,33 @@ export function LearnCatalog() {
 
   return (
     <>
-      <form key={`${q}:${difficulty}:${categoryId}`} className="learn-filters" method="get" action="/learn">
+      <form key={`${q}:${difficulty}:${categoryId}`} className="learn-filters" method="get" action={publicPath("/learn")}>
+        {tr && <input type="hidden" name="lang" value="tr" />}
         <label className="learn-filters__field">
-          <span>Search</span>
+          <span>{tr ? "Ara" : "Search"}</span>
           <input
             type="search"
             name="q"
             defaultValue={q}
-            placeholder="e.g. attention, RAG, tokenization"
+            placeholder={tr ? "Örneğin dikkat, RAG, vektör" : "e.g. attention, RAG, tokenization"}
             autoComplete="off"
           />
         </label>
         <label className="learn-filters__field">
-          <span>Difficulty</span>
+          <span>{tr ? "Düzey" : "Difficulty"}</span>
           <select name="difficulty" defaultValue={difficulty}>
-            <option value="all">All levels</option>
+            <option value="all">{tr ? "Tüm düzeyler" : "All levels"}</option>
             {difficulties.map((value) => (
               <option key={value} value={value}>
-                {value.charAt(0).toUpperCase() + value.slice(1)}
+                {tr ? levels[value] : value.charAt(0).toUpperCase() + value.slice(1)}
               </option>
             ))}
           </select>
         </label>
         <label className="learn-filters__field">
-          <span>Category</span>
+          <span>{tr ? "Kategori" : "Category"}</span>
           <select name="category" defaultValue={categoryId}>
-            <option value="all">All categories</option>
+            <option value="all">{tr ? "Tüm kategoriler" : "All categories"}</option>
             {learnDataset.categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
@@ -61,16 +67,16 @@ export function LearnCatalog() {
           </select>
         </label>
         <button type="submit" className="learn-filters__submit">
-          Apply
+          {tr ? "Uygula" : "Apply"}
         </button>
       </form>
 
       {filtered.length === 0 ? (
         <div className="learn-empty">
-          <h2>No concepts match your filters.</h2>
-          <p>Try clearing the search or picking a different category.</p>
+          <h2>{tr ? "Bu filtrelerle eşleşen kavram yok." : "No concepts match your filters."}</h2>
+          <p>{tr ? "Aramayı temizle veya başka bir kategori seç." : "Try clearing the search or picking a different category."}</p>
           <Link href="/learn" className="learn-cta learn-cta--ghost">
-            Clear filters
+            {tr ? "Filtreleri temizle" : "Clear filters"}
           </Link>
         </div>
       ) : (
@@ -78,7 +84,7 @@ export function LearnCatalog() {
           {hasFilters ? (
             <>
               <p className="learn-results__count">
-                {filtered.length} match{filtered.length === 1 ? "" : "es"}
+                {filtered.length} {tr ? "sonuç" : filtered.length === 1 ? "match" : "matches"}
               </p>
               <div className="learn-grid">
                 {filtered.map(({ concept, category }) => (

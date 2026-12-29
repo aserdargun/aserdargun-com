@@ -2089,3 +2089,5 @@ select {
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
+
+.return-map { color: var(--accent); font-size: .9rem; padding: .55rem; text-underline-offset: .25rem; }

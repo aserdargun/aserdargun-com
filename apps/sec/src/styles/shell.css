@@ -37,3 +37,7 @@
 .portfolio-context li a { gap: .5rem; font: 600 1rem var(--mono); }
 .portfolio-context li p { margin: .4rem 0 0; }
 .portfolio-boundary { color: var(--muted); }
+
+.brief-update { padding: .6rem clamp(1.25rem, 6vw, 6rem); border-bottom: 1px solid var(--line); }
+.brief-update summary { cursor: pointer; padding-block: .8rem; font-weight: 650; color: var(--cobalt); }
+.brief-update p { max-width: 75ch; overflow-wrap: anywhere; }

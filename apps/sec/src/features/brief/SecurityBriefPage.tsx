@@ -18,8 +18,10 @@ export function SecurityBriefPage({ locale }: { locale: Locale }) {
       <header className="brief-hero">
         <div>
           <p className="eyebrow">{copy.sectionEyebrows.brief}</p>
-          <h1>{localize(snapshot.headline, locale)}</h1>
-          <p className="hero-summary">{localize(snapshot.summary, locale)}</p>
+          <h1>{locale === 'en' ? 'What can an AI agent do?' : 'Bir yapay zekâ ajanı ne yapabilir?'}</h1>
+          <p className="hero-summary">{locale === 'en'
+            ? 'You ask an agent to draft a message. Can it also send it? Follow the request to see where permission is checked and what gets recorded.'
+            : 'Bir ajandan mesaj taslağı istedin. Mesajı göndermeye de yetkisi var mı? İsteği adım adım izle, iznin nerede denetlendiğini ve hangi kaydın tutulduğunu gör.'}</p>
           <div className="hero-actions">
             <Link className="primary-action" to={routePath(locale, 'trust-path')}>{locale === 'en' ? 'Inspect the trust path' : 'Güven zincirini incele'}</Link>
             <Link to={`${routePath(locale, 'scenarios')}?scenario=remote-mcp`}>{locale === 'en' ? 'Explore a scenario trace' : 'Senaryo izini incele'}</Link>
@@ -39,6 +41,11 @@ export function SecurityBriefPage({ locale }: { locale: Locale }) {
         <span>{catalog.controls.length} {locale === 'en' ? 'controls' : 'kontrol'}</span>
         <span>{catalog.threats.length} {locale === 'en' ? 'threat families' : 'tehdit ailesi'}</span>
       </div>
+      <details className="brief-update">
+        <summary>{locale === 'en' ? 'Read the research update' : 'Araştırma günlüğünü aç'} · <time dateTime={snapshot.cutoffDate}>{snapshot.cutoffDate}</time></summary>
+        <p>{localize(snapshot.headline, locale)}</p>
+        <p>{localize(snapshot.summary, locale)}</p>
+      </details>
       <section className="brief-signals" aria-labelledby="current-signals">
         <header><p className="eyebrow">{locale === 'en' ? '01A / CURRENT SIGNALS' : '01A / GÜNCEL SİNYALLER'}</p><h2 id="current-signals">{locale === 'en' ? 'What changed, what holds, what remains open' : 'Ne değişti, ne geçerli, ne açık kaldı'}</h2></header>
         <SignalRail claims={featured} locale={locale} />

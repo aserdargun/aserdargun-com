@@ -46,3 +46,17 @@ test('complete routed RV32IM geometry renders and stays responsive',async({page}
 test('delayed C loading disables execution and a newer selection wins',async({page})=>{
  await page.goto('/');await expect(page.getByRole('button',{name:'Run',exact:true})).toBeEnabled();await page.getByRole('button',{name:'TR',exact:true}).click();await expect(page.getByRole('button',{name:'Çalıştır',exact:true})).toBeEnabled();let release!:()=>void;const held=new Promise<void>(resolve=>{release=resolve});await page.route('**/programs/sum.elf',async route=>{await held;await route.continue()});await page.getByLabel('Experiment',{exact:true}).selectOption('c-sum');await expect(page.getByRole('button',{name:'Komut',exact:true})).toBeDisabled();await page.getByLabel('Experiment',{exact:true}).selectOption('sum');release();await expect(page.getByRole('button',{name:'Çalıştır',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Çalıştır',exact:true}).click();await expect(page.locator('.status-bar')).toContainText('EBREAK');await expect(page.getByLabel('Experiment',{exact:true})).toHaveValue('sum');await expect(page.locator('.register-table tr').filter({has:page.getByText('x3',{exact:true})})).toContainText('0x00000033');await expect(page.locator('.memory-grid')).toContainText('03');
 });
+
+test('map language overrides the saved workspace without replacing it', async ({page}) => {
+ await page.goto('/?lang=tr&ref=map');
+ await expect(page.locator('html')).toHaveAttribute('lang','tr');
+ await expect(page.locator('#atlas-intro-title')).toHaveText('İşlemciler nasıl çalışır?');
+ await page.getByRole('button',{name:'EN',exact:true}).click();
+ await page.reload();
+ await expect(page.locator('.home-map')).toHaveAttribute('href','https://aserdargun.com/');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+ expect(new URL(page.url()).searchParams.get('ref')).toBe('map');
+ await page.goto('/?lang=tr');
+ await expect(page.getByRole('button',{name:'Çalıştır',exact:true})).toBeEnabled();
+ await expect(page.locator('.home-map')).toHaveAttribute('href','https://aserdargun.com/tr/');
+});

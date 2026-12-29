@@ -1,5 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { getLang, translate, type TranslationKey } from '../i18n';
+import { hydrateLang, setLang, translate, type TranslationKey } from '../i18n';
 import type { Lang, RegionId, ToolMode } from '../types/catalog';
 import {
   clearSave,
@@ -131,7 +131,7 @@ let state: GameState = {
   targetedStageId: null,
   tool: 'connect',
   settings: loadSettings(),
-  lang: getLang(),
+  lang: hydrateLang(),
   hintTier: {},
   notice: null,
   loadWarning: null,
@@ -376,6 +376,12 @@ export function updateSettings(patch: Partial<Settings>): void {
 }
 
 export function setLanguage(lang: Lang): void {
+  setLang(lang);
+  if (typeof window !== 'undefined' && window.location?.href) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState(window.history.state, '', url);
+  }
   setState({ lang });
 }
 

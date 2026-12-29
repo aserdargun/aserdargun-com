@@ -1,3 +1,4 @@
+import { LanguageRoot } from "@/components/language";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -57,7 +58,7 @@ export default function RootLayout({
             </ul>
           </div>
         </noscript>
-        {children}
+        <LanguageRoot>{children}</LanguageRoot>
       </body>
     </html>
   );

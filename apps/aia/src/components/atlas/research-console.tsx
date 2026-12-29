@@ -1,4 +1,10 @@
 "use client";
+import { useTurkish } from "../language";
+import { availabilityTr } from "@/lib/atlas-tr";
+import { comparisonTr } from "@/lib/atlas-tr";
+import { viewsTr } from "@/lib/atlas-tr";
+import { localizedAtlas } from "@/lib/atlas-tr";
+
 
 import {
   useDeferredValue,
@@ -114,7 +120,9 @@ function createAtlasStateStore(dataset: AtlasDataset): AtlasStateStore {
   };
 }
 
-export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
+export function ResearchConsole({ dataset: original }: { dataset: AtlasDataset }) {
+  const tr = useTurkish();
+  const dataset = useMemo(() => localizedAtlas(original, tr), [original, tr]);
   const router = useRouter();
   const [stateStore] = useState(() => createAtlasStateStore(dataset));
   const state = useSyncExternalStore(
@@ -184,7 +192,8 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
 
   function writeUrl(state: AtlasState) {
     const params = serializeUrlState(state);
-    if (new URLSearchParams(window.location.search).get("lang") === "tr") params.set("lang", "tr");
+    const language = new URLSearchParams(window.location.search).get("lang");
+    if (language === "tr" || language === "en") params.set("lang", language);
     const suffix = params.toString();
     router.replace(suffix ? `/?${suffix}` : "/", { scroll: false });
   }
@@ -251,11 +260,11 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
     (view !== "all-vendors" && statuses.length > 0) ||
     freshness.length > 0;
   const constraints = [
-    query ? `search “${query}”` : null,
-    categoryId ? `category ${categoryById.get(categoryId)?.name ?? categoryId}` : null,
-    availability.length ? `${availability.length} availability filter(s)` : null,
-    view !== "all-vendors" && statuses.length ? `${statuses.length} comparison status filter(s)` : null,
-    freshness.length ? `${freshness.length} freshness filter(s)` : null,
+    query ? `${tr ? "arama “" : "search “"}${query}”` : null,
+    categoryId ? `${tr ? "kategori " : "category "}${categoryById.get(categoryId)?.name ?? categoryId}` : null,
+    availability.length ? `${availability.length} ${tr ? "erişim filtresi" : "availability filter(s)"}` : null,
+    view !== "all-vendors" && statuses.length ? `${statuses.length} ${tr ? "karşılaştırma filtresi" : "comparison status filter(s)"}` : null,
+    freshness.length ? `${freshness.length} ${tr ? "güncellik filtresi" : "freshness filter(s)"}` : null,
   ].filter((value): value is string => value !== null);
 
   const resultCount = view === "all-vendors" ? matrixRows.length : visibleRows.length;
@@ -277,7 +286,7 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
             row.category.name,
             row.capability.name,
             ...row.cells.flatMap((cell) => [
-              availabilityLabels[cell.entry.availability],
+              (tr ? availabilityTr : availabilityLabels)[cell.entry.availability],
               cell.score,
               cell.entry.verifiedAt ?? "",
               cell.sources.map((source) => source.url).join(" "),
@@ -301,11 +310,11 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
           rows: visibleRows.map((row) => [
             row.category.name,
             row.capability.name,
-            availabilityLabels[row.leftEntry.availability],
+            (tr ? availabilityTr : availabilityLabels)[row.leftEntry.availability],
             row.leftEntry.title,
-            availabilityLabels[row.rightEntry.availability],
+            (tr ? availabilityTr : availabilityLabels)[row.rightEntry.availability],
             row.rightEntry.title,
-            comparisonStatusLabels[row.assessment.status],
+            (tr ? comparisonTr : comparisonStatusLabels)[row.assessment.status],
             row.leftEntry.verifiedAt ?? "",
             row.rightEntry.verifiedAt ?? "",
             row.leftSources.map((source) => source.url).join(" "),
@@ -330,7 +339,7 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
   }
 
   return (
-    <section className="research-console" aria-label="Research Console">
+    <section className="research-console" aria-label={tr ? "Araştırma konsolu" : "Research Console"}>
       <div className="console-toolbar">
         <FilterToolbar
           query={query}
@@ -347,7 +356,7 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
           onReset={resetFilters}
         />
         <div className="console-toolbar__side">
-          <div className="view-toggle" role="group" aria-label="Comparison view">
+          <div className="view-toggle" role="group" aria-label={tr ? "Karşılaştırma görünümü" : "Comparison view"}>
             {(["explorer", "vendors", "all-vendors"] as const).map((viewValue) => (
               <button
                 type="button"
@@ -357,16 +366,16 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
                   applyFilter((current) => ({ ...current, view: viewValue }))
                 }
               >
-                {atlasViewLabels[viewValue]}
+                {(tr ? viewsTr : atlasViewLabels)[viewValue]}
               </button>
             ))}
           </div>
-          <div className="export-controls" role="group" aria-label="Export results">
+          <div className="export-controls" role="group" aria-label={tr ? "Sonuçları indir" : "Export results"}>
             <button type="button" onClick={handleExportCsv}>
-              Export CSV
+              {tr ? "CSV indir" : "Export CSV"}
             </button>
             <button type="button" onClick={handleExportExcel}>
-              Export Excel
+              {tr ? "Excel indir" : "Export Excel"}
             </button>
           </div>
         </div>
@@ -409,8 +418,8 @@ export function ResearchConsole({ dataset }: { dataset: AtlasDataset }) {
         </MobileFilterSheet>
       </div>
       {constraints.length > 0 ? (
-        <div className="active-filter-summary" aria-label="Active filters">
-          <strong>Active</strong>
+        <div className="active-filter-summary" aria-label={tr ? "Etkin filtreler" : "Active filters"}>
+          <strong>{tr ? "Seçim" : "Active"}</strong>
           {constraints.map((constraint) => (
             <span key={constraint}>{constraint}</span>
           ))}

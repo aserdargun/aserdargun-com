@@ -1,4 +1,5 @@
 "use client";
+import { publicPath } from "@/lib/public-path";
 
 import { useSearchParams } from "next/navigation";
 import { useId, useMemo } from "react";
@@ -55,7 +56,7 @@ function OpenWeightCard({ row, locale, sources, anchorId }: {
           {tasks.map((task, index) => (
             <span key={task.id}>
               {index ? " · " : ""}
-              <a href={taskHref(task.id, locale)}>{task.name}</a>
+              <a href={publicPath(taskHref(task.id, locale))}>{task.name}</a>
             </span>
           ))}
         </p>
@@ -66,7 +67,7 @@ function OpenWeightCard({ row, locale, sources, anchorId }: {
           {families.map((family, index) => (
             <span key={family.id}>
               {index ? " · " : ""}
-              <a href={familyHref(family.id, locale)}>{family.name}</a>
+              <a href={publicPath(familyHref(family.id, locale))}>{family.name}</a>
             </span>
           ))}
         </p>
@@ -109,8 +110,8 @@ export function OpenWeightBrowser({ catalog }: { catalog: OpenWeightCatalog }) {
     const current = parseOpenWeightBrowserState(new URLSearchParams(window.location.search), catalog);
     const query = serializeOpenWeightBrowserState({ ...current, ...update });
     const url = query ? `/open-weights?${query}` : "/open-weights";
-    if (replace) window.history.replaceState(null, "", url);
-    else window.history.pushState(null, "", url);
+    if (replace) window.history.replaceState(null, "", publicPath(url));
+    else window.history.pushState(null, "", publicPath(url));
   }
 
   function reset() {

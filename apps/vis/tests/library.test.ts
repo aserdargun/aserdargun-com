@@ -121,8 +121,8 @@ describe('concept to laboratory cross-link', () => {
 
   it('sends the reader to the laboratory rather than staying on this page', () => {
     for (const concept of CONCEPTS) {
-      expect(measureLink(concept.measures)).toBe(
-        `https://cvl.aserdargun.com/#katman-${concept.measures}`,
+      expect(measureLink(concept.measures, 'tr')).toBe(
+        `https://aserdargun.com/cvl/?lang=tr#katman-${concept.measures}`,
       );
     }
   });

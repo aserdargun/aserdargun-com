@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 test('root route resolves to the English brief', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL(/\/en$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Nothing moved, and the one thing that looks like it moved')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What can an AI agent do?')
 })
 
 test('deep Turkish route and localized 404 survive direct navigation', async ({ page }) => {

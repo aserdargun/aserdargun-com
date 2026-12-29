@@ -1,4 +1,6 @@
 "use client";
+import { useTurkish } from "../language";
+import { grades } from "@/lib/learn/turkish";
 
 import { useState } from "react";
 import { useProgress } from "@/components/learn/progress-provider";
@@ -10,6 +12,7 @@ import {
 const reviewQualities: ReviewQuality[] = [0, 3, 4, 5];
 
 export function ConceptReviewButton({ conceptId }: { conceptId: string }) {
+  const tr = useTurkish();
   const { ready, storageAvailable, progress, review } = useProgress();
   const [expanded, setExpanded] = useState(false);
   const [lastGrade, setLastGrade] = useState<ReviewQuality | null>(null);
@@ -17,7 +20,7 @@ export function ConceptReviewButton({ conceptId }: { conceptId: string }) {
   if (!ready) {
     return (
       <p className="learn-grade__status" role="status">
-        Preparing spaced-repetition scheduler…
+        {tr ? "Tekrar takvimi hazırlanıyor…" : "Preparing spaced-repetition scheduler…"}
       </p>
     );
   }
@@ -39,18 +42,18 @@ export function ConceptReviewButton({ conceptId }: { conceptId: string }) {
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
         >
-          How well did you recall this?
+          {tr ? "Ne kadar hatırladın?" : "How well did you recall this?"}
         </button>
         {card ? (
           <span className="learn-grade__meta">
             {card.repetitions === 0 && card.lastReviewedAt === null
-              ? "Not reviewed yet"
-              : `Rep ${card.repetitions} · interval ${card.intervalDays}d · EF ${card.easinessFactor.toFixed(2)}`}
+              ? (tr ? "Henüz tekrar edilmedi" : "Not reviewed yet")
+              : tr ? [card.repetitions, "tekrar ·", card.intervalDays, "gün · EF", card.easinessFactor.toFixed(2)].join(" ") : `Rep ${card.repetitions} · interval ${card.intervalDays}d · EF ${card.easinessFactor.toFixed(2)}`}
           </span>
         ) : null}
       </div>
       {expanded ? (
-        <div className="learn-grade__buttons" role="group" aria-label="Recall quality">
+        <div className="learn-grade__buttons" role="group" aria-label={tr ? "Hatırlama düzeyi" : "Recall quality"}>
           {reviewQualities.map((q) => (
             <button
               key={q}
@@ -58,14 +61,14 @@ export function ConceptReviewButton({ conceptId }: { conceptId: string }) {
               className={`learn-grade__btn learn-grade__btn--q${q}`}
               onClick={() => grade(q)}
             >
-              {reviewQualityLabels[q]}
+              {(tr ? grades : reviewQualityLabels)[q]}
             </button>
           ))}
         </div>
       ) : null}
       {lastGrade !== null ? (
         <p className="learn-grade__status" role="status">
-          {storageAvailable ? "Saved as" : "Recorded for this session as"} <strong>{reviewQualityLabels[lastGrade]}</strong>. Next review scheduled.
+          {tr ? (storageAvailable ? "Kaydedildi" : "Yalnızca bu oturum için") : storageAvailable ? "Saved as" : "Recorded for this session as"} <strong>{(tr ? grades : reviewQualityLabels)[lastGrade]}</strong>{tr ? ". Sonraki tekrar planlandı." : ". Next review scheduled."}
         </p>
       ) : null}
     </div>

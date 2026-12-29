@@ -303,3 +303,9 @@ h1 {
     flex-direction: column;
   }
 }
+.language-nav { display: flex; gap: 1rem; align-items: center; font-size: .88rem; white-space: nowrap; }
+.language-nav a { color: inherit; padding: .6rem 0; text-underline-offset: .18em; }
+@media (max-width: 620px) {
+  .masthead { flex-wrap: wrap; gap: .5rem; }
+  .language-nav { margin-left: auto; }
+}

@@ -1,4 +1,6 @@
 "use client";
+import { useTurkish } from "../language";
+
 
 import { useState, type CSSProperties } from "react";
 import type { Vendor } from "@/data/schema";
@@ -20,20 +22,21 @@ function scoreTier(score: number): string {
 }
 
 function MatrixEvidence({ cell }: { cell: VendorMatrixCell }) {
+  const tr = useTurkish();
   const [open, setOpen] = useState(false);
   return (
     <details
       className="matrix-evidence"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary>Evidence for {cell.vendor.name}</summary>
+      <summary>{tr ? "Kaynaklar ·" : "Evidence for"} {cell.vendor.name}</summary>
       {open && (
         <>
-          <p>{cell.entry.summary}</p>
+          <p lang="en">{cell.entry.summary}</p>
           <p>
             {cell.entry.verifiedAt ? (
-              <>Verified <time dateTime={cell.entry.verifiedAt}>{cell.entry.verifiedAt}</time></>
-            ) : "No verification date documented"}
+              <>{tr ? "Kontrol" : "Verified"} <time dateTime={cell.entry.verifiedAt}>{cell.entry.verifiedAt}</time></>
+            ) : tr ? "Doğrulama tarihi yok" : "No verification date documented"}
           </p>
           {cell.sources.length ? (
             <ul>
@@ -43,7 +46,7 @@ function MatrixEvidence({ cell }: { cell: VendorMatrixCell }) {
                 </li>
               ))}
             </ul>
-          ) : <p>No reviewed official source documented.</p>}
+          ) : <p>{tr ? "İncelenmiş resmî kaynak bulunamadı." : "No reviewed official source documented."}</p>}
         </>
       )}
     </details>
@@ -57,28 +60,29 @@ export function VendorMatrix({
   rows: readonly VendorMatrixRow[];
   vendors: readonly Vendor[];
 }) {
+  const tr = useTurkish();
   const overallScore = buildMatrixOverallScore(rows);
 
   return (
     <div className="vendor-matrix">
       <div className="table-summary">
         <strong>
-          {rows.length} {rows.length === 1 ? "capability" : "capabilities"} shown
+          {rows.length} {tr ? "özellik gösteriliyor" : rows.length === 1 ? "capability shown" : "capabilities shown"}
         </strong>
         <span>
-          {vendors.length} vendors · Overall score {overallScore.toFixed(1)}/10
+          {vendors.length} {tr ? "sağlayıcı · Ortalama" : "vendors · Overall score"} {overallScore.toFixed(1)}/10
         </span>
       </div>
       <details className="matrix-methodology">
-        <summary>How to read availability scores</summary>
-        <p>Available = 10; limited = 5; not available, not documented, or unknown = 0.
+        <summary>{tr ? "Erişim puanları nasıl okunur?" : "How to read availability scores"}</summary>
+        <p>{tr ? "Var 10, sınırlı 5, diğer durumlar 0 puan getirir. Ortalama görünür hücreleri kapsar. Puan yalnızca erişimi gösterir. Kayıt eksikse 0 puanın anlamı belirsizdir." : <>Available = 10; limited = 5; not available, not documented, or unknown = 0.
           The overall score averages the visible cells. These are availability indicators, not quality benchmarks.
-          A zero with missing evidence does not establish that a capability is unavailable.</p>
+          A zero with missing evidence does not establish that a capability is unavailable.</>}</p>
       </details>
       <div className="table-scroll">
         <table
           className="vendor-matrix-table"
-          aria-label="All vendors capability matrix"
+          aria-label={tr ? "Tüm sağlayıcıların özellik tablosu" : "All vendors capability matrix"}
         >
           <caption>
             Availability score out of 10 for every capability across all{" "}
@@ -87,7 +91,7 @@ export function VendorMatrix({
           <thead>
             <tr>
               <th className="capability-heading" scope="col">
-                Capability
+                {tr ? "Özellik" : "Capability"}
               </th>
               {vendors.map((vendor) => (
                 <th
@@ -124,7 +128,7 @@ export function VendorMatrix({
                       {cell.score}/10
                     </span>
                     <StatusBadge kind="availability" value={cell.entry.availability} />
-                    <strong>{cell.entry.title}</strong>
+                    <strong lang="en">{cell.entry.title}</strong>
                     <MatrixEvidence cell={cell} />
                   </td>
                 ))}
