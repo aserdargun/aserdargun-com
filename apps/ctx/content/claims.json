@@ -1,0 +1,532 @@
+[
+  {
+    "id": "context-is-curated-state",
+    "kind": "evidence",
+    "text": {
+      "en": "Context engineering manages the full inference state, including instructions, tools, external data, and history.",
+      "tr": "Bağlam mühendisliği; talimatlar, araçlar, dış veri ve geçmiş dahil tüm çıkarım durumunu yönetir."
+    },
+    "sourceIds": [
+      "anthropic-context-engineering"
+    ],
+    "stageIds": [
+      "assemble",
+      "memory"
+    ],
+    "patternIds": [
+      "long-context",
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Direct definition from the source.",
+      "tr": "Kaynaktaki doğrudan tanım."
+    },
+    "limitation": {
+      "en": "A vendor engineering framing, not a formal standard.",
+      "tr": "Resmî standart değil, sağlayıcı mühendislik çerçevesidir."
+    }
+  },
+  {
+    "id": "retrieval-is-semantic-search",
+    "kind": "evidence",
+    "text": {
+      "en": "Semantic retrieval can surface related results even when few keywords overlap.",
+      "tr": "Anlamsal bilgi getirme, az sayıda ortak anahtar kelime olduğunda da ilişkili sonuçları bulabilir."
+    },
+    "sourceIds": [
+      "openai-retrieval"
+    ],
+    "stageIds": [
+      "index",
+      "retrieve"
+    ],
+    "patternIds": [
+      "dense-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Documented API behavior.",
+      "tr": "Belgelenmiş API davranışı."
+    },
+    "limitation": {
+      "en": "Does not prove relevance for every corpus or query.",
+      "tr": "Her derlem veya sorgu için uygunluğu kanıtlamaz."
+    }
+  },
+  {
+    "id": "hybrid-balances-signals",
+    "kind": "evidence",
+    "text": {
+      "en": "Combining lexical and embedding retrieval can recover both exact terms and semantic similarity.",
+      "tr": "Sözcüksel ve gömme tabanlı bilgi getirme birleşimi hem tam terimleri hem anlamsal benzerliği yakalayabilir."
+    },
+    "sourceIds": [
+      "anthropic-contextual-retrieval"
+    ],
+    "stageIds": [
+      "index",
+      "retrieve"
+    ],
+    "patternIds": [
+      "hybrid-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Directly described and evaluated in the source.",
+      "tr": "Kaynakta doğrudan açıklanmış ve değerlendirilmiştir."
+    },
+    "limitation": {
+      "en": "Reported results use specific datasets, models, and top-k settings.",
+      "tr": "Raporlanan sonuçlar belirli veri kümelerine, modellere ve getirilecek ilk k sonuç ayarlarına bağlıdır."
+    }
+  },
+  {
+    "id": "contextual-chunks-restore-local-meaning",
+    "kind": "evidence",
+    "text": {
+      "en": "Adding short document-level context before indexing can make isolated chunks easier to retrieve.",
+      "tr": "İndekslemeden önce kısa belge bağlamı eklemek, tek başına kalan parçaların bulunmasını kolaylaştırabilir."
+    },
+    "sourceIds": [
+      "anthropic-contextual-retrieval"
+    ],
+    "stageIds": [
+      "chunk",
+      "index"
+    ],
+    "patternIds": [
+      "hybrid-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "The source publishes the method and scoped evaluation.",
+      "tr": "Kaynak yöntemi ve belirli koşullarla sınırlı değerlendirmeyi yayımlar."
+    },
+    "limitation": {
+      "en": "Context generation adds preprocessing cost and may introduce errors.",
+      "tr": "Bağlam üretimi ön işleme maliyeti ekler ve hata üretebilir."
+    }
+  },
+  {
+    "id": "reranking-is-second-stage",
+    "kind": "evidence",
+    "text": {
+      "en": "Reranking re-scores a candidate set against the query after initial retrieval.",
+      "tr": "Yeniden sıralama, ilk bilgi getirme adımından sonra aday kümesini sorguya göre yeniden puanlar."
+    },
+    "sourceIds": [
+      "cohere-rerank",
+      "anthropic-contextual-retrieval"
+    ],
+    "stageIds": [
+      "rerank"
+    ],
+    "patternIds": [
+      "hybrid-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Consistent across provider documentation and a published evaluation.",
+      "tr": "Sağlayıcı belgeleri ve yayımlanmış değerlendirme arasında tutarlıdır."
+    },
+    "limitation": {
+      "en": "Quality, latency, and cost depend on candidate size and model.",
+      "tr": "Kalite, gecikme ve maliyet aday sayısına ve modele bağlıdır."
+    }
+  },
+  {
+    "id": "graphrag-adds-structured-index",
+    "kind": "evidence",
+    "text": {
+      "en": "GraphRAG extracts entities and relationships, builds communities, and produces summaries for graph-aware retrieval.",
+      "tr": "GraphRAG; varlık ve ilişkileri çıkarır, topluluklar kurar ve graf duyarlı bilgi getirme için özetler üretir."
+    },
+    "sourceIds": [
+      "microsoft-graphrag"
+    ],
+    "stageIds": [
+      "parse",
+      "index",
+      "retrieve",
+      "assemble"
+    ],
+    "patternIds": [
+      "graph-rag"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Documented by the project maintainer.",
+      "tr": "Proje geliştiricisi tarafından belgelenmiştir."
+    },
+    "limitation": {
+      "en": "Indexing can be resource intensive and prompt/data specific.",
+      "tr": "İndeksleme kaynak yoğun olabilir ve isteme ya da veriye bağlıdır."
+    }
+  },
+  {
+    "id": "long-context-position-risk",
+    "kind": "evidence",
+    "text": {
+      "en": "Long-context performance can vary with where relevant information appears.",
+      "tr": "Uzun bağlam performansı, ilgili bilginin bağlam içindeki konumuna göre değişebilir."
+    },
+    "sourceIds": [
+      "lost-in-the-middle"
+    ],
+    "stageIds": [
+      "assemble"
+    ],
+    "patternIds": [
+      "long-context"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Public experiments on multi-document question answering and key-value retrieval.",
+      "tr": "Çok belgeli soru yanıtlama ve anahtar-değer erişimi üzerine açık deneyler."
+    },
+    "limitation": {
+      "en": "The tested model generation is older than the snapshot cutoff.",
+      "tr": "Test edilen model kuşağı inceleme kesiminden eskidir."
+    }
+  },
+  {
+    "id": "prefix-cache-needs-stable-prefix",
+    "kind": "evidence",
+    "text": {
+      "en": "Prefix-oriented prompt caching benefits from placing stable shared content before variable content.",
+      "tr": "Önek odaklı istem önbellekleme, sabit ortak içeriğin değişken içerikten önce yerleştirilmesinden yararlanır."
+    },
+    "sourceIds": [
+      "openai-prompt-caching"
+    ],
+    "stageIds": [
+      "cache",
+      "assemble"
+    ],
+    "patternIds": [
+      "long-context"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Current provider documentation.",
+      "tr": "Güncel sağlayıcı belgesi."
+    },
+    "limitation": {
+      "en": "Caching semantics and eligibility are provider-specific.",
+      "tr": "Önbellekleme davranışı ve uygunluğu sağlayıcıya özeldir."
+    }
+  },
+  {
+    "id": "memory-can-use-tiers",
+    "kind": "evidence",
+    "text": {
+      "en": "Tiered memory can move information between limited active context and larger external storage.",
+      "tr": "Katmanlı bellek, bilgiyi sınırlı etkin bağlam ile daha büyük dış depolama arasında taşıyabilir."
+    },
+    "sourceIds": [
+      "memgpt-paper"
+    ],
+    "stageIds": [
+      "memory",
+      "assemble"
+    ],
+    "patternIds": [
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Original system paper with released implementation.",
+      "tr": "Yayımlanmış uygulamaya sahip özgün sistem makalesi."
+    },
+    "limitation": {
+      "en": "One architecture does not establish a universal memory design.",
+      "tr": "Tek bir mimari evrensel bellek tasarımı oluşturmaz."
+    }
+  },
+  {
+    "id": "multimodal-shared-space",
+    "kind": "evidence",
+    "text": {
+      "en": "A shared embedding space can support retrieval across text, images, audio, video, and documents.",
+      "tr": "Ortak bir gömme uzayı; metin, görüntü, ses, video ve belgeler arasında bilgi getirmeyi destekleyebilir."
+    },
+    "sourceIds": [
+      "google-gemini-embedding-2"
+    ],
+    "stageIds": [
+      "parse",
+      "index",
+      "retrieve"
+    ],
+    "patternIds": [
+      "multimodal-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Official capability announcement.",
+      "tr": "Resmî yetenek duyurusu."
+    },
+    "limitation": {
+      "en": "Vendor capability disclosure is not an independent comparative benchmark.",
+      "tr": "Sağlayıcı yetenek açıklaması bağımsız bir karşılaştırmalı değerlendirme değildir."
+    }
+  },
+  {
+    "id": "layout-aware-parsing-preserves-structure",
+    "kind": "evidence",
+    "text": {
+      "en": "Layout-aware parsing can expose headings, paragraphs, tables, and lists for context-aware chunking.",
+      "tr": "Yerleşim duyarlı ayrıştırma; başlık, paragraf, tablo ve listeleri bağlam duyarlı parçalama için görünür kılabilir."
+    },
+    "sourceIds": [
+      "google-agent-search"
+    ],
+    "stageIds": [
+      "parse",
+      "chunk"
+    ],
+    "patternIds": [
+      "hybrid-retrieval",
+      "multimodal-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Official documentation of the parsing pipeline.",
+      "tr": "Ayrıştırma işlem hattının resmî belgesi."
+    },
+    "limitation": {
+      "en": "Documented capability does not guarantee accuracy on every format.",
+      "tr": "Belgelenmiş yetenek her biçimde doğruluk garantisi vermez."
+    }
+  },
+  {
+    "id": "retrieval-and-answer-quality-differ",
+    "kind": "synthesis",
+    "text": {
+      "en": "A good retriever can still produce poor context assembly, and good context can still be used poorly by a model.",
+      "tr": "İyi bilgi getirme, kötü bir bağlam birleştirmeye dönüşebilir; iyi bağlam da model tarafından kötü kullanılabilir."
+    },
+    "sourceIds": [
+      "rag-original-paper",
+      "lost-in-the-middle",
+      "anthropic-context-engineering"
+    ],
+    "stageIds": [
+      "retrieve",
+      "assemble"
+    ],
+    "patternIds": [
+      "dense-retrieval",
+      "hybrid-retrieval",
+      "long-context"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Synthesis across retrieval, long-context, and context-engineering evidence.",
+      "tr": "Bilgi getirme, uzun bağlam ve bağlam mühendisliği kanıtlarının sentezi."
+    },
+    "limitation": {
+      "en": "Requires task-specific evaluation to quantify.",
+      "tr": "Nicel sonuç için göreve özel değerlendirme gerekir."
+    }
+  },
+  {
+    "id": "more-context-is-not-automatically-better",
+    "kind": "synthesis",
+    "text": {
+      "en": "Larger context windows do not remove the need to select, order, and compress relevant information.",
+      "tr": "Daha büyük bağlam pencereleri ilgili bilgiyi seçme, sıralama ve sıkıştırma ihtiyacını ortadan kaldırmaz."
+    },
+    "sourceIds": [
+      "anthropic-context-engineering",
+      "lost-in-the-middle"
+    ],
+    "stageIds": [
+      "assemble",
+      "memory"
+    ],
+    "patternIds": [
+      "long-context",
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Consistent conceptual and experimental evidence.",
+      "tr": "Kavramsal ve deneysel kanıt birbiriyle tutarlıdır."
+    },
+    "limitation": {
+      "en": "Magnitude varies by model, task, and context length.",
+      "tr": "Etkinin büyüklüğü model, görev ve bağlam uzunluğuna göre değişir."
+    }
+  },
+  {
+    "id": "citations-require-claim-mapping",
+    "kind": "synthesis",
+    "text": {
+      "en": "Grounded output needs claim-to-source mapping, not only a list of retrieved documents.",
+      "tr": "Kanıta dayalı çıktı, yalnız getirilen belge listesini değil iddia-kaynak eşlemesini de gerektirir."
+    },
+    "sourceIds": [
+      "alce-citation-evaluation",
+      "google-agent-search"
+    ],
+    "stageIds": [
+      "cite",
+      "assemble"
+    ],
+    "patternIds": [
+      "hybrid-retrieval",
+      "graph-rag"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Synthesis of citation evaluation and documented grounding checks.",
+      "tr": "Atıf değerlendirmesi ile belgelenmiş dayanak kontrollerinin sentezi."
+    },
+    "limitation": {
+      "en": "Citation correctness must be tested against the generated claim.",
+      "tr": "Atıf doğruluğu üretilen iddiaya karşı test edilmelidir."
+    }
+  },
+  {
+    "id": "multimodal-retrieval-expands-corpus",
+    "kind": "watch-signal",
+    "text": {
+      "en": "Multimodal embeddings are turning mixed media into a first-class retrieval corpus.",
+      "tr": "Çok kipli gömmeler, karma medyayı birincil bilgi getirme derlemine dönüştürüyor."
+    },
+    "sourceIds": [
+      "google-gemini-embedding-2",
+      "google-agent-search"
+    ],
+    "stageIds": [
+      "parse",
+      "index",
+      "retrieve"
+    ],
+    "patternIds": [
+      "multimodal-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Supported by newly available platform capabilities.",
+      "tr": "Yeni kullanıma açılan platform yetenekleriyle desteklenir."
+    },
+    "limitation": {
+      "en": "Operational evaluation and cross-provider comparability remain open.",
+      "tr": "Operasyonel değerlendirme ve sağlayıcılar arası karşılaştırılabilirlik açıktır."
+    }
+  },
+  {
+    "id": "compaction-is-memory-policy",
+    "kind": "watch-signal",
+    "text": {
+      "en": "Compaction is becoming a first-class control for long-running agent context.",
+      "tr": "Bağlam sıkıştırma, uzun süren ajan bağlamı için temel bir kontrol haline geliyor."
+    },
+    "sourceIds": [
+      "anthropic-context-engineering",
+      "openai-compaction"
+    ],
+    "stageIds": [
+      "memory",
+      "assemble"
+    ],
+    "patternIds": [
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Appears independently in current agent guidance and API documentation.",
+      "tr": "Güncel ajan rehberleri ve API belgelerinde bağımsız biçimde yer alır."
+    },
+    "limitation": {
+      "en": "Retention quality and loss still require workload-specific evaluation.",
+      "tr": "Saklama kalitesi ve bilgi kaybı iş yüküne özel değerlendirme gerektirir."
+    }
+  },
+  {
+    "id": "compaction-output-varies",
+    "kind": "evidence",
+    "text": {
+      "en": "OpenAI compaction returns an encrypted, opaque state item; compaction should not universally be described as a readable summary.",
+      "tr": "OpenAI bağlam sıkıştırması şifreli, içeriği okunamayan bir durum öğesi döndürür; sıkıştırma her durumda okunabilir özet olarak tanımlanmamalıdır."
+    },
+    "sourceIds": [
+      "openai-compaction"
+    ],
+    "stageIds": [
+      "assemble",
+      "memory"
+    ],
+    "patternIds": [
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Documented output contract.",
+      "tr": "Belgelenmiş çıktı sözleşmesi."
+    },
+    "limitation": {
+      "en": "Specific to this API; preserving needed facts still requires continuation tests.",
+      "tr": "Bu API’ye özgüdür; gerekli bilgilerin korunması devam testleri gerektirir."
+    }
+  },
+  {
+    "id": "cache-reuse-has-two-levels",
+    "kind": "synthesis",
+    "text": {
+      "en": "Prefix caching reuses computation; semantic caching reuses an earlier answer selected by similarity. They need different correctness checks.",
+      "tr": "Önek önbelleği hesaplamayı yeniden kullanır; anlamsal önbellek benzerlikle seçilen önceki yanıtı yeniden kullanır. Doğruluk kontrolleri farklıdır."
+    },
+    "sourceIds": [
+      "openai-prompt-caching",
+      "redis-semantic-cache"
+    ],
+    "stageIds": [
+      "cache"
+    ],
+    "patternIds": [
+      "long-context",
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Comparison of two documented mechanisms.",
+      "tr": "Belgelenmiş iki mekanizmanın karşılaştırması."
+    },
+    "limitation": {
+      "en": "A cache hit establishes neither current source validity nor answer correctness.",
+      "tr": "Önbellek eşleşmesi, kaynağın güncel geçerliliğini veya yanıt doğruluğunu kanıtlamaz."
+    }
+  },
+  {
+    "id": "deletion-propagation-needs-checks",
+    "kind": "evidence",
+    "text": {
+      "en": "OpenAI vector-store file removal is eventually consistent, so removed content can briefly remain in search results.",
+      "tr": "OpenAI vektör deposunda dosya silme sonuçlara gecikmeli yansıyabilir; silinen içerik kısa süre arama sonuçlarında kalabilir."
+    },
+    "sourceIds": [
+      "openai-retrieval"
+    ],
+    "stageIds": [
+      "ingest",
+      "index",
+      "retrieve"
+    ],
+    "patternIds": [
+      "dense-retrieval"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "en": "Explicit caveat in provider documentation.",
+      "tr": "Sağlayıcı belgesinde açıkça belirtilen sınırlama."
+    },
+    "limitation": {
+      "en": "This does not define a delay for every search system; verify deletion behavior in the chosen store.",
+      "tr": "Bu, her arama sistemi için bir gecikme tanımlamaz; seçilen depoda silme davranışını doğrula."
+    }
+  }
+]

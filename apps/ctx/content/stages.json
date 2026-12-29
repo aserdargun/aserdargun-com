@@ -1,0 +1,406 @@
+[
+  {
+    "id": "source",
+    "order": 1,
+    "name": {
+      "en": "Source",
+      "tr": "Kaynak"
+    },
+    "purpose": {
+      "en": "Choose attributable knowledge before transformation.",
+      "tr": "Dönüşümden önce kaynağı belli bilgiyi seç."
+    },
+    "input": {
+      "en": "External publications, datasets, and owned records.",
+      "tr": "Dış yayınlar, veri setleri ve sahip olunan kayıtlar."
+    },
+    "artifact": {
+      "en": "Governed source manifest.",
+      "tr": "Yönetilen kaynak manifestosu."
+    },
+    "failures": [
+      {
+        "en": "A provider capability claim is mistaken for independent evidence.",
+        "tr": "Sağlayıcının yetenek açıklaması bağımsız kanıt sanılır."
+      },
+      {
+        "en": "Missing ownership or version dates hide superseded material.",
+        "tr": "Sahiplik veya sürüm tarihi eksikliği, yerini yeni sürüme bırakmış içeriği gizler."
+      }
+    ],
+    "methodIds": [
+      "authoritative-sourcing",
+      "governed-corpus"
+    ],
+    "sourceIds": [
+      "anthropic-context-engineering",
+      "rag-original-paper"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "ingest",
+    "order": 2,
+    "name": {
+      "en": "Ingest",
+      "tr": "İçe al"
+    },
+    "purpose": {
+      "en": "Bring approved source versions into a reproducible boundary.",
+      "tr": "Onaylı kaynak sürümlerini tekrarlanabilir sınıra taşı."
+    },
+    "input": {
+      "en": "Governed source manifest and change signals.",
+      "tr": "Yönetilen kaynak manifestosu ve değişim sinyalleri."
+    },
+    "artifact": {
+      "en": "Versioned raw corpus.",
+      "tr": "Sürümlenmiş ham derlem."
+    },
+    "failures": [
+      {
+        "en": "Partial imports or missed deletions leave the searchable corpus out of sync.",
+        "tr": "Kısmi içe aktarım veya kaçırılan silmeler, aranabilir derlemi kaynakla uyumsuz bırakır."
+      }
+    ],
+    "methodIds": [
+      "batch-ingestion",
+      "change-aware-sync"
+    ],
+    "sourceIds": [
+      "google-agent-search",
+      "openai-retrieval"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "parse",
+    "order": 3,
+    "name": {
+      "en": "Parse",
+      "tr": "Ayrıştır"
+    },
+    "purpose": {
+      "en": "Recover structure, modality, and reading order.",
+      "tr": "Yapı, modalite ve okuma sırasını geri kazan."
+    },
+    "input": {
+      "en": "Versioned raw corpus.",
+      "tr": "Sürümlenmiş ham derlem."
+    },
+    "artifact": {
+      "en": "Structured document representation.",
+      "tr": "Yapısal belge temsili."
+    },
+    "failures": [
+      {
+        "en": "Broken reading order, flattened tables, or lost media coordinates detach evidence from its meaning.",
+        "tr": "Bozuk okuma sırası, düzleşmiş tablolar veya kayıp medya koordinatları kanıtı anlamından koparır."
+      }
+    ],
+    "methodIds": [
+      "layout-aware-parsing",
+      "multimodal-parsing"
+    ],
+    "sourceIds": [
+      "google-agent-search",
+      "google-gemini-embedding-2"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "chunk",
+    "order": 4,
+    "name": {
+      "en": "Chunk",
+      "tr": "Parçala"
+    },
+    "purpose": {
+      "en": "Create retrievable units without erasing local meaning.",
+      "tr": "Yerel anlamı silmeden getirilebilir birimler oluştur."
+    },
+    "input": {
+      "en": "Structured document representation.",
+      "tr": "Yapısal belge temsili."
+    },
+    "artifact": {
+      "en": "Context-bearing chunks.",
+      "tr": "Bağlam taşıyan parçalar."
+    },
+    "failures": [
+      {
+        "en": "A split separates a qualifier, heading, or reference from the passage it explains.",
+        "tr": "Bölme işlemi bir niteleyiciyi, başlığı veya referansı açıkladığı pasajdan ayırır."
+      },
+      {
+        "en": "Generated chunk context adds unsupported information before indexing.",
+        "tr": "Üretilmiş parça bağlamı, indeksleme öncesinde desteklenmeyen bilgi ekler."
+      }
+    ],
+    "methodIds": [
+      "structure-aware-chunking",
+      "contextual-chunking"
+    ],
+    "sourceIds": [
+      "anthropic-contextual-retrieval",
+      "google-agent-search"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "index",
+    "order": 5,
+    "name": {
+      "en": "Index",
+      "tr": "İndeksle"
+    },
+    "purpose": {
+      "en": "Represent chunks for exact, semantic, or relational search.",
+      "tr": "Parçaları tam, anlamsal veya ilişkisel arama için temsil et."
+    },
+    "input": {
+      "en": "Context-bearing chunks and metadata.",
+      "tr": "Bağlam taşıyan parçalar ve üstveri."
+    },
+    "artifact": {
+      "en": "Versioned search indices.",
+      "tr": "Sürümlenmiş arama indeksleri."
+    },
+    "failures": [
+      {
+        "en": "Mixed embedding versions or noisy extracted relationships make index entries incompatible or misleading.",
+        "tr": "Karışık gömme sürümleri veya hatalı çıkarılmış ilişkiler, indeks kayıtlarını uyumsuz ya da yanıltıcı kılar."
+      }
+    ],
+    "methodIds": [
+      "sparse-index",
+      "dense-index",
+      "graph-index"
+    ],
+    "sourceIds": [
+      "openai-retrieval",
+      "microsoft-graphrag"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "retrieve",
+    "order": 6,
+    "name": {
+      "en": "Retrieve",
+      "tr": "Getir"
+    },
+    "purpose": {
+      "en": "Find the smallest useful evidence set.",
+      "tr": "En küçük faydalı kanıt kümesini bul."
+    },
+    "input": {
+      "en": "Query, filters, and versioned indices.",
+      "tr": "Sorgu, filtre ve sürümlenmiş indeksler."
+    },
+    "artifact": {
+      "en": "Candidate evidence set.",
+      "tr": "Aday kanıt kümesi."
+    },
+    "failures": [
+      {
+        "en": "Lexical mismatch, overly strict filters, or semantic neighbors omit evidence needed for the question.",
+        "tr": "Sözcüksel uyumsuzluk, aşırı katı filtreler veya anlamsal komşular soru için gerekli kanıtı dışarıda bırakır."
+      }
+    ],
+    "methodIds": [
+      "sparse-retrieval",
+      "dense-retrieval-method",
+      "hybrid-retrieval-method",
+      "graph-retrieval"
+    ],
+    "sourceIds": [
+      "openai-retrieval",
+      "anthropic-contextual-retrieval",
+      "microsoft-graphrag"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "rerank",
+    "order": 7,
+    "name": {
+      "en": "Rerank",
+      "tr": "Yeniden sırala"
+    },
+    "purpose": {
+      "en": "Re-score candidates for task-specific utility.",
+      "tr": "Adayları göreve özel faydaya göre yeniden puanla."
+    },
+    "input": {
+      "en": "Candidate evidence set and query.",
+      "tr": "Aday kanıt kümesi ve sorgu."
+    },
+    "artifact": {
+      "en": "Ordered evidence set.",
+      "tr": "Sıralanmış kanıt kümesi."
+    },
+    "failures": [
+      {
+        "en": "A ranker cannot recover evidence absent from the initial candidates.",
+        "tr": "Yeniden sıralayıcı, ilk adaylar arasında bulunmayan kanıtı geri getiremez."
+      },
+      {
+        "en": "Duplicate passages crowd out complementary evidence.",
+        "tr": "Yinelenen pasajlar tamamlayıcı kanıta yer bırakmaz."
+      }
+    ],
+    "methodIds": [
+      "cross-encoder-rerank",
+      "diversity-rerank"
+    ],
+    "sourceIds": [
+      "cohere-rerank",
+      "anthropic-contextual-retrieval",
+      "mmr-original-paper"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "assemble",
+    "order": 8,
+    "name": {
+      "en": "Assemble",
+      "tr": "Birleştir"
+    },
+    "purpose": {
+      "en": "Fit instructions, evidence, state, and constraints into a usable context.",
+      "tr": "Talimat, kanıt, durum ve kısıtları kullanılabilir bağlama yerleştir."
+    },
+    "input": {
+      "en": "Ordered evidence, instructions, and active state.",
+      "tr": "Sıralanmış kanıt, talimat ve etkin durum."
+    },
+    "artifact": {
+      "en": "Model-ready context package.",
+      "tr": "Modele hazır bağlam paketi."
+    },
+    "failures": [
+      {
+        "en": "Ordering buries relevant evidence; compression drops exceptions or source references.",
+        "tr": "Sıralama ilgili kanıtı arada bırakır; sıkıştırma istisnaları veya kaynak referanslarını siler."
+      }
+    ],
+    "methodIds": [
+      "evidence-packing",
+      "context-compression"
+    ],
+    "sourceIds": [
+      "anthropic-context-engineering",
+      "lost-in-the-middle"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "cite",
+    "order": 9,
+    "name": {
+      "en": "Cite",
+      "tr": "Atıfla"
+    },
+    "purpose": {
+      "en": "Keep output claims traceable to supplied evidence.",
+      "tr": "Çıktı iddialarını sunulan kanıta izlenebilir tut."
+    },
+    "input": {
+      "en": "Model-ready context and generated claims.",
+      "tr": "Modele hazır bağlam ve üretilen iddialar."
+    },
+    "artifact": {
+      "en": "Claim-to-source trace.",
+      "tr": "İddia-kaynak izi."
+    },
+    "failures": [
+      {
+        "en": "A real source is attached to a claim it does not support, or a supported claim has no citation.",
+        "tr": "Gerçek bir kaynak desteklemediği iddiaya bağlanır ya da desteklenen iddia atıfsız kalır."
+      }
+    ],
+    "methodIds": [
+      "inline-citations",
+      "claim-source-map"
+    ],
+    "sourceIds": [
+      "alce-citation-evaluation",
+      "google-agent-search"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "cache",
+    "order": 10,
+    "name": {
+      "en": "Cache",
+      "tr": "Önbellekle"
+    },
+    "purpose": {
+      "en": "Reuse stable context work without hiding staleness.",
+      "tr": "Güncellik kaybını gizlemeden kararlı bağlam işini yeniden kullan."
+    },
+    "input": {
+      "en": "Reusable prefixes, queries, and context artifacts.",
+      "tr": "Yeniden kullanılabilir önekler, sorgular ve bağlam çıktıları."
+    },
+    "artifact": {
+      "en": "Scoped cache entries with invalidation policy.",
+      "tr": "Kapsam sınırı ve geçersizleştirme politikası olan önbellek kayıtları."
+    },
+    "failures": [
+      {
+        "en": "Changing a stable prefix loses computation reuse; a semantic hit returns an expired or wrong-scope answer.",
+        "tr": "Sabit öneği değiştirmek hesaplama yeniden kullanımını kaybettirir; anlamsal eşleşme süresi dolmuş veya kapsamı yanlış yanıt döndürür."
+      }
+    ],
+    "methodIds": [
+      "prefix-cache",
+      "semantic-cache"
+    ],
+    "sourceIds": [
+      "openai-prompt-caching",
+      "redis-semantic-cache"
+    ],
+    "reviewedAt": "2026-09-21"
+  },
+  {
+    "id": "memory",
+    "order": 11,
+    "name": {
+      "en": "Memory",
+      "tr": "Bellek"
+    },
+    "purpose": {
+      "en": "Retain, recall, compact, and forget state across turns.",
+      "tr": "Turlar arasında durumu sakla, hatırla, sıkıştır ve unut."
+    },
+    "input": {
+      "en": "Active state, history, and retained artifacts.",
+      "tr": "Etkin durum, geçmiş ve saklanan çıktılar."
+    },
+    "artifact": {
+      "en": "Scoped memory with provenance and lifecycle.",
+      "tr": "Kapsam sınırı, kaynak izi ve yaşam döngüsü içeren bellek."
+    },
+    "failures": [
+      {
+        "en": "Old or cross-task records override a correction; repeated compaction drops unresolved constraints.",
+        "tr": "Eski veya görev dışı kayıtlar bir düzeltmenin önüne geçer; tekrarlanan sıkıştırma çözülmemiş kısıtları siler."
+      }
+    ],
+    "methodIds": [
+      "working-memory",
+      "tiered-memory",
+      "memory-compaction"
+    ],
+    "sourceIds": [
+      "anthropic-context-engineering",
+      "memgpt-paper",
+      "openai-compaction"
+    ],
+    "reviewedAt": "2026-09-21"
+  }
+]
