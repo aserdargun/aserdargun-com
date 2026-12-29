@@ -292,11 +292,12 @@ test("renders populated public-memory allowlist cards with localized evidence an
   assert.match(english, /A reviewed decision shared without exposing the private vault\./);
   assert.match(turkish, /Özel kasayı açığa çıkarmadan paylaşılan, incelenmiş bir karar\./);
   for (const html of [english, turkish]) {
+    assert.ok(html.includes('href="https://aserdargun.com/aia/?lang=' + (html === turkish ? 'tr' : 'en') + '"'));
     assert.match(html, /<time datetime="2026-08-20">2026-08-20<\/time>/);
     assert.match(html, /<time datetime="2026-08-25">2026-08-25<\/time>/);
     assert.match(html, /<li>Living systems<\/li>/);
     assert.match(html, /<li>Decision log<\/li>/);
-    assert.match(html, /<a[^>]+href="https:\/\/aserdargun\.com\/aia\/"[^>]*><code>aia<\/code>/);
+    assert.match(html, /<a[^>]+href="https:\/\/aserdargun\.com\/aia\/\?lang=(?:tr|en)"[^>]*><code>aia<\/code>/);
     assert.match(html, /<a[^>]+href="https:\/\/example\.com\/evidence\/public-memory"[^>]*>/);
     assert.match(html, /<a[^>]+href="https:\/\/nxt\.aserdargun\.com\/p\/approved-snapshot-01"[^>]*>NXT public snapshot/);
     assert.doesNotMatch(html, /<(?:base|form|input)\b|type=["']search["']/i);
@@ -574,9 +575,10 @@ test("attaches supplied journey evidence to an existing stage without deriving m
   assert.match(english, /Choose mechanics as the foundation\./);
   assert.match(turkish, /Temel olarak mekaniği seç\./);
   for (const html of [english, turkish]) {
+    assert.ok(html.includes('href="https://aserdargun.com/aia/?lang=' + (html === turkish ? 'tr' : 'en') + '"'));
     assert.match(html, /class="journey-evidence-card__period">1999–2003<\/p>/);
     assert.match(html, /href="https:\/\/example\.com\/evidence\/mechanics"/);
-    assert.match(html, /href="https:\/\/aserdargun\.com\/aia\/"/);
+    assert.match(html, /href="https:\/\/aserdargun\.com\/aia\/\?lang=(?:tr|en)"/);
   }
 
   const minimal = await readFixtureData();

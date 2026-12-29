@@ -32,11 +32,11 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/aia",
       "address": "https://aserdargun.com/aia/",
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-29",
       "researchCutoff": "2026-10-28",
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
-      "releaseSha": "831f51121673a02b5e4e518ce3e8d56e8f0b1a64",
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735",
       "sourceCount": 173,
       "claimCount": 396,
       "evidencePolicy": "primary-source-backed",
@@ -96,7 +96,7 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cpu",
       "address": "https://aserdargun.com/cpu/",
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-12-29",
       "lastVerified": "2026-12-29",
       "evidencePolicy": "source-backed-rtl-simulation",
       "upstreamApps": [
@@ -117,7 +117,7 @@
       "focusState": "foundation",
       "relatedMemoryIds": [],
       "lastReleased": "2026-12-29",
-      "releaseSha": "7da5f1ec72822dc18da39c08fa886b06674d880e",
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735",
       "sourceCount": null,
       "claimCount": null
     },
@@ -520,11 +520,11 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/sec",
       "address": "https://aserdargun.com/sec/",
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-29",
       "researchCutoff": "2026-10-28",
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
-      "releaseSha": "831f51121673a02b5e4e518ce3e8d56e8f0b1a64",
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735",
       "sourceCount": 11,
       "claimCount": 13,
       "evidencePolicy": "primary-source-backed",
@@ -1636,10 +1636,10 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/agr",
       "address": "https://aserdargun.com/agr/",
-      "updatedAt": "2026-11-02",
+      "updatedAt": "2026-12-29",
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
-      "releaseSha": "df49c0118104ea1674552dea26e2a4c0c8883406",
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "live-api-observed-in-the-visitor-browser",
@@ -2241,7 +2241,7 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/vis",
       "address": "https://aserdargun.com/vis/",
-      "updatedAt": "2026-11-02",
+      "updatedAt": "2026-12-29",
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
       "sourceCount": 13,
@@ -2283,7 +2283,7 @@
         "learning-labs-evidence-boundary"
       ],
       "researchCutoff": "2026-10-05",
-      "releaseSha": "df49c0118104ea1674552dea26e2a4c0c8883406"
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735"
     },
     {
       "code": "cvl",
@@ -2318,7 +2318,7 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cvl",
       "address": "https://aserdargun.com/cvl/",
-      "updatedAt": "2026-11-02",
+      "updatedAt": "2026-12-29",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "source-backed-reference-and-deterministic-measurement",
@@ -2345,7 +2345,7 @@
       ],
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
-      "releaseSha": "df49c0118104ea1674552dea26e2a4c0c8883406"
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735"
     },
     {
       "code": "ilm",
@@ -2380,7 +2380,7 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ilm",
       "address": "https://aserdargun.com/ilm/",
-      "updatedAt": "2026-10-21",
+      "updatedAt": "2026-12-29",
       "researchCutoff": "2026-10-06",
       "lastVerified": "2026-12-29",
       "lastReleased": "2026-12-29",
@@ -2435,7 +2435,7 @@
       "portfolioLayer": "learning-game",
       "focusState": "active",
       "relatedMemoryIds": [],
-      "releaseSha": "df49c0118104ea1674552dea26e2a4c0c8883406"
+      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735"
     }
   ],
   "now": {

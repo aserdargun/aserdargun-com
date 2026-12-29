@@ -13,6 +13,7 @@ test('every diagram and catalog application has an explicit language route', () 
 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/'],
+    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {
@@ -36,7 +37,7 @@ for (const locale of ['en', 'tr']) {
 }
 
 test('single-language destinations retain their real entry point', () => {
-  for (const code of ['aia', 'pol', 'itl', 'eng']) {
+  for (const code of ['pol', 'itl', 'eng']) {
     const app = applications.find(app => app.code === code);
     for (const locale of ['en', 'tr']) assert.equal(applicationUrl(app, locale), app.address);
   }
