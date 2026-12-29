@@ -17,6 +17,7 @@
 //
 // Repository reads need an authenticated `gh` CLI.
 
+import { readJpaRelease } from "./portal-release.mjs";
 import { writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -62,6 +63,14 @@ export function newestPerWorkflow(runs) {
 }
 
 export async function deployedCommit(application) {
+  if (application.code === "jpa") {
+    const release = await readJpaRelease();
+    return {
+      code: "jpa", recordedSha: application.releaseSha, recordedOn: application.lastReleased,
+      deployedSha: release.sha, deployedOn: null, deployWorkflow: "Azure Static Web Apps CI/CD",
+      deployState: "live snapshot", deployUrl: release.url,
+    };
+  }
   const migrated = application.repository.includes("/tree/main/apps/");
   const runs = await latestRuns(migrated ? "aserdargun-com" : `${application.code}-aserdargun-com`,
     migrated ? `deploy-swa-${application.code}-aserdargun-com.yml` : null);

@@ -1,6 +1,7 @@
 // Public entry routes checked against each application's router or locale reader.
 // DPL, CUL, DTR and MEM consume ?lang through their matching local fixes.
 export const applicationLocaleRoutes = {
+  jpa: { en: '/jpa/?lang=en', tr: '/jpa/?lang=tr' },
   aia: { en: '/', tr: '/' }, // English-only research console.
   rtx: { en: '/?lang=en', tr: '/?lang=tr' },
   cpu: { en: '/', tr: '/' }, // Bilingual; language is selected inside CPU Atlas (English by default).

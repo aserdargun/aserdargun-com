@@ -36,7 +36,7 @@ const routes = [
 
 test("the accessibility route set includes every deployable public index document", async () => {
   const discoveredPaths = (await discoverPublicIndexDocuments(rootDir)).map(({ relativePath }) => relativePath);
-  assert.equal(discoveredPaths.length, 14, "fixture must contain all fourteen public pages");
+  assert.equal(discoveredPaths.length, 15, "fixture must contain all fifteen public pages");
   assert.deepEqual(
     discoveredPaths,
     [
@@ -44,6 +44,7 @@ test("the accessibility route set includes every deployable public index documen
       "applications/index.html",
       "index.html",
       "journey/index.html",
+      "jpa/index.html",
       "memory/index.html",
       "now/archive/2026-W34/index.html",
       "now/index.html",
@@ -573,6 +574,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       ["https://pol.aserdargun.com/", "POL"],
       ["https://gex.aserdargun.com/", "GEX"],
       ["https://wml.aserdargun.com/", "WML"],
+      ["https://aserdargun.com/jpa/", "JPA"],
       ["https://pdt.aserdargun.com/", "PDT"],
       ["https://hex.aserdargun.com/", "HEX"],
       ["https://tfl.aserdargun.com/", "TFL"],
@@ -598,7 +600,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
 
     assert.deepEqual(svgBlankAnchors.map((anchor) => attribute(anchor.openingTag, "href")).sort(), expectedNodes.map(([address, code]) => applicationUrl({code: code.toLowerCase(), address}, document.locale)).sort());
     for (const [index, anchor] of svgBlankAnchors.entries()) {
-      const code = attribute(anchor.openingTag, "href").match(/https:\/\/([a-z]{3})\./)[1];
+      const code = attribute(anchor.openingTag, "data-learning-app");
       const titleId = `ld-new-tab-${code}-${document.locale}`;
       const relTokens = (attribute(anchor.openingTag, "rel") ?? "").toLowerCase().split(/\s+/);
       assert.ok(relTokens.includes("noreferrer"));
@@ -614,7 +616,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     const [svg] = scopedElements(html, "svg");
     const nodeRects = new Map(
       anchors(svg).map(({ openingTag, content }) => {
-        const code = attribute(openingTag, "href")?.match(/https:\/\/([a-z]{3})\./)?.[1];
+        const code = attribute(openingTag, "data-learning-app");
         const rect = content.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/);
         return [code, rect && { x: Number(rect[1]), y: Number(rect[2]), width: Number(rect[3]), height: Number(rect[4]) }];
       }),

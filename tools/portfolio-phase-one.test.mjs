@@ -11,7 +11,7 @@ import {
 } from "./render-living-system.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const today = new Date("2026-11-03T12:00:00Z");
+const today = new Date("2026-12-29T12:00:00Z");
 
 async function readData() {
   return JSON.parse(await readFile(path.join(rootDir, "data", "living-system.json"), "utf8"));
@@ -55,7 +55,7 @@ test("the portfolio registry is a deterministic public projection of application
 
   assert.equal(registry.schemaVersion, 1);
   assert.equal(registry.generatedAt, "2026-09-04");
-  assert.equal(registry.applications.length, 36);
+  assert.equal(registry.applications.length, 37);
   assert.deepEqual(registry.applications.map(({ code }) => code), data.applications.map(({ code }) => code));
   assert.deepEqual(
     registry.applications.find(({ code }) => code === "ctx"),
@@ -197,7 +197,7 @@ test("homepage and application map cover the registered catalog", async () => {
   for (const file of ["index.html", "tr/index.html"]) {
     const html = await readFile(path.join(rootDir, file), "utf8");
     const svg = html.match(/<g class="ld-nodes">([\s\S]*?)<\/svg>/)?.[1] ?? "";
-    const diagram = [...svg.matchAll(/href="https:\/\/([a-z]{3})\.aserdargun\.com\/[^\"]*"/g)].map((match) => match[1]).sort();
+    const diagram = [...svg.matchAll(/data-learning-app="([a-z]{3})"/g)].map((match) => match[1]).sort();
     assert.deepEqual(diagram, homepageCodes);
     assert.doesNotMatch(html, /data-focus-app=|system-focus__grid|system-focus-board-track/);
     const applicationMap = await readFile(path.join(rootDir, file.replace("index.html", "applications/index.html")), "utf8");

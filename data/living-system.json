@@ -1088,6 +1088,7 @@
       "downstreamApps": [
         "itl",
         "wml",
+        "jpa",
         "ilm"
       ],
       "tracks": [
@@ -1777,6 +1778,69 @@
       ],
       "releaseSha": "d914a8b3b1a9d6d169c8211f3501862ab4a5cfcc",
       "lastReleased": "2026-11-02"
+    },
+    {
+      "code": "jpa",
+      "parentApp": "wfm",
+      "diagramLabel": {
+        "en": "JEPA Lab",
+        "tr": "JEPA Lab"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "JEPA Lab",
+        "tr": "JEPA Lab"
+      },
+      "summary": {
+        "en": "Predict a hidden image region, train a small model on motion and compare actions in a simulated world. Explore Joint Embedding Predictive Architectures at three levels, with papers, researchers and a glossary. The exercises run in your browser without pretrained weights.",
+        "tr": "Bir görüntünün gizli bölümünü tahmin et, küçük bir modeli hareket örnekleriyle eğit ve bir simülasyonda eylemleri karşılaştır. JEPA’yı üç seviyede, makaleler, öncüler ve sözlükle keşfet. Deneyler tarayıcıda çalışır ve önceden eğitilmiş ağırlık kullanmaz."
+      },
+      "guidingQuestion": {
+        "en": "What can we predict about a hidden region without drawing every pixel?",
+        "tr": "Her pikseli çizmeden gizli bir bölge hakkında ne tahmin edebiliriz?"
+      },
+      "repository": "https://github.com/aserdargun/jpa-aserdargun-com",
+      "address": "https://aserdargun.com/jpa/",
+      "updatedAt": "2026-12-29",
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "lastReleased": "2026-12-29",
+      "releaseSha": "bab4c51deb6e440bb9ac96a49bd3d1444e5464ad",
+      "sourceCount": 12,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "wfm"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "JEPA",
+        "I-JEPA",
+        "V-JEPA",
+        "world-models",
+        "self-supervised-learning",
+        "prediction",
+        "planning"
+      ],
+      "entityIds": [
+        "entity:world-model"
+      ],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ]
     },
     {
       "code": "dtr",
@@ -2842,6 +2906,7 @@
         "dpl",
         "gex",
         "hex",
+        "jpa",
         "mem",
         "tfl",
         "vis",

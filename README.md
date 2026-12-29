@@ -35,6 +35,12 @@ uses an explicit public file list. Application source files and build tools
 stay outside the portal upload. Each subdomain has an independent deployment.
 AOS and DTR use separate private repositories.
 
+### JEPA Lab under /jpa/
+
+[JEPA Lab](https://aserdargun.com/jpa/) is a companion to WFM alongside WML. Its [public source](https://github.com/aserdargun/jpa-aserdargun-com) stays in a separate project. The root site deploys only its verified static snapshot. The catalog release SHA identifies the source revision in jpa/release.json. The portal workflow publishes that revision.
+
+For an update, run npm ci and npm run validate from a clean, committed source checkout. Replace the jpa/ snapshot with its dist/ output. Update the JPA entry in data/living-system.json, regenerate the portal and run npm test. The artifact tests check the file set, byte counts and hashes against the release manifest.
+
 ## Extending the learning system
 
 Add public applications and reciprocal relationships in `data/living-system.json`.
@@ -47,7 +53,7 @@ the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
 MEM under CTX, POL under GPU, and DTR under ITL alongside PDT. The registered
-catalog and the diagram both contain 36 applications.
+catalog and the diagram both contain 37 applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
 application, or the three-letter code of its owner for a sub-application.
@@ -71,7 +77,7 @@ Extend the layout if a growing family needs more space; never hide an applicatio
 to make it fit. Regenerate with `npm run generate:site` and verify both languages.
 The detailed learning path remains in the Journey pages.
 
-The public catalog currently contains 36 applications. ADP belongs to USL, TFL
+The public catalog currently contains 37 applications. ADP belongs to USL, TFL
 to LLM, and ARL, DPL, CUL and AOS to HNS; MEM belongs to CTX. DCL is an independent deployment decision laboratory
 that builds on both LCL and CLD; it is not owned by either one. These relationships
 appear in both languages on the homepage, diagram, Journey and application map.

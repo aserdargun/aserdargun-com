@@ -41,3 +41,17 @@ test('single-language destinations retain their real entry point', () => {
     for (const locale of ['en', 'tr']) assert.equal(applicationUrl(app, locale), app.address);
   }
 });
+
+test('WFM links to the local JEPA lesson in the selected language', async () => {
+  const app = applications.find(item=>item.code==='jpa');
+  assert.equal(app.parentApp,'wfm');
+  for(const [prefix,locale] of [['','en'],['tr/','tr']]){
+    const target = 'https://aserdargun.com/jpa/?lang='+locale;
+    assert.equal(applicationUrl(app,locale),target);
+    for (const section of ['', 'applications/', 'journey/', 'memory/']) {
+      const html = await readFile(new URL('../'+prefix+section+'index.html',import.meta.url),'utf8');
+      assert.ok(html.includes('href="'+target+'"'),prefix+section);
+      assert.doesNotMatch(html,/https:\/\/jpa\.aserdargun\.com/);
+    }
+  }
+});

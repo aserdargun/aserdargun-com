@@ -589,9 +589,9 @@ test("loads and validates the committed canonical manifest", async () => {
   // records a release dated after the previous pin, otherwise validateDate
   // reports future-date and every relationship that points at that
   // application cascades into relationship-unresolved.
-  const canonicalToday = new Date("2026-11-03T12:00:00+03:00");
+  const canonicalToday = new Date("2026-12-29T12:00:00+03:00");
 
-  assert.equal(data.applications.length, 36);
+  assert.equal(data.applications.length, 37);
   const expectedCanonicalApplications = {
     hns: ["observatory", "Harness Engineering Observatory", "https://hns.aserdargun.com/"],
     ctx: ["observatory", "Context & Knowledge Engineering", "https://ctx.aserdargun.com/"],

@@ -7,7 +7,7 @@ import { validateLivingSystemData } from "./living-system-data.mjs";
 import { renderApplicationMap } from "./render-living-system.mjs";
 
 const data = JSON.parse(await readFile(new URL("../data/living-system.json", import.meta.url), "utf8"));
-const today = new Date("2026-11-03T12:00:00Z");
+const today = new Date("2026-12-29T12:00:00Z");
 
 test("new parents, children and grandchildren group by ownership regardless of input order or kind", () => {
   const apps = [
@@ -200,10 +200,10 @@ test("shared ownership validates both parents and detects cycles through either 
 });
 
 
-test("the approved diagram has 36 unique nodes and eleven non-overlapping frames", () => {
+test("the approved diagram has 37 unique nodes and eleven non-overlapping frames", () => {
   const { nodes, families, edges } = learningDiagramLayout(data.applications);
-  assert.equal(nodes.length, 36);
-  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 36);
+  assert.equal(nodes.length, 37);
+  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 37);
   assert.deepEqual(families.map(({ code }) => code), ["llm", "gpu", "vis", "usl", "hns", "ctx", "deployment", "wfm", "swi", "itl", "eng"]);
   for (const [i, frame] of families.entries()) {
     for (const other of families.slice(i + 1)) {
@@ -310,7 +310,7 @@ const LANE_CONTENT = [
   ["AGENT SYSTEM", ["hns", "arl", "dpl", "cul", "agr", "aos"], ["hns"]],
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],
-  ["PHYSICAL AI", ["wfm", "wml", "swi", "ant", "bee"], ["wfm", "swi"]],
+  ["PHYSICAL AI", ["wfm", "wml", "jpa", "swi", "ant", "bee"], ["wfm", "swi"]],
   ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr"], ["itl"]],
   ["EMBODIED AI", ["eng", "hex"], ["eng"]],
   ["LEARNING GAME", ["ilm"], []],
