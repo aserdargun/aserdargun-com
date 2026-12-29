@@ -1,0 +1,11 @@
+{
+  "name": "@aserdargun/lab-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./checks": "./checks.js",
+    "./lab.css": "./lab.css"
+  }
+}

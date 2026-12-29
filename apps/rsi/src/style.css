@@ -1,0 +1,95 @@
+.marbles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.46em;
+  align-items: stretch;
+}
+.marbles > div {
+  padding: 0.72em 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  gap: 0.5em;
+  background: white;
+  border-radius: var(--r);
+  font-size: 0.92em;
+  color: var(--pine);
+}
+.marbles > div.missed {
+  background: #fff4e7;
+  color: #8a3500;
+  box-shadow: inset 0 0 0 1px #b45416;
+}
+.ball {
+  align-self: center;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  font-weight: 660;
+  background: radial-gradient(circle at 32% 17%, #49a692, #046755 43%, #00483c);
+  box-shadow: 0 0.23em 0.32em #0e5e4733;
+  font-variant-numeric: tabular-nums;
+}
+.missed .ball {
+  background: radial-gradient(circle at 32% 17%, #e68e55, #a2400d 45%, #762506);
+}
+.marbles b {
+  font-size: 0.9em;
+}
+.meter {
+  margin: 1em 0;
+}
+.meter > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.score-track {
+  background: white;
+  border-radius: 2em;
+  overflow: hidden;
+  margin: 0.4em 0;
+}
+.score-track div {
+  background: #006554;
+  height: 1em;
+  border-radius: 2em;
+}
+.meter:first-of-type .score-track div {
+  background: #48667a;
+}
+.meter span {
+  color: #294c44;
+  font-size: 0.91em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 590px) {
+  .marbles {
+    font-size: 0.88em;
+    gap: 0.27em;
+  }
+  .marbles > div {
+    font-size: 0.89em;
+  }
+  .ball {
+    max-width: 96%;
+  }
+  .marbles b {
+    font-size: 0.96em;
+  }
+}
+@media (max-width: 370px) {
+  .marbles {
+    font-size: 0.79em;
+    gap: 0.18em;
+  }
+}
