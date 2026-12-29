@@ -1,0 +1,61 @@
+{
+  "packageDate": "2026-09-19",
+  "reviewDate": "2026-09-20",
+  "sourceFilesUnchanged": true,
+  "packageFilesCompared": 56,
+  "evidenceBoundary": "Architecture/package contracts only; no model, runtime, GUI or training verification.",
+  "documents": [
+    {
+      "file": "README.md",
+      "sha256": "182b351430283c5ffadaa945a156ec887b2626af47e186d973c84862c404e1ec"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "sha256": "7d6f1f41e833e3f57adb608e9d432097122374b1bb4c8aa41f728dc5bde55721"
+    },
+    {
+      "file": "docs/RUNTIME.md",
+      "sha256": "922db36b4e21a41f39963a008d23c7839b279c09ebcafe462dc21aa9f601db10"
+    },
+    {
+      "file": "docs/PROTOCOL.md",
+      "sha256": "210cae893913208bbf8b18060a8e979706360e2a6a54578de9ef0b356d1592f8"
+    },
+    {
+      "file": "docs/SECURITY.md",
+      "sha256": "64fc1d5299baa809a3c3991583db7c5b6a9393817850398405f11f4afa45e09f"
+    },
+    {
+      "file": "docs/MODELS.md",
+      "sha256": "8ab0182ce319118e9845ad3528bd990d08f1c3d0911e7105e98cdc2414efa46a"
+    },
+    {
+      "file": "docs/REGISTRIES.md",
+      "sha256": "b6f776150dc0c98468355106bbcc768b05392b73f7f35c92ae042394c920eb11"
+    },
+    {
+      "file": "docs/TRAJECTORY_DATA.md",
+      "sha256": "43404def13605855113df96756ead6be7d6817f122e4e33310e51a2cb14649ff"
+    },
+    {
+      "file": "docs/DATASET_PIPELINE.md",
+      "sha256": "1930fe57ff6223c7de769662bfb55b6f4b3809aa895a9715205a935c81d4808f"
+    },
+    {
+      "file": "docs/EVALUATION_AND_PROMOTION.md",
+      "sha256": "e0eea96fb13542f004d040206acd11e293d1a6e8421e57fdc7634682c75adba6"
+    },
+    {
+      "file": "docs/DECISIONS.md",
+      "sha256": "898c50c91bf6512316fff910c932b4f3613548f7bf496c33442bedb371f2b690"
+    },
+    {
+      "file": "docs/STATUS.md",
+      "sha256": "a23f727f984fe99f8d19783e68aeb1c541c2a00edf54d145ca63d35801641424"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "sha256": "17675c20cc0113efb0a8223f95d91a5f07c91691e43ad795e7a8aa247b43d5e2"
+    }
+  ]
+}
