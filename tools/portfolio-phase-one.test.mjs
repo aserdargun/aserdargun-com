@@ -290,7 +290,7 @@ test("DTR is registered once under ITL across the registry, catalog and learning
   assert.equal(app.researchCutoff, undefined, "a source review is not a research cutoff");
   assert.equal(app.lastVerified, "2026-12-29");
   assert.equal(app.lastReleased, "2026-12-29");
-  assert.equal(app.releaseSha, "831f51121673a02b5e4e518ce3e8d56e8f0b1a64");
+  assert.equal(app.releaseSha, "15502615544dcb50fd3220a2888cd98748854af5");
   assert.match(app.summary.en, /synthetic.*human approval.*no LLM, field telemetry or machine commands/s);
   const focus = JSON.parse(await readFile(path.join(rootDir, "data/system-focus.json"), "utf8"));
   assert.equal(focus.additionalApplications.some(({ code }) => code === "dtr"), false);
