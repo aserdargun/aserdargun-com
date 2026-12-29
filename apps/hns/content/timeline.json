@@ -1,0 +1,116 @@
+[
+  {
+    "id": "anthropic-effective-harnesses-2025",
+    "date": "2025-11-26",
+    "title": { "tr": "Anthropic uzun görevler için devir harness'ı yayımladı", "en": "Anthropic published a handoff harness for long-running agents" },
+    "summary": { "tr": "Başlatıcı, artımlı ilerleme ve kalıcı kayıt yaklaşımı.", "en": "Initializer, incremental progress, and durable artifacts." },
+    "sourceIds": ["anthropic-effective-harnesses"]
+  },
+  {
+    "id": "openai-harness-engineering-2026",
+    "date": "2026-02-11",
+    "title": { "tr": "OpenAI Harness Engineering yaklaşımını yayımladı", "en": "OpenAI published its Harness Engineering approach" },
+    "summary": { "tr": "Ajan öncelikli depo, mekanik kurallar ve geri bildirim döngüleri ayrı bir mühendislik katmanı oldu.", "en": "Agent-first repositories, mechanical rules, and feedback loops became an explicit engineering layer." },
+    "sourceIds": ["openai-harness-engineering"]
+  },
+  {
+    "id": "anthropic-harness-design-2026",
+    "date": "2026-03-24",
+    "title": { "tr": "Planlayıcı–üretici–değerlendirici harness deneyi", "en": "Planner–generator–evaluator harness experiment" },
+    "summary": { "tr": "Uzun uygulama geliştirmede çok ajanlı değerlendirici yapısı ve sadeleştirme deneyleri.", "en": "A multi-agent evaluator structure and simplification ablations for long-running app development." },
+    "sourceIds": ["anthropic-harness-design"]
+  },
+  {
+    "id": "anthropic-managed-agents-2026",
+    "date": "2026-04-08",
+    "title": { "tr": "Managed Agents, oturum/harness/korumalı alan ayrımını tanımladı", "en": "Managed Agents defined the session/harness/sandbox split" },
+    "summary": { "tr": "Değişen harness uygulamalarının üstünde kararlı arayüzler.", "en": "Stable interfaces above changing harness implementations." },
+    "sourceIds": ["anthropic-managed-agents"]
+  },
+  {
+    "id": "openai-symphony-2026",
+    "date": "2026-04-27",
+    "title": { "tr": "OpenAI Symphony orkestrasyon belirtimini açtı", "en": "OpenAI opened the Symphony orchestration specification" },
+    "summary": { "tr": "Proje yönetimi panosunu kodlama ajanları için bir denetim düzlemine dönüştürme yaklaşımı.", "en": "An approach for turning a project board into a coding-agent control plane." },
+    "sourceIds": ["openai-symphony"]
+  },
+  {
+    "id": "microsoft-harness-2026",
+    "date": "2026-07-22",
+    "title": { "tr": "Microsoft Agent Framework Harness yayımlandı", "en": "Microsoft Agent Framework Harness was released" },
+    "summary": { "tr": "Python ve .NET için planlama, bellek, onay ve telemetri kapsamı.", "en": "Planning, memory, approvals, and telemetry for Python and .NET." },
+    "sourceIds": ["microsoft-agent-framework-harness"]
+  },
+  {
+    "id": "hns-baseline-2026",
+    "date": "2026-09-02",
+    "title": { "tr": "HNS ilk kaynak-temelli tabanını oluşturdu", "en": "HNS established its first source-backed baseline" },
+    "summary": { "tr": "12 çözüm, 13 birincil kaynak ve ilk haftalık görünüm.", "en": "Twelve solutions, thirteen primary sources, and the first weekly snapshot." },
+    "sourceIds": ["openai-harness-engineering", "microsoft-agent-framework-harness", "langchain-products"]
+  },
+  {
+    "id": "aaif-launch-2025",
+    "date": "2025-12-09",
+    "title": { "tr": "Linux Foundation Agentic AI Foundation'ı kurdu", "en": "Linux Foundation formed the Agentic AI Foundation" },
+    "summary": { "tr": "MCP, goose ve AGENTS.md üç kurucu proje olarak AAIF çatısı altında toplandı.", "en": "MCP, goose, and AGENTS.md were gathered as three founding projects under the AAIF." },
+    "sourceIds": ["aaif-launch"]
+  },
+  {
+    "id": "goose-aaif-move-2026",
+    "date": "2026-04-07",
+    "title": { "tr": "Goose AAIF'e taşındı", "en": "Goose moved to the AAIF" },
+    "summary": { "tr": "Block, Goose'u Linux Foundation/AAIF'e bağışladı; yönetişim tarafsızlaştı.", "en": "Block donated Goose to the Linux Foundation's AAIF; governance became neutral." },
+    "sourceIds": ["goose-aaif-blog"]
+  },
+  {
+    "id": "claude-code-w32-2026",
+    "date": "2026-08-07",
+    "title": { "tr": "Claude Code oturumlar arası mesajlaşmayı ve otomatik modu duyurdu", "en": "Claude Code announced cross-session messaging and auto mode" },
+    "summary": { "tr": "Oturumlar arası mesajlaşma ve kendi altyapısında yürütme duyuruldu; otomatik modun uygun planlarda 14 Ağustos itibarıyla varsayılan olması açıklandı.", "en": "Announced cross-session messaging and self-hosted execution; auto mode was scheduled to become the default on eligible plans from 14 August." },
+    "sourceIds": ["claude-code-whats-new-w32"]
+  },
+  {
+    "id": "hns-w36-expansion-2026",
+    "date": "2026-09-02",
+    "title": { "tr": "HNS W36 radar genişlemesi: 9 yeni çözüm", "en": "HNS W36 radar expansion: nine new solutions" },
+    "summary": { "tr": "Hermes Agent, Claude Code, OpenCode, Aider, Cline, Goose, Codex CLI, AWS Kiro ve Manus AI çözümlerine eklendi.", "en": "Hermes Agent, Claude Code, OpenCode, Aider, Cline, Goose, Codex CLI, AWS Kiro, and Manus AI were added." },
+    "sourceIds": ["hermes-agent-repo", "claude-code-docs", "opencode-repo", "aider-repo", "cline-repo", "goose-aaif-blog", "codex-cli-repo", "kiro-docs", "manus-features", "manus-wide-research-source", "manus-browser-operator-source"]
+  },
+  {
+    "id": "lmstudio-bionic-launch-2026",
+    "date": "2026-07-16",
+    "title": { "tr": "LM Studio Bionic'i açık modeller için yayımladı", "en": "LM Studio launched Bionic for open models" },
+    "summary": { "tr": "Kod, araştırma ve belge işleri için yerel, LM Link veya bulut modelini seçebilen ayrı Bionic uygulaması duyuruldu.", "en": "The separate Bionic app launched with local, LM Link, or cloud model choice for coding, research, and document work." },
+    "sourceIds": ["lmstudio-bionic-launch"]
+  },
+  {
+    "id": "kiro-ga-2025",
+    "date": "2025-11-17",
+    "title": {
+      "tr": "Kiro genel erişime açıldı",
+      "en": "Kiro became generally available"
+    },
+    "summary": {
+      "tr": "Resmî duyuru IDE, CLI, ekip planları ve belirtim doğruluğunu ele alır. Önceki Mayıs 2026 tarihi düzeltildi.",
+      "en": "The official announcement covers the IDE, CLI, team plans, and spec correctness. The previous May 2026 date was corrected."
+    },
+    "sourceIds": [
+      "kiro-general-availability"
+    ]
+  },
+  {
+    "id": "bionic-1-1-5-2026",
+    "date": "2026-09-19",
+    "title": {
+      "tr": "Bionic 1.1.5 sürüm notları yayımlandı",
+      "en": "Bionic 1.1.5 release notes published"
+    },
+    "summary": {
+      "tr": "Arayüz düzeltmeleri ve macOS için yeni çıkarım motoru belgeleniyor; HNS performans ölçümü değildir.",
+      "en": "Documents interface fixes and a new macOS inference engine; this is not an HNS performance measurement."
+    },
+    "sourceIds": [
+      "lmstudio-bionic-changelog-1-1-5"
+    ]
+  }
+]

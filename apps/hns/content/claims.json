@@ -1,0 +1,724 @@
+[
+  {
+    "id": "codex-environment-feedback",
+    "kind": "evidence",
+    "text": { "tr": "OpenAI, ajan öncelikli mühendislikte ortamları, sınırları ve geri bildirim döngülerini temel kaldıraç olarak tanımlar.", "en": "OpenAI identifies environments, boundaries, and feedback loops as core leverage in agent-first engineering." },
+    "sourceIds": ["openai-harness-engineering"],
+    "subjectIds": ["openai-codex"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî mühendislik yazısında doğrudan açıklanıyor.", "en": "Directly described in an official engineering publication." }
+  },
+  {
+    "id": "codex-repository-system",
+    "kind": "evidence",
+    "text": { "tr": "Sürüm kontrollü depo kayıtları ve mekanik mimari kuralları Codex çalışma sisteminin parçasıdır.", "en": "Versioned repository artifacts and mechanical architecture rules are part of the Codex working system." },
+    "sourceIds": ["openai-harness-engineering"],
+    "subjectIds": ["openai-codex"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî vaka anlatımında somut örneklerle destekleniyor.", "en": "Supported with concrete examples in the official case narrative." }
+  },
+  {
+    "id": "symphony-control-plane",
+    "kind": "evidence",
+    "text": { "tr": "Symphony, proje yönetimi panosunu sürekli çalışan kodlama ajanları için denetim düzlemi olarak kullanır.", "en": "Symphony uses a project-management board as a control plane for continuously running coding agents." },
+    "sourceIds": ["openai-symphony"],
+    "subjectIds": ["openai-symphony"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî OpenAI belirtim yazısında açıkça tanımlanıyor.", "en": "Explicitly defined in OpenAI's official specification article." }
+  },
+  {
+    "id": "anthropic-long-running-artifacts",
+    "kind": "evidence",
+    "text": { "tr": "Başlatıcı, artımlı görev yürütümü ve devir kayıtları bağlam pencereleri arasında ilerlemeyi destekler.", "en": "An initializer, incremental task execution, and handoff artifacts support progress across context windows." },
+    "sourceIds": ["anthropic-effective-harnesses"],
+    "subjectIds": ["anthropic-managed-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Anthropic'in deneysel harness çalışmasında doğrudan gösteriliyor.", "en": "Directly demonstrated in Anthropic's experimental harness work." }
+  },
+  {
+    "id": "anthropic-planner-evaluator",
+    "kind": "evidence",
+    "text": { "tr": "Planlayıcı–üretici–değerlendirici düzeni uzun süreli uygulama geliştirme harness'ında kullanıldı.", "en": "A planner–generator–evaluator arrangement was used in a long-running application-development harness." },
+    "sourceIds": ["anthropic-harness-design"],
+    "subjectIds": ["anthropic-managed-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî deney yazısındaki mimari tanımına dayanıyor.", "en": "Based on the architecture described in the official experiment article." }
+  },
+  {
+    "id": "anthropic-stale-assumptions",
+    "kind": "evidence",
+    "text": { "tr": "Model geliştikçe harness bileşenlerinin dayandığı varsayımlar geçersizleşebilir.", "en": "As models improve, assumptions encoded by harness components can become stale." },
+    "sourceIds": ["anthropic-harness-design", "anthropic-managed-agents"],
+    "subjectIds": ["anthropic-managed-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "İki resmî Anthropic mühendislik yazısında aynı ilke vurgulanıyor.", "en": "The same principle is emphasized in two official Anthropic engineering articles." }
+  },
+  {
+    "id": "anthropic-session-harness-sandbox",
+    "kind": "evidence",
+    "text": { "tr": "Managed Agents mimarisi oturum, harness ve korumalı alan arayüzlerini birbirinden ayırır.", "en": "The Managed Agents architecture separates session, harness, and sandbox interfaces." },
+    "sourceIds": ["anthropic-managed-agents"],
+    "subjectIds": ["anthropic-managed-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî mimari anlatımında doğrudan belirtiliyor.", "en": "Directly stated in the official architecture description." }
+  },
+  {
+    "id": "deepseek-plugin-architecture",
+    "kind": "evidence",
+    "text": { "tr": "DeepSeek Harness, Cordis üzerinde 'her şey eklentidir' mimarisi kullanır.", "en": "DeepSeek Harness uses an 'everything is a plugin' architecture powered by Cordis." },
+    "sourceIds": ["deepseek-harness-repo"],
+    "subjectIds": ["deepseek-harness"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî depo README'sinde tanımlanıyor.", "en": "Defined in the official repository README." }
+  },
+  {
+    "id": "deepseek-developer-preview",
+    "kind": "evidence",
+    "text": { "tr": "DeepSeek Harness geliştirici önizlemesi durumundadır ve uyumsuz değişiklikler beklenmektedir.", "en": "DeepSeek Harness is in developer preview and compatibility-breaking changes are expected." },
+    "sourceIds": ["deepseek-harness-repo"],
+    "subjectIds": ["deepseek-harness"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî depo açık bir önizleme uyarısı yayımlıyor.", "en": "The official repository publishes an explicit preview warning." }
+  },
+  {
+    "id": "microsoft-batteries-included",
+    "kind": "evidence",
+    "text": { "tr": "Microsoft Agent Framework Harness döngü, planlama, bellek, bağlam yönetimi, onaylar ve telemetri sağlar.", "en": "Microsoft Agent Framework Harness provides loop, planning, memory, context management, approvals, and telemetry." },
+    "sourceIds": ["microsoft-agent-framework-harness"],
+    "subjectIds": ["microsoft-agent-framework"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî yayın duyurusundaki özellik listesine dayanıyor.", "en": "Based on the feature list in the official release announcement." }
+  },
+  {
+    "id": "microsoft-python-dotnet",
+    "kind": "evidence",
+    "text": { "tr": "Harness hem Python hem .NET uygulamaları için sunulmaktadır.", "en": "The harness is offered for both Python and .NET applications." },
+    "sourceIds": ["microsoft-agent-framework-harness"],
+    "subjectIds": ["microsoft-agent-framework"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî Microsoft duyurusunda doğrudan belirtiliyor.", "en": "Directly stated in Microsoft's official announcement." }
+  },
+  {
+    "id": "langchain-stack-taxonomy",
+    "kind": "evidence",
+    "text": { "tr": "LangChain belgesi çatı, çalışma zamanı ve harness katmanlarını ayrı ürün sınıfları olarak ele alır.", "en": "LangChain documentation treats framework, runtime, and harness as distinct product classes." },
+    "sourceIds": ["langchain-products"],
+    "subjectIds": ["langchain-deep-agents", "langgraph"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî ürün sınıflandırması tablosuna dayanıyor.", "en": "Based on the official product taxonomy table." }
+  },
+  {
+    "id": "deep-agents-capabilities",
+    "kind": "evidence",
+    "text": { "tr": "Deep Agents; planlama, alt ajanlara görev devri, dosya sistemi ve bağlam yönetimi yeteneklerini LangGraph üzerinde birleştirir.", "en": "Deep Agents combines planning, subagent delegation, filesystem, and context management on LangGraph." },
+    "sourceIds": ["langchain-products"],
+    "subjectIds": ["langchain-deep-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî ürün belgesindeki yetenek listesine dayanıyor.", "en": "Based on the capability list in official product documentation." }
+  },
+  {
+    "id": "langgraph-durable-runtime",
+    "kind": "evidence",
+    "text": { "tr": "LangGraph, uzun süre çalışan durum bilgili ajanlar için kalıcı yürütme ve düşük seviyeli orkestrasyon çalışma zamanı sağlar.", "en": "LangGraph provides durable execution and a low-level orchestration runtime for long-running stateful agents." },
+    "sourceIds": ["langchain-products"],
+    "subjectIds": ["langgraph"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî LangChain ürün karşılaştırmasında tanımlanıyor.", "en": "Defined in LangChain's official product comparison." }
+  },
+  {
+    "id": "google-persistent-sandbox",
+    "kind": "evidence",
+    "text": { "tr": "Google Agent Runtime aynı korumalı alan durumunu bir ADK görev oturumu boyunca koruyabilir.", "en": "Google Agent Runtime can preserve one sandbox state across an ADK task session." },
+    "sourceIds": ["google-agent-runtime"],
+    "subjectIds": ["google-adk", "google-agent-runtime"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî ADK kod yürütme belgesinde işleyiş adımı olarak açıklanıyor.", "en": "Explained as part of the execution flow in official ADK documentation." }
+  },
+  {
+    "id": "google-restate-durable",
+    "kind": "evidence",
+    "text": { "tr": "ADK Restate bütünleştirmesi kalıcı LLM/araç yürütümü, insan katılımlı duraklatma/sürdürme ve kalıcı oturumlar sağlar.", "en": "The ADK Restate integration provides durable LLM/tool execution, HITL pause/resume, and persistent sessions." },
+    "sourceIds": ["google-adk-restate"],
+    "subjectIds": ["google-adk"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî bütünleştirme belgesindeki yetenek tablosuna dayanıyor.", "en": "Based on the capability table in official integration documentation." }
+  },
+  {
+    "id": "openhands-sdk-capabilities",
+    "kind": "evidence",
+    "text": { "tr": "OpenHands SDK yerel ve bulut ajanları, özel araçlar, Bash, web, MCP ve uzak ajan sunucusu sunar.", "en": "OpenHands SDK offers local/cloud agents, custom tools, Bash, web, MCP, and a remote agent server." },
+    "sourceIds": ["openhands-sdk"],
+    "subjectIds": ["openhands-sdk"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî SDK giriş sayfasındaki özelliklere dayanıyor.", "en": "Based on features listed on the official SDK introduction page." }
+  },
+  {
+    "id": "mini-linear-minimal",
+    "kind": "evidence",
+    "text": { "tr": "mini-SWE-agent yalnız Bash, doğrusal ileti geçmişi ve küçük bir ajan sınıfını bilinçli bir taban olarak kullanır.", "en": "mini-SWE-agent deliberately uses Bash, linear message history, and a small agent class as a baseline." },
+    "sourceIds": ["mini-swe-agent-repo"],
+    "subjectIds": ["mini-swe-agent"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî depo README'sindeki mimari gerekçeye dayanıyor.", "en": "Based on the architectural motivation in the official repository README." }
+  },
+  {
+    "id": "pydantic-durable-integrations",
+    "kind": "evidence",
+    "text": { "tr": "Pydantic AI, Temporal, DBOS, Prefect ve Restate için resmî kalıcı yürütme desteği sağlar.", "en": "Pydantic AI officially supports durable execution through Temporal, DBOS, Prefect, and Restate." },
+    "sourceIds": ["pydantic-durable-execution"],
+    "subjectIds": ["pydantic-ai"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî kalıcı yürütme belgesinde listeleniyor.", "en": "Listed in official durable-execution documentation." }
+  },
+  {
+    "id": "codex-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "Codex, depo bilgili harness mühendisliği için güçlü bir benimseme referansıdır.", "en": "Codex is a strong ADOPT reference for repository-aware harness engineering." },
+    "sourceIds": ["openai-harness-engineering"],
+    "subjectIds": ["openai-codex"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; resmî vaka anlatımı ve operasyonel uygulamalara dayanıyor.", "en": "HNS interpretation based on the official case narrative and operational practices." }
+  },
+  {
+    "id": "symphony-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Symphony, kodlama ajanı filosu orkestrasyonu için izlenmesi gereken yeni bir denetim düzlemi yaklaşımıdır.", "en": "Symphony is an emerging control-plane approach to watch for coding-agent fleet orchestration." },
+    "sourceIds": ["openai-symphony"],
+    "subjectIds": ["openai-symphony"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Belirtim yayımlanmış olsa da geniş üretim olgunluğu bu kaynakla doğrulanmıyor.", "en": "The specification is published, but broad production maturity is not established by this source." }
+  },
+  {
+    "id": "anthropic-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Managed Agents, modelle birlikte evrilen harness arayüzleri için önemli bir izleme referansıdır.", "en": "Managed Agents is an important WATCH reference for harness interfaces that evolve with models." },
+    "sourceIds": ["anthropic-managed-agents", "anthropic-harness-design"],
+    "subjectIds": ["anthropic-managed-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; mimari yenilik açık, dış olgunluk sinyali sınırlı.", "en": "HNS interpretation: the architecture is explicit, while external maturity evidence is limited." }
+  },
+  {
+    "id": "deepseek-radar-trial",
+    "kind": "watch-signal",
+    "text": { "tr": "DeepSeek Harness'ın açık eklenti mimarisi denemeye değer; önizleme uyarısı üretimde temkin gerektirir.", "en": "DeepSeek Harness's open plugin architecture merits a trial; its preview warning requires production caution." },
+    "sourceIds": ["deepseek-harness-repo"],
+    "subjectIds": ["deepseek-harness"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Deneme kararı resmî önizleme durumuyla sınırlanmıştır.", "en": "The TRIAL decision is bounded by the official preview status." }
+  },
+  {
+    "id": "microsoft-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "Microsoft harness, kurumsal yetenek kapsamı nedeniyle deneme konumundadır; yeni sürüm olduğu için olgunluğu izlenmelidir.", "en": "Microsoft's harness is TRIAL for its enterprise capability coverage; maturity should be monitored because the release is new." },
+    "sourceIds": ["microsoft-agent-framework-harness"],
+    "subjectIds": ["microsoft-agent-framework"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; özellik kapsamı resmî, olgunluk değerlendirmesi editoryaldir.", "en": "HNS interpretation: capability coverage is official; the maturity assessment is editorial." }
+  },
+  {
+    "id": "deep-agents-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "Deep Agents, çatı/çalışma zamanı/harness ayrımını incelemek için benimseme referans mimarisidir.", "en": "Deep Agents is an ADOPT reference architecture for studying the framework/runtime/harness distinction." },
+    "sourceIds": ["langchain-products"],
+    "subjectIds": ["langchain-deep-agents"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; resmî sınıflandırma ve özellik kümesine dayanıyor.", "en": "HNS interpretation based on official taxonomy and capability set." }
+  },
+  {
+    "id": "langgraph-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "LangGraph, kalıcı ve durum bilgili ajan çalışma zamanlarını anlamak için benimseme referansıdır.", "en": "LangGraph is an ADOPT reference for understanding durable stateful agent runtimes." },
+    "sourceIds": ["langchain-products"],
+    "subjectIds": ["langgraph"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; resmî çalışma zamanı tanımı ve dayanıklılık özelliklerine dayanıyor.", "en": "HNS interpretation based on the official runtime definition and durability features." }
+  },
+  {
+    "id": "google-adk-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "ADK, kalıcı yürütme eklentileri ve bütünleştirmeleri nedeniyle deneme için uygundur.", "en": "ADK is suitable for TRIAL because of its durable plugins and execution integrations." },
+    "sourceIds": ["google-agent-runtime", "google-adk-restate"],
+    "subjectIds": ["google-adk"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; iki resmî bütünleştirme belgesine dayanıyor.", "en": "HNS interpretation based on two official integration documents." }
+  },
+  {
+    "id": "google-runtime-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Agent Runtime'ın kalıcı korumalı alan yaklaşımı yürütme katmanı için izlenmelidir.", "en": "Agent Runtime's persistent sandbox approach should be watched at the execution layer." },
+    "sourceIds": ["google-agent-runtime"],
+    "subjectIds": ["google-agent-runtime"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Erken sinyal; resmî yetenek doğrulansa da bağımsız olgunluk verisi yoktur.", "en": "Early signal: the capability is official, but independent maturity evidence is unavailable." }
+  },
+  {
+    "id": "openhands-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "OpenHands SDK, modelden bağımsız yazılım ajanı altyapısı için deneme adayıdır.", "en": "OpenHands SDK is a TRIAL candidate for model-agnostic software-agent infrastructure." },
+    "sourceIds": ["openhands-sdk"],
+    "subjectIds": ["openhands-sdk"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; resmî SDK kapsamına dayanıyor.", "en": "HNS interpretation based on the official SDK scope." }
+  },
+  {
+    "id": "mini-radar-experiment",
+    "kind": "synthesis",
+    "text": { "tr": "mini-SWE-agent, harness karmaşıklığının etkisini ayırmak için deney tabanıdır.", "en": "mini-SWE-agent is an EXPERIMENT baseline for isolating the effect of harness complexity." },
+    "sourceIds": ["mini-swe-agent-repo"],
+    "subjectIds": ["mini-swe-agent"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; projenin bilinçli minimal tasarımına dayanıyor.", "en": "HNS interpretation based on the project's deliberately minimal design." }
+  },
+  {
+    "id": "pydantic-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "Pydantic AI, birden çok kalıcı yürütme arka ucunu karşılaştırmak için deneme referansıdır.", "en": "Pydantic AI is a TRIAL reference for comparing multiple durable backends." },
+    "sourceIds": ["pydantic-durable-execution"],
+    "subjectIds": ["pydantic-ai"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; resmî desteklenen bütünleştirme listesine dayanıyor.", "en": "HNS interpretation based on the list of officially supported integrations." }
+  },
+  {
+    "id": "weekly-layer-convergence",
+    "kind": "synthesis",
+    "text": { "tr": "Önde gelen ekosistemler çatı, çalışma zamanı, harness ve orkestrasyon katmanlarını daha açık biçimde ayırmaya başlıyor.", "en": "Leading ecosystems are beginning to separate framework, runtime, harness, and orchestration layers more explicitly." },
+    "sourceIds": ["openai-symphony", "microsoft-agent-framework-harness", "langchain-products", "google-agent-runtime"],
+    "subjectIds": ["openai-symphony", "microsoft-agent-framework", "langchain-deep-agents", "langgraph", "google-agent-runtime"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Birden çok resmî kaynaktan türetilen HNS sentezidir; bağımsız pazar ölçümü değildir.", "en": "HNS synthesis derived from multiple official sources; it is not an independent market measurement." }
+  },
+  {
+    "id": "hermes-learning-loop",
+    "kind": "evidence",
+    "text": { "tr": "Hermes deneyimden yeniden kullanılabilir beceriler oluşturur; FTS5 araması ise geçmiş oturumları geri çağırmak için kullanılır.", "en": "Hermes creates reusable skills from experience; FTS5 search is used to recall past sessions." },
+    "sourceIds": ["hermes-agent-repo", "hermes-agent-docs"],
+    "subjectIds": ["hermes-agent"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "hermes-persistent-memory",
+    "kind": "evidence",
+    "text": { "tr": "Hermes, MEMORY.md ve USER.md üzerinden oturumlar arası kullanıcı ve proje belleği taşır.", "en": "Hermes carries user and project memory across sessions via MEMORY.md and USER.md." },
+    "sourceIds": ["hermes-agent-docs"],
+    "subjectIds": ["hermes-agent"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî özellik sayfasında üç katmanlı belleğin parçası olarak listeleniyor.", "en": "Listed in the official features page as part of the three-layer memory stack." }
+  },
+  {
+    "id": "hermes-mcp-toolsets",
+    "kind": "evidence",
+    "text": { "tr": "Hermes araçları kümeler halinde düzenler ve MCP sunucularıyla genişletir; araç sayısı kurulum ve sürüme bağlıdır.", "en": "Hermes organizes tools into toolsets and extends them with MCP servers; tool counts depend on installation and version." },
+    "sourceIds": ["hermes-agent-docs"],
+    "subjectIds": ["hermes-agent"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "hermes-multi-platform-gateway",
+    "kind": "evidence",
+    "text": { "tr": "Hermes ağ geçidi Telegram, Discord, Slack, WhatsApp, Signal ve CLI kanallarını bir süreçten yönetebilir.", "en": "The Hermes gateway can serve Telegram, Discord, Slack, WhatsApp, Signal, and CLI channels from one process." },
+    "sourceIds": ["hermes-agent-repo"],
+    "subjectIds": ["hermes-agent"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "hermes-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Hermes Agent'ın kapalı öğrenme döngüsü uzun-dönem kişisel asistanlar için izlenmesi gereken farklı bir mimari sinyaldir.", "en": "Hermes Agent's closed learning loop is a distinct architectural signal worth watching for long-term personal assistants." },
+    "sourceIds": ["hermes-agent-repo", "hermes-agent-docs"],
+    "subjectIds": ["hermes-agent"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; benzersiz bir bellek/beceri mimarisi var, olgunluk sinyali erken.", "en": "HNS interpretation: the memory and skill architecture is unique; maturity evidence is early." }
+  },
+  {
+    "id": "claude-subagent-isolation",
+    "kind": "evidence",
+    "text": { "tr": "Claude Code alt ajanları ayrı bağlam penceresi, izin kümesi ve isteğe bağlı çalışma ağacı yalıtımıyla çalışır.", "en": "Claude Code subagents run with their own context window, permission set, and optional worktree isolation." },
+    "sourceIds": ["claude-code-docs"],
+    "subjectIds": ["claude-code"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî alt ajan belgesinde yapı ve alanlar açıkça listelenir.", "en": "The official subagent documentation explicitly lists the structure and fields." }
+  },
+  {
+    "id": "claude-permission-modes",
+    "kind": "evidence",
+    "text": { "tr": "Claude Code onay davranışı izin kipine ve kurallara bağlıdır; otomatik inceleme ile izinleri atlama farklıdır ve yıkıcı komutların her kipte onay isteyeceği varsayılamaz.", "en": "Claude Code approval behavior depends on mode and rules; automatic review differs from bypass, and destructive commands cannot be assumed to prompt in every mode." },
+    "sourceIds": ["claude-permissions"],
+    "subjectIds": ["claude-code"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "claude-self-hosted-runner",
+    "kind": "evidence",
+    "text": { "tr": "Claude Code'un kendi altyapısında çalışan yürütücüsü, bulut oturumlarını kurumun altyapısında yürütür.", "en": "Claude Code self-hosted runners execute cloud sessions on the organization's own infrastructure." },
+    "sourceIds": ["claude-code-whats-new-w32"],
+    "subjectIds": ["claude-code"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî notlarda kendi altyapısında çalışma özelliği ve `claude self-hosted-runner` komutu duyurulur.", "en": "Official notes announce the self-hosted environment feature and the `claude self-hosted-runner` command." }
+  },
+  {
+    "id": "claude-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "Claude Code, alt ajan yalıtımı ve izin modeli için benimseme referansı niteliğindedir.", "en": "Claude Code is an ADOPT reference for subagent isolation and its permission model." },
+    "sourceIds": ["claude-code-docs", "claude-code-whats-new-w32"],
+    "subjectIds": ["claude-code"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; alt ajan ve izin modelleri açıkça belgelenmiş olgun ürün özellikleridir.", "en": "HNS interpretation: subagent and permission models are explicitly documented mature product features." }
+  },
+  {
+    "id": "opencode-lsp-loop",
+    "kind": "evidence",
+    "text": { "tr": "OpenCode, düzenleme sonrasında LSP sunucularından gelen derleyici tanılarını modelin bir sonraki turuna geri besler.", "en": "OpenCode feeds compiler diagnostics from Language Server Protocol servers back into the model's next turn after edits." },
+    "sourceIds": ["opencode-repo"],
+    "subjectIds": ["opencode"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî belgelerde 20'den fazla dil için LSP bütünleştirmesi ayrıntılı olarak açıklanıyor.", "en": "Official documentation describes LSP integration for 20+ languages in detail." }
+  },
+  {
+    "id": "opencode-provider-agnostic",
+    "kind": "evidence",
+    "text": { "tr": "OpenCode Models.dev üzerinden 75+ sağlayıcıyı ve yerel Ollama uçlarını destekler.", "en": "OpenCode supports 75+ providers via Models.dev and local Ollama endpoints." },
+    "sourceIds": ["opencode-repo"],
+    "subjectIds": ["opencode"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Depo README ve docs.opencode.ai sağlayıcı listesini açıkça yayımlar.", "en": "Repository README and docs.opencode.ai publish the provider list explicitly." }
+  },
+  {
+    "id": "opencode-build-plan-agents",
+    "kind": "evidence",
+    "text": { "tr": "OpenCode, Build ve Plan olmak üzere iki yerleşik birincil ajanla, General ve Explore olmak üzere iki yerleşik alt ajanla gelir; Scout artık sayfada belgelenmiyor. Plan kipinin araç erişimi izinlerle yapılandırılır.", "en": "OpenCode comes with two built-in primary agents, Build and Plan, and two built-in subagents, General and Explore; Scout is no longer documented. Plan tool access is configured through permissions." },
+    "sourceIds": ["opencode-agents"],
+    "subjectIds": ["opencode"],
+    "reviewedAt": "2026-10-24",
+    "confidence": { "tr": "24 Ekim 2026 tarihinde resmî kaynakla karşılaştırıldı; sayfa iki alt ajanı adlandırıyor ama özet satırında hâlâ üç yerleşik alt ajandan söz ediyor, belgelenen davranıştır ve bağımsız çalışma testi değildir.", "en": "Compared with the official source on 24 October 2026; the page names two subagents while its summary line still says three built-in subagents, documented behavior and not an independent runtime test." }
+  },
+  {
+    "id": "opencode-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "OpenCode, sağlayıcıdan bağımsız bir kodlama harness'ı olarak benimseme referansıdır.", "en": "OpenCode is an ADOPT reference as a provider-agnostic coding harness." },
+    "sourceIds": ["opencode-repo"],
+    "subjectIds": ["opencode"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; MIT lisansı, LSP ve 75+ sağlayıcı kombinasyonu olgunlaşmış bir referans oluşturur.", "en": "HNS interpretation: MIT licensing, LSP, and 75+ providers together form a mature reference." }
+  },
+  {
+    "id": "aider-architect-editor",
+    "kind": "evidence",
+    "text": { "tr": "Aider'ın mimar/düzenleyici modu planlama için güçlü bir model, uygulama için hızlı bir düzenleyici model ayırır.", "en": "Aider's architect/editor mode separates a strong model for planning from a fast editor model for implementation." },
+    "sourceIds": ["aider-repo"],
+    "subjectIds": ["aider"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî belgeler `--architect` ve `--editor-model` bayraklarını ayrıntılı olarak açıklar.", "en": "Official documentation describes the `--architect` and `--editor-model` flags in detail." }
+  },
+  {
+    "id": "aider-atomic-commits",
+    "kind": "evidence",
+    "text": { "tr": "Aider her değişikliği açıklayıcı mesajlı atomik git işlemesi olarak yazar; geri alma standart git komutlarıyla yapılır.", "en": "Aider writes every change as an atomic git commit with a descriptive message; rollback uses standard git." },
+    "sourceIds": ["aider-repo"],
+    "subjectIds": ["aider"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "README ve yapılandırma belgeleri otomatik işleme anlamını tanımlar.", "en": "README and configuration documentation define the auto-commit semantics." }
+  },
+  {
+    "id": "aider-repo-map",
+    "kind": "evidence",
+    "text": { "tr": "Aider'ın depo haritası, tree-sitter ile çok dosyalı kod tabanlarını özetler ve bağlam bütçesini korur.", "en": "Aider's repo-map uses tree-sitter to summarize multi-file codebases and protect the context budget." },
+    "sourceIds": ["aider-repo"],
+    "subjectIds": ["aider"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî belgeler depo haritasının büyük depolarda nasıl çalıştığını açıklar.", "en": "Official documentation explains how repo-map operates on large repositories." }
+  },
+  {
+    "id": "aider-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "Aider, git yerel eşli programlama için deneme referansıdır.", "en": "Aider is a TRIAL reference for git-native pair programming." },
+    "sourceIds": ["aider-repo"],
+    "subjectIds": ["aider"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; 0.x sürümde aktif geliştirme var ve komut satırı aracı olarak net bir niş sunuyor.", "en": "HNS interpretation: active development on 0.x, and the tool occupies a clear terminal niche." }
+  },
+  {
+    "id": "cline-plan-act",
+    "kind": "evidence",
+    "text": { "tr": "Cline planlama ve uygulama kiplerini ayırır; eylem onayları yapılandırılabilir. Otomatik onay ve YOLO seçenekleri nedeniyle her dosya değişikliği veya komut için insan onayı garanti edilmez.", "en": "Cline separates planning and execution; action approvals are configurable. Auto Approve and YOLO mean human approval is not guaranteed for every file change or command." },
+    "sourceIds": ["cline-repo", "cline-auto-approve"],
+    "subjectIds": ["cline"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "cline-mcp-tool-creation",
+    "kind": "evidence",
+    "text": { "tr": "Cline kendi MCP sunucularını oluşturabilir ve MCP pazarından ek araçlar yükleyebilir.", "en": "Cline can create its own MCP servers and load additional tools from the MCP marketplace." },
+    "sourceIds": ["cline-repo"],
+    "subjectIds": ["cline"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî belgelerde MCP pazarı ve çalışma zamanında araç oluşturma yeteneği listelenir.", "en": "Official documentation lists the MCP marketplace and runtime tool creation." }
+  },
+  {
+    "id": "cline-byok",
+    "kind": "evidence",
+    "text": { "tr": "Cline; Anthropic, OpenAI, Google, Bedrock, Vertex, OpenRouter, Groq, Cerebras, DeepSeek ve yerel Ollama dahil kendi anahtarını kullanma seçeneğini destekler.", "en": "Cline supports BYOK across Anthropic, OpenAI, Google, Bedrock, Vertex, OpenRouter, Groq, Cerebras, DeepSeek, and local Ollama." },
+    "sourceIds": ["cline-repo"],
+    "subjectIds": ["cline"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Cline belgeleri ve sağlayıcı listesi her bir sağlayıcıyı açıkça anır.", "en": "Cline documentation and provider list explicitly name each provider." }
+  },
+  {
+    "id": "cline-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "Cline, IDE içinde onay kapısıyla çalışan ajanlar için deneme referansıdır.", "en": "Cline is a TRIAL reference for IDE-resident approval-gated agents." },
+    "sourceIds": ["cline-repo"],
+    "subjectIds": ["cline"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; onay ve kendi anahtarını kullanma seçeneğinin birleşimi net bir farklılaşmadır.", "en": "HNS interpretation: the combination of approval gating and BYOK is a clear differentiator." }
+  },
+  {
+    "id": "goose-aaif-governance",
+    "kind": "evidence",
+    "text": { "tr": "Goose, Block tarafından Linux Foundation bünyesindeki Agentic AI Foundation'a bağışlandı.", "en": "Goose was donated by Block to the Agentic AI Foundation under the Linux Foundation." },
+    "sourceIds": ["goose-aaif-blog", "aaif-launch"],
+    "subjectIds": ["goose"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "Resmî blog duyurusu ve Linux Foundation basın bülteni bağışı doğrular.", "en": "The official blog announcement and Linux Foundation press release confirm the donation." }
+  },
+  {
+    "id": "goose-mcp-extensions",
+    "kind": "evidence",
+    "text": { "tr": "Goose, MCP tabanlı uzantılarla araçlara bağlanır; uzantı sayısı birlikte çalışabilirlik veya güvenlik garantisi değildir.", "en": "Goose connects to tools through MCP-based extensions; extension counts do not guarantee interoperability or safety." },
+    "sourceIds": ["goose-custom-distributions"],
+    "subjectIds": ["goose"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "goose-custom-distro",
+    "kind": "evidence",
+    "text": { "tr": "Goose Özel Dağıtım kavramı, kuruluşların önceden yapılandırılmış ajan paketleri oluşturmasına izin verir.", "en": "Goose's Custom Distro concept lets organizations ship pre-configured agent bundles." },
+    "sourceIds": ["goose-custom-distributions"],
+    "subjectIds": ["goose"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "Resmî blog yazısında Özel Dağıtım kapsamı listelenir.", "en": "The official blog post lists the Custom Distro scope." }
+  },
+  {
+    "id": "goose-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "Goose, tarafsız yönetim altındaki MCP referans ajanı olarak deneme listesindedir.", "en": "Goose is a TRIAL candidate as the reference agent for MCP under neutral governance." },
+    "sourceIds": ["goose-aaif-blog", "aaif-launch"],
+    "subjectIds": ["goose"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; AAIF yönetişimi ve geniş MCP ekosisteminin birleşimi izlemeye değer.", "en": "HNS interpretation: AAIF governance plus a broad MCP ecosystem is worth tracking." }
+  },
+  {
+    "id": "codex-cli-kernel-sandbox",
+    "kind": "evidence",
+    "text": { "tr": "Codex Linux korumalı alan yardımcısı süreç kısıtları için no_new_privs ve seccomp, dosya sistemi yalıtımı için bubblewrap kullanır. Etkin koruma seçilen erişim politikasına bağlıdır.", "en": "The Codex Linux sandbox helper uses no_new_privs and seccomp for process restrictions and bubblewrap for filesystem isolation. Effective protection depends on the selected access policy." },
+    "sourceIds": ["codex-linux-sandbox"],
+    "subjectIds": ["openai-codex-cli"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "Resmî kaynak kodundaki kapsam açıklamasına dayanır; bağımsız güvenlik testi değildir.", "en": "Based on scope documented in official source code; not an independent security test." }
+  },
+  {
+    "id": "codex-cli-persistent-thread",
+    "kind": "evidence",
+    "text": { "tr": "Codex oturum yürütme kayıtlarını JSONL biçiminde tutar; durum katmanı bu kayıtlardan üstveriyi yerel SQLite veritabanına yansıtır. SQLite tek başına tüm oturumun kaynağı değildir.", "en": "Codex keeps rollout records in JSONL; its state layer mirrors metadata from those records into local SQLite. SQLite alone is not the complete session record." },
+    "sourceIds": ["codex-state-store"],
+    "subjectIds": ["openai-codex-cli"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "Resmî kaynak kodundaki kapsam açıklamasına dayanır; bağımsız güvenlik testi değildir.", "en": "Based on scope documented in official source code; not an independent security test." }
+  },
+  {
+    "id": "codex-cli-approval-policy",
+    "kind": "evidence",
+    "text": { "tr": "Codex salt okunur, çalışma alanına yazma ve sınırsız erişim önayarlarını ayırır. Korumalı alan kapsamı, insan onayı politikasıyla aynı şey değildir.", "en": "Codex distinguishes read-only, workspace-write, and full-access presets. Sandbox scope is separate from human approval policy." },
+    "sourceIds": ["codex-sandbox-presets"],
+    "subjectIds": ["openai-codex-cli"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "codex-cli-radar-adopt",
+    "kind": "synthesis",
+    "text": { "tr": "Codex CLI, çekirdek seviyesinde korumalı alan ve kalıcı görev mimarisi için benimseme referansıdır.", "en": "Codex CLI is an ADOPT reference for kernel-level sandboxing and persistent thread architecture." },
+    "sourceIds": ["codex-cli-repo"],
+    "subjectIds": ["openai-codex-cli"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; benzersizlik veya diğer çözümlerden üstünlük iddiası değildir.", "en": "HNS interpretation; no claim of uniqueness or superiority over other solutions." }
+  },
+  {
+    "id": "kiro-spec-driven",
+    "kind": "evidence",
+    "text": { "tr": "Kiro belirtim akışını requirements.md (ya da bugfix.md), design.md ve tasks.md olarak ayrı kayıtlarla yapılandırır; gereksinimler kullanıcı hikâyeleri ve kabul ölçütleriyle yazılır.", "en": "Kiro structures specification work into separate requirements.md (or bugfix.md), design.md, and tasks.md artifacts; requirements are written as user stories with acceptance criteria." },
+    "sourceIds": ["kiro-specs"],
+    "subjectIds": ["aws-kiro"],
+    "reviewedAt": "2026-10-24",
+    "confidence": { "tr": "24 Ekim 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 24 October 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "kiro-agent-hooks",
+    "kind": "evidence",
+    "text": { "tr": "Kiro dosya değişiklikleri, araç kullanımı ve görev yürütümü gibi olaylara tetikleyici bağlar; desteklenen olaylar IDE ve CLI arasında değişir.", "en": "Kiro attaches hooks to events such as file changes, tool use, and task execution; supported events differ between IDE and CLI." },
+    "sourceIds": ["kiro-hooks"],
+    "subjectIds": ["aws-kiro"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "21 Eylül 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 21 September 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "kiro-multi-model-bedrock",
+    "kind": "evidence",
+    "text": { "tr": "Kiro model seçimi ve Auto yönlendirmesi sunar; katalog GPT-5.6, Claude Fable/Opus/Sonnet/Haiku, Kimi K3, DeepSeek 3.2, MiniMax, GLM-5 ve Qwen3 Coder Next modellerini kapsadığı için bütün görevler için sabit bir model çifti sözleşmesi değildir.", "en": "Kiro offers model selection and Auto routing; the catalog spans GPT-5.6, Claude Fable/Opus/Sonnet/Haiku, Kimi K3, DeepSeek 3.2, MiniMax, GLM-5, and Qwen3 Coder Next, so no particular model pair is a fixed contract for all tasks." },
+    "sourceIds": ["kiro-models"],
+    "subjectIds": ["aws-kiro"],
+    "reviewedAt": "2026-10-24",
+    "confidence": { "tr": "24 Ekim 2026 tarihinde resmî kaynakla karşılaştırıldı; belgelenen davranıştır, bağımsız çalışma testi değildir.", "en": "Compared with the official source on 24 October 2026; documented behavior, not an independent runtime test." }
+  },
+  {
+    "id": "kiro-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Kiro'nun belirtim odaklı yaklaşımı harness tasarımı için izlenmesi gereken yeni bir orkestrasyon sinyalidir.", "en": "Kiro's spec-driven approach is a watch-worthy new orchestration signal for harness design." },
+    "sourceIds": ["kiro-docs"],
+    "subjectIds": ["aws-kiro"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS yorumu; belirtimi tek doğruluk kaynağı sayan yaklaşım yeni ve henüz geniş bağımsız doğrulama yok.", "en": "HNS interpretation: the spec-as-source-of-truth model is new and lacks broad independent validation." }
+  },
+  {
+    "id": "manus-cloud-sandbox",
+    "kind": "evidence",
+    "text": { "tr": "Manus her görev için ağ, dosya sistemi, tarayıcı ve yazılım araçları bulunan yalıtılmış bir bulut sanal makinesi ayırır.", "en": "Manus allocates an isolated cloud virtual machine for each task with networking, a filesystem, a browser, and software tools." },
+    "sourceIds": ["manus-features"],
+    "subjectIds": ["manus-ai"],
+    "reviewedAt": "2026-09-04",
+    "confidence": { "tr": "Resmî Manus yazısı korumalı alanın kapsamını ve yalıtımını açıkça listeler.", "en": "The official Manus article explicitly lists the sandbox scope and isolation model." }
+  },
+  {
+    "id": "manus-wide-research",
+    "kind": "evidence",
+    "text": { "tr": "Manus Wide Research tek bir araştırma görevini paralel yüzlerce alt ajana yayar.", "en": "Manus Wide Research fans a single research task out across hundreds of parallel subagents." },
+    "sourceIds": ["manus-wide-research-source"],
+    "subjectIds": ["manus-ai"],
+    "reviewedAt": "2026-09-04",
+    "confidence": { "tr": "Resmî Manus yazısı Wide Research mimarisini tanımlar.", "en": "The official Manus article defines the Wide Research architecture." }
+  },
+  {
+    "id": "manus-browser-operator",
+    "kind": "evidence",
+    "text": { "tr": "Manus Browser Operator, kullanıcının yetkilendirdiği yerel tarayıcı oturumunda mevcut girişleri ve güvenilen yerel bağlantıyı kullanır.", "en": "Manus Browser Operator uses existing logins and the trusted local connection in a user-authorized local browser session." },
+    "sourceIds": ["manus-browser-operator-source"],
+    "subjectIds": ["manus-ai"],
+    "reviewedAt": "2026-09-04",
+    "confidence": { "tr": "Resmî Manus yazısı Browser Operator'ı ve kullanıcı denetimlerini ayrıntılı olarak belgeler.", "en": "The official Manus article documents Browser Operator and its user controls in detail." }
+  },
+  {
+    "id": "manus-radar-watch",
+    "kind": "watch-signal",
+    "text": { "tr": "Manus'un bulut korumalı alanı ve paralel araştırma mimarisi, yönetilen harness sınıfı için izlenmesi gereken yeni bir sinyaldir.", "en": "Manus's cloud-sandbox and parallel-research architecture is a watch-worthy signal for the managed-harness class." },
+    "sourceIds": ["manus-features", "manus-wide-research-source", "manus-browser-operator-source"],
+    "subjectIds": ["manus-ai"],
+    "reviewedAt": "2026-09-04",
+    "confidence": { "tr": "HNS yorumu; hizmet olarak sunuluyor ve geniş bağımsız olgunluk verisi henüz mevcut değil.", "en": "HNS interpretation: the service is delivered as a managed product and broad independent maturity data is not yet available." }
+  },
+  {
+    "id": "weekly-canonicalization",
+    "kind": "synthesis",
+    "text": { "tr": "Claude Code, Codex CLI ve OpenCode izin, yürütme ve sağlayıcı tercihlerini karşılaştırmak için üç örnektir; bu seçki pazar liderliği veya evrensel üstünlük göstermez.", "en": "Claude Code, Codex CLI, and OpenCode are three examples for comparing permission, execution, and provider choices; this selection does not establish market leadership or universal superiority." },
+    "sourceIds": ["claude-permissions", "codex-sandbox-presets", "opencode-agents"],
+    "subjectIds": ["claude-code", "openai-codex-cli", "opencode"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "HNS editoryal sentezi; ortak bir karşılaştırmalı çalışma testi veya pazar ölçümü değildir.", "en": "HNS editorial synthesis; not a shared comparative runtime test or market measurement." }
+  },
+  {
+    "id": "weekly-permission-divergence",
+    "kind": "synthesis",
+    "text": { "tr": "İşletim sistemi yalıtımı, araç izinleri ve insan onayı ayrı denetimlerdir. Codex, Claude Code ve Cline incelemeleri etkin yapılandırmayı ayrıca kaydetmeyi gerektirir.", "en": "OS isolation, tool permissions, and human approval are separate controls. Reviews of Codex, Claude Code, and Cline require recording the active configuration." },
+    "sourceIds": ["codex-sandbox-presets", "claude-permissions", "cline-auto-approve"],
+    "subjectIds": ["openai-codex-cli", "claude-code", "cline"],
+    "reviewedAt": "2026-09-21",
+    "confidence": { "tr": "HNS editoryal sentezi; ortak bir karşılaştırmalı çalışma testi veya pazar ölçümü değildir.", "en": "HNS editorial synthesis; not a shared comparative runtime test or market measurement." }
+  },
+  {
+    "id": "weekly-open-governance",
+    "kind": "synthesis",
+    "text": { "tr": "Goose, MCP ve AGENTS.md'nin AAIF/Linux Foundation çatısı altında toplanması, açık ajan yönetişimi için yeni bir dönüm noktasıdır.", "en": "The gathering of Goose, MCP, and AGENTS.md under AAIF/Linux Foundation marks a new turning point for open agentic governance." },
+    "sourceIds": ["aaif-launch", "goose-aaif-blog"],
+    "subjectIds": ["goose"],
+    "reviewedAt": "2026-09-02",
+    "confidence": { "tr": "HNS sentezi; resmî Linux Foundation duyurusu ve Goose blog yazısına dayanır.", "en": "HNS synthesis based on the official Linux Foundation announcement and the Goose blog post." }
+  },
+  {
+    "id": "bionic-agentic-harness",
+    "kind": "evidence",
+    "text": { "tr": "LM Studio, Bionic'i özellikle kodlama ve belge işleri için tasarlanmış bir ajan harness'ı ve LM Studio'dan ayrı bir uygulama olarak tanımlar.", "en": "LM Studio describes Bionic as an agentic harness especially for coding and document work, delivered as a separate app from LM Studio." },
+    "sourceIds": ["lmstudio-bionic-docs"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "Ürün sınıfı ve uygulama sınırı resmî Bionic giriş belgesinde doğrudan belirtilir.", "en": "The product class and separate-app boundary are stated directly in the official Bionic introduction." }
+  },
+  {
+    "id": "bionic-hybrid-model-execution",
+    "kind": "evidence",
+    "text": { "tr": "Bir Bionic oturumu modeli kullanıcının bilgisayarında, LM Link üzerinden başka bir cihazda veya sıfır veri saklamalı LM Studio Secure Cloud'da çalıştırabilir.", "en": "A Bionic session can run its model locally, remotely on another device through LM Link, or in LM Studio Secure Cloud with Zero Data Retention." },
+    "sourceIds": ["lmstudio-bionic-docs", "lmstudio-bionic-launch"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "Üç çalıştırma seçeneği resmî ürün belgesi ve duyuruda aynı şekilde listelenir.", "en": "All three execution options are listed consistently in the official product documentation and launch announcement." }
+  },
+  {
+    "id": "bionic-code-workflow",
+    "kind": "evidence",
+    "text": { "tr": "Bionic yerel kod tabanını dizinler; dosya arayabilir ve düzenleyebilir, kabuk komutları ile testleri çalıştırabilir ve değişiklikleri satır içi ya da Git farkı olarak gösterebilir.", "en": "Bionic indexes a local codebase, searches and edits files, runs shell commands and tests, and exposes changes through inline and Git diffs." },
+    "sourceIds": ["lmstudio-bionic-coding", "lmstudio-bionic-launch"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "Yetenekler ve önerilen incele-değiştir-test et akışı resmî kodlama belgesinde açıklanır.", "en": "The capabilities and inspect-change-test workflow are documented in the official coding guide." }
+  },
+  {
+    "id": "bionic-project-session-lifecycle",
+    "kind": "evidence",
+    "text": { "tr": "Bionic projeleri ortak dosya bağlamını paylaşan ayrı görev oturumları içerir; oturumlar arka planda çalışabilir, yan yana açılabilir ve çatallanabilir.", "en": "Bionic projects contain separate task sessions that share file context; sessions can run in the background, open side by side, and be forked." },
+    "sourceIds": ["lmstudio-bionic-projects"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "Proje ve oturum davranışları resmî yaşam döngüsü belgesinde doğrudan listelenir.", "en": "Project and session behaviors are listed directly in the official lifecycle documentation." }
+  },
+  {
+    "id": "bionic-auto-review-governance",
+    "kind": "evidence",
+    "text": { "tr": "Bionic Auto Review önce kabuk komutunu belirlenimci Shell Judge ile çözümler; güvenli olduğu kanıtlanamayan komutları bağlamı gören ayrı bir inceleyici ajana aktarır ve gerektiğinde kullanıcıya bırakır.", "en": "Bionic Auto Review first analyzes a shell command with the deterministic Shell Judge, then sends commands not proven safe to a context-aware reviewer agent and falls back to the user when required." },
+    "sourceIds": ["lmstudio-bionic-auto-review"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "İki aşamalı karar hattı ve kullanıcıya geri dönme koşulları resmî mühendislik yazısında ayrıntılıdır.", "en": "The two-stage decision pipeline and human fallback conditions are detailed in the official engineering article." }
+  },
+  {
+    "id": "bionic-radar-trial",
+    "kind": "synthesis",
+    "text": { "tr": "LM Studio Bionic; yerel, uzak ve sıfır veri saklamalı bulut modellerini aynı üretkenlik harness'ında birleştiren yeni bir deneme adayıdır.", "en": "LM Studio Bionic is a new TRIAL candidate for unifying local, remote, and Zero-Data-Retention cloud models in one productivity harness." },
+    "sourceIds": ["lmstudio-bionic-docs", "lmstudio-bionic-coding", "lmstudio-bionic-auto-review", "lmstudio-bionic-changelog-1-1-1"],
+    "subjectIds": ["lmstudio-bionic"],
+    "reviewedAt": "2026-09-06",
+    "confidence": { "tr": "HNS yorumu; resmî belgeler yetenekleri doğruluyor, ancak Temmuz 2026 çıkışlı ürün için geniş bağımsız olgunluk verisi henüz sınırlı.", "en": "HNS interpretation: official documentation verifies the capabilities, while broad independent maturity evidence remains limited for a product launched in July 2026." }
+  },
+  {
+    "id": "bionic-september-release",
+    "kind": "evidence",
+    "text": {
+      "tr": "Bionic 1.1.4 geçmiş oturumlara başvuru ve geri yükleme sınırını aşan dosya işlemleri için onay istemleri ekledi. 1.1.5, 19 Eylül 2026 tarihli resmî sürümdür.",
+      "en": "Bionic 1.1.4 added session-history references and approval prompts for file operations beyond checkpoint limits. Version 1.1.5 has official release notes dated 19 September 2026."
+    },
+    "sourceIds": [
+      "lmstudio-bionic-changelog-1-1-4",
+      "lmstudio-bionic-changelog-1-1-5"
+    ],
+    "subjectIds": [
+      "lmstudio-bionic"
+    ],
+    "reviewedAt": "2026-09-21",
+    "confidence": {
+      "tr": "Resmî sürüm notlarına dayanır; hız veya güvenlik sonucu ölçülmedi.",
+      "en": "Based on official release notes; no performance or safety outcome was measured."
+    }
+  }
+]

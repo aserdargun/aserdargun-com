@@ -1,0 +1,82 @@
+[
+  {
+    "id": "foundations",
+    "title": { "tr": "Harness mühendisliği nedir?", "en": "What is Harness Engineering?" },
+    "summary": { "tr": "Model kabiliyetini güvenilir bir çalışma sistemine dönüştüren çevresel mühendislik katmanı.", "en": "The surrounding engineering layer that turns model capability into a reliable working system." },
+    "sections": [
+      {
+        "title": { "tr": "Temel ayrım", "en": "Core distinction" },
+        "body": { "tr": "İstem mühendisliği modele ne söyleneceğini, bağlam mühendisliği neyi göreceğini, harness mühendisliği ise hangi sistem içinde çalışacağını tasarlar.", "en": "Prompt Engineering designs what to tell the model, Context Engineering what it sees, and Harness Engineering the system in which it works." }
+      },
+      {
+        "title": { "tr": "Çalışma tezi", "en": "Working thesis" },
+        "body": { "tr": "Model kabiliyet sağlar; harness bu kabiliyeti gözlemlenebilir, doğrulanabilir ve yönetilebilir bir sisteme dönüştürür.", "en": "The model provides capability; the harness turns that capability into an observable, verifiable, governable system." }
+      }
+    ],
+    "sourceIds": ["openai-harness-engineering", "anthropic-managed-agents", "microsoft-agent-framework-harness"]
+  },
+  {
+    "id": "harness-anatomy",
+    "title": { "tr": "Harness anatomisi", "en": "Harness Anatomy" },
+    "summary": { "tr": "HNS, harness'ı yedi bağımsız ama ilişkili mühendislik katmanında inceler.", "en": "HNS examines a harness across seven independent but related engineering layers." },
+    "sections": [
+      { "title": { "tr": "Çalıştırma", "en": "Execution" }, "body": { "tr": "Korumalı alan, dosya sistemi, kabuk, tarayıcı, süreç ve ağ sınırları.", "en": "Sandbox, filesystem, shell, browser, process, and network boundaries." } },
+      { "title": { "tr": "Araçlar", "en": "Tools" }, "body": { "tr": "Araç sözleşmeleri, MCP, eklentiler, yanıt bütçesi ve hata anlamları.", "en": "Tool contracts, MCP, plugins, response budgets, and failure semantics." } },
+      { "title": { "tr": "Bağlam ve bellek", "en": "Context & Memory" }, "body": { "tr": "Depo bilgisi, beceriler, çalışma belleği, bağlam sıkıştırma ve kalıcı durum.", "en": "Repository knowledge, skills, working memory, compaction, and persistent state." } },
+      { "title": { "tr": "Yaşam döngüsü", "en": "Lifecycle" }, "body": { "tr": "Döngü, planlama, yeniden denemeler, denetim noktaları, devir ve orkestrasyon.", "en": "Loop, planning, retries, checkpoints, handoff, and orchestration." } },
+      { "title": { "tr": "Gözlemlenebilirlik", "en": "Observability" }, "body": { "tr": "İzlek, araç çağrıları, maliyet, gecikme, hata ve sonuç görünürlüğü.", "en": "Visibility into trajectories, tool calls, cost, latency, failure, and outcomes." } },
+      { "title": { "tr": "Doğrulama", "en": "Verification" }, "body": { "tr": "Testler, değerlendiriciler, kabul ölçütleri ve gerileme sinyalleri.", "en": "Tests, evaluators, acceptance criteria, and regression signals." } },
+      { "title": { "tr": "Yönetişim", "en": "Governance" }, "body": { "tr": "İzinler, onaylar, gizli değerler, etki alanı, denetim ve geri alma.", "en": "Permissions, approvals, secrets, blast radius, audit, and rollback." } }
+    ],
+    "sourceIds": ["openai-harness-engineering", "anthropic-managed-agents", "microsoft-agent-framework-harness", "langchain-products"]
+  },
+  {
+    "id": "classification",
+    "title": { "tr": "Çatı ≠ Çalışma zamanı ≠ Harness", "en": "Framework ≠ Runtime ≠ Harness" },
+    "summary": { "tr": "Benzer ürünler aynı sınıfa konulduğunda karşılaştırma anlamını kaybeder.", "en": "Comparison loses meaning when adjacent products are forced into one class." },
+    "sections": [
+      { "title": { "tr": "Çatı", "en": "Framework" }, "body": { "tr": "Ajan uygulaması kurmak için soyutlamalar ve bütünleştirmeler sağlar.", "en": "Provides abstractions and integrations for building an agent application." } },
+      { "title": { "tr": "Çalışma zamanı", "en": "Runtime" }, "body": { "tr": "Durum, kalıcı yürütme, akış ve kurtarma süreçlerini işletir.", "en": "Executes state, durable execution, streaming, and recovery." } },
+      { "title": { "tr": "Harness", "en": "Harness" }, "body": { "tr": "Modele görev, araç, bağlam, döngü, denetim ve doğrulama sunan belirgin tercihlere sahip çalışma sistemidir.", "en": "An opinionated working system that gives a model tasks, tools, context, loops, control, and verification." } }
+    ],
+    "sourceIds": ["langchain-products", "microsoft-agent-framework-harness"]
+  },
+  {
+    "id": "evidence-boundaries",
+    "title": {
+      "tr": "Belge, yapılandırma ve çalışma kanıtı",
+      "en": "Documentation, configuration, and runtime evidence"
+    },
+    "summary": {
+      "tr": "Bir özelliğin belgelenmesi, her yapılandırmada etkin olduğu veya doğru sonuç ürettiği anlamına gelmez.",
+      "en": "Documenting a feature does not prove it is enabled in every configuration or produces correct outcomes."
+    },
+    "sections": [
+      {
+        "title": {
+          "tr": "İzin ve yalıtım",
+          "en": "Permission and isolation"
+        },
+        "body": {
+          "tr": "İzin kipi hangi eylemin onay istediğini belirler; yalıtım erişilebilir kaynakları sınırlar. İki denetimi ayrı kaydet ve etkin yapılandırmayı belirt.",
+          "en": "Permission mode determines which actions prompt; isolation bounds accessible resources. Record the controls separately and state the active configuration."
+        }
+      },
+      {
+        "title": {
+          "tr": "Deney önerisi ve ölçüm",
+          "en": "Experiment proposal and measurement"
+        },
+        "body": {
+          "tr": "HNS kaynakları yorumlar. Desenlerdeki deneyler öneridir; çalıştırılmış sonuç, ölçülmüş üstünlük veya başka portföy uygulamalarıyla servis bütünleşmesi göstermez.",
+          "en": "HNS interprets sources. Pattern experiments are proposals, not executed results, measured superiority, or service integration with other portfolio applications."
+        }
+      }
+    ],
+    "sourceIds": [
+      "claude-permissions",
+      "cline-auto-approve",
+      "codex-sandbox-presets"
+    ]
+  }
+]

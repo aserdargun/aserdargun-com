@@ -1,0 +1,47 @@
+[
+  {
+    "id": "harness-model-coevolution",
+    "title": { "tr": "Harness–model birlikte evrimi", "en": "Harness–Model Coevolution" },
+    "summary": { "tr": "Model geliştikçe harness'ın taşıdığı eski varsayımlar yeniden sınanır.", "en": "As the model improves, assumptions carried by the harness are retested." },
+    "mechanism": { "tr": "Her harness bileşeni hangi model eksikliğini telafi ettiğini açıklar; model sürümü değiştiğinde çıkarma deneyiyle yeniden ölçülür.", "en": "Each harness component states which model limitation it compensates for and is remeasured through ablation when the model changes." },
+    "tradeoffs": { "tr": "Sadeleştirme maliyeti ve gecikmeyi düşürebilir; erken kaldırma güvenilirliği bozabilir.", "en": "Simplification can reduce cost and latency; premature removal can damage reliability." },
+    "experiment": { "tr": "Aynı görevi bileşen açık/kapalı ve iki model sürümüyle çalıştır.", "en": "Run the same task with the component on/off across two model generations." },
+    "sourceIds": ["anthropic-harness-design", "anthropic-managed-agents"]
+  },
+  {
+    "id": "durable-execution",
+    "title": { "tr": "Kalıcı yürütme", "en": "Durable Execution" },
+    "summary": { "tr": "Kaydedilmiş ajan adımları hata ve yeniden başlatma sonrasında sürdürülebilir; dış etkilerin yinelenmemesi ayrıca tasarlanır.", "en": "Recorded agent steps can resume after failure or restart; preventing duplicate external effects requires separate design." },
+    "mechanism": { "tr": "LLM çağrıları, araçlar ve durum bir günlüğe ya da denetim noktasına yazılır; yeniden deneme belirlenmiş sınırdan devam eder.", "en": "LLM calls, tools, and state are journaled or checkpointed so retries resume at a deterministic boundary." },
+    "tradeoffs": { "tr": "Kalıcı durum tek başına tam bir kez etki garantisi vermez; araçlar yinelenebilirlik anahtarları ve sürümleme gerektirir.", "en": "Durable state alone does not guarantee exactly-once effects; tools need idempotency keys and versioning." },
+    "experiment": { "tr": "Araç yürütülürken süreci sonlandır ve aynı sonucu ikinci kez üretmeden devam ettiğini doğrula.", "en": "Terminate the process during a tool execution and verify it resumes without duplicating the outcome." },
+    "sourceIds": ["google-adk-restate", "pydantic-durable-execution", "langchain-products"]
+  },
+  {
+    "id": "fresh-context-handoff",
+    "title": { "tr": "Temiz bağlam devri", "en": "Fresh-Context Handoff" },
+    "summary": { "tr": "Yeni ajan ya da oturum, önceki çalışmayı kalıcı bir kayıt üzerinden devralır.", "en": "A fresh agent or session takes over prior work through a durable artifact." },
+    "mechanism": { "tr": "Görev durumu, kararlar, doğrulama sonucu ve sonraki adım kısa, yapılandırılmış bir kayda yazılır.", "en": "Task state, decisions, verification outcome, and next step are written to a concise structured artifact." },
+    "tradeoffs": { "tr": "Bağlam temizlenir; eksik devir kritik bilgiyi kaybettirebilir.", "en": "Context is refreshed; an incomplete handoff can lose critical information." },
+    "experiment": { "tr": "Uzun görevi oturumun ortasında devret ve yeniden keşif maliyetini ölç.", "en": "Handoff a long task mid-session and measure rediscovery cost." },
+    "sourceIds": ["anthropic-effective-harnesses"]
+  },
+  {
+    "id": "approval-gate",
+    "title": { "tr": "İnsan onayı kapısı", "en": "Human Approval Gate" },
+    "summary": { "tr": "Riskli veya geri döndürülemez eylem insan onayı olmadan yürütülmez.", "en": "A risky or irreversible action does not execute without human approval." },
+    "mechanism": { "tr": "İlke, eylemi sınıflandırır; harness durumu kalıcılaştırır ve onay sinyalini bekler.", "en": "Policy classifies the action; the harness persists state and waits for an approval signal." },
+    "tradeoffs": { "tr": "Etki alanı küçülür; gereksiz kapılar işlem hacmini düşürür.", "en": "Blast radius shrinks; unnecessary gates reduce throughput." },
+    "experiment": { "tr": "Aynı iş akışında risk sınıflarına göre müdahale sayısını ve hata önleme oranını ölç.", "en": "Measure interventions and prevented failures by risk class in the same workflow." },
+    "sourceIds": ["microsoft-agent-framework-harness", "google-adk-restate"]
+  },
+  {
+    "id": "deterministic-verification",
+    "title": { "tr": "Deterministik doğrulama", "en": "Deterministic Verification" },
+    "summary": { "tr": "Ajan iddiası, mümkün olduğunda testler ve statik kurallarla bağımsız olarak doğrulanır.", "en": "An agent claim is independently verified with tests and static rules whenever possible." },
+    "mechanism": { "tr": "Başarı, sözel sonuçtan değil ortam çıktısı ve kabul ölçütlerinden hesaplanır.", "en": "Success is computed from environment outcomes and acceptance criteria rather than the final narrative." },
+    "tradeoffs": { "tr": "Güven artar; yanlış seçilmiş doğrulayıcı davranışı hatalı bir hedefe daraltabilir.", "en": "Confidence improves; a poorly chosen verifier can narrow behavior toward the wrong target." },
+    "experiment": { "tr": "Sözel başarı ile gerçek test sonucunun ayrıştığı örnekleri izlekler üzerinden say.", "en": "Count trajectories where claimed success diverges from actual test outcomes." },
+    "sourceIds": ["openai-harness-engineering", "anthropic-harness-design"]
+  }
+]

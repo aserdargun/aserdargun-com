@@ -1,0 +1,702 @@
+[
+  {
+    "id": "openai-harness-engineering",
+    "title": "Harness engineering: leveraging Codex in an agent-first world",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/harness-engineering/",
+    "publishedAt": "2026-02-11",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Ajanların güvenilir çalışması için ortam, sınır, belgeleme ve geri bildirim döngülerini mühendislik konusu yapar.",
+      "en": "Treats environments, boundaries, documentation, and feedback loops for reliable agent work as an engineering discipline."
+    }
+  },
+  {
+    "id": "openai-symphony",
+    "title": "An open-source spec for Codex orchestration: Symphony",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+    "publishedAt": "2026-04-27",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Proje yönetimi panosunu kodlama ajanları için bir denetim düzlemine dönüştüren orkestrasyon belirtimi sunar.",
+      "en": "Presents an orchestration specification that turns a project-management board into a coding-agent control plane."
+    }
+  },
+  {
+    "id": "anthropic-effective-harnesses",
+    "title": "Effective harnesses for long-running agents",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "publishedAt": "2025-11-26",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Uzun görevlerde başlatıcı, artımlı ilerleme ve kalıcı devir kayıtlarını inceler.",
+      "en": "Studies initializer agents, incremental progress, and durable handoff artifacts for long-running tasks."
+    }
+  },
+  {
+    "id": "anthropic-harness-design",
+    "title": "Harness design for long-running application development",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+    "publishedAt": "2026-03-24",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Planlayıcı–üretici–değerlendirici yapısını ve model geliştikçe harness varsayımlarını yeniden sınama ihtiyacını açıklar.",
+      "en": "Describes a planner–generator–evaluator structure and the need to retest harness assumptions as models improve."
+    }
+  },
+  {
+    "id": "anthropic-managed-agents",
+    "title": "Scaling Managed Agents: Decoupling the brain from the hands",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/engineering/managed-agents",
+    "publishedAt": "2026-04-08",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Oturum, harness ve korumalı alanı değişebilen uygulamalardan daha kalıcı arayüzler olarak ayırır.",
+      "en": "Separates session, harness, and sandbox as durable interfaces above changing implementations."
+    }
+  },
+  {
+    "id": "deepseek-harness-repo",
+    "title": "DeepSeek Harness",
+    "publisher": "DeepSeek AI",
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Cordis tabanlı, her şeyin eklenti olduğu açık kaynak bir ajan harness'ı; geliştirici önizlemesi durumundadır.",
+      "en": "An open-source Cordis-based agent harness where everything is a plugin; currently in developer preview."
+    }
+  },
+  {
+    "id": "microsoft-agent-framework-harness",
+    "title": "The Microsoft Agent Framework Harness is now released",
+    "publisher": "Microsoft",
+    "url": "https://devblogs.microsoft.com/agent-framework/the-microsoft-agent-framework-harness-is-now-released/",
+    "publishedAt": "2026-07-22",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Python ve .NET için döngü, planlama, bellek, bağlam yönetimi, onaylar ve telemetri içeren bir harness tanımlar.",
+      "en": "Defines a Python and .NET harness with loop, planning, memory, context management, approvals, and telemetry."
+    }
+  },
+  {
+    "id": "langchain-products",
+    "title": "Frameworks, runtimes, and harnesses",
+    "publisher": "LangChain",
+    "url": "https://docs.langchain.com/oss/python/concepts/products",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "LangChain'i çatı, LangGraph'ı çalışma zamanı, Deep Agents'ı harness olarak ayırır.",
+      "en": "Distinguishes LangChain as a framework, LangGraph as a runtime, and Deep Agents as a harness."
+    }
+  },
+  {
+    "id": "google-agent-runtime",
+    "title": "Agent Runtime Code Execution tool for ADK",
+    "publisher": "Google",
+    "url": "https://adk.dev/integrations/code-exec-agent-runtime/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "ADK görev oturumu boyunca kalıcı ve yalıtılmış bir korumalı alanda kod yürütmeyi açıklar.",
+      "en": "Documents persistent, isolated code execution in one sandbox across an ADK task session."
+    }
+  },
+  {
+    "id": "google-adk-restate",
+    "title": "Restate plugin for ADK",
+    "publisher": "Google",
+    "url": "https://adk.dev/integrations/restate/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "ADK için kalıcı yürütme, duraklatma/sürdürme, kalıcı oturum, insan katılımlı denetim ve dayanıklı çok ajanlı orkestrasyon sunar.",
+      "en": "Adds durable execution, pause/resume, persistent sessions, HITL, and resilient multi-agent orchestration to ADK."
+    }
+  },
+  {
+    "id": "openhands-sdk",
+    "title": "Software Agent SDK",
+    "publisher": "OpenHands",
+    "url": "https://docs.openhands.dev/sdk/index",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Yerel veya bulut ortamındaki kodlama ajanları için Python/REST API'si, araçlar ve ajan sunucusu sağlar.",
+      "en": "Provides Python/REST APIs, tools, and an agent server for software agents running locally or in the cloud."
+    }
+  },
+  {
+    "id": "mini-swe-agent-repo",
+    "title": "The minimal AI software engineering agent",
+    "publisher": "SWE-agent",
+    "url": "https://github.com/SWE-agent/mini-swe-agent",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Bash, doğrusal geçmiş ve küçük bir ajan döngüsüyle minimal harness yaklaşımını araştırır.",
+      "en": "Explores a minimal harness with Bash, linear history, and a small agent loop."
+    }
+  },
+  {
+    "id": "pydantic-durable-execution",
+    "title": "Durable Execution",
+    "publisher": "Pydantic",
+    "url": "https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Pydantic AI için Temporal, DBOS, Prefect ve Restate ile kalıcı yürütme desteğini açıklar.",
+      "en": "Documents durable execution support for Pydantic AI through Temporal, DBOS, Prefect, and Restate."
+    }
+  },
+  {
+    "id": "hermes-agent-repo",
+    "title": "Hermes Agent — The self-improving AI agent",
+    "publisher": "Nous Research",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "MIT lisanslı, kalıcı bellek, otomatik beceri üretimi ve çok platformlu ağ geçidiyle çalışan açık kaynak ajan çalışma zamanı.",
+      "en": "MIT-licensed open-source agent runtime with persistent memory, automated skill generation, and a multi-platform gateway."
+    }
+  },
+  {
+    "id": "hermes-agent-docs",
+    "title": "Hermes Agent — Features Overview",
+    "publisher": "Nous Research",
+    "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/overview",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Araç kümeleri, beceriler, bellek, zamanlama, alt ajanlara görev devri, kod yürütme ve MCP özelliklerini belgeler.",
+      "en": "Documents toolsets, skills, memory, cron, subagent delegation, code execution, and MCP features."
+    }
+  },
+  {
+    "id": "claude-code-docs",
+    "title": "Claude Code — Subagents",
+    "publisher": "Anthropic",
+    "url": "https://code.claude.com/docs/en/sub-agents",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Claude Code'un yalıtılmış bağlam, çalışma ağacı yalıtımı ve izin modeliyle alt ajan mimarisini açıklar.",
+      "en": "Describes Claude Code's subagent architecture with isolated context, worktree isolation, and a permission model."
+    }
+  },
+  {
+    "id": "claude-code-whats-new-w32",
+    "title": "Week 32 — Claude Code sessions message each other; auto mode default",
+    "publisher": "Anthropic",
+    "url": "https://code.claude.com/docs/en/whats-new/2026-w32",
+    "publishedAt": "2026-08-07",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Oturumlar arası mesajlaşmayı, kendi altyapısında çalışan yürütücüyü ve otomatik modun varsayılan izin modu olmasını duyurur.",
+      "en": "Announces cross-session messaging, self-hosted runners, and auto mode as the default permission mode."
+    }
+  },
+  {
+    "id": "opencode-repo",
+    "title": "OpenCode — The open source coding agent",
+    "publisher": "Anomaly",
+    "url": "https://github.com/anomalyco/opencode",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Sağlayıcı seçimi, LSP ve birincil/alt ajan ayrımı sunan MIT lisanslı kodlama ajanı.",
+      "en": "MIT-licensed coding agent with provider choice, LSP, and primary/subagent roles."
+    }
+  },
+  {
+    "id": "aider-repo",
+    "title": "Aider — AI pair programming in your terminal",
+    "publisher": "Aider-AI",
+    "url": "https://github.com/Aider-AI/aider",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Depo haritası, mimar/düzenleyici ayrımı ve atomik git işlemeleriyle çalışan eşli programlama aracı.",
+      "en": "Pair programming tool with repo-map, architect/editor split, and atomic git commits."
+    }
+  },
+  {
+    "id": "cline-repo",
+    "title": "Cline — Autonomous coding agent",
+    "publisher": "Cline",
+    "url": "https://github.com/cline/cline",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Planlama/Uygulama modları, MCP pazarı ve kendi anahtarını kullanma seçeneğiyle VS Code, JetBrains, CLI ve SDK yüzeylerinde çalışır.",
+      "en": "Runs across VS Code, JetBrains, CLI, and SDK with Plan/Act modes, MCP marketplace, and BYOK."
+    }
+  },
+  {
+    "id": "goose-aaif-blog",
+    "title": "goose has a new home — the Agentic AI Foundation (AAIF)",
+    "publisher": "AAIF / Linux Foundation",
+    "url": "https://goose-docs.ai/blog/2026/04/07/goose-moves-to-aaif/",
+    "publishedAt": "2026-04-07",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Block'un Goose'u Linux Foundation altındaki AAIF'e bağışladığını ve yönetişimin tarafsızlaştığını duyurur.",
+      "en": "Announces Block's donation of Goose to AAIF under the Linux Foundation and the move to neutral governance."
+    }
+  },
+  {
+    "id": "aaif-launch",
+    "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation",
+    "publisher": "Linux Foundation",
+    "url": "https://www.prnewswire.com/news-releases/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agentsmd-302636897.html",
+    "publishedAt": "2025-12-09",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "MCP, goose ve AGENTS.md'nin Linux Foundation çatısı altında kurulan AAIF'e katıldığını açıklar.",
+      "en": "Announces that MCP, goose, and AGENTS.md have joined the newly formed AAIF under the Linux Foundation."
+    }
+  },
+  {
+    "id": "codex-cli-repo",
+    "title": "OpenAI Codex CLI (codex-rs)",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/codex",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Rust ile yazılmış, çekirdek seviyesinde korumalı alan ve işletim sistemi düzeyinde güvenlik uygulayan terminal ajanı.",
+      "en": "Terminal agent written in Rust with kernel-level sandboxing and OS-enforced security boundaries."
+    }
+  },
+  {
+    "id": "kiro-docs",
+    "title": "Kiro — Spec-driven development",
+    "publisher": "Amazon Web Services",
+    "url": "https://kiro.dev/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Belirtim odaklı geliştirme, ajan tetikleyicileri, yönlendirme dosyaları ve paralel ajanları birleştiren AWS ajan IDE'si.",
+      "en": "AWS agentic IDE combining spec-driven development, agent hooks, steering files, and parallel agents."
+    }
+  },
+  {
+    "id": "manus-features",
+    "title": "Manus — Understanding Manus Sandbox",
+    "publisher": "Butterfly Effect (Manus)",
+    "url": "https://manus.im/blog/manus-sandbox",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Her görev için ayrılan yalıtılmış bulut sanal makinesinin kapsamını, yaşam döngüsünü ve güvenlik modelini açıklar.",
+      "en": "Explains the scope, lifecycle, and security model of the isolated cloud virtual machine allocated to each task."
+    }
+  },
+  {
+    "id": "manus-wide-research-source",
+    "title": "Manus — Introducing Wide Research",
+    "publisher": "Butterfly Effect (Manus)",
+    "url": "https://manus.im/blog/introducing-wide-research",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Wide Research'ün çok sayıdaki öğeyi paralel çalışan genel amaçlı alt ajanlara dağıtan yapısını açıklar.",
+      "en": "Explains how Wide Research distributes large sets of items across parallel, general-purpose subagents."
+    }
+  },
+  {
+    "id": "manus-browser-operator-source",
+    "title": "Manus — Introducing Browser Operator",
+    "publisher": "Butterfly Effect (Manus)",
+    "url": "https://manus.im/en/blog/manus-browser-operator",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Browser Operator'ın kullanıcının yetkilendirdiği yerel tarayıcı oturumunda nasıl çalıştığını ve denetim sınırlarını açıklar.",
+      "en": "Explains how Browser Operator works in a user-authorized local browser session and documents its control boundaries."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-docs",
+    "title": "Welcome to LM Studio Bionic",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/docs/bionic",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic'i açık modellerle kod, araştırma, belge ve dosya işleri yapan; yerel, güvenli bulut veya LM Link üzerinden uzak model çalıştırabilen bir ajan harness'ı olarak tanımlar.",
+      "en": "Defines Bionic as an agentic harness for coding, research, document, and file work with local, secure-cloud, or remote models through LM Link."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-coding",
+    "title": "LM Studio Bionic — Coding",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/docs/bionic/agent/code-project",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Yerel bir kod tabanını tarama, düzenleme, kabuk komutu çalıştırma, test ekleme ve çalıştırma ile farkları inceleme akışını belgeler.",
+      "en": "Documents indexing, searching, and editing a local codebase, running shell commands and tests, and reviewing inline and Git diffs."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-projects",
+    "title": "LM Studio Bionic — Projects and Sessions",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/docs/bionic/projects-and-sessions",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Ortak dosya bağlamlı projeler, ayrı görev oturumları, arka planda çalışma, yan yana oturumlar ve çatallama modelini açıklar.",
+      "en": "Explains projects with shared file context, separate task sessions, background execution, side-by-side sessions, and forking."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-launch",
+    "title": "Introducing LM Studio Bionic: the AI agent for open models",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/blog/introducing-lm-studio-bionic",
+    "publishedAt": "2026-07-16",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic'in kod, araştırma ve ofis belgeleri için yerel, LM Link veya bulut modeli çalıştırmasını; yalıtılmış belge ortamını ve otomatik geri yükleme noktalarını duyurur.",
+      "en": "Introduces Bionic's local, LM Link, or cloud model execution for coding, research, and office documents, plus sandboxed document work and automatic checkpoints."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-auto-review",
+    "title": "How Auto Review works in Bionic",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/blog/how-auto-review-works",
+    "publishedAt": "2026-08-27",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Kabuk komutlarını sözdizim ağacı, yetenek çıkarımı ve güvenli kurallarla inceleyen; gerektiğinde ayrı bir inceleyici ajana aktaran Auto Review mimarisini açıklar.",
+      "en": "Explains Auto Review's shell AST parsing, capability extraction, safe rules, and fallback to a separate reviewer agent."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-1",
+    "title": "LM Studio Bionic 1.1.1",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.1",
+    "publishedAt": "2026-08-31",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Oturum durumları, çatallanmış oturum taşıma düzeltmesi ve daha güvenilir beceri kullanımı içeren 1.1.1 sürüm notlarıdır.",
+      "en": "Release notes for version 1.1.1, including session status, a forked-session move fix, and more reliable skill use."
+    }
+  },
+  {
+    "id": "claude-permissions",
+    "title": "Claude Code — Configure permissions",
+    "publisher": "Anthropic",
+    "url": "https://code.claude.com/docs/en/permissions",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "İzin kuralları, otomatik inceleme ve izinleri atlama kiplerinin sınırları.",
+      "en": "Permission rules, automatic review, and the limits of bypass mode."
+    }
+  },
+  {
+    "id": "cline-auto-approve",
+    "title": "Cline — Auto Approve & YOLO Mode",
+    "publisher": "Cline",
+    "url": "https://docs.cline.bot/features/auto-approve",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Onayların yapılandırılabildiğini ve YOLO kipinde atlandığını belgeler.",
+      "en": "Documents configurable approvals and their bypass in YOLO mode."
+    }
+  },
+  {
+    "id": "opencode-agents",
+    "title": "OpenCode — Agents",
+    "publisher": "Anomaly",
+    "url": "https://opencode.ai/docs/agents/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Birincil ajanlar, alt ajanlar ve yapılandırılabilir araç izinleri.",
+      "en": "Primary agents, subagents, and configurable tool permissions."
+    }
+  },
+  {
+    "id": "kiro-specs",
+    "title": "Kiro — Specs",
+    "publisher": "Amazon Web Services",
+    "url": "https://kiro.dev/docs/specs/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Gereksinim, tasarım ve görev adımlarından oluşan belirtim akışı.",
+      "en": "Specification workflow covering requirements, design, and tasks."
+    }
+  },
+  {
+    "id": "kiro-hooks",
+    "title": "Kiro — Hooks",
+    "publisher": "Amazon Web Services",
+    "url": "https://kiro.dev/docs/hooks/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Dosya, araç ve görev olayları için yüzeye göre değişen tetikleyiciler.",
+      "en": "Surface-dependent hooks for file, tool, and task events."
+    }
+  },
+  {
+    "id": "kiro-models",
+    "title": "Kiro — Models",
+    "publisher": "Amazon Web Services",
+    "url": "https://kiro.dev/docs/models/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Model seçimi ve otomatik yönlendirme seçenekleri.",
+      "en": "Model selection and automatic routing options."
+    }
+  },
+  {
+    "id": "kiro-general-availability",
+    "title": "Kiro is generally available",
+    "publisher": "Amazon Web Services",
+    "url": "https://kiro.dev/blog/general-availability/",
+    "publishedAt": "2025-11-17",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "IDE ve terminal için genel erişim duyurusu.",
+      "en": "General availability announcement for the IDE and terminal."
+    }
+  },
+  {
+    "id": "goose-custom-distributions",
+    "title": "goose — Custom Distributions",
+    "publisher": "goose",
+    "url": "https://goose-docs.ai/docs/guides/custom-distributions/",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-docs",
+    "access": "available",
+    "summary": {
+      "tr": "Sağlayıcılar, uzantılar ve iş akışlarıyla özel dağıtım oluşturma.",
+      "en": "Creating distributions with configured providers, extensions, and workflows."
+    }
+  },
+  {
+    "id": "codex-sandbox-presets",
+    "title": "Codex — Sandbox presets",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/codex/blob/main/sdk/python/src/openai_codex/_sandbox.py",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Salt okunur, çalışma alanına yazma ve sınırsız erişim önayarlarının resmî eşlemesi.",
+      "en": "Official mapping of read-only, workspace-write, and full-access presets."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-4",
+    "title": "LM Studio Bionic 1.1.4",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.4",
+    "publishedAt": "2026-09-17",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.4 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.4."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-5",
+    "title": "LM Studio Bionic 1.1.5",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.5",
+    "publishedAt": "2026-09-19",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.5 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.5."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-6",
+    "title": "LM Studio Bionic 1.1.6",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.6",
+    "publishedAt": "2026-09-23",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.6 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.6."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-7",
+    "title": "LM Studio Bionic 1.1.7",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.7",
+    "publishedAt": "2026-10-01",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.7 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.7."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-8",
+    "title": "LM Studio Bionic 1.1.8",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.8",
+    "publishedAt": "2026-10-12",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.8 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.8."
+    }
+  },
+  {
+    "id": "lmstudio-bionic-changelog-1-1-9",
+    "title": "LM Studio Bionic 1.1.9",
+    "publisher": "LM Studio",
+    "url": "https://lmstudio.ai/changelog/bionic-v1.1.9",
+    "publishedAt": "2026-10-21",
+    "checkedAt": "2026-10-28",
+    "kind": "official-engineering",
+    "access": "available",
+    "summary": {
+      "tr": "Bionic 1.1.9 için tarihli resmî sürüm notları.",
+      "en": "Dated official release notes for Bionic 1.1.9."
+    }
+  },
+  {
+    "id": "codex-state-store",
+    "title": "Codex — State metadata store",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/codex/blob/main/codex-rs/state/src/lib.rs",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "JSONL yürütme kayıtlarından SQLite üstveri deposuna yansıtma sınırı.",
+      "en": "Boundary between JSONL rollout records and mirrored SQLite metadata."
+    }
+  },
+  {
+    "id": "codex-linux-sandbox",
+    "title": "Codex — Linux sandbox",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/src/lib.rs",
+    "publishedAt": null,
+    "checkedAt": "2026-10-28",
+    "kind": "official-repository",
+    "access": "available",
+    "summary": {
+      "tr": "Linux üzerinde süreç kısıtları ve dosya sistemi yalıtımı.",
+      "en": "Process restrictions and filesystem isolation on Linux."
+    }
+  }
+]

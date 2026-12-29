@@ -1,0 +1,65 @@
+{
+  "id": "weekly-2026-w36",
+  "week": "2026-W36",
+  "cutoffDate": "2026-09-02",
+  "headline": {
+    "tr": "Harness, sistemin kendisine dönüşüyor.",
+    "en": "The harness is becoming the system."
+  },
+  "summary": {
+    "tr": "Ajan ekosistemleri model çevresindeki çalışma zamanı, bağlam, orkestrasyon, doğrulama ve yönetişim katmanlarını açık ürün sınırlarına dönüştürüyor.",
+    "en": "Agent ecosystems are turning runtime, context, orchestration, verification, and governance around the model into explicit product boundaries."
+  },
+  "mostImportant": {
+    "title": {
+      "tr": "Harness katmanları ayrı ürün sınıflarına dönüşüyor",
+      "en": "Harness layers are becoming explicit product classes"
+    },
+    "body": {
+      "tr": "OpenAI orkestrasyonu, Microsoft kapsamlı harness'ı, LangChain ürün sınıflandırmasını ve Google kalıcı yürütme katmanını ayrı biçimde tanımlıyor. Ortak sinyal, değerin yalnız modelden çalışma sistemine kaymasıdır.",
+      "en": "OpenAI now defines orchestration, Microsoft a batteries-included harness, LangChain a product taxonomy, and Google a persistent execution layer. The shared signal is a shift in value from the model alone to the working system around it."
+    },
+    "claimIds": ["weekly-layer-convergence"]
+  },
+  "solutionsToWatch": ["deepseek-harness", "microsoft-agent-framework", "google-adk", "google-agent-runtime", "lmstudio-bionic"],
+  "patternOfWeek": "harness-model-coevolution",
+  "researchOfWeek": {
+    "title": {
+      "tr": "Uzun süreli uygulama geliştirme için harness tasarımı",
+      "en": "Harness design for long-running application development"
+    },
+    "body": {
+      "tr": "Planlayıcı–üretici–değerlendirici düzeni ve model geliştikçe eski harness varsayımlarını yeniden sınama ilkesi bu haftanın araştırma odağıdır.",
+      "en": "The planner–generator–evaluator arrangement and the principle of retesting stale harness assumptions are this week's research focus."
+    },
+    "sourceIds": ["anthropic-harness-design"]
+  },
+  "experimentCandidate": {
+    "title": {
+      "tr": "Minimal döngü mü, yapılandırılmış değerlendirici mi?",
+      "en": "Minimal loop or structured evaluator?"
+    },
+    "body": {
+      "tr": "Aynı sınırlı depo görevini mini-SWE-agent benzeri doğrusal döngü ve planlayıcı–üretici–değerlendirici harness ile çalıştır; başarı, müdahale, belirteç, süre ve doğrulama sonucunu karşılaştır.",
+      "en": "Run the same bounded repository task with a mini-SWE-agent-like linear loop and a planner–generator–evaluator harness; compare success, interventions, tokens, time, and verification outcome."
+    }
+  },
+  "correctionNotes": [
+    {
+      "tr": "W36 düzeltmesi (2026-09-02): Radar; Hermes Agent, Claude Code, OpenCode, Aider, Cline, Goose, OpenAI Codex CLI, AWS Kiro ve Manus AI ile genişletildi. Çözüm sayısı 12'den 21'e, kaynak sayısı 13'ten 25'e, iddia sayısı 31'den 72'ye yükseldi. Yeni yatay sentezler; kanonikleşme (Claude Code / Codex CLI / OpenCode üçlüsü), izin yaklaşımlarındaki ayrışma (çekirdek, uygulama ve eylem bazlı onay) ve açık yönetişim (AAIF/Linux Foundation dönüm noktası) oldu.",
+      "en": "W36 correction (2026-09-02): radar expanded with Hermes Agent, Claude Code, OpenCode, Aider, Cline, Goose, OpenAI Codex CLI, AWS Kiro, and Manus AI. Solution count grew from 12 to 21, sources from 13 to 25, claims from 31 to 72. New cross-cutting syntheses: weekly-canonicalization (the Claude Code / Codex CLI / OpenCode trio), weekly-permission-divergence (kernel vs application vs per-action approval), and weekly-open-governance (the AAIF/Linux Foundation turning point)."
+    },
+    {
+      "tr": "W36 düzeltmesi (2026-09-04): Türkçe terimler ve durum etiketleri tutarlı hâle getirildi; artık çalışmayan Manus özellik bağlantısı, doğrulanan üç resmî ürün yazısıyla değiştirildi.",
+      "en": "W36 correction (2026-09-04): Turkish terminology and status labels were made consistent; the unavailable Manus features link was replaced with three verified official product articles."
+    },
+    {
+      "tr": "W36 düzeltmesi (2026-09-06): LM Studio Bionic genel amaçlı harness sınıfında deneme adayı olarak eklendi. Radar artık 22 çözüm, 33 resmî kaynak ve 78 iddia içeriyor; Bionic'in yerel, LM Link ve sıfır veri saklamalı bulut çalıştırması ile Auto Review denetimi ayrı kanıtlarla izleniyor.",
+      "en": "W36 correction (2026-09-06): LM Studio Bionic was added as a TRIAL candidate in the general-harness class. The radar now contains 22 solutions, 33 official sources, and 78 claims; Bionic's local, LM Link, and Zero-Data-Retention cloud execution plus Auto Review governance are tracked with separate evidence."
+    },
+    {
+      "tr": "W36 düzeltmesi (2026-09-21): Canlı katalogdaki izin iddiaları, Hermes beceri/oturum araması ayrımı, OpenCode ajan rolleri ve Kiro genel erişim tarihi yeniden incelendi. Kaynağı sürüm düzeyinde doğrulanmayan son sürüm tarihleri kaldırıldı; doğrudan katman kanıtı olmayan hücreler bilinmiyor olarak işaretlendi. OpenCode popülerlik, Codex Rust geçişi ve Hermes çıkışı için kaynaksız tarihli olaylar zaman çizgisinden çıkarıldı. Bu sayfanın kesim tarihi ve ana metni korunur; aşağıdaki radar güncel katalogdur.",
+      "en": "W36 correction (2026-09-21): Live-catalog permission claims, Hermes skill/session-search distinction, OpenCode agent roles, and Kiro general availability date were reviewed. Release dates without version-specific evidence were cleared; cells without direct layer evidence were marked unknown. Unsupported dated milestones for OpenCode popularity, the Codex Rust transition, and the Hermes launch were removed from the timeline. This page retains its cutoff and main text; the radar below is the current catalog."
+    }
+  ]
+}
