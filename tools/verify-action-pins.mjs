@@ -6,14 +6,7 @@
 // A moving version tag is not an acceptable pin: the tag can be re-pointed
 // after review, so the reviewed commit is not the one that runs.
 //
-// This script reads the sibling repositories next to this one and reports every
-// `uses:` reference that does not match the canonical set. It never mutates a
-// repository and it never reaches the network.
-//
-// The check is intentionally a local operator tool rather than a CI step: a
-// checkout of aserdargun-com alone does not contain the sibling repositories, so
-// a CI run would silently pass by finding nothing to inspect. Run it after
-// adding a subdomain and before declaring a fleet-wide change complete.
+// Check the active workflows in the monorepo. No network access is required.
 //
 // Usage:
 //   node tools/verify-action-pins.mjs           # verify the fleet
@@ -26,7 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const fleetRoot = path.dirname(rootDir);
+const fleetRoot = rootDir;
 const quiet = process.argv.includes("--quiet");
 
 // Verified against upstream on 30 September 2026.
@@ -44,6 +37,7 @@ export const CANONICAL_ACTION_PINS = new Map([
 const USES_PATTERN = /^(\s*(?:-\s+)?uses:\s*)([A-Za-z0-9._/-]+)@([^ \t#]+)[ \t]*(#(.*))?$/;
 
 export function fleetRepositories(fleetRootDir = fleetRoot) {
+  if (existsSync(path.join(fleetRootDir, ".github", "workflows"))) return ["."];
   return readdirSync(fleetRootDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name.endsWith("-aserdargun-com"))
     .map((entry) => entry.name)

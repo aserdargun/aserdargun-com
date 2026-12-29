@@ -1,4 +1,4 @@
-name: DCL · DCL validation
+name: DCL validation
 on:
   pull_request:
     branches: [main]

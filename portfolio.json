@@ -25,7 +25,7 @@
         "en"
       ],
       "productionUrl": "https://aia.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/aia-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/aia",
       "researchCutoff": "2026-10-28",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -76,7 +76,7 @@
         "tr"
       ],
       "productionUrl": "https://cpu.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/cpu-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cpu",
       "lastVerified": "2026-10-11",
       "lastReleased": "2026-10-11",
       "releaseSha": "c7952b685fa4e0a5b15c025efda899e05745a8a2",
@@ -123,7 +123,7 @@
         "en"
       ],
       "productionUrl": "https://rtx.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/rtx-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rtx",
       "lastVerified": "2026-10-21",
       "lastReleased": "2026-10-16",
       "releaseSha": "69e9c818c9ef5587e4c37191bdf934ebcb23d162",
@@ -166,7 +166,7 @@
         "en"
       ],
       "productionUrl": "https://llm.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/llm-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/llm",
       "researchCutoff": "2026-10-22",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -220,7 +220,7 @@
         "en"
       ],
       "productionUrl": "https://hns.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/hns-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/hns",
       "researchCutoff": "2026-10-21",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -278,7 +278,7 @@
         "en"
       ],
       "productionUrl": "https://dpl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/dpl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dpl",
       "lastVerified": "2026-11-03",
       "lastReleased": "2026-11-03",
       "releaseSha": "fa7123bc342223287a8e4be23d98e762c7a34669",
@@ -326,7 +326,7 @@
         "en"
       ],
       "productionUrl": "https://cul.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/cul-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cul",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "a3cd5b6eae327f1d31a9808d46dba08e9ba04977",
@@ -422,7 +422,7 @@
         "en"
       ],
       "productionUrl": "https://sec.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/sec-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/sec",
       "researchCutoff": "2026-10-28",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -473,7 +473,7 @@
         "en"
       ],
       "productionUrl": "https://ctx.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/ctx-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       "researchCutoff": "2026-10-22",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
@@ -526,7 +526,7 @@
         "en"
       ],
       "productionUrl": "https://mem.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/mem-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/mem",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "cbd101ff5e52340ddff4864b0addcd3036052376",
@@ -574,7 +574,7 @@
         "en"
       ],
       "productionUrl": "https://evl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/evl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/evl",
       "researchCutoff": "2026-09-04",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
@@ -623,7 +623,7 @@
         "en"
       ],
       "productionUrl": "https://usl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/usl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/usl",
       "researchCutoff": "2026-10-23",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -676,7 +676,7 @@
         "en"
       ],
       "productionUrl": "https://gpu.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/gpu-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/gpu",
       "researchCutoff": "2026-10-22",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
@@ -729,7 +729,7 @@
         "en"
       ],
       "productionUrl": "https://pol.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/pol-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "8fd79917bd2b1d26c0256e97da67c1d7c0b523f1",
@@ -772,7 +772,7 @@
         "en"
       ],
       "productionUrl": "https://cld.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/cld-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cld",
       "researchCutoff": "2026-10-23",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -824,7 +824,7 @@
         "en"
       ],
       "productionUrl": "https://lcl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/lcl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/lcl",
       "researchCutoff": "2026-09-04",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -877,7 +877,7 @@
         "en"
       ],
       "productionUrl": "https://wfm.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/wfm-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/wfm",
       "researchCutoff": "2026-09-15",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -930,7 +930,7 @@
         "en"
       ],
       "productionUrl": "https://swi.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/swi-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/swi",
       "researchCutoff": "2026-10-02",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -982,7 +982,7 @@
         "en"
       ],
       "productionUrl": "https://ant.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/ant-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ant",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "fc249f3e48a2a5c9bb55c9e773ca812b00a5dd05",
@@ -1032,7 +1032,7 @@
         "en"
       ],
       "productionUrl": "https://bee.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/bee-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/bee",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "d9dac344b47196e681c8779988092332b6a7bf24",
@@ -1081,7 +1081,7 @@
         "en"
       ],
       "productionUrl": "https://itl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/itl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl",
       "researchCutoff": "2026-10-28",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -1133,7 +1133,7 @@
         "en"
       ],
       "productionUrl": "https://eng.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/eng-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/eng",
       "researchCutoff": "2026-09-21",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
@@ -1185,7 +1185,7 @@
         "en"
       ],
       "productionUrl": "https://gex.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/gex-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/gex",
       "lastVerified": "2026-11-03",
       "lastReleased": "2026-11-03",
       "releaseSha": "40359ed763989d6660af71d5817fc1a28d02696f",
@@ -1232,7 +1232,7 @@
         "en"
       ],
       "productionUrl": "https://tfl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/tfl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/tfl",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "7ffdaaf3066edf8b96e68c9c7d4ef456af2fd23b",
@@ -1280,7 +1280,7 @@
         "en"
       ],
       "productionUrl": "https://arl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/arl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/arl",
       "lastVerified": "2026-11-03",
       "lastReleased": "2026-11-03",
       "releaseSha": "d1bf7143cf1800cf5b264dc018407bac6199a8f8",
@@ -1327,7 +1327,7 @@
         "en"
       ],
       "productionUrl": "https://agr.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/agr-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/agr",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "37a9dd70c40ef21ec058d99c5ba37d49404e51fc",
@@ -1373,7 +1373,7 @@
         "en"
       ],
       "productionUrl": "https://adp.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/adp-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/adp",
       "lastVerified": "2026-11-03",
       "lastReleased": "2026-11-03",
       "releaseSha": "4c06e210628a3cf076057ef4c2f38b95e49b60a8",
@@ -1420,7 +1420,7 @@
         "en"
       ],
       "productionUrl": "https://wml.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/wml-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/wml",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "d914a8b3b1a9d6d169c8211f3501862ab4a5cfcc",
@@ -1512,7 +1512,7 @@
         "en"
       ],
       "productionUrl": "https://pdt.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/pdt-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pdt",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "a2b23db6f999259bd3e89e9ee946519092f4c04f",
@@ -1557,7 +1557,7 @@
         "en"
       ],
       "productionUrl": "https://hex.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/hex-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/hex",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "d2150bdebe7d4690c289039e6db03dfac463e810",
@@ -1608,7 +1608,7 @@
         "en"
       ],
       "productionUrl": "https://dcl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/dcl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dcl",
       "lastVerified": "2026-10-28",
       "lastReleased": "2026-10-28",
       "releaseSha": "e37ed9a9efacb3d8c3ed4feffeeb5fee421eca34",
@@ -1656,7 +1656,7 @@
         "en"
       ],
       "productionUrl": "https://vis.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/vis-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/vis",
       "researchCutoff": "2026-10-05",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
@@ -1719,7 +1719,7 @@
         "en"
       ],
       "productionUrl": "https://cvl.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/cvl-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cvl",
       "lastVerified": "2026-11-02",
       "lastReleased": "2026-11-02",
       "releaseSha": "35443f1fa6b2852adc0ab60a6f0c8be55b2647d6",
@@ -1768,7 +1768,7 @@
         "en"
       ],
       "productionUrl": "https://ilm.aserdargun.com/",
-      "repositoryUrl": "https://github.com/aserdargun/ilm-aserdargun-com",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ilm",
       "researchCutoff": "2026-10-06",
       "lastVerified": "2026-10-21",
       "lastReleased": "2026-10-21",

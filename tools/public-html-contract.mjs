@@ -15,6 +15,7 @@ export const PUBLIC_INDEX_EXCLUDED_DIRECTORIES = Object.freeze([
   ".superpowers",
   ".worktrees",
   "node_modules",
+  "apps",
 ]);
 
 const excludedDirectoryNames = new Set(PUBLIC_INDEX_EXCLUDED_DIRECTORIES);

@@ -48,6 +48,8 @@ function ageInDays(dateOnly) {
 }
 
 function repositorySlug(repository) {
+  const code = /^https:\/\/github\.com\/aserdargun\/aserdargun-com\/tree\/main\/apps\/([a-z]{3})$/.exec(repository)?.[1];
+  if (code) return `aserdargun/aserdargun-com/actions/workflows/deploy-swa-${code}-aserdargun-com.yml`;
   const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)$/.exec(repository ?? "");
   return match ? `${match[1]}/${match[2]}` : null;
 }
@@ -96,11 +98,13 @@ async function defaultBranch(slug) {
 const defaultBranchCache = new Map();
 
 async function latestSuccessfulDeployment(slug) {
-  if (!defaultBranchCache.has(slug)) defaultBranchCache.set(slug, await defaultBranch(slug));
-  const branch = defaultBranchCache.get(slug);
+  const scoped = slug.includes("/actions/workflows/");
+  if (!scoped && !defaultBranchCache.has(slug)) defaultBranchCache.set(slug, await defaultBranch(slug));
+  const branch = scoped ? "main" : defaultBranchCache.get(slug);
+  const endpoint = scoped ? slug : `${slug}/actions`;
   const { stdout } = await execFileAsync("gh", [
     "api",
-    `repos/${slug}/actions/runs?branch=${encodeURIComponent(branch)}&status=success&per_page=30`,
+    `repos/${endpoint}/runs?branch=${encodeURIComponent(branch)}&status=success&per_page=30`,
     "--jq",
     // Only a deploy workflow publishes. A validation or quality workflow on the
     // same branch is not a release, so it must not be reported as one. Fall back
@@ -108,7 +112,7 @@ async function latestSuccessfulDeployment(slug) {
     // with "deploy", so an unusual naming convention cannot orphan it.
     "[.workflow_runs[] | select(.name | test(\"deploy\"; \"i\"))] as $deploys "
     + "| (if ($deploys | length) > 0 then $deploys else .workflow_runs end) "
-    + "| [.[] | {head_sha, updated_at, name}] | sort_by(.updated_at) | last",
+    + "| [.[] | {id, head_sha, updated_at, name}] | sort_by(.updated_at) | last",
   ], { timeout: 30000 });
   const run = JSON.parse(stdout);
   return run && run.head_sha ? run : null;
@@ -162,7 +166,9 @@ async function checkEvidenceCounts(application, workspace) {
   if (!spec || !workspace) {
     return { state: "not-checked", detail: "" };
   }
-  const repo = path.join(workspace, `${application.code}-aserdargun-com`);
+  const repo = application.repository.includes("/tree/main/apps/")
+    ? path.join(rootDir, "apps", application.code)
+    : path.join(workspace, `${application.code}-aserdargun-com`);
   const sources = await readJsonIfPresent(path.join(repo, spec.sources));
   if (!sources) {
     return { state: "not-checked", detail: "evidence file not available locally" };
@@ -220,6 +226,15 @@ async function checkRepository(application) {
       run = await confirmDeploymentDrift(slug, run);
     }
     const releasedOn = run.updated_at.slice(0, 10);
+    if (slug.includes("/actions/workflows/")) {
+      const url = new URL("/portfolio-deployment.json", application.address);
+      const marker = await fetch(url, { signal: AbortSignal.timeout(20000) })
+        .then(response => response.ok ? response.json() : null).catch(() => null);
+      if (marker?.sha !== run.head_sha || marker?.code !== application.code ||
+          marker?.repository !== "aserdargun/aserdargun-com" || String(marker?.runId) !== String(run.id)) {
+        return { state: "release-unconfirmed", detail: "live deployment does not match the successful app workflow" };
+      }
+    }
     if (!application.releaseSha) {
       return {
         state: "release-unrecorded",

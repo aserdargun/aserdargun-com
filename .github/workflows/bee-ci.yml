@@ -1,4 +1,4 @@
-name: BEE · BEE laboratory checks
+name: BEE laboratory checks
 on:
   push:
     branches-ignore: [main]

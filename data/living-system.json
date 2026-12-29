@@ -30,7 +30,7 @@
         "en": "An evidence-backed research console for comparing AI products and developer ecosystems.",
         "tr": "Yapay zekâ ürünlerini ve geliştirici ekosistemlerini kanıtlarıyla karşılaştıran araştırma konsolu."
       },
-      "repository": "https://github.com/aserdargun/aia-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/aia",
       "address": "https://aia.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-28",
@@ -94,7 +94,7 @@
         "en": "How do processors work, from instructions to transistors?",
         "tr": "İşlemciler komutlardan transistörlere nasıl çalışır?"
       },
-      "repository": "https://github.com/aserdargun/cpu-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cpu",
       "address": "https://cpu.aserdargun.com/",
       "updatedAt": "2026-10-11",
       "lastVerified": "2026-10-11",
@@ -152,7 +152,7 @@
         "en": "How do Arm and CUDA share work and memory in N1X?",
         "tr": "Arm ve CUDA, N1X içinde iş yükünü ve belleği nasıl paylaşır?"
       },
-      "repository": "https://github.com/aserdargun/rtx-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rtx",
       "address": "https://rtx.aserdargun.com/",
       "updatedAt": "2026-10-21",
       "lastVerified": "2026-10-21",
@@ -202,7 +202,7 @@
         "en": "A source-backed field guide to LLM runtimes and serving engines across seven architectural layers, with an interactive learning layer.",
         "tr": "LLM çalıştırma ortamlarını ve sunma motorlarını yedi mimari katmanda sınıflandıran, etkileşimli öğrenme katmanına sahip kaynaklı alan rehberi."
       },
-      "repository": "https://github.com/aserdargun/llm-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/llm",
       "address": "https://llm.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-22",
@@ -265,7 +265,7 @@
         "en": "A bilingual, source-backed observatory comparing seven agent-system layers: execution, tools, context, lifecycle, observability, verification, and governance. Evidence and editorial interpretation remain separate; no universal ranking.",
         "tr": "Çalıştırma, araçlar, bağlam, yaşam döngüsü, gözlemlenebilirlik, doğrulama ve yönetişimden oluşan yedi ajan sistemi katmanını karşılaştıran iki dilli, kaynaklı gözlemevi. Kanıt ve editoryal yorum ayrıdır; evrensel sıralama üretmez."
       },
-      "repository": "https://github.com/aserdargun/hns-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/hns",
       "address": "https://hns.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-21",
@@ -338,7 +338,7 @@
         "en": "When should an agent decide, ask, wait, or stop?",
         "tr": "Bir ajan ne zaman karar verir, ne zaman sorar, bekler ya da durur?"
       },
-      "repository": "https://github.com/aserdargun/dpl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dpl",
       "address": "https://dpl.aserdargun.com/",
       "updatedAt": "2026-11-03",
       "lastVerified": "2026-11-03",
@@ -399,7 +399,7 @@
         "en": "How does an agent act on a screen, and how is the result verified?",
         "tr": "Bir ajan ekranda nasıl eylemde bulunur ve sonuç nasıl doğrulanır?"
       },
-      "repository": "https://github.com/aserdargun/cul-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cul",
       "address": "https://cul.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -517,7 +517,7 @@
         "en": "A bilingual, evidence-aware observatory for tracing AI-agent trust from model intent through identity, authorization, constrained action, audit, and incident recovery.",
         "tr": "Model niyetinden kimliğe, yetkilendirmeye, kısıtlı eyleme, denetime ve olay sonrası toparlanmaya kadar AI ajanlarına duyulan güveni izleyen iki dilli, kanıt duyarlı gözlemevi."
       },
-      "repository": "https://github.com/aserdargun/sec-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/sec",
       "address": "https://sec.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-28",
@@ -579,7 +579,7 @@
         "en": "A bilingual, source-backed field guide to the information system that runs before a model answers, from ingestion and retrieval through citation, caching, and memory.",
         "tr": "Model yanıtından önce çalışan bilgi sistemini alım ve erişimden alıntılama, önbellekleme ve belleğe kadar tasarlamaya yarayan iki dilli, kaynaklı alan rehberi."
       },
-      "repository": "https://github.com/aserdargun/ctx-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       "address": "https://ctx.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "researchCutoff": "2026-10-22",
@@ -646,7 +646,7 @@
         "en": "What should an agent remember, and when should it recheck?",
         "tr": "Bir ajan neyi hatırlamalı ve ne zaman yeniden doğrulamalı?"
       },
-      "repository": "https://github.com/aserdargun/mem-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/mem",
       "address": "https://mem.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -703,7 +703,7 @@
         "en": "A bilingual, evidence-aware workbench for evaluation contracts and deterministic AI release decisions across output, trajectory, outcome, robustness, safety, and operations.",
         "tr": "Çıktı, izlenen yol, sonuç, sağlamlık, güvenlik ve operasyon katmanlarında değerlendirme sözleşmeleriyle belirlenebilir AI sürüm kararları üretmeye yarayan iki dilli, kanıt duyarlı çalışma alanı."
       },
-      "repository": "https://github.com/aserdargun/evl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/evl",
       "address": "https://evl.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "researchCutoff": "2026-09-04",
@@ -763,7 +763,7 @@
         "en": "A bilingual learning atlas with eight lessons, a 12-week roadmap, teaching labs and historical experiment evidence for LoRA/QLoRA, datasets, evaluation and local deployment. No live GPU or training; ADP extends adaptation practice with synthetic experiments.",
         "tr": "LoRA/QLoRA, veri setleri, değerlendirme ve yerel dağıtım için sekiz ders, 12 haftalık yol, öğretici laboratuvarlar ve geçmiş deney kanıtları sunan iki dilli atlas. Canlı GPU veya eğitim yoktur; ADP, uyarlama pratiğini sentetik deneylerle genişletir."
       },
-      "repository": "https://github.com/aserdargun/usl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/usl",
       "address": "https://usl.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-23",
@@ -825,7 +825,7 @@
         "en": "A bilingual 12-week interactive atlas for CUDA, Triton, GPU memory, LLM operators, correctness, profiling, inference, and multi-GPU systems.",
         "tr": "CUDA, Triton, GPU belleği, LLM işleçleri, doğruluk, profil çıkarma, çıkarım ve çoklu GPU sistemleri için iki dilli, etkileşimli 12 haftalık atlas."
       },
-      "repository": "https://github.com/aserdargun/gpu-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/gpu",
       "address": "https://gpu.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "researchCutoff": "2026-10-22",
@@ -891,7 +891,7 @@
         "en": "How do languages express the same program differently?",
         "tr": "Diller aynı programı nasıl farklı ifade eder?"
       },
-      "repository": "https://github.com/aserdargun/pol-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol",
       "address": "https://pol.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "upstreamApps": [
@@ -947,7 +947,7 @@
         "en": "A source-backed decision tool comparing pre-tax USD costs for cloud services available from Türkiye.",
         "tr": "Türkiye’den erişilebilen bulut servislerini kaynaklı, vergiler hariç USD maliyetleriyle karşılaştıran karar destek aracı."
       },
-      "repository": "https://github.com/aserdargun/cld-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cld",
       "address": "https://cld.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-23",
@@ -1008,7 +1008,7 @@
         "en": "A bilingual, source-backed workbench matching open-weight model requirements to NVIDIA, AMD, and Apple devices. Explore dated market observations, memory assumptions, compatibility evidence, and concept cards; compare local and cloud deployment assumptions in the shared DCL lab.",
         "tr": "Açık ağırlıklı model gereksinimlerini NVIDIA, AMD ve Apple cihazlarıyla eşleştiren iki dilli, kaynaklı çalışma alanı. Tarihli fiyat gözlemlerini, bellek varsayımlarını, uyumluluk kanıtlarını ve kavram kartlarını incele; ortak DCL laboratuvarında yerel ve bulut dağıtım varsayımlarını karşılaştır."
       },
-      "repository": "https://github.com/aserdargun/lcl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/lcl",
       "address": "https://lcl.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-09-04",
@@ -1070,7 +1070,7 @@
         "en": "A living research atlas tracing how world models connect perception, prediction, planning, and action through primary sources.",
         "tr": "Dünya modellerinin algı, tahmin, planlama ve eylem arasındaki rolünü birincil kaynaklar üzerinden izleyen yaşayan bir araştırma atlası."
       },
-      "repository": "https://github.com/aserdargun/wfm-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/wfm",
       "address": "https://wfm.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-09-15",
@@ -1132,7 +1132,7 @@
         "en": "A bilingual swarm-intelligence atlas with eight biology dossiers, 21 selected studies and eight static agent experiment templates. SWI observes and explains; ANT and BEE own the colony simulations. Recipes export Markdown/JSON without running agents; the agenda stays in the browser.",
         "tr": "Sekiz biyoloji dosyası, seçilmiş 21 çalışma ve sekiz statik ajan deney şablonu sunan iki dilli sürü zekâsı atlası. SWI gözlemler ve açıklar; koloni simülasyonları ANT ve BEE’ye aittir. Reçeteler ajan çalıştırmadan Markdown/JSON üretir; gündem tarayıcıda kalır."
       },
-      "repository": "https://github.com/aserdargun/swi-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/swi",
       "address": "https://swi.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-02",
@@ -1197,7 +1197,7 @@
         "en": "How can local chemical traces coordinate foraging without a central plan?",
         "tr": "Yerel kimyasal izler merkezi bir plan olmadan besin aramayı nasıl koordine edebilir?"
       },
-      "repository": "https://github.com/aserdargun/ant-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ant",
       "address": "https://ant.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1260,7 +1260,7 @@
         "en": "How do private memory and local dance signals shape collective foraging in this model?",
         "tr": "Bu modelde bireysel hafıza ve yerel dans sinyalleri ortak besin aramayı nasıl şekillendirir?"
       },
-      "repository": "https://github.com/aserdargun/bee-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/bee",
       "address": "https://bee.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1318,7 +1318,7 @@
         "en": "An English research publication with authored deterministic P-101 evidence fixtures. Explore pump anatomy in PDT and computed synthetic decision experiments in DTR; each application has separate models and state, with no field connection or control authority.",
         "tr": "Hazırlanmış deterministik P-101 kanıt örnekleri sunan İngilizce araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur."
       },
-      "repository": "https://github.com/aserdargun/itl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl",
       "address": "https://itl.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-28",
@@ -1380,7 +1380,7 @@
         "en": "The learning system’s humanoid engineering horizon: an English manifesto following ITL, with HEX as its exploration companion. The proposed four-year spine, AI lab pipeline, and dated 2026 frontier signals are primary sources of truth. Seven specializations lead to portfolios; no degree, running AI laboratory, or completed physical robot is claimed.",
         "tr": "Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği İngilizce manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur."
       },
-      "repository": "https://github.com/aserdargun/eng-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/eng",
       "address": "https://eng.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-09-21",
@@ -1450,7 +1450,7 @@
         "en": "How does a kernel become hardware execution?",
         "tr": "Bir kernel donanım üzerinde nasıl yürütülür?"
       },
-      "repository": "https://github.com/aserdargun/gex-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/gex",
       "address": "https://gex.aserdargun.com/",
       "updatedAt": "2026-11-03",
       "lastVerified": "2026-11-03",
@@ -1510,7 +1510,7 @@
         "en": "How do finite serving resources shape a request’s path to its next token?",
         "tr": "Sonlu sunum kaynakları bir isteğin sonraki tokena giden yolunu nasıl şekillendirir?"
       },
-      "repository": "https://github.com/aserdargun/tfl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/tfl",
       "address": "https://tfl.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1571,7 +1571,7 @@
         "en": "What happens between intent and action?",
         "tr": "Niyet ile eylem arasında ne olur?"
       },
-      "repository": "https://github.com/aserdargun/arl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/arl",
       "address": "https://arl.aserdargun.com/",
       "updatedAt": "2026-11-03",
       "lastVerified": "2026-11-03",
@@ -1631,7 +1631,7 @@
         "en": "Do free models converge on anything, or only agree when they were never tested against each other?",
         "tr": "Ücretsiz modeller bir şey üzerinde uzlaşıyor mu, yoksa birbirleriyle hiç sınanmadıkları için mi katılıyorlar?"
       },
-      "repository": "https://github.com/aserdargun/agr-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/agr",
       "address": "https://agr.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1690,7 +1690,7 @@
         "en": "How does a base model become adapted to a task?",
         "tr": "Temel model bir göreve nasıl uyarlanır?"
       },
-      "repository": "https://github.com/aserdargun/adp-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/adp",
       "address": "https://adp.aserdargun.com/",
       "updatedAt": "2026-11-03",
       "lastVerified": "2026-11-03",
@@ -1750,7 +1750,7 @@
         "en": "How does a prediction change when beliefs or actions change?",
         "tr": "İnanç veya eylem değiştiğinde tahmin nasıl değişir?"
       },
-      "repository": "https://github.com/aserdargun/wml-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/wml",
       "address": "https://wml.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1872,7 +1872,7 @@
         "en": "How do pump components relate to operating conditions?",
         "tr": "Pompa bileşenleri çalışma koşullarıyla nasıl ilişkilidir?"
       },
-      "repository": "https://github.com/aserdargun/pdt-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pdt",
       "address": "https://pdt.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1930,7 +1930,7 @@
         "en": "How do body, joints, sensing, and control work together?",
         "tr": "Gövde, eklemler, algılama ve kontrol birlikte nasıl çalışır?"
       },
-      "repository": "https://github.com/aserdargun/hex-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/hex",
       "address": "https://hex.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -1994,7 +1994,7 @@
         "en": "Where should this workload run, and under which assumptions?",
         "tr": "Bu iş yükü nerede ve hangi varsayımlarla çalışmalı?"
       },
-      "repository": "https://github.com/aserdargun/dcl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dcl",
       "address": "https://dcl.aserdargun.com/",
       "updatedAt": "2026-10-28",
       "lastVerified": "2026-10-28",
@@ -2055,7 +2055,7 @@
         "en": "What does a camera actually know, and how much of that survives contact with the real world?",
         "tr": "Bir kamera gerçekte neyi bilir ve bunun ne kadarı gerçek dünyada ayakta kalır?"
       },
-      "repository": "https://github.com/aserdargun/vis-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/vis",
       "address": "https://vis.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-11-02",
@@ -2132,7 +2132,7 @@
         "en": "Which failure does this operator reach first, and can it be measured before it ever meets a real camera?",
         "tr": "Bu operatör ilk hangi hataya ulaşıyor ve gerçek bir kameraya hiç rastlamadan ölçülebilir mi?"
       },
-      "repository": "https://github.com/aserdargun/cvl-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cvl",
       "address": "https://cvl.aserdargun.com/",
       "updatedAt": "2026-11-02",
       "sourceCount": null,
@@ -2194,7 +2194,7 @@
         "en": "Can this whole system be learned by playing it instead of reading it?",
         "tr": "Bu sistemin tamamı okunmadan, oynanarak öğrenilebilir mi?"
       },
-      "repository": "https://github.com/aserdargun/ilm-aserdargun-com",
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ilm",
       "address": "https://ilm.aserdargun.com/",
       "updatedAt": "2026-10-21",
       "researchCutoff": "2026-10-06",

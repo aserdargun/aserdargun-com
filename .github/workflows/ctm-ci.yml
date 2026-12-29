@@ -1,4 +1,4 @@
-name: CTM · CTM scientific and browser contracts
+name: CTM scientific and browser contracts
 
 # Bu iş akışı **dağıtım değil, kapıdır**: push ve PR'da tip denetimi, birim
 # testleri ve gerçek tarayıcı testleri koşar.

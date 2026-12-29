@@ -66,11 +66,9 @@ test('an action outside the canonical set is reported instead of passing silentl
 });
 
 test('the checked-out fleet pins exactly one commit per action', async () => {
-  // Reads the real sibling repositories, so this fails the moment one of them
-  // drifts. Skipped when the fleet is not checked out next to this repository.
-  const repositories = fleetRepositories();
-  if (repositories.length === 0) return;
+  assert.deepEqual(fleetRepositories(), ["."]);
   const { census, repositories: inspected } = verifyFleet();
+  assert.ok(inspected[0].inspected > 0);
   const problems = inspected.flatMap(({ repository, findings }) =>
     findings.map((finding) => `${repository}/${finding.file}:${finding.line} ${finding.kind} ${finding.action}@${finding.ref}`),
   );

@@ -28,7 +28,7 @@ test("POL is one public canonical record parented under gpu with truthful metada
   assert.equal(pol.portfolioLayer, "foundation", "POL must belong to the foundation layer");
   assert.deepEqual(pol.languages, ["en"], "POL must remain English-only");
   assert.equal(pol.visibility, "public");
-  assert.equal(pol.repository, "https://github.com/aserdargun/pol-aserdargun-com");
+  assert.equal(pol.repository, "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol");
   assert.equal(pol.address, "https://pol.aserdargun.com/");
   // Confirmed deployment: aserdargun/pol-aserdargun-com, head commit 8fd7991 of
   // the 2 November deploy run, reproduced by `npm run verify:applications`.
@@ -124,7 +124,7 @@ test("Every locale rendering exposes the gpu→pol wiring across diagram and app
     assert.ok(polRow.length > 0, `${locale}: application map must include a POL row`);
     assert.match(polRow, /data-app-depth="1"/, `${locale}: POL row must sit at depth 1`);
     assert.match(polRow, /data-app-parent="gpu"/, `${locale}: POL row must declare gpu parent`);
-    assert.match(polRow, /pol-aserdargun-com/);
+    assert.match(polRow, /apps\/pol/);
     assert.match(polRow, /pol\.aserdargun\.com/);
     assert.match(polRow, /<code>pol<\/code>/);
   }

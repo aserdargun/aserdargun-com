@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
+    paths-ignore: ['apps/**', '.github/workflows/deploy-swa-*.yml', '.github/workflows/[a-z][a-z][a-z]-*.yml']
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+    paths-ignore: ['apps/**', '.github/workflows/deploy-swa-*.yml', '.github/workflows/[a-z][a-z][a-z]-*.yml']
   workflow_dispatch:
 
 permissions:

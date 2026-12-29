@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { applicationUrl, applicationLocaleRoutes } from "./application-links.mjs";
 import { systemFocusApplications } from "./system-focus.mjs";
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -86,36 +87,15 @@ const expectedAnchors = ["top", "learning"];
 const expectedAssetVersion = "20260921-personal-tools-final";
 const expectedStylesheetHref = "/styles.css?v=20260921-personal-tools-final";
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
-const expectedApplicationRows = [
-  ...["cpu", "rtx", "dpl", "cul", "aos", "mem", "vis", "cvl", "ilm"].map((code) => ({ code, repository: `${code}-aserdargun-com`, repositoryUrl: `https://github.com/aserdargun/${code}-aserdargun-com`, productUrl: `https://${code}.aserdargun.com/`, productLabel: `${code}.aserdargun.com` })),
-  { code: "pol", repository: "pol-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/pol-aserdargun-com", productUrl: "https://pol.aserdargun.com/", productLabel: "pol.aserdargun.com" },
-  { code: "aia", repository: "aia-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/aia-aserdargun-com", productUrl: "https://aia.aserdargun.com/", productLabel: "aia.aserdargun.com" },
-  { code: "llm", repository: "llm-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/llm-aserdargun-com", productUrl: "https://llm.aserdargun.com/", productLabel: "llm.aserdargun.com" },
-  { code: "hns", repository: "hns-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/hns-aserdargun-com", productUrl: "https://hns.aserdargun.com/", productLabel: "hns.aserdargun.com" },
-  { code: "sec", repository: "sec-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/sec-aserdargun-com", productUrl: "https://sec.aserdargun.com/", productLabel: "sec.aserdargun.com" },
-  { code: "ctx", repository: "ctx-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/ctx-aserdargun-com", productUrl: "https://ctx.aserdargun.com/", productLabel: "ctx.aserdargun.com" },
-  { code: "evl", repository: "evl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/evl-aserdargun-com", productUrl: "https://evl.aserdargun.com/", productLabel: "evl.aserdargun.com" },
-  { code: "usl", repository: "usl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/usl-aserdargun-com", productUrl: "https://usl.aserdargun.com/", productLabel: "usl.aserdargun.com" },
-  { code: "gpu", repository: "gpu-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/gpu-aserdargun-com", productUrl: "https://gpu.aserdargun.com/", productLabel: "gpu.aserdargun.com" },
-  { code: "cld", repository: "cld-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/cld-aserdargun-com", productUrl: "https://cld.aserdargun.com/", productLabel: "cld.aserdargun.com" },
-  { code: "lcl", repository: "lcl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/lcl-aserdargun-com", productUrl: "https://lcl.aserdargun.com/", productLabel: "lcl.aserdargun.com" },
-  { code: "wfm", repository: "wfm-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/wfm-aserdargun-com", productUrl: "https://wfm.aserdargun.com/", productLabel: "wfm.aserdargun.com" },
-  { code: "swi", repository: "swi-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/swi-aserdargun-com", productUrl: "https://swi.aserdargun.com/", productLabel: "swi.aserdargun.com" },
-  { code: "ant", repository: "ant-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/ant-aserdargun-com", productUrl: "https://ant.aserdargun.com/", productLabel: "ant.aserdargun.com" },
-  { code: "bee", repository: "bee-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/bee-aserdargun-com", productUrl: "https://bee.aserdargun.com/", productLabel: "bee.aserdargun.com" },
-  { code: "itl", repository: "itl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/itl-aserdargun-com", productUrl: "https://itl.aserdargun.com/", productLabel: "itl.aserdargun.com" },
-  { code: "pdt", repository: "pdt-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/pdt-aserdargun-com", productUrl: "https://pdt.aserdargun.com/", productLabel: "pdt.aserdargun.com" },
-  { code: "hex", repository: "hex-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/hex-aserdargun-com", productUrl: "https://hex.aserdargun.com/", productLabel: "hex.aserdargun.com" },
-  { code: "eng", repository: "eng-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/eng-aserdargun-com", productUrl: "https://eng.aserdargun.com/", productLabel: "eng.aserdargun.com" },
-  { code: "gex", repository: "gex-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/gex-aserdargun-com", productUrl: "https://gex.aserdargun.com/", productLabel: "gex.aserdargun.com" },
-  { code: "wml", repository: "wml-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/wml-aserdargun-com", productUrl: "https://wml.aserdargun.com/", productLabel: "wml.aserdargun.com" },
-  { code: "tfl", repository: "tfl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/tfl-aserdargun-com", productUrl: "https://tfl.aserdargun.com/", productLabel: "tfl.aserdargun.com" },
-  { code: "arl", repository: "arl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/arl-aserdargun-com", productUrl: "https://arl.aserdargun.com/", productLabel: "arl.aserdargun.com" },
-  { code: "adp", repository: "adp-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/adp-aserdargun-com", productUrl: "https://adp.aserdargun.com/", productLabel: "adp.aserdargun.com" },
-  { code: "dcl", repository: "dcl-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/dcl-aserdargun-com", productUrl: "https://dcl.aserdargun.com/", productLabel: "dcl.aserdargun.com" },
-  { code: "agr", repository: "agr-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/agr-aserdargun-com", productUrl: "https://agr.aserdargun.com/", productLabel: "agr.aserdargun.com" },
-  { code: "dtr", repository: "dtr-aserdargun-com", repositoryUrl: "https://github.com/aserdargun/dtr-aserdargun-com", productUrl: "https://dtr.aserdargun.com/", productLabel: "dtr.aserdargun.com" },
-].map((row) => ({
+const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
+  const external = ["aos", "dtr"].includes(code);
+  const repository = external ? `${code}-aserdargun-com` : `apps/${code}`;
+  return {
+    code, repository,
+    repositoryUrl: `https://github.com/aserdargun/${external ? repository : "aserdargun-com/tree/main/" + repository}`,
+    productLabel: `${code}.aserdargun.com`,
+  };
+}).map((row) => ({
   code: row.code,
   repository: row.repository,
   repositoryUrl: row.repositoryUrl,
@@ -123,7 +103,6 @@ const expectedApplicationRows = [
   repositoryRel: "noreferrer",
   repositoryArrow: "↗",
   repositoryArrowAriaHidden: "true",
-  productUrl: row.productUrl,
   productTarget: "_blank",
   productRel: "noreferrer",
   productLabel: row.productLabel,
@@ -279,7 +258,7 @@ function validateApplicationMapRows(locale, html) {
   check(rows.length === expectedApplicationRows.length, `${locale}: application map row count differs`);
   const orderedRows = applicationHierarchy(systemFocusApplications(livingSystem.applications)).map(({ application }) => ({...expectedApplicationRows.find((row) => row.code === application.code), productUrl: applicationUrl(application, locale === "tr" ? "tr" : "en")}));
   check(
-    JSON.stringify(rows) === JSON.stringify(orderedRows),
+    isDeepStrictEqual(rows, orderedRows),
     `${locale}: application map row tuples or order differ`,
   );
 }

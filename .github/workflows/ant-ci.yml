@@ -1,4 +1,4 @@
-name: ANT · ANT scientific and browser contracts
+name: ANT scientific and browser contracts
 on:
   push:
     branches-ignore: [main]

@@ -177,34 +177,40 @@ test("Azure serves AVIF portraits with the browser image MIME type", () => {
   assert.equal(staticConfig.mimeTypes?.[".avif"], "image/avif");
 });
 
-test("main pushes trigger exactly one Azure Static Web Apps deployment", async () => {
-  const workflowFiles = (await readdir(workflowsDirectory))
-    .filter((file) => /\.ya?ml$/.test(file))
-    .sort();
-  const deploymentWorkflows = [];
-
-  for (const workflowFile of workflowFiles) {
-    const source = await readFile(path.join(workflowsDirectory, workflowFile), "utf8");
-    if (
-      source.includes("Azure/static-web-apps-deploy@") &&
-      /push:\s*[\s\S]*?branches:\s*[\s\S]*?- main/.test(source)
-    ) {
-      deploymentWorkflows.push(workflowFile);
+test("only the portal workflow deploys the portal, app workflows stay isolated", async () => {
+  const apps = new Set((await readdir(path.join(root, "apps"))).filter(code => /^[a-z]{3}$/.test(code)));
+  for (const code of ["inf", "nxt", "stk", "aos", "dtr"]) assert.ok(!apps.has(code));
+  const deployers = [];
+  for (const file of await readdir(workflowsDirectory)) {
+    const source = await readFile(path.join(workflowsDirectory, file), "utf8");
+    if (!source.includes("Azure/static-web-apps-deploy@")) continue;
+    const code = /^deploy-swa-([a-z]{3})-aserdargun-com\.yml$/.exec(file)?.[1];
+    if (!code) {
+      deployers.push(file);
+      continue;
     }
+    assert.ok(apps.delete(code), file);
+    assert.ok(source.includes(`paths: ['apps/${code}/**', '.github/workflows/${file}']`), file);
+    assert.ok(source.includes(`working-directory: apps/${code}\n`), file);
+    assert.ok(source.includes("github.ref == 'refs/heads/main'"), file);
+    assert.equal(setting(source, "production_branch"), "main");
+    assert.equal(setting(source, "skip_app_build"), "true");
+    assert.ok(["out", "dist", "azure-artifact"].some(dir =>
+      setting(source, "app_location") === `apps/${code}/${dir}` &&
+      source.includes(`node ../../tools/stamp-application.mjs ${dir}`)), file);
+    assert.deepEqual(source.match(/secrets\.AZURE_[A-Z0-9_]+/g),
+      [`secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_${code.toUpperCase()}_ASERDARGUN_COM`]);
+    assert.equal(setting(source, "api_location") || "", code === "agr" ? "apps/agr/api" : "");
   }
-
-  assert.deepEqual(
-    deploymentWorkflows,
-    ["azure-static-web-apps-red-tree-06630f303.yml"],
-    "main must deploy only the red-tree production app",
-  );
+  assert.deepEqual(deployers, [path.basename(targetWorkflowPath)]);
+  assert.deepEqual([...apps].sort(), ["ctm"], "CTM has CI only");
 });
 
 test('deployment artifact contains only allowlisted public files', async () => {
   const artifact = await buildPublicSite(root);
   assert.equal(setting(targetWorkflow, 'app_location'), '/.site-dist');
   assert.deepEqual(await publicFiles(artifact.output), artifact.files);
-  for (const file of ['.git/config', '.github/workflows/azure-static-web-apps-red-tree-06630f303.yml', 'data/private-applications.json', 'data/living-system.json', 'tools/serve.mjs', 'package.json', 'CLAUDE.md']) {
+  for (const file of ['apps', '.git/config', '.github/workflows/azure-static-web-apps-red-tree-06630f303.yml', 'data/private-applications.json', 'data/living-system.json', 'tools/serve.mjs', 'package.json', 'CLAUDE.md']) {
     await assert.rejects(stat(path.join(artifact.output, file)), {code: 'ENOENT'});
   }
 });

@@ -27,6 +27,14 @@ Older homepage links to `#journey`, career stages, `#about`, `#approach`, and
 current page. Existing application names remain their canonical product names;
 **AI Learning System** is the root site's identity.
 
+## Application source
+
+See [the application index](apps/README.md) for the public source directories,
+setup instructions, deployment workflows and original Git history. The portal
+uses an explicit public file list. Application source files and build tools
+stay outside the portal upload. Each subdomain has an independent deployment.
+AOS and DTR use separate private repositories.
+
 ## Extending the learning system
 
 Add public applications and reciprocal relationships in `data/living-system.json`.
@@ -39,7 +47,7 @@ the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
 MEM under CTX, POL under GPU, and DTR under ITL alongside PDT. The registered
-catalog and the diagram both contain 30 applications.
+catalog and the diagram both contain 36 applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
 application, or the three-letter code of its owner for a sub-application.
@@ -63,7 +71,7 @@ Extend the layout if a growing family needs more space; never hide an applicatio
 to make it fit. Regenerate with `npm run generate:site` and verify both languages.
 The detailed learning path remains in the Journey pages.
 
-The public catalog currently contains 30 applications. ADP belongs to USL, TFL
+The public catalog currently contains 36 applications. ADP belongs to USL, TFL
 to LLM, and ARL, DPL, CUL and AOS to HNS; MEM belongs to CTX. DCL is an independent deployment decision laboratory
 that builds on both LCL and CLD; it is not owned by either one. These relationships
 appear in both languages on the homepage, diagram, Journey and application map.
@@ -223,6 +231,6 @@ public release manifest, asset hashes and production browser tests.
 ## Navigation and application language
 
 The primary navigation contains Home, Applications and About. Home is the entry
-page and links to the full 30-application catalog. Application entry URLs are
+page and links to the full 36-application catalog. Application entry URLs are
 centralized in `tools/application-links.mjs`, using each app’s supported locale
 path or query parameter. CLD supports both Turkish and English.

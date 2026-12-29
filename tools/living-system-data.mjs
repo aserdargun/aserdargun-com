@@ -90,7 +90,8 @@ function isCanonicalHttpsUrl(value) {
   }
 }
 
-function isGithubRepositoryForOwner(value) {
+function isGithubRepositoryForOwner(value, code) {
+  if (/^[a-z]{3}$/.test(code) && value === `https://github.com/aserdargun/aserdargun-com/tree/main/apps/${code}`) return true;
   if (!isCanonicalHttpsUrl(value)) return false;
   const url = new URL(value);
   return url.hostname === "github.com"
@@ -221,7 +222,7 @@ function isStructurallyValidPrivateApplication(application, today) {
     && isCompleteLocalized(application.summary)
     && (application.guidingQuestion === undefined || isCompleteLocalized(application.guidingQuestion))
     && (application.nextDirection === undefined || isCompleteLocalized(application.nextDirection))
-    && isGithubRepositoryForOwner(application.repository)
+    && isGithubRepositoryForOwner(application.repository, application.code)
     && isCanonicalHttpsUrl(application.address)
     && validUpdate
     && (application.statusLabel === undefined || isCompleteLocalized(application.statusLabel))
@@ -277,7 +278,7 @@ function validatePrivateApplications(applications, errors, today) {
     validateOptionalLocalized(application.nextDirection, `${label}.nextDirection`, errors);
     validateOptionalLocalized(application.statusLabel, `${label}.statusLabel`, errors);
 
-    if (!isGithubRepositoryForOwner(application.repository)) {
+    if (!isGithubRepositoryForOwner(application.repository, application.code)) {
       addError(errors, `${label}.repository`, "unsafe-url", `${label} GitHub repository must be a canonical HTTPS repository under the aserdargun owner.`);
     }
     validateUrl(application.address, `${label}.address`, errors);
@@ -376,7 +377,7 @@ function isStructurallyValidPublicApplication(application, today) {
     && isCompleteLocalized(application.summary)
     && (application.guidingQuestion === undefined || isCompleteLocalized(application.guidingQuestion))
     && (application.nextDirection === undefined || isCompleteLocalized(application.nextDirection))
-    && isGithubRepositoryForOwner(application.repository)
+    && isGithubRepositoryForOwner(application.repository, application.code)
     && isCanonicalHttpsUrl(application.address)
     && validUpdate
     && (application.statusLabel === undefined || isCompleteLocalized(application.statusLabel))
@@ -555,7 +556,7 @@ function validateApplications(applications, errors, today, trustedApplicationCod
       addError(errors, `${label}.focusState`, "invalid-enum", `${label}.focusState is not recognized.`);
     }
 
-    if (!isGithubRepositoryForOwner(application.repository)) {
+    if (!isGithubRepositoryForOwner(application.repository, application.code)) {
       addError(errors, `${label}.repository`, "unsafe-url", `${label} GitHub repository must be a canonical HTTPS repository under the aserdargun owner.`);
     }
     validateUrl(application.address, `${label}.address`, errors);

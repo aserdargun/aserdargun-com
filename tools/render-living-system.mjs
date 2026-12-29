@@ -126,6 +126,8 @@ export async function scanPublicHtmlFiles(rootDir) {
 }
 
 function repositoryLabel(repository) {
+  const prefix = "https://github.com/aserdargun/aserdargun-com/tree/main/";
+  if (repository.startsWith(prefix)) return repository.slice(prefix.length);
   return new URL(repository).pathname.split("/").filter(Boolean).at(-1);
 }
 

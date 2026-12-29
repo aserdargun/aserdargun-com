@@ -70,7 +70,7 @@ test("the portfolio registry is a deterministic public projection of application
       statusLabel: { en: "Live", tr: "Yayında" },
       languages: ["tr", "en"],
       productionUrl: "https://ctx.aserdargun.com/",
-      repositoryUrl: "https://github.com/aserdargun/ctx-aserdargun-com",
+      repositoryUrl: "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       researchCutoff: "2026-10-22",
       // Verification and deployment renewed by `npm run verify:applications`;
       // deployment confirmed by the ctx-aserdargun-com deploy run for 6b79019,

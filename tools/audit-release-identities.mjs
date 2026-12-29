@@ -34,13 +34,14 @@ const data = JSON.parse(readFileSync(path.join(rootDir, "data/living-system.json
 const DEPLOY_NAME = /deploy/i;
 const RUN_SCAN_LIMIT = 15;
 
-export async function latestRuns(repository) {
+export async function latestRuns(repository, workflow) {
   const { stdout } = await execFileAsync(
     "gh",
     [
       "run", "list",
       "--repo", `aserdargun/${repository}`,
       "--branch", "main",
+      ...(workflow ? ["--workflow", workflow] : []),
       "--limit", String(RUN_SCAN_LIMIT),
       "--json", "workflowName,conclusion,status,headSha,createdAt,displayTitle,url",
     ],
@@ -61,7 +62,9 @@ export function newestPerWorkflow(runs) {
 }
 
 export async function deployedCommit(application) {
-  const runs = newestPerWorkflow(await latestRuns(`${application.code}-aserdargun-com`));
+  const migrated = application.repository.includes("/tree/main/apps/");
+  const runs = await latestRuns(migrated ? "aserdargun-com" : `${application.code}-aserdargun-com`,
+    migrated ? `deploy-swa-${application.code}-aserdargun-com.yml` : null);
   const deploying = runs.filter((run) => DEPLOY_NAME.test(run.workflowName));
   const successful = deploying
     .filter((run) => run.status === "completed" && run.conclusion === "success")
