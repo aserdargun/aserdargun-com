@@ -2097,9 +2097,9 @@
     "rtl/cache.sv": "d03e2cd5bf5d759ca75fe871fe4dc53af102ab64654fc05a5e3b5d5cbed214b6",
     "rtl/lab_soc.sv": "3e3a1e63207e519cff7772040828b1b4ea6ccb90413f59c6c2e2af22a28d5084",
     "rtl/physical_core.sv": "d984eeb35fa5f1bfaa952756e430cd2574b5ef6c47a76eeca8e9ea79e33c6e5d",
-    "src/App.tsx": "df95c8d2bac1325569d54d28167eb625d48198ad851359f9b551a7a33715918f",
+    "src/App.tsx": "fd4dcb07e8d3cc3621c095025fb321725553adff1b72920383a7912cb09b4e05",
     "src/main.tsx": "eafdcc8e531e6124d0a4500ec1febfd960edd34e03b28150ff6ac301060fa83f",
-    "src/styles.css": "2e4b8866abb438d4a83d7f6d74e33daf76902900fe42edccfc05fd19acdb44f0",
+    "src/styles.css": "b8c15903e4e281f36a4c7aeb02dc2e1094e32ef955b1f2aa0b98811e1d024fde",
     "src/content/components.ts": "73f809576e4fec5c3f2153da153cc12e350a704194c562b1514edecaee572f25",
     "src/content/programs.ts": "9471fed8199c62b5f98bf38a9cd7beff046d9a53bc0ec6e96ef4fbcc34732c5c",
     "src/content/lessons.ts": "afa626c8494e0fbba610e3fb726c69b12c8873d68f25da08fee54af85fef54ed",
@@ -2150,7 +2150,7 @@
     "tests/def_routes_test.py": "bdcf2fd5ee6a3e555b309fda036389476fe51110148033cc5ada0855e7f3f2fc",
     "tests/rtl.test.ts": "0f575a52728593c5ef7895c61294cfb095ecb6f2dc31ab919272ca84137fc085",
     "tests/spike.test.ts": "6c451ffd5cc720a4a02bf6108ea399c21a84449f870c8c83fa88f4b24894dd4f",
-    "tests/browser/workbench.spec.ts": "d347bf4b93b0ed51710b0e851214658fefd81b8e899a6dff95de112e5d29e683"
+    "tests/browser/workbench.spec.ts": "1e4d30b0c4a8a1e9fc0676e3a26c5395dfecdecb36fc698ac8d41e1a67e43b49"
   },
   "boundaries": [
     "BMC cycle 18, RV32I instruction checks; M arithmetic tested with Spike",
@@ -2305,6 +2305,36 @@
         "mExtension": 1
       },
       "mappedSha256": "b468307c8b8ce383aa88c589aa2a1cadf97eff430e435b0f8828641984627ff1"
+    }
+  },
+  "interfaceVerification": {
+    "completedAt": "2026-12-29T21:36:43.935235+00:00",
+    "sourceCommit": "9ae0f23a01845ab1f831097988bace80483d2735",
+    "scope": "Map entry language, navigation and saved workspace. Only the three interface and test hashes below were requalified. The original engineering results, dates, physical limitations and raw reports above remain historical. No new routing, silicon tests or formal proofs.",
+    "previousSourceHashes": {
+      "src/App.tsx": "df95c8d2bac1325569d54d28167eb625d48198ad851359f9b551a7a33715918f",
+      "src/styles.css": "2e4b8866abb438d4a83d7f6d74e33daf76902900fe42edccfc05fd19acdb44f0",
+      "tests/browser/workbench.spec.ts": "d347bf4b93b0ed51710b0e851214658fefd81b8e899a6dff95de112e5d29e683"
+    },
+    "functional": {
+      "passed": 85,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 10,
+      "failed": 0,
+      "tests": [
+        "real CPU workflow, comparison, rewind and lessons",
+        "tablet and phone fit, responsive core flow",
+        "GDS masks, transistor circuits, 2D access and measured worker stop",
+        "C ELF experiment export/import restores the exact cycle and registers",
+        "keyboard, breakpoint/watchpoint, worker replacement and persisted workspace",
+        "WebGL context loss recovers, comparison focus stays inside the dialog",
+        "mapped gate worker loads verified artifacts and displays real pin values for RV32IM",
+        "complete routed RV32IM geometry renders and stays responsive",
+        "delayed C loading disables execution and a newer selection wins",
+        "map language overrides the saved workspace without replacing it"
+      ]
     }
   }
 }
