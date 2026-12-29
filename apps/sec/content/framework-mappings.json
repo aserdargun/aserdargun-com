@@ -1,0 +1,159 @@
+[
+  {
+    "id": "nist-agent-identity-mapping",
+    "framework": "NIST NCCoE Software and SI Agent Identity and Authorization",
+    "version": "2026-02-05",
+    "referenceId": "identity-and-authorization",
+    "entityType": "control",
+    "entityIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "least-privilege-policy",
+      "tamper-evident-action-log"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "The concept project motivates identity, authorization, and accountability. SEC’s specific control designs are editorial interpretations, not NIST implementation requirements.",
+      "tr": "Kavramsal proje kimlik, yetkilendirme ve hesap verebilirliğe dayanak sağlar. SEC’nin belirli kontrol tasarımları editoryal yorumlardır; NIST uygulama gereksinimleri değildir."
+    },
+    "sourceIds": [
+      "nist-agent-identity"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "nist-ai-800-5-mapping",
+    "framework": "NIST AI 800-5",
+    "version": "2026-05-18",
+    "referenceId": "agent-security-considerations",
+    "entityType": "threat",
+    "entityIds": [
+      "goal-instruction-integrity",
+      "data-context-poisoning",
+      "unexpected-code-execution",
+      "cascading-failure-recovery"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "SEC organizes concerns reported in NIST’s RFI response analysis into trust-path records; the report is not an implementation standard.",
+      "tr": "SEC, NIST’nin bilgi talebine verilen yanıt analizinde bildirilen kaygıları güven zinciri kayıtlarına ayırır; rapor bir uygulama standardı değildir."
+    },
+    "sourceIds": [
+      "nist-ai-800-5"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "owasp-agentic-mapping",
+    "framework": "OWASP Top 10 for Agentic Applications",
+    "version": "2026",
+    "referenceId": "agentic-top-10",
+    "entityType": "threat",
+    "entityIds": [
+      "goal-instruction-integrity",
+      "identity-privilege-abuse",
+      "delegated-rights-drift",
+      "tool-misuse",
+      "data-context-poisoning",
+      "unexpected-code-execution",
+      "agentic-supply-chain",
+      "audit-nonrepudiation-failure",
+      "human-agent-trust-exploitation",
+      "cascading-failure-recovery"
+    ],
+    "mappingType": "synthesis",
+    "rationale": {
+      "en": "SEC groups OWASP agentic risk themes by the trust boundary where evidence should exist.",
+      "tr": "SEC, OWASP'ın ajan tabanlı risk temalarını kanıtın bulunması gereken güven sınırına göre gruplar."
+    },
+    "sourceIds": [
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "mitre-atlas-mapping",
+    "framework": "MITRE ATLAS",
+    "version": "v2026.09 · 2026-09-15",
+    "referenceId": "agent-techniques",
+    "entityType": "threat",
+    "entityIds": [
+      "goal-instruction-integrity",
+      "data-context-poisoning",
+      "agentic-supply-chain"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "ATLAS provides adversary-technique evidence and now names agent authority-expansion and scope-drift mitigations; SEC adds system-boundary and control-evidence context. ATLAS content now releases monthly, so this mapping is expected to move more often than the other framework rows.",
+      "tr": "ATLAS saldırgan teknik kanıtı sağlar ve artık ajan yetkisi genişlemesi ile kapsam sapması azaltımlarını adlandırır; SEC ise sistem sınırı ve kontrol kanıtı bağlamı ekler. ATLAS içerikleri artık aylık yayımlandığı için bu eşlemenin diğer çerçeve satırlarından daha sık ilerlemesi beklenir."
+    },
+    "sourceIds": [
+      "mitre-atlas"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "owasp-acs-mapping",
+    "framework": "OWASP Agent Control Standard",
+    "version": "v0.1.0 · 834f3f0",
+    "referenceId": "runtime-agent-control",
+    "entityType": "control",
+    "entityIds": [
+      "explicit-tool-allowlist",
+      "continuous-authority-check",
+      "tamper-evident-action-log",
+      "incident-revocation"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "ACS defines runtime decision hooks. The pinned reference documents fail-open defaults and missing wire authentication; this correspondence does not establish effective enforcement or production readiness. The specification version is still v0.1.0 at this revision, which states that v0.2.0 targets March 2027 and that no v1.0 date has been set.",
+      "tr": "ACS, çalışma zamanı karar kancalarını tanımlar. Sabitlenmiş referans, hata durumunda devam etme varsayılanını ve eksik iletişim kimlik doğrulamasını belgeler; bu karşılık, etkin denetim veya üretime hazır olma kanıtı değildir. Şartname sürümü bu revizyonda hâlâ v0.1.0’dur; bu revizyon v0.2.0’nin 2027 Mart’ı hedeflediğini ve v1.0 tarihinin belirlenmediğini belirtiyor."
+    },
+    "sourceIds": [
+      "owasp-agent-control-standard",
+      "owasp-acs-reference-2026-10-16"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "mcp-authorization-mapping",
+    "framework": "Model Context Protocol Authorization",
+    "version": "2026-07-28",
+    "referenceId": "oauth-resource-hardening",
+    "entityType": "control",
+    "entityIds": [
+      "audience-restricted-tokens",
+      "least-privilege-policy",
+      "continuous-authority-check"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "HTTP authorization directly requires resource/audience validation and defines scope challenges. SEC’s task-level least privilege and continuous authority checks extend beyond transport authorization.",
+      "tr": "HTTP yetkilendirmesi doğrudan kaynak/hedef doğrulamasını zorunlu tutar ve kapsam taleplerini tanımlar. SEC’nin görev düzeyinde en az ayrıcalık ve sürekli yetki kontrolleri, taşıma katmanı yetkilendirmesinin ötesine uzanır."
+    },
+    "sourceIds": [
+      "mcp-authorization-2026-07-28"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "eu-ai-act-mapping",
+    "framework": "EU AI Act",
+    "version": "2026-10-02",
+    "referenceId": "staged-enforcement",
+    "entityType": "trust-node",
+    "entityIds": [
+      "audit",
+      "incident"
+    ],
+    "mappingType": "partial",
+    "rationale": {
+      "en": "The mapping marks regulatory timing and evidence readiness, not a compliance determination.",
+      "tr": "Eşleme düzenleyici zamanlamayı ve kanıt hazırlığını işaretler; uyum kararı değildir."
+    },
+    "sourceIds": [
+      "eu-ai-act-enforcement"
+    ],
+    "reviewedAt": "2026-10-28"
+  }
+]

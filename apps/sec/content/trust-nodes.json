@@ -1,0 +1,607 @@
+[
+  {
+    "id": "model",
+    "order": 1,
+    "title": {
+      "en": "Model",
+      "tr": "Model"
+    },
+    "purpose": {
+      "en": "Interpret context and propose the next step.",
+      "tr": "Bağlamı yorumlar ve sonraki adımı önerir."
+    },
+    "boundary": {
+      "en": "Probabilistic output is a proposal, never authority.",
+      "tr": "Olasılıksal çıktı bir öneridir, hiçbir zaman yetki değildir."
+    },
+    "actors": [
+      {
+        "en": "Foundation or task model",
+        "tr": "Temel veya görev modeli"
+      }
+    ],
+    "assets": [
+      {
+        "en": "System intent and context",
+        "tr": "Sistem niyeti ve bağlam"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Inputs may contain untrusted instructions.",
+        "tr": "Girdiler güvenilmeyen talimatlar içerebilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Model, version, system instruction, and context provenance",
+        "tr": "Model, sürüm, sistem talimatı ve bağlam kökeni kaydı"
+      }
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "data-context-poisoning",
+      "agentic-supply-chain"
+    ],
+    "controlIds": [
+      "instruction-boundary",
+      "data-provenance-gate"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "mitre-atlas"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "agent",
+    "order": 2,
+    "title": {
+      "en": "Agent",
+      "tr": "Ajan"
+    },
+    "purpose": {
+      "en": "Plan and coordinate a bounded task.",
+      "tr": "Sınırlandırılmış bir görevi planlar ve koordine eder."
+    },
+    "boundary": {
+      "en": "A plan must remain bound to declared intent and policy.",
+      "tr": "Plan beyan edilen niyet ve politikaya bağlı kalmalıdır."
+    },
+    "actors": [
+      {
+        "en": "Agent runtime",
+        "tr": "Ajan çalışma zamanı"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Task goal, plan, and delegation chain",
+        "tr": "Görev hedefi, planı ve yetki devri zinciri"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Planning can change after new observations.",
+        "tr": "Planlama yeni gözlemlerden sonra değişebilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Stable task and agent identifiers with plan revisions",
+        "tr": "Kararlı görev ve ajan kimlikleri ile plan revizyonları"
+      }
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "data-context-poisoning",
+      "agentic-supply-chain"
+    ],
+    "controlIds": [
+      "instruction-boundary"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "nist-agent-identity"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "identity",
+    "order": 3,
+    "title": {
+      "en": "Identity",
+      "tr": "Kimlik"
+    },
+    "purpose": {
+      "en": "Establish the agent and the principal it represents.",
+      "tr": "Ajanı ve temsil ettiği kimlik öznesini belirler."
+    },
+    "boundary": {
+      "en": "Identity establishes who acts, not what they may do.",
+      "tr": "Kimlik kimin eylem yaptığını belirler; ne yapabileceğini değil."
+    },
+    "actors": [
+      {
+        "en": "Agent principal and human owner",
+        "tr": "Ajan kimlik öznesi ve insan sahibi"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Identity binding and delegation metadata",
+        "tr": "Kimlik bağlama ve yetki devri üst verisi"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Shared human identity destroys agent accountability.",
+        "tr": "Paylaşılan insan kimliği, ajan hesap verebilirliğini yok eder."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Unique agent identity bound to owner and workload",
+        "tr": "Sahibe ve iş yüküne bağlı benzersiz ajan kimliği"
+      }
+    ],
+    "threatIds": [
+      "identity-privilege-abuse"
+    ],
+    "controlIds": [
+      "first-class-agent-identity"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "credential",
+    "order": 4,
+    "title": {
+      "en": "Credential",
+      "tr": "Kimlik bilgisi"
+    },
+    "purpose": {
+      "en": "Carry verifiable authentication material for a task.",
+      "tr": "Görev için doğrulanabilir kimlik doğrulama materyali taşır."
+    },
+    "boundary": {
+      "en": "Credentials must be short-lived, scoped, and audience-bound.",
+      "tr": "Kimlik bilgileri kısa ömürlü, kapsamı belirli ve hedefe bağlı olmalıdır."
+    },
+    "actors": [
+      {
+        "en": "Credential issuer and resource server",
+        "tr": "Kimlik bilgisi sağlayıcı ve kaynak sunucusu"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Tokens, keys, and expiry state",
+        "tr": "Erişim belirteçleri, anahtarlar ve süre sonu durumu"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Static credentials can leak or be replayed.",
+        "tr": "Statik kimlik bilgileri sızabilir veya tekrar kullanılabilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Issuance, audience, expiry, rotation, and revocation trace",
+        "tr": "Verilme, hedef, süre sonu, rotasyon ve iptal izi"
+      }
+    ],
+    "threatIds": [
+      "identity-privilege-abuse"
+    ],
+    "controlIds": [
+      "short-lived-credentials",
+      "audience-restricted-tokens"
+    ],
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27",
+      "mcp-spec-2026-07-28",
+      "mcp-authorization-2026-07-28"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "authorization",
+    "order": 5,
+    "title": {
+      "en": "Authorization",
+      "tr": "Yetkilendirme"
+    },
+    "purpose": {
+      "en": "Decide whether this subject may perform this action on this resource now.",
+      "tr": "Bu öznenin bu kaynakta bu eylemi şimdi yapıp yapamayacağına karar verir."
+    },
+    "boundary": {
+      "en": "Authority must be specific and re-evaluated when consequence changes.",
+      "tr": "Yetki belirli olmalı ve sonuç değiştiğinde yeniden değerlendirilmelidir."
+    },
+    "actors": [
+      {
+        "en": "Policy decision and enforcement points",
+        "tr": "Politika karar ve uygulama noktaları"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Policy, delegation, purpose, and consent",
+        "tr": "Politika, yetki devri, amaç ve onay"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "A valid identity may still request an invalid action.",
+        "tr": "Geçerli kimlik yine de geçersiz eylem isteyebilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Policy input, decision, reason, and enforced result",
+        "tr": "Politika girdisi, kararı, nedeni ve uygulanan sonuç"
+      }
+    ],
+    "threatIds": [
+      "identity-privilege-abuse",
+      "delegated-rights-drift",
+      "human-agent-trust-exploitation"
+    ],
+    "controlIds": [
+      "audience-restricted-tokens",
+      "least-privilege-policy",
+      "human-approval-boundaries",
+      "continuous-authority-check"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "mcp-spec-2026-07-28",
+      "mitre-atlas",
+      "owasp-agent-control-standard",
+      "mcp-authorization-2026-07-28"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "tool",
+    "order": 6,
+    "title": {
+      "en": "Tool",
+      "tr": "Araç"
+    },
+    "purpose": {
+      "en": "Expose a named, versioned capability to the agent.",
+      "tr": "Ajana adlandırılmış ve sürümlenmiş bir yetenek sunar."
+    },
+    "boundary": {
+      "en": "Discovery does not imply permission to invoke.",
+      "tr": "Keşif, çağırma izni anlamına gelmez."
+    },
+    "actors": [
+      {
+        "en": "Tool provider or MCP server",
+        "tr": "Araç sağlayıcı veya MCP sunucusu"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Tool schema, version, arguments, and capability set",
+        "tr": "Araç şeması, sürümü, argümanları ve yetenek kümesi"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Tool metadata and implementation may change independently.",
+        "tr": "Araç üst verisi ve uygulaması birbirinden bağımsız değişebilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Resolved tool identity, version, publisher, and allowlist result",
+        "tr": "Çözümlenmiş araç kimliği, sürümü, yayıncısı ve izin listesi sonucu"
+      }
+    ],
+    "threatIds": [
+      "delegated-rights-drift",
+      "tool-misuse",
+      "unexpected-code-execution",
+      "agentic-supply-chain"
+    ],
+    "controlIds": [
+      "least-privilege-policy",
+      "explicit-tool-allowlist",
+      "continuous-authority-check"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "mcp-spec-2026-07-28",
+      "owasp-agent-control-standard"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "sandbox",
+    "order": 7,
+    "title": {
+      "en": "Sandbox",
+      "tr": "Yalıtılmış ortam"
+    },
+    "purpose": {
+      "en": "Contain execution and its reachable resources.",
+      "tr": "Yürütmeyi ve erişebildiği kaynakları sınırlar."
+    },
+    "boundary": {
+      "en": "Filesystem, process, network, and secret reach must be explicit.",
+      "tr": "Dosya sistemi, süreç, ağ ve gizli bilgi erişimi açık olmalıdır."
+    },
+    "actors": [
+      {
+        "en": "Execution runtime and host",
+        "tr": "Yürütme ortamı ve ana makine"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Filesystem, processes, network, and environment",
+        "tr": "Dosya sistemi, süreçler, ağ ve ortam"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Generated code is untrusted until constrained.",
+        "tr": "Üretilen kod sınırlandırılana kadar güvenilmezdir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Isolation policy and refused boundary tests",
+        "tr": "Yalıtım politikası ve reddedilen sınır testleri"
+      }
+    ],
+    "threatIds": [
+      "unexpected-code-execution",
+      "agentic-supply-chain"
+    ],
+    "controlIds": [
+      "explicit-tool-allowlist",
+      "sandbox-containment"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "data",
+    "order": 8,
+    "title": {
+      "en": "Data",
+      "tr": "Veri"
+    },
+    "purpose": {
+      "en": "Supply the minimum trusted context required for the task.",
+      "tr": "Görev için gereken asgari güvenilir bağlamı sunar."
+    },
+    "boundary": {
+      "en": "Source, authority, sensitivity, and purpose remain visible.",
+      "tr": "Kaynak, yetki, hassasiyet ve amaç görünür kalır."
+    },
+    "actors": [
+      {
+        "en": "Data owner, retriever, and memory",
+        "tr": "Veri sahibi, erişim katmanı ve bellek"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Retrieved content, memory, records, and provenance",
+        "tr": "Erişilen içerik, bellek, kayıtlar ve veri kökeni"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Relevant data can still be adversarial or false.",
+        "tr": "İlgili veri yine de saldırgan veya yanlış olabilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Field-level access and source provenance trace",
+        "tr": "Alan düzeyinde erişim ve kaynak kökeni izi"
+      }
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "data-context-poisoning"
+    ],
+    "controlIds": [
+      "instruction-boundary",
+      "data-provenance-gate",
+      "data-minimization"
+    ],
+    "sourceIds": [
+      "mitre-atlas",
+      "nist-ai-800-5"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "action",
+    "order": 9,
+    "title": {
+      "en": "Action",
+      "tr": "Eylem"
+    },
+    "purpose": {
+      "en": "Apply a bounded external or irreversible effect.",
+      "tr": "Sınırlandırılmış harici veya geri alınamaz etki uygular."
+    },
+    "boundary": {
+      "en": "Consequences must match recognized authority at execution time.",
+      "tr": "Sonuçlar yürütme anındaki tanınan yetkiyle eşleşmelidir."
+    },
+    "actors": [
+      {
+        "en": "Agent, enforcement point, and affected service",
+        "tr": "Ajan, uygulama noktası ve etkilenen hizmet"
+      }
+    ],
+    "assets": [
+      {
+        "en": "External state and side effects",
+        "tr": "Harici durum ve yan etkiler"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "A syntactically valid call can still be unsafe.",
+        "tr": "Sözdizimsel olarak geçerli çağrı yine de güvensiz olabilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Bound request, authorization, execution, and outcome",
+        "tr": "Bağlanmış istek, yetkilendirme, yürütme ve sonuç"
+      }
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "delegated-rights-drift",
+      "tool-misuse",
+      "unexpected-code-execution",
+      "audit-nonrepudiation-failure",
+      "human-agent-trust-exploitation",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "least-privilege-policy",
+      "sandbox-containment",
+      "human-approval-boundaries",
+      "tamper-evident-action-log",
+      "continuous-authority-check",
+      "incident-revocation"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "nist-agent-identity"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "audit",
+    "order": 10,
+    "title": {
+      "en": "Audit",
+      "tr": "Denetim"
+    },
+    "purpose": {
+      "en": "Reconstruct who authorized, what executed, and what changed.",
+      "tr": "Kimin yetkilendirdiğini, neyin çalıştığını ve neyin değiştiğini yeniden kurar."
+    },
+    "boundary": {
+      "en": "Evidence must connect the whole path without shared identities or mutable gaps.",
+      "tr": "Kanıt paylaşılan kimlikler veya değiştirilebilir boşluklar olmadan tüm yolu bağlamalıdır."
+    },
+    "actors": [
+      {
+        "en": "Operators, auditors, and incident responders",
+        "tr": "Operatörler, denetçiler ve olay müdahale ekipleri"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Trace identifiers, decisions, events, and outcomes",
+        "tr": "İz tanımlayıcıları, kararlar, olaylar ve sonuçlar"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Logs without identity and authority context are insufficient.",
+        "tr": "Kimlik ve yetki bağlamı olmayan günlük kayıtları yetersizdir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Tamper-evident end-to-end action chain",
+        "tr": "Kurcalamayı belli eden uçtan uca eylem zinciri"
+      }
+    ],
+    "threatIds": [
+      "delegated-rights-drift",
+      "audit-nonrepudiation-failure",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "tamper-evident-action-log",
+      "recovery-replay-test"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27",
+      "owasp-agent-control-standard"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "incident",
+    "order": 11,
+    "title": {
+      "en": "Incident",
+      "tr": "Olay"
+    },
+    "purpose": {
+      "en": "Contain, revoke, recover, and prove closure.",
+      "tr": "Sınırla, iptal et, kurtar ve kapanışı kanıtla."
+    },
+    "boundary": {
+      "en": "Recovery is incomplete until every side effect is reconciled.",
+      "tr": "Her yan etki uzlaştırılana kadar kurtarma tamamlanmış değildir."
+    },
+    "actors": [
+      {
+        "en": "Incident owner and system operators",
+        "tr": "Olay sahibi ve sistem operatörleri"
+      }
+    ],
+    "assets": [
+      {
+        "en": "Credentials, queues, actions, evidence, and recovery state",
+        "tr": "Kimlik bilgileri, kuyruklar, eylemler, kanıt ve kurtarma durumu"
+      }
+    ],
+    "assumptions": [
+      {
+        "en": "Revocation may propagate slowly across distributed services.",
+        "tr": "İptal, dağıtık hizmetlerde yavaş yayılabilir."
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "en": "Containment cutoff and reconciled recovery inventory",
+        "tr": "Sınırlama kesimi ve uzlaştırılmış kurtarma envanteri"
+      }
+    ],
+    "threatIds": [
+      "audit-nonrepudiation-failure",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "tamper-evident-action-log",
+      "incident-revocation",
+      "recovery-replay-test"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  }
+]

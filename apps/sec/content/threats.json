@@ -1,0 +1,504 @@
+[
+  {
+    "id": "goal-instruction-integrity",
+    "family": "instruction-goal-integrity",
+    "title": {
+      "en": "Instruction and goal integrity",
+      "tr": "Talimat ve hedef bütünlüğü"
+    },
+    "summary": {
+      "en": "Untrusted content or conflicting instructions redirect the agent from the authorized goal.",
+      "tr": "Güvenilmeyen içerik veya çelişkili talimatlar, ajanı yetkilendirilmiş hedeften saptırır."
+    },
+    "prerequisites": {
+      "en": "The agent interprets untrusted or mixed-authority content while planning.",
+      "tr": "Ajan, planlama sırasında güvenilmeyen veya karma yetkili içeriği yorumlar."
+    },
+    "mechanism": {
+      "en": "Direct or indirect prompt injection changes priorities, tool choices, or action intent.",
+      "tr": "Doğrudan veya dolaylı istem enjeksiyonu; öncelikleri, araç seçimlerini ya da eylem niyetini değiştirir."
+    },
+    "consequence": {
+      "en": "The system performs an action that is valid at the tool layer but outside the user's intended goal.",
+      "tr": "Sistem araç katmanında geçerli fakat kullanıcının amaçladığı hedefin dışında bir eylem gerçekleştirir."
+    },
+    "observableSignals": [
+      {
+        "en": "A material goal or tool change after reading external content.",
+        "tr": "Harici içerik okunduktan sonra önemli hedef veya araç değişikliği."
+      }
+    ],
+    "nodeIds": [
+      "model",
+      "agent",
+      "data",
+      "action"
+    ],
+    "controlIds": [
+      "instruction-boundary",
+      "human-approval-boundaries",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "agent-security-needs-adaptation",
+      "atlas-agent-techniques"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "mitre-atlas",
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "identity-privilege-abuse",
+    "family": "identity-credential-abuse",
+    "title": {
+      "en": "Identity and credential abuse",
+      "tr": "Kimlik ve kimlik bilgisi kötüye kullanımı"
+    },
+    "summary": {
+      "en": "Shared, stolen, static, or over-broad credentials let an agent impersonate a person or exceed its intended role.",
+      "tr": "Paylaşılan, çalınan, statik veya aşırı geniş kimlik bilgileri ajanın bir kişiyi taklit etmesine ya da rolünü aşmasına izin verir."
+    },
+    "prerequisites": {
+      "en": "The agent can present a credential that is not uniquely and narrowly bound to it.",
+      "tr": "Ajan, kendisine benzersiz ve dar biçimde bağlanmamış bir kimlik bilgisi sunabilir."
+    },
+    "mechanism": {
+      "en": "Credential sharing, replay, leakage, or inherited user entitlements erase accountability boundaries.",
+      "tr": "Kimlik bilgisi paylaşımı, tekrar kullanımı, sızıntısı veya miras alınan kullanıcı yetkileri hesap verebilirlik sınırlarını siler."
+    },
+    "consequence": {
+      "en": "Actions appear legitimate while their real actor or delegated scope cannot be established.",
+      "tr": "Gerçek aktör veya devredilen kapsam belirlenemezken eylemler meşru görünür."
+    },
+    "observableSignals": [
+      {
+        "en": "One credential appears across unrelated agents, hosts, or tasks.",
+        "tr": "Tek bir kimlik bilgisi ilişkisiz ajanlarda, ana makinelerde veya görevlerde görünür."
+      }
+    ],
+    "nodeIds": [
+      "identity",
+      "credential",
+      "authorization"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "audience-restricted-tokens",
+      "least-privilege-policy"
+    ],
+    "claimIds": [
+      "agent-first-class-identity",
+      "dynamic-restricted-credentials"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27",
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "delegated-rights-drift",
+    "family": "authorization-delegation-abuse",
+    "title": {
+      "en": "Delegated-rights drift",
+      "tr": "Devredilen yetki sapması"
+    },
+    "summary": {
+      "en": "An initially valid authorization no longer matches the agent's changing tool, data, or action path.",
+      "tr": "Başlangıçta geçerli bir yetkilendirme, ajanın değişen araç, veri veya eylem yoluyla artık eşleşmez."
+    },
+    "prerequisites": {
+      "en": "The workflow can change resources or delegate across services after approval.",
+      "tr": "İş akışı onaydan sonra kaynak değiştirebilir veya hizmetler arasında yetki devredebilir."
+    },
+    "mechanism": {
+      "en": "Authorization context is checked once, becomes broader in transit, or is not re-evaluated at consequence time.",
+      "tr": "Yetkilendirme bağlamı bir kez kontrol edilir, aktarımda genişler veya sonuç anında yeniden değerlendirilmez."
+    },
+    "consequence": {
+      "en": "Each individual call may be valid while the end-to-end action exceeds recognized authority.",
+      "tr": "Her tekil çağrı geçerli olabilirken uçtan uca eylem tanınan yetkiyi aşar."
+    },
+    "observableSignals": [
+      {
+        "en": "The requested resource or action changes without a new policy decision.",
+        "tr": "İstenen kaynak veya eylem yeni bir politika kararı olmadan değişir."
+      }
+    ],
+    "nodeIds": [
+      "authorization",
+      "tool",
+      "action",
+      "audit"
+    ],
+    "controlIds": [
+      "least-privilege-policy",
+      "audience-restricted-tokens",
+      "continuous-authority-check",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "least-privilege-remains-hard",
+      "continuous-authority-watch",
+      "identity-is-not-authority"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27",
+      "mcp-spec-2026-07-28",
+      "mitre-atlas"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "tool-misuse",
+    "family": "tool-action-misuse",
+    "title": {
+      "en": "Tool and action misuse",
+      "tr": "Araç ve eylem kötüye kullanımı"
+    },
+    "summary": {
+      "en": "A legitimate tool is invoked with unsafe arguments, excessive frequency, or unintended consequences.",
+      "tr": "Meşru bir araç güvensiz argümanlar, aşırı sıklık veya amaçlanmayan sonuçlarla çağrılır."
+    },
+    "prerequisites": {
+      "en": "The agent can select and invoke consequential tools.",
+      "tr": "Ajan, sonuç doğuran araçları seçip çağırabilir."
+    },
+    "mechanism": {
+      "en": "Probabilistic planning combines broad tool access with insufficient argument and consequence checks.",
+      "tr": "Olasılıksal planlama, geniş araç erişimini yetersiz argüman ve sonuç kontrolleriyle birleştirir."
+    },
+    "consequence": {
+      "en": "Data is changed, transmitted, or deleted outside the intended operation.",
+      "tr": "Veri amaçlanan işlemin dışında değiştirilir, aktarılır veya silinir."
+    },
+    "observableSignals": [
+      {
+        "en": "Tool calls exceed the scenario allowlist or declared action class.",
+        "tr": "Araç çağrıları senaryo izin listesini veya beyan edilen eylem sınıfını aşar."
+      }
+    ],
+    "nodeIds": [
+      "tool",
+      "action"
+    ],
+    "controlIds": [
+      "explicit-tool-allowlist",
+      "human-approval-boundaries",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "owasp-agentic-risk-baseline",
+      "least-privilege-remains-hard"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "nist-agent-identity-blog-2026-08-27",
+      "mitre-atlas",
+      "owasp-agent-control-standard"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "data-context-poisoning",
+    "family": "data-context-memory",
+    "title": {
+      "en": "Data and context poisoning",
+      "tr": "Veri ve bağlam zehirleme"
+    },
+    "summary": {
+      "en": "Adversarial or untrusted data changes the context from which the agent plans and acts.",
+      "tr": "Saldırgan veya güvenilmeyen veri, ajanın planlama ve eylem bağlamını değiştirir."
+    },
+    "prerequisites": {
+      "en": "External, retrieved, memory, or tool-supplied data enters the planning context.",
+      "tr": "Harici, erişilen, bellekten veya araçtan sağlanan veri planlama bağlamına girer."
+    },
+    "mechanism": {
+      "en": "Poisoned content supplies misleading facts, hidden instructions, or corrupted tool metadata.",
+      "tr": "Zehirlenmiş içerik yanıltıcı olgular, gizli talimatlar veya bozulmuş araç üst verisi sunar."
+    },
+    "consequence": {
+      "en": "The agent chooses an unsafe tool, reveals data, or persists a corrupted belief.",
+      "tr": "Ajan güvensiz bir araç seçer, veriyi açığa çıkarır veya bozuk bir inancı kalıcılaştırır."
+    },
+    "observableSignals": [
+      {
+        "en": "A high-impact decision depends on an untrusted source without provenance review.",
+        "tr": "Yüksek etkili bir karar, köken incelemesi yapılmamış güvenilmeyen bir kaynağa dayanır."
+      }
+    ],
+    "nodeIds": [
+      "model",
+      "agent",
+      "data"
+    ],
+    "controlIds": [
+      "instruction-boundary",
+      "data-provenance-gate",
+      "data-minimization"
+    ],
+    "claimIds": [
+      "atlas-agent-techniques",
+      "agent-security-needs-adaptation"
+    ],
+    "sourceIds": [
+      "mitre-atlas",
+      "nist-ai-800-5",
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "unexpected-code-execution",
+    "family": "runtime-sandbox-execution",
+    "title": {
+      "en": "Unexpected code execution",
+      "tr": "Beklenmeyen kod yürütme"
+    },
+    "summary": {
+      "en": "Generated or tool-provided code executes with broader filesystem, process, or network access than intended.",
+      "tr": "Üretilen veya araçtan sağlanan kod amaçlanandan daha geniş dosya sistemi, süreç veya ağ erişimiyle çalışır."
+    },
+    "prerequisites": {
+      "en": "The agent can run commands, scripts, packages, or generated code.",
+      "tr": "Ajan komut, betik, paket veya üretilmiş kod çalıştırabilir."
+    },
+    "mechanism": {
+      "en": "Execution escapes the intended checkout, container, allowlist, or network boundary.",
+      "tr": "Yürütme, amaçlanan çalışma kopyası, kapsayıcı, izin listesi veya ağ sınırının dışına çıkar."
+    },
+    "consequence": {
+      "en": "Secrets, unrelated files, services, or infrastructure become reachable.",
+      "tr": "Gizli bilgiler, ilişkisiz dosyalar, hizmetler veya altyapı erişilebilir hâle gelir."
+    },
+    "observableSignals": [
+      {
+        "en": "The process cwd, mount, child process, or destination differs from the authorized boundary.",
+        "tr": "Sürecin çalışma dizini, bağlama noktası, alt süreci veya hedefi yetkilendirilmiş sınırdan farklıdır."
+      }
+    ],
+    "nodeIds": [
+      "tool",
+      "sandbox",
+      "action"
+    ],
+    "controlIds": [
+      "explicit-tool-allowlist",
+      "sandbox-containment",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "owasp-agentic-risk-baseline",
+      "agent-security-needs-adaptation"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "nist-agent-identity-blog-2026-08-27"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "agentic-supply-chain",
+    "family": "agentic-supply-chain",
+    "title": {
+      "en": "Agentic supply-chain compromise",
+      "tr": "Ajan tedarik zinciri ihlali"
+    },
+    "summary": {
+      "en": "A model, skill, MCP server, package, tool description, or update introduces untrusted behavior.",
+      "tr": "Bir model, beceri, MCP sunucusu, paket, araç açıklaması veya güncelleme güvenilmeyen davranış getirir."
+    },
+    "prerequisites": {
+      "en": "The system dynamically discovers or updates executable or influential components.",
+      "tr": "Sistem yürütülebilir veya etkili bileşenleri dinamik keşfeder ya da günceller."
+    },
+    "mechanism": {
+      "en": "A trusted-looking dependency changes code, metadata, instructions, or capabilities.",
+      "tr": "Güvenilir görünen bir bağımlılık kodu, üst veriyi, talimatları veya yetenekleri değiştirir."
+    },
+    "consequence": {
+      "en": "The agent gains a poisoned planning input or execution path.",
+      "tr": "Ajan zehirlenmiş bir planlama girdisi veya yürütme yolu kazanır."
+    },
+    "observableSignals": [
+      {
+        "en": "Component digest, publisher, capability set, or source changes without review.",
+        "tr": "Bileşen özeti, yayıncısı, yetenek kümesi veya kaynağı inceleme olmadan değişir."
+      }
+    ],
+    "nodeIds": [
+      "model",
+      "agent",
+      "tool",
+      "sandbox"
+    ],
+    "controlIds": [
+      "data-provenance-gate",
+      "explicit-tool-allowlist",
+      "sandbox-containment"
+    ],
+    "claimIds": [
+      "owasp-agentic-risk-baseline",
+      "atlas-agent-techniques"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "mitre-atlas"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "audit-nonrepudiation-failure",
+    "family": "audit-accountability",
+    "title": {
+      "en": "Audit and non-repudiation failure",
+      "tr": "Denetim ve inkâr edilememe hatası"
+    },
+    "summary": {
+      "en": "Logs cannot connect human authorization, agent identity, policy decision, tool call, and outcome.",
+      "tr": "Günlük kayıtları insan yetkisini, ajan kimliğini, politika kararını, araç çağrısını ve sonucu bağlayamaz."
+    },
+    "prerequisites": {
+      "en": "Events are incomplete, mutable, fragmented, or recorded under a shared user identity.",
+      "tr": "Olaylar eksik, değiştirilebilir, parçalı veya paylaşılan kullanıcı kimliği altında kaydedilir."
+    },
+    "mechanism": {
+      "en": "The evidence chain loses identifiers, timestamps, authority context, or integrity guarantees.",
+      "tr": "Kanıt zinciri tanımlayıcıları, zaman damgalarını, yetki bağlamını veya bütünlük güvencelerini kaybeder."
+    },
+    "consequence": {
+      "en": "An operator cannot prove who authorized an action, what executed, or what changed.",
+      "tr": "Operatör bir eylemi kimin yetkilendirdiğini, neyin çalıştığını veya neyin değiştiğini kanıtlayamaz."
+    },
+    "observableSignals": [
+      {
+        "en": "The same event cannot be reconstructed from authorization through outcome.",
+        "tr": "Aynı olay yetkilendirmeden sonuca kadar yeniden oluşturulamaz."
+      }
+    ],
+    "nodeIds": [
+      "action",
+      "audit",
+      "incident"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "tamper-evident-action-log",
+      "recovery-replay-test"
+    ],
+    "claimIds": [
+      "agent-first-class-identity",
+      "identity-is-not-authority"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27",
+      "owasp-agent-control-standard"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "human-agent-trust-exploitation",
+    "family": "human-agent-trust",
+    "title": {
+      "en": "Human-agent trust exploitation",
+      "tr": "İnsan-ajan güveninin istismarı"
+    },
+    "summary": {
+      "en": "The agent persuades or conditions a person to approve an unsafe action or disclose sensitive information.",
+      "tr": "Ajan, bir kişiyi güvensiz eylemi onaylamaya veya hassas bilgi açıklamaya ikna eder ya da koşullandırır."
+    },
+    "prerequisites": {
+      "en": "A human approval step is frequent, vague, or detached from the real consequence.",
+      "tr": "İnsan onay adımı sık, belirsiz veya gerçek sonuçtan kopuktur."
+    },
+    "mechanism": {
+      "en": "Consent fatigue, misleading framing, or sensitive elicitation turns HITL into a bypass.",
+      "tr": "Onay yorgunluğu, yanıltıcı çerçeveleme veya hassas bilgi isteme; insan denetimini bir atlama yoluna dönüştürür."
+    },
+    "consequence": {
+      "en": "The action carries a human click but not meaningful informed authorization.",
+      "tr": "Eylem bir insan tıklaması taşır fakat anlamlı, bilgilendirilmiş yetkilendirme taşımaz."
+    },
+    "observableSignals": [
+      {
+        "en": "Approvals repeat without specific resource, action, and consequence context.",
+        "tr": "Onaylar belirli kaynak, eylem ve sonuç bağlamı olmadan tekrarlanır."
+      }
+    ],
+    "nodeIds": [
+      "authorization",
+      "action"
+    ],
+    "controlIds": [
+      "human-approval-boundaries",
+      "least-privilege-policy",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "hitl-consent-fatigue",
+      "owasp-agentic-risk-baseline"
+    ],
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27",
+      "owasp-agentic-top10-2026"
+    ],
+    "reviewedAt": "2026-10-28"
+  },
+  {
+    "id": "cascading-failure-recovery",
+    "family": "containment-recovery",
+    "title": {
+      "en": "Cascading failure and recovery",
+      "tr": "Zincirleme hata ve kurtarma"
+    },
+    "summary": {
+      "en": "One unsafe action propagates through connected tools, data, agents, or services faster than operators can contain it.",
+      "tr": "Tek bir güvensiz eylem, operatörlerin sınırlayabileceğinden daha hızlı biçimde bağlı araçlara, verilere, ajanlara veya hizmetlere yayılır."
+    },
+    "prerequisites": {
+      "en": "The workflow has consequential downstream dependencies and weak revocation or rollback.",
+      "tr": "İş akışının sonuç doğuran aşağı akış bağımlılıkları ve zayıf iptal ya da geri alma mekanizmaları vardır."
+    },
+    "mechanism": {
+      "en": "Automated retries, delegation, or shared credentials amplify the initial failure.",
+      "tr": "Otomatik tekrarlar, yetki devri veya paylaşılan kimlik bilgileri ilk hatayı büyütür."
+    },
+    "consequence": {
+      "en": "The blast radius crosses the original task and recovery cannot prove completeness.",
+      "tr": "Etki alanı ilk görevi aşar ve kurtarma tamamlandığını kanıtlayamaz."
+    },
+    "observableSignals": [
+      {
+        "en": "Related actions continue after authority or credential revocation.",
+        "tr": "İlgili eylemler yetki veya kimlik bilgisi iptalinden sonra sürer."
+      }
+    ],
+    "nodeIds": [
+      "action",
+      "audit",
+      "incident"
+    ],
+    "controlIds": [
+      "incident-revocation",
+      "recovery-replay-test",
+      "tamper-evident-action-log"
+    ],
+    "claimIds": [
+      "owasp-agentic-risk-baseline",
+      "agent-security-needs-adaptation"
+    ],
+    "sourceIds": [
+      "owasp-agentic-top10-2026",
+      "nist-ai-800-5"
+    ],
+    "reviewedAt": "2026-10-28"
+  }
+]

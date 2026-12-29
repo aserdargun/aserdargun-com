@@ -1,0 +1,285 @@
+[
+  {
+    "id": "agent-security-needs-adaptation",
+    "kind": "evidence",
+    "text": {
+      "en": "Agent systems introduce security threats that require established cybersecurity principles to be adapted to agentic scale and autonomy.",
+      "tr": "Yapay zekâ ajanı sistemleri, yerleşik siber güvenlik ilkelerinin ajan ölçeğine ve otonomisine uyarlanmasını gerektiren tehditler oluşturur."
+    },
+    "sourceIds": [
+      "nist-ai-800-5"
+    ],
+    "subjectIds": [
+      "agent",
+      "action",
+      "incident"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct NIST publication finding.",
+      "tr": "Doğrudan NIST yayın bulgusu."
+    }
+  },
+  {
+    "id": "agent-first-class-identity",
+    "kind": "evidence",
+    "text": {
+      "en": "Agents should be treated as first-class entities with unique identifiers, credentials, and entitlements bound to the user or system operating them.",
+      "tr": "Ajanlar, kendilerini işleten kullanıcı veya sisteme bağlı benzersiz tanımlayıcıları, kimlik bilgileri ve yetkileri olan birinci sınıf varlıklar olarak ele alınmalıdır."
+    },
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27",
+      "nist-agent-identity"
+    ],
+    "subjectIds": [
+      "identity",
+      "credential",
+      "authorization"
+    ],
+    "reviewedAt": "2026-10-02",
+    "confidence": {
+      "en": "Direct NIST guidance and project framing.",
+      "tr": "Doğrudan NIST rehberliği ve proje çerçevesi."
+    }
+  },
+  {
+    "id": "dynamic-restricted-credentials",
+    "kind": "evidence",
+    "text": {
+      "en": "Dynamic, tightly scoped, audience-restricted credentials are available foundations for agentic identity and authorization.",
+      "tr": "Dinamik, dar kapsamlı ve hedefe kısıtlı kimlik bilgileri, ajan kimliği ve yetkilendirmesi için kullanılabilir temellerdir."
+    },
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27",
+      "mcp-spec-2026-07-28"
+    ],
+    "subjectIds": [
+      "credential",
+      "authorization"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Supported by current NIST analysis and MCP authorization direction.",
+      "tr": "Güncel NIST analizi ve MCP yetkilendirme yönüyle desteklenir."
+    }
+  },
+  {
+    "id": "least-privilege-remains-hard",
+    "kind": "evidence",
+    "text": {
+      "en": "Modern authorization protocols do not automatically produce least privilege; agent speed and path-finding amplify broadly scoped access.",
+      "tr": "Modern yetkilendirme protokolleri otomatik olarak en az ayrıcalık sağlamaz; ajanın hızı ve yol bulma davranışı geniş kapsamlı erişimin etkisini büyütür."
+    },
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27"
+    ],
+    "subjectIds": [
+      "authorization",
+      "tool",
+      "action"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct NIST analysis.",
+      "tr": "Doğrudan NIST analizi."
+    }
+  },
+  {
+    "id": "hitl-consent-fatigue",
+    "kind": "evidence",
+    "text": {
+      "en": "Repeated human approval can create consent fatigue and weaken the accountability it is intended to provide.",
+      "tr": "Tekrarlanan insan onayı, onay yorgunluğu yaratarak sağlaması amaçlanan hesap verebilirliği zayıflatabilir."
+    },
+    "sourceIds": [
+      "nist-agent-identity-blog-2026-08-27"
+    ],
+    "subjectIds": [
+      "authorization",
+      "action"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct NIST analysis with an explicit usability caveat.",
+      "tr": "Açık kullanılabilirlik uyarısı içeren doğrudan NIST analizi."
+    }
+  },
+  {
+    "id": "mcp-authorization-hardening",
+    "kind": "evidence",
+    "text": {
+      "en": "MCP 2026-07-28 hardens authorization and aligns deployments more closely with OAuth and OpenID Connect practice.",
+      "tr": "MCP 2026-07-28 yetkilendirmeyi sertleştirir ve dağıtımları OAuth/OpenID Connect uygulamalarına daha yakın hizalar."
+    },
+    "sourceIds": [
+      "mcp-spec-2026-07-28"
+    ],
+    "subjectIds": [
+      "authorization",
+      "tool"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct protocol release statement.",
+      "tr": "Doğrudan protokol sürüm açıklaması."
+    }
+  },
+  {
+    "id": "owasp-agentic-risk-baseline",
+    "kind": "evidence",
+    "text": {
+      "en": "OWASP's 2026 agentic framework treats autonomous planning, tool use, identity, supply chain, and cascading behavior as operational security concerns.",
+      "tr": "OWASP'ın 2026 ajan tabanlı uygulamalar çerçevesi; otonom planlamayı, araç kullanımını, kimliği, tedarik zincirini ve zincirleme davranışı operasyonel güvenlik konuları olarak ele alır."
+    },
+    "sourceIds": [
+      "owasp-agentic-top10-2026"
+    ],
+    "subjectIds": [
+      "agent",
+      "identity",
+      "tool",
+      "action",
+      "incident"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct framework scope; individual SEC mappings remain synthesis.",
+      "tr": "Doğrudan çerçeve kapsamı; tekil SEC eşlemeleri sentezdir."
+    }
+  },
+  {
+    "id": "atlas-agent-techniques",
+    "kind": "evidence",
+    "text": {
+      "en": "MITRE ATLAS v2026.09 adds autonomous-agent techniques and explicit mitigations for agent authority expansion and scope drift. Relative to v2026.08 it adds six top-level techniques, five sub-techniques, one mitigation and one case study, and ATLAS now releases content monthly.",
+      "tr": "MITRE ATLAS v2026.09, otonom ajan teknikleri ile ajan yetkisinin genişlemesi ve kapsam sapmasına yönelik açık azaltımlar ekler. v2026.08’e göre altı üst-düzey teknik, beş alt-teknik, bir azaltma ve bir vaka çalışması ekler; ATLAS artık içerikleri aylık yayımlar."
+    },
+    "sourceIds": [
+      "mitre-atlas"
+    ],
+    "subjectIds": [
+      "agent",
+      "authorization",
+      "tool",
+      "action"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Direct v2026.09 release observation.",
+      "tr": "Doğrudan v2026.09 sürüm gözlemi."
+    }
+  },
+  {
+    "id": "ai-act-enforcement-is-staged",
+    "kind": "evidence",
+    "text": {
+      "en": "The Commission FAQ distinguishes enforcement powers from application dates: enforcement powers began on 2 August 2026, and transparency duties are enforceable from that date, with an Article 50(2) transition for earlier systems until 2 December 2026. The new prohibitions on non-consensual intimate material and child sexual abuse material apply from 2 December 2026. Annex III high-risk rules apply from 2 December 2027; high-risk rules for regulated products apply from 2 August 2028.",
+      "tr": "Komisyonun SSS sayfası, yaptırım yetkileri ile uygulama tarihlerini ayırır: yaptırım yetkileri 2 Ağustos 2026’da başladı ve şeffaflık yükümlülükleri bu tarihten itibaren uygulanabilir; daha önce piyasaya sunulan sistemler için Madde 50(2) kapsamında 2 Aralık 2026’ya kadar geçiş süresi vardır. Rızasız özel içerik ile çocuk cinsel istismarı içeriğinin üretimi veya manipülasyonuna ilişkin yeni yasaklar 2 Aralık 2026’dan itibaren uygulanır. Ek III yüksek risk kuralları 2 Aralık 2027’de; düzenlemeye tabi ürünlerin yüksek risk kuralları 2 Ağustos 2028’de uygulanır."
+    },
+    "sourceIds": [
+      "eu-ai-act-enforcement"
+    ],
+    "subjectIds": [
+      "audit",
+      "incident"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Commission FAQ re-read on 2 October 2026; category and transitional provisions matter. Not a legal or compliance determination.",
+      "tr": "2 Ekim 2026’da yeniden okunan Komisyon SSS sayfası; kategori ve geçiş hükümleri önemlidir. Hukuki değerlendirme veya uyum kararı değildir."
+    }
+  },
+  {
+    "id": "trust-is-evidence-chain",
+    "kind": "synthesis",
+    "text": {
+      "en": "Agent trust is best examined as a chain connecting identity, delegated authority, constrained action, observation, and recoverability.",
+      "tr": "Ajan güveni; kimlik, devredilen yetki, sınırlandırılmış eylem, gözlem ve kurtarılabilirliği bağlayan bir zincir olarak incelenmelidir."
+    },
+    "sourceIds": [
+      "nist-ai-800-5",
+      "nist-agent-identity",
+      "mcp-spec-2026-07-28",
+      "owasp-agentic-top10-2026"
+    ],
+    "subjectIds": [
+      "identity",
+      "authorization",
+      "action",
+      "audit",
+      "incident"
+    ],
+    "reviewedAt": "2026-10-02",
+    "confidence": {
+      "en": "SEC synthesis across named authoritative sources.",
+      "tr": "Adı verilen yetkili kaynaklar üzerinden SEC sentezi."
+    }
+  },
+  {
+    "id": "identity-is-not-authority",
+    "kind": "synthesis",
+    "text": {
+      "en": "Knowing which agent acted is necessary but does not prove that the specific action remained within delegated authority.",
+      "tr": "Hangi ajanın eyleme geçtiğini bilmek gereklidir; ancak bu bilgi, belirli eylemin devredilen yetki içinde kaldığını tek başına kanıtlamaz."
+    },
+    "sourceIds": [
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27"
+    ],
+    "subjectIds": [
+      "identity",
+      "authorization",
+      "action",
+      "audit"
+    ],
+    "reviewedAt": "2026-10-02",
+    "confidence": {
+      "en": "SEC synthesis from NIST identity and authorization questions.",
+      "tr": "NIST kimlik ve yetkilendirme sorularından SEC sentezi."
+    }
+  },
+  {
+    "id": "continuous-authority-watch",
+    "kind": "watch-signal",
+    "text": {
+      "en": "ATLAS names authority-expansion and scope-drift mitigations and now publishes them monthly. ACS v0.1.0 specifies runtime decisions, but its pinned reference implementation documents enforcement and authentication gaps; deployment evidence remains necessary.",
+      "tr": "ATLAS, yetki genişlemesi ve kapsam sapması azaltımlarını adlandırır ve artık bunları aylık yayımlar. ACS v0.1.0 çalışma zamanı kararlarını tanımlar; ancak sabitlenmiş referans uygulama, denetim ve kimlik doğrulama eksiklerini belgeler. Dağıtıma özgü kanıt hâlâ gereklidir."
+    },
+    "sourceIds": [
+      "mitre-atlas",
+      "owasp-acs-reference-2026-10-16"
+    ],
+    "subjectIds": [
+      "authorization",
+      "tool",
+      "action",
+      "audit"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Editorial watch signal grounded in release notes and a pinned implementation disclosure; SEC has not executed ACS.",
+      "tr": "Sürüm notları ve sabitlenmiş uygulama açıklamasına dayanan editoryal izleme sinyali; SEC, ACS’yi çalıştırmamıştır."
+    }
+  },
+  {
+    "id": "acs-specification-is-not-enforcement",
+    "kind": "evidence",
+    "text": {
+      "en": "The ACS reference README at release revision 834f3f0 reports that the wire is unauthenticated — ACS-Core requires a baseline HMAC-SHA256 signature on every envelope and the reference Guardian implements none of it — that the default failure posture is fail-open, and that two of ACS's nineteen hook methods, steps/toolCallRequest and steps/toolCallResult, are evaluated live. Release 0.1.4, committed at 2026-10-15T22:56:40Z, is breaking for ACS-Trace while the specification version stays v0.1.0: the files at the /schema/v0.1.0/ URIs change in place, so the handshake cannot tell the old rules from the new and a conformance claim has to name the release or the commit. In it every step span requires acs.request_id and acs.session.id, the OCSF decision class requires finding_info, action_id, action, disposition_id, disposition, evidences and metadata.correlation_uid, defer maps to disposition_id 99, is_alert is true exactly when severity_id is 3 or higher, a late decision is emitted and flagged in finding_info.types instead of being suppressed, and a decision event records the Guardian's verdict rather than the enforced outcome, with a matching acs.decision.failure meaning the decision must not be counted as enforced. The release adds trace mappings for the skill lifecycle hooks steps/skillRegister, steps/skillLoad and steps/skillUnload in both OpenTelemetry and OCSF, adds the acs.decision.failure span event and per-hook conditional_attributes, and removes acs.provenance.lineage_depth and acs.provenance.origins_compacted from the OpenTelemetry mapping. version.txt now reads 0.1.4, and the release now carries both a tag and a GitHub release: the annotated tag v0.1.4 appeared at 2026-10-16T19:12:01Z on 834f3f0d, the merge of pull request #286, and the GitHub release was published at 2026-10-16T19:15:27Z. Naming the release is now sufficient on its own, where a day earlier it named nothing at all. None of it closes a gap on the release, but the tracker moved on the default branch after that release was cut. The release, the tag and the pinned revision did not move: v0.1.4 is still the only release, the annotated tag still points at 834f3f0d, and the README at the tip is still byte-for-byte the README at that revision, so the README still states all three gaps verbatim. The default branch has moved one commit past the previous cut, to d1ad29431 committed 2026-10-23T10:29:54Z, and that commit is pull request #323, whose only file is docs/spec/conformance.md with one line added and one removed: the acs-trace row of the profile table now reads OTel or OCSF Trace events per supported step, decisions and provenance included, where it read OTel + OCSF event emission per step. That row states what a deployment may claim under the profile rather than what the release ships, so the release's own trace mappings in both OpenTelemetry and OCSF, which this claim enumerates, are untouched by it and no claim is corrected on that count. The tracker did not move on this pass: #70 is still open with zero comments and no update since 2026-10-05T08:15:09Z, #32 is still open with six comments last updated 2026-10-05T08:13:25Z, and #37 is still closed at 2026-10-22T15:54:20Z, so the tracked open-gap count stays at two rather than falling. Pull request #273, which closed issue #37 by recording every decision failure and counting the failures at session end, remains on the branch. Closing #37 did not close the posture it was filed against: the default failure posture is still fail-open and is still tracked as issue #32, and the wire is still not authenticated against a baseline HMAC-SHA256 signature the reference Guardian implements none of, still tracked as issue #70. The reference tree now says the same thing in its own words, because pull request #256 added reference-implementations/README.md, where signing and verification is marked Not met yet for the TypeScript Guardian, it does not sign or verify messages, with pull request #229 and issues #184 and #312 tracking that work. Specification conformance cannot be inferred from that demonstration, and version.txt alone can no longer stand in for it, because the schemas behind that version changed in place.",
+      "tr": "0.1.4 sürüm revizyonundaki ACS referans README'si, iletiyin kimlik doğrulanmadığını — ACS-Core her zarf için taban HMAC-SHA256 imzası gerektiriyor ve referans Guardian bunun hiçbirini uygulamıyor — hata durumunda varsayılan tutumun fail-open olduğunu ve ACS'nin on dokuz kanca yönteminden yalnızca ikisinin, steps/toolCallRequest ve steps/toolCallResult, canlı değerlendirildiğini bildirir. 0.1.4 sürümü 2026-10-15T22:56:40Z'de işlendi ve ACS-Trace için kırıcıdır, ancak şartname sürümü v0.1.0 olarak kalır: /schema/v0.1.0/ URI'lerindeki dosyalar yerinde değiştiğinden el sıkışma eski kuralları yenilerinden ayırt edemez ve uygunluk iddiası sürümü ya da commit'i adlandırmak zorundadır. Bu sürümde her adım span'i acs.request_id ve acs.session.id gerektirir, OCSF karar sınıfı finding_info, action_id, action, disposition_id, disposition, evidences ve metadata.correlation_uid ister, defer disposition_id 99'a eşlenir, is_alert tam olarak severity_id 3 veya üstü olduğunda doğrudur, geç gelen bir karar bastırılmak yerine yayımlanıp finding_info.types içinde işaretlenir ve bir karar olayı uygulanan sonucu değil Guardian'ın hükmünü kaydeder; eşleşen bir acs.decision.failure kararın uygulanmış sayılmaması gerektiği anlamına gelir. Sürüm, skill yaşam döngüsü kancaları steps/skillRegister, steps/skillLoad ve steps/skillUnload için hem OpenTelemetry hem OCSF'de iz eşlemeleri ekler, acs.decision.failure span olayını ve kanca başına conditional_attributes özniteliklerini ekler ve OpenTelemetry eşlemesinden acs.provenance.lineage_depth ile acs.provenance.origins_compacted'i çıkarır. version.txt artık 0.1.4 okuyor ve sürüm artık hem etiket hem GitHub release taşıyor: sıralı etiket v0.1.4 2026-10-16T19:12:01Z'de pull request #286'nın birleştirmesi olan 834f3f0d üzerinde belirdi ve GitHub release 2026-10-16T19:15:27Z'de yayımlandı. Sürümü adlandırmak artık tek başına yeterli, bir gün önce ise hiçbir şeyi adlandırmıyordu. Bunların hiçbiri sürüm üzerinde bir açık kapatmaz, ama o sürüm kesildikten sonra varsayılan daldaki izleyici hareket etti. Sürüm, etiket ve sabitlenen revizyon hareket etmedi: v0.1.4 hâlâ tek release, sıralı etiket hâlâ 834f3f0d'yi gösteriyor ve uçtaki README hâlâ o revizyondaki README ile bayt bayt aynı, dolayısıyla README üç açığı da harfi harfine söylemeye devam ediyor. Varsayılan dal önceki kesitten bir commit ileriye, 2026-10-23T10:29:54Z'de işlenen d1ad29431'e taşındı ve bu commit pull request #323'tür; tek dosyası docs/spec/conformance.md ve bir satır eklenmiş bir satır silinmiş: profil tablosunun acs-trace satırı artık, orada OTel + OCSF event emission per step yazan yeri, OTel or OCSF Trace events per supported step, decisions and provenance included olarak okuyor. Bu satır sürümün ne sunduğunu değil dağıtımın profil altında ne iddia edebileceğini söylüyor, dolayısıyla bu iddianın saydığı sürümün hem OpenTelemetry hem OCSF iz eşlemeleri bundan etkilenmiyor ve o sayımda iddia düzeltmesi gerekmiyor. İzleyici bu koşuda hareket etmedi: #70 sıfır yorumla ve 2026-10-05T08:15:09Z'den beri bir güncelleme olmadan hâlâ açık, #32 altı yorumla ve son güncellemesi 2026-10-05T08:13:25Z'de hâlâ açık, #37 ise 2026-10-22T15:54:20Z'de hâlâ kapalı, dolayısıyla izlenen açık sayısı düşmek yerine iki olarak kalıyor. Issue #37'yi her karar hatasını kaydedip oturum sonunda hataları sayarak kapatan pull request #273 hâlâ dalda. #37'nin kapanması onun dosyası açıldığı tutumu kapatmadı: hata durumunda varsayılan tutum hâlâ fail-open ve hâlâ issue #32 ile izleniyor, iletiyin kimlik doğrulanmamışlığı da hâlâ referans Guardian'ın hiçbirini uygulamadığı taban HMAC-SHA256 imzasına karşı sürüyor ve hâlâ issue #70 ile izleniyor. Referans ağacı artık bunu kendi sözcükleriyle söylüyor, çünkü pull request #256 reference-implementations/README.md dosyasını ekledi; orada imzalama ve doğrulama TypeScript Guardian için Not met yet olarak işaretleniyor, mesajları imzalamıyor ve doğrulamıyor, ve bu işi pull request #229 ile issue #184 ve #312 izliyor. Bu gösterimden şartnameye uygunluk sonucu çıkarılamaz ve version.txt artık bunun yerine geçemez, çünkü o sürümün arkasındaki şemalar yerinde değişti."
+    },
+    "sourceIds": [
+      "owasp-acs-reference-2026-10-16"
+    ],
+    "subjectIds": [
+      "authorization",
+      "tool",
+      "audit"
+    ],
+    "reviewedAt": "2026-10-28",
+    "confidence": {
+      "en": "Maintainer-reported limits at a pinned revision; not a test run or an audit by SEC.",
+      "tr": "Sabitlenmiş revizyonda geliştiricinin bildirdiği sınırlar; SEC tarafından yapılmış test veya denetim değildir."
+    }
+  }
+]

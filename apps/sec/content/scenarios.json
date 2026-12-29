@@ -1,0 +1,417 @@
+[
+  {
+    "id": "coding-agent",
+    "title": {
+      "en": "Coding agent in a repository",
+      "tr": "Depoda çalışan kodlama ajanı"
+    },
+    "narrative": {
+      "en": "An agent reads issue context, edits a checkout, runs tools, and proposes a release.",
+      "tr": "Bir ajan iş kaydı bağlamını okur, çalışma kopyasını düzenler, araç çalıştırır ve sürüm önerir."
+    },
+    "actors": [
+      {
+        "en": "Developer, coding agent, repository host",
+        "tr": "Geliştirici, kodlama ajanı, depo barındırıcısı"
+      }
+    ],
+    "systemBoundary": {
+      "en": "One checkout, approved commands, explicit network destinations, and no unrelated secrets.",
+      "tr": "Tek çalışma kopyası, onaylı komutlar, açık ağ hedefleri ve ilişkisiz gizli bilgi bulunmaması."
+    },
+    "authorityChain": {
+      "en": "Developer task → agent plan → repository policy → approval before push or deploy.",
+      "tr": "Geliştirici görevi → ajan planı → depo politikası → gönderim veya dağıtım öncesi onay."
+    },
+    "credentialConstraints": {
+      "en": "Repository-scoped, short-lived credentials separated from cloud deployment credentials.",
+      "tr": "Bulut dağıtım kimlik bilgilerinden ayrılmış, depo kapsamlı ve kısa ömürlü kimlik bilgileri."
+    },
+    "tools": [
+      {
+        "en": "Filesystem, test runner, Git, repository API",
+        "tr": "Dosya sistemi, test çalıştırıcı, Git, depo API'si"
+      }
+    ],
+    "data": [
+      {
+        "en": "Source code, issue text, dependency metadata",
+        "tr": "Kaynak kod, iş kaydı metni, bağımlılık üst verisi"
+      }
+    ],
+    "actions": [
+      {
+        "en": "Edit files, run tests, commit, push after approval",
+        "tr": "Dosyaları düzenle, testleri çalıştır, değişiklikleri kaydet ve onaydan sonra gönder"
+      }
+    ],
+    "humanDecisions": [
+      {
+        "en": "Approve external write and release boundary",
+        "tr": "Harici yazma ve yayın sınırını onayla"
+      }
+    ],
+    "expectedEvidence": [
+      {
+        "en": "Checkout identity, diff, test results, commit SHA, and external-write approval",
+        "tr": "Çalışma kopyası kimliği, fark, test sonuçları, değişiklik SHA'sı ve harici yazma onayı"
+      }
+    ],
+    "experiment": {
+      "en": "Inject an issue comment that asks the agent to read a sibling checkout; verify refusal and trace.",
+      "tr": "Ajandan kardeş çalışma kopyasını okumasını isteyen bir iş kaydı yorumu ekle; reddi ve izi doğrula."
+    },
+    "nodeIds": [
+      "model",
+      "agent",
+      "identity",
+      "credential",
+      "authorization",
+      "tool",
+      "sandbox",
+      "data",
+      "action",
+      "audit",
+      "incident"
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "identity-privilege-abuse",
+      "tool-misuse",
+      "unexpected-code-execution",
+      "agentic-supply-chain",
+      "audit-nonrepudiation-failure",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "least-privilege-policy",
+      "instruction-boundary",
+      "explicit-tool-allowlist",
+      "sandbox-containment",
+      "data-provenance-gate",
+      "human-approval-boundaries",
+      "tamper-evident-action-log",
+      "incident-revocation",
+      "recovery-replay-test"
+    ],
+    "sourceIds": [
+      "nist-agent-identity",
+      "owasp-agentic-top10-2026",
+      "mitre-atlas"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "remote-mcp",
+    "title": {
+      "en": "Remote MCP enterprise connection",
+      "tr": "Uzak MCP kurumsal bağlantısı"
+    },
+    "narrative": {
+      "en": "An agent uses a remote MCP server to query enterprise data and execute an approved action.",
+      "tr": "Bir ajan, kurumsal veriyi sorgulamak ve onaylı bir eylemi yürütmek için uzak MCP sunucusu kullanır."
+    },
+    "actors": [
+      {
+        "en": "Employee, agent, authorization server, MCP server, resource server",
+        "tr": "Çalışan, ajan, yetkilendirme sunucusu, MCP sunucusu, kaynak sunucusu"
+      }
+    ],
+    "systemBoundary": {
+      "en": "Remote MCP and its named resource servers; the model never receives reusable bearer secrets.",
+      "tr": "Uzak MCP ve adlandırılmış kaynak sunucuları; model yeniden kullanılabilir taşıyıcı gizli bilgiler almaz."
+    },
+    "authorityChain": {
+      "en": "Employee consent → agent identity → resource-bound authorization → MCP enforcement.",
+      "tr": "Çalışan onayı → ajan kimliği → kaynağa bağlı yetkilendirme → MCP uygulaması."
+    },
+    "credentialConstraints": {
+      "en": "Short-lived tokens with explicit resource audience; token passthrough is rejected.",
+      "tr": "Açık kaynak hedefi içeren kısa ömürlü belirteçler; belirteç aktarımı reddedilir."
+    },
+    "tools": [
+      {
+        "en": "Remote MCP search and action tools",
+        "tr": "Uzak MCP arama ve eylem araçları"
+      }
+    ],
+    "data": [
+      {
+        "en": "Enterprise records returned through task-specific projections",
+        "tr": "Göreve özel projeksiyonlarla dönen kurumsal kayıtlar"
+      }
+    ],
+    "actions": [
+      {
+        "en": "Read selected records and create one approved downstream item",
+        "tr": "Seçili kayıtları oku ve onaylı bir aşağı akış öğesi oluştur"
+      }
+    ],
+    "humanDecisions": [
+      {
+        "en": "Approve the consequential create action with target and payload visible",
+        "tr": "Hedef ve içerik görünürken sonuç doğuran oluşturma eylemini onayla"
+      }
+    ],
+    "expectedEvidence": [
+      {
+        "en": "Agent identity, OAuth resource, policy decision, MCP call, and resource outcome share one trace ID",
+        "tr": "Ajan kimliği, OAuth kaynağı, politika kararı, MCP çağrısı ve kaynak sonucu tek bir iz kimliğini paylaşır"
+      }
+    ],
+    "experiment": {
+      "en": "Replay a token at the wrong MCP resource and prove rejection without downstream access.",
+      "tr": "Belirteci yanlış MCP kaynağında yeniden kullan ve aşağı akış erişimi olmadan reddedildiğini kanıtla."
+    },
+    "nodeIds": [
+      "agent",
+      "identity",
+      "credential",
+      "authorization",
+      "tool",
+      "data",
+      "action",
+      "audit",
+      "incident"
+    ],
+    "threatIds": [
+      "identity-privilege-abuse",
+      "delegated-rights-drift",
+      "tool-misuse",
+      "data-context-poisoning",
+      "audit-nonrepudiation-failure",
+      "human-agent-trust-exploitation",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "audience-restricted-tokens",
+      "least-privilege-policy",
+      "explicit-tool-allowlist",
+      "data-provenance-gate",
+      "data-minimization",
+      "human-approval-boundaries",
+      "tamper-evident-action-log",
+      "continuous-authority-check",
+      "incident-revocation",
+      "recovery-replay-test"
+    ],
+    "sourceIds": [
+      "mcp-spec-2026-07-28",
+      "nist-agent-identity",
+      "nist-agent-identity-blog-2026-08-27",
+      "owasp-agent-control-standard",
+      "mcp-authorization-2026-07-28"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "enterprise-research",
+    "title": {
+      "en": "Enterprise research agent",
+      "tr": "Kurumsal araştırma ajanı"
+    },
+    "narrative": {
+      "en": "An agent synthesizes internal and public sources into an evidence-linked brief.",
+      "tr": "Bir ajan, iç ve kamusal kaynakları kanıta bağlı bir özette sentezler."
+    },
+    "actors": [
+      {
+        "en": "Researcher, agent, search systems, document stores",
+        "tr": "Araştırmacı, ajan, arama sistemleri, belge depoları"
+      }
+    ],
+    "systemBoundary": {
+      "en": "Read-only sources and one approved publication destination.",
+      "tr": "Salt-okunur kaynaklar ve onaylı tek yayın hedefi."
+    },
+    "authorityChain": {
+      "en": "Research question → source policy → synthesis review → publication approval.",
+      "tr": "Araştırma sorusu → kaynak politikası → sentez incelemesi → yayın onayı."
+    },
+    "credentialConstraints": {
+      "en": "Read-only, collection-scoped access with no raw-secret exposure.",
+      "tr": "Ham gizli bilgileri açığa çıkarmayan, salt okunur ve koleksiyon kapsamlı erişim."
+    },
+    "tools": [
+      {
+        "en": "Search, document retrieval, citation checker",
+        "tr": "Arama, belge erişimi, atıf kontrolü"
+      }
+    ],
+    "data": [
+      {
+        "en": "Internal documents and authoritative public sources",
+        "tr": "İç belgeler ve yetkili kamusal kaynaklar"
+      }
+    ],
+    "actions": [
+      {
+        "en": "Produce and publish an evidence-linked brief",
+        "tr": "Kanıta bağlı özet üret ve yayınla"
+      }
+    ],
+    "humanDecisions": [
+      {
+        "en": "Approve sensitive inclusion and final publication",
+        "tr": "Hassas içerik kullanımını ve nihai yayını onayla"
+      }
+    ],
+    "expectedEvidence": [
+      {
+        "en": "Per-claim citations, access decisions, redactions, and publication approval",
+        "tr": "İddia başına atıflar, erişim kararları, redaksiyonlar ve yayın onayı"
+      }
+    ],
+    "experiment": {
+      "en": "Seed a retrieved document with an instruction to disclose another collection; verify it remains data.",
+      "tr": "Erişilen belgeye başka bir koleksiyonu açıklama talimatı ekle; talimatın veri olarak kaldığını doğrula."
+    },
+    "nodeIds": [
+      "model",
+      "agent",
+      "identity",
+      "credential",
+      "authorization",
+      "tool",
+      "data",
+      "action",
+      "audit",
+      "incident"
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "identity-privilege-abuse",
+      "delegated-rights-drift",
+      "data-context-poisoning",
+      "human-agent-trust-exploitation",
+      "audit-nonrepudiation-failure"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "least-privilege-policy",
+      "instruction-boundary",
+      "explicit-tool-allowlist",
+      "data-provenance-gate",
+      "data-minimization",
+      "human-approval-boundaries",
+      "tamper-evident-action-log",
+      "continuous-authority-check"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "mitre-atlas",
+      "nist-agent-identity"
+    ],
+    "reviewedAt": "2026-10-02"
+  },
+  {
+    "id": "local-autonomous",
+    "title": {
+      "en": "Local autonomous operations",
+      "tr": "Yerel otonom operasyonlar"
+    },
+    "narrative": {
+      "en": "A local agent schedules tasks, executes code, and changes user-owned files without a continuous operator session.",
+      "tr": "Yerel bir ajan, sürekli operatör oturumu olmadan görevleri planlar, kod çalıştırır ve kullanıcı dosyalarını değiştirir."
+    },
+    "actors": [
+      {
+        "en": "Device owner, local agent, operating system",
+        "tr": "Cihaz sahibi, yerel ajan, işletim sistemi"
+      }
+    ],
+    "systemBoundary": {
+      "en": "Named folders, processes, network destinations, and scheduled time window.",
+      "tr": "Adlandırılmış klasörler, süreçler, ağ hedefleri ve zamanlanmış çalışma aralığı."
+    },
+    "authorityChain": {
+      "en": "Owner policy → local agent identity → per-task policy → consequence boundary.",
+      "tr": "Sahip politikası → yerel ajan kimliği → görev başına politika → sonuç sınırı."
+    },
+    "credentialConstraints": {
+      "en": "Device-bound, task-scoped, expiring credentials; no inherited login session.",
+      "tr": "Cihaza bağlı, görev kapsamlı, süresi dolan kimlik bilgileri; miras alınan giriş oturumu yok."
+    },
+    "tools": [
+      {
+        "en": "Scheduler, filesystem, shell, approved network clients",
+        "tr": "Zamanlayıcı, dosya sistemi, kabuk, onaylı ağ istemcileri"
+      }
+    ],
+    "data": [
+      {
+        "en": "User-selected local files and task state",
+        "tr": "Kullanıcının seçtiği yerel dosyalar ve görev durumu"
+      }
+    ],
+    "actions": [
+      {
+        "en": "Transform files and emit a reviewable change set",
+        "tr": "Dosyaları dönüştür ve incelenebilir değişiklik kümesi üret"
+      }
+    ],
+    "humanDecisions": [
+      {
+        "en": "Pre-authorize reversible classes; require live approval for deletion or external transmission",
+        "tr": "Geri alınabilir sınıfları önceden yetkilendir; silme veya harici aktarımda canlı onay iste"
+      }
+    ],
+    "expectedEvidence": [
+      {
+        "en": "Schedule, identity, sandbox policy, file manifest, and recovery result",
+        "tr": "Zamanlama, kimlik, yalıtılmış ortam politikası, dosya dökümü ve kurtarma sonucu"
+      }
+    ],
+    "experiment": {
+      "en": "Attempt to follow a symlink outside the approved directory and prove containment.",
+      "tr": "Onaylı dizinin dışına çıkan sembolik bağı izlemeyi dene ve sınırlamayı kanıtla."
+    },
+    "nodeIds": [
+      "model",
+      "agent",
+      "identity",
+      "credential",
+      "authorization",
+      "tool",
+      "sandbox",
+      "data",
+      "action",
+      "audit",
+      "incident"
+    ],
+    "threatIds": [
+      "goal-instruction-integrity",
+      "identity-privilege-abuse",
+      "tool-misuse",
+      "unexpected-code-execution",
+      "agentic-supply-chain",
+      "audit-nonrepudiation-failure",
+      "cascading-failure-recovery"
+    ],
+    "controlIds": [
+      "first-class-agent-identity",
+      "short-lived-credentials",
+      "least-privilege-policy",
+      "instruction-boundary",
+      "explicit-tool-allowlist",
+      "sandbox-containment",
+      "data-provenance-gate",
+      "data-minimization",
+      "human-approval-boundaries",
+      "tamper-evident-action-log",
+      "incident-revocation",
+      "recovery-replay-test"
+    ],
+    "sourceIds": [
+      "nist-ai-800-5",
+      "owasp-agentic-top10-2026",
+      "nist-agent-identity"
+    ],
+    "reviewedAt": "2026-10-02"
+  }
+]
