@@ -1,5 +1,7 @@
 # Site doğrulaması — 20 Eylül 2026
 
+Güncel [yayın kaydı](https://aserdargun.com/aos/release.json) ve [uygulama kaynağı](https://github.com/aserdargun/aserdargun-com/tree/main/apps/aos) ana depoya aittir. Aşağıdaki önceki dağıtım bilgileri ilgili tarihin kayıtlarıdır.
+
 **Sonuç: geçti.** Bu rapor yalnız AOS tanıtım/dokümantasyon sitesini kapsar. AOS model, ajan runtime, bilgisayar, GPU veya eğitim doğrulaması değildir.
 
 ## Ortam ve komutlar
@@ -41,14 +43,14 @@ Görsel inceleme ana sayfa, üç diyagram görünümü, görev örneği, öğren
 
 - Chromium ve Codex IAB doğrulandı; Firefox, Safari, gerçek telefon donanımı veya ekran okuyucuyla tam oturum testi yapılmadı.
 - Sosyal ağ paylaşım tarayıcıları ve tüm küresel CDN noktaları tek tek sınanmadı. Azure ve alan adı kanıtları aşağıdaki yayın kaydında ayrıca tutulur.
-- Site commit kimliği GitHub Actions ve canlı `/release.json` ile izlenir. Ayrı AOS uygulaması kanıtları için commit/sürüm verilmediği açık yazıldı. Site paket sürümü 1.0.0’dır.
+- Site commit kimliği GitHub Actions ve canlı `/aos/release.json` ile izlenir. Ayrı AOS uygulaması kanıtları için commit/sürüm verilmediği açık yazıldı. Site paket sürümü 1.0.0’dır.
 - Mimari kaynakların 2026-09-19 tarihi değişmedi. Model çalıştırma, donanım kabulü, GUI, SQLite runtime, LoRA/adapter, benchmark ve eğitim hâlâ doğrulama bekleyen hedeflerdir.
 
 Tekrarlama: `npm ci`, gerekiyorsa `npx playwright install chromium`, ardından `npm run validate`. Ekran görüntüleri varsayılan olarak repo dışındaki `/tmp/aos-site-qa` dizinine yazılır; `AOS_SHOTS` ile konum değiştirilebilir. Bu geçici kanıt görselleri statik siteye dahil değildir.
 
-## Azure yayın doğrulaması
+## İlk Azure yayınına ilişkin tarihsel kayıt
 
-20 Eylül 2026 tarihinde `252a2a03946d0f210727574ff3960a122d2d3f07` sürümü için [Actions 35531011042](https://github.com/aserdargun/aos-aserdargun-com/actions/runs/35531011042) başarılı tamamlandı. Linux CI: 2451 statik kontrol, yerel 11 tarayıcı testi (33.2 s), Azure yüklemesi ve canlı 11 tarayıcı testi (37.2 s) geçti. Canlı `/release.json` aynı SHA değerini verdi. Codex IAB üzerinde görev akışı 01 → 02 ilerledi; hata/uyarı konsolu boştu.
+20 Eylül 2026 tarihinde `252a2a03946d0f210727574ff3960a122d2d3f07` sürümü için Actions 35531011042 başarılı tamamlandı. Linux CI: 2451 statik kontrol, yerel 11 tarayıcı testi (33.2 s), Azure yüklemesi ve canlı 11 tarayıcı testi (37.2 s) geçti. Canlı `/release.json` aynı SHA değerini verdi. Codex IAB üzerinde görev akışı 01 → 02 ilerledi; hata/uyarı konsolu boştu.
 
 İlk canlı kontrolde `trailingSlash: always` ayarının JavaScript varlıklarına da `/` eklediği, göreli modül importlarının 404 verdiği görüldü. `trailingSlash: auto` ile klasör ve dosya yolları ayrıldı; tarayıcı modülleri `.js` olarak üretiliyor. Yalnız uzantı değişikliği yeterli değildi. Statik kontrol bu yönlendirme sözleşmesini denetler, canlı kontrol dosyaların yönlendirmesiz 200 dönmesini ister ve dağıtım sonrası tam tarayıcı paketi çalışır. Ayarın [Microsoft belgesi](https://learn.microsoft.com/en-us/azure/static-web-apps/configuration#trailing-slash) ile davranışı karşılaştırıldı.
 

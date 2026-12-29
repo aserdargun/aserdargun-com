@@ -2,7 +2,7 @@
 
 AOS’nin Türkçe ve İngilizce ürün, hedef mimari ve teknik anlatım sitesi. Türkçe adı **Ajan İşletim Sistemi**. Bu repo çalışan AOS uygulaması değildir; yeni bir işletim sistemi çekirdeği veya Linux dağıtımı geliştirmez.
 
-Site adresi: [aos.aserdargun.com](https://aos.aserdargun.com). Üst alan: [HNS — Harness Engineering Observatory](https://hns.aserdargun.com/). Portföy: [AI Learning System](https://aserdargun.com/tr/). GitHub/Azure yayın akışı ve alan adı kaydı bu statik siteye aittir.
+Site adresi: [aserdargun.com/aos/](https://aserdargun.com/aos/). Üst alan: [HNS — Harness Engineering Observatory](https://aserdargun.com/hns/). Portföy: [AI Learning System](https://aserdargun.com/tr/). Aşağıdaki komutları ana deponun `apps/aos` dizininde çalıştırın.
 
 ## Yerelde çalıştırma
 
@@ -83,13 +83,12 @@ Sitemap/canonical/sosyal görsel adresleri `SITE_ORIGIN` ile aynı yayın adresi
 
 ## GitHub ve Azure yayını
 
-- Repo: [aserdargun/aos-aserdargun-com](https://github.com/aserdargun/aos-aserdargun-com) (private); dal: `main`.
-- Abonelik: `aserdargun subscription 4` (`a78f5745-b16b-415a-aaf9-9cfd5d19c6a3`).
-- Kaynak grubu: `rg-aos-aserdargun-com`; Static Web App: `swa-aos-aserdargun-com`; West Europe, Free SKU.
-- Azure adresi: [delightful-grass-048093703.4.azurestaticapps.net](https://delightful-grass-048093703.4.azurestaticapps.net).
-- Tek dağıtım workflow'u: `.github/workflows/deploy-swa-aos-aserdargun-com.yml`.
-- `main` push veya manuel çalıştırma: kilitli kurulum → yerel doğrulama → hazır `dist/` yükleme → canlı release/varlık kontrolü → canlı 11 Playwright testi.
-- GitHub `AOS_SITE_ORIGIN` değişkeni canonical yayın adresini belirler. Dağıtım anahtarı yalnız repo secret olarak tutulur.
-- `/release.json`, yayındaki commit SHA, build zamanı, canonical origin ve kapsamı verir. Model/runtime sürümü değildir.
+[Herkese açık site kaynağı](https://github.com/aserdargun/aserdargun-com/tree/main/apps/aos) ana deponun `apps/aos` dizinindedir.
+[AOS iş akışı](../../.github/workflows/aos-validate.yml) siteyi doğrular. [Ortak yayın iş akışı](../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml) ana dalı yayımlar.
+Eski `aos.aserdargun.com` adresi ziyaretçileri yeni yola yönlendirir. [Cloudflare kopyası](../../cloudflare/README.md) aynı derlemeyi kullanır.
 
-Canlı kontrol: `node scripts/verify-live.mjs https://aos.aserdargun.com <yayındaki-commit>` ve `PLAYWRIGHT_BASE_URL=https://aos.aserdargun.com npx playwright test`.
+[Site sürüm kaydı](https://aserdargun.com/aos/release.json) ana deponun yayın commit’ini, [uygulama kaydı](https://aserdargun.com/aos/portfolio-deployment.json) bu dizinin kaynak sürümünü gösterir. Bu kontroller statik siteyi kapsar.
+
+```sh
+node scripts/verify-live.mjs https://aserdargun.com/aos/ "$(git rev-parse HEAD)"
+```

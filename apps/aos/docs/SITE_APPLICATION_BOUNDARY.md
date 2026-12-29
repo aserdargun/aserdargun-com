@@ -2,7 +2,7 @@
 
 ## Türkçe
 
-Bu repo (`aos-aserdargun-com`) kamuya açık ürün tanıtımı ve teknik anlatım yüzeyidir. Statik sayfalar, etkileşimli mimari çizimler, deterministik örnekler, mimari kararlar ve tarihli kanıt kayıtlarını içerir.
+Ana depodaki `apps/aos` dizini kamuya açık ürün tanıtımı ve teknik anlatım yüzeyidir. Statik sayfalar, etkileşimli mimari çizimler, deterministik örnekler, mimari kararlar ve tarihli kanıt kayıtlarını içerir.
 
 Gerçek model servisleri, görev yürütme, Computer Gateway, Agent Computer, kalıcı durum, araçlar, sonuç doğrulaması ve eğitim ayrı uygulama reposunda geliştirilecektir. Bu reponun adı ve adresi sağlanmadı. Ayrı bir runtime reposu oluşturulmadı veya yeniden adlandırılmadı. Merkezi `site.repository` alanı doğrulanmamış durumda tutulur.
 
@@ -14,7 +14,7 @@ Tarayıcıdaki akış gerçek dosya oluşturmaz, model çalıştırmaz, bilgisay
 
 ## English
 
-This repository (`aos-aserdargun-com`) is the public product and technical explanation surface. It contains static pages, interactive architecture diagrams, deterministic examples, design decisions and dated evidence records.
+The `apps/aos` directory in the shared repository is the public product and technical explanation surface. It contains static pages, interactive architecture diagrams, deterministic examples, design decisions and dated evidence records.
 
 Actual model services, task execution, Computer Gateway, Agent Computer, persistent state, tools, outcome verification and training belong to a separate application repository. Its name and URL have not been supplied. No separate runtime repository was created or renamed. The central `site.repository` setting remains unverified.
 

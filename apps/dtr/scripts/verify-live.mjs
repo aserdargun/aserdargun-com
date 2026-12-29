@@ -3,9 +3,13 @@ import { createHash } from 'node:crypto';
 const base = new URL(process.argv[2]);
 assert.equal(base.protocol, 'https:');
 assert.ok(
-  base.hostname === 'yellow-plant-0cace2203.2.azurestaticapps.net' ||
-    base.hostname === 'dtr.aserdargun.com',
+  [
+    'https://aserdargun.com',
+    'https://red-tree-06630f303.7.azurestaticapps.net',
+    'https://aserdargun-com.aserdargun.workers.dev',
+  ].includes(base.origin),
 );
+assert.equal(base.pathname, '/dtr/');
 const request = async (file) => {
   const response = await fetch(new URL(file, base), { signal: AbortSignal.timeout(30000) });
   assert.equal(response.status, 200, file);
@@ -14,7 +18,8 @@ const request = async (file) => {
 const response = await request('release.json');
 assert.match(response.headers.get('content-type'), /application\/json/);
 const release = await response.json();
-assert.equal(release.repository, 'aserdargun/dtr-aserdargun-com');
+assert.equal(release.repository, 'aserdargun/aserdargun-com');
+assert.equal(release.directory, 'apps/dtr');
 assert.match(release.commit, /^[a-f0-9]{40}$/);
 assert.equal(release.commit, process.env.DTR_EXPECTED_SHA ?? process.env.GITHUB_SHA);
 await Promise.all(

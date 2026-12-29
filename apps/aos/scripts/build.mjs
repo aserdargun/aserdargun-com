@@ -26,4 +26,4 @@ console.log(`Built ${slugs.length*2} localized pages, entry page, 404 pages, sit
 
 let commit=process.env.GITHUB_SHA;
 if(!commit){try{commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{commit='local-uncommitted';}}
-await writeFile(path.join(out,'release.json'),JSON.stringify({site:'aos-public-site',version:'1.0.0',commit,builtAt:new Date().toISOString(),origin:siteOrigin,architectureRecord:'2026-09-19',scope:'Public website only; not an AOS runtime release.'},null,2)+'\n');
+await writeFile(path.join(out,'release.json'),JSON.stringify({site:'aos-public-site',repository:'aserdargun/aserdargun-com',directory:'apps/aos',version:'1.0.0',commit,builtAt:new Date().toISOString(),origin:siteOrigin,architectureRecord:'2026-09-19',scope:'Public website only; not an AOS runtime release.'},null,2)+'\n');

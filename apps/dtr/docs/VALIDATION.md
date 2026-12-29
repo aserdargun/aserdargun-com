@@ -1,5 +1,7 @@
 # Yerel doğrulama kaydı / Local validation record
 
+Güncel [yayın kaydı](https://aserdargun.com/dtr/release.json) ve [uygulama kaynağı](https://github.com/aserdargun/aserdargun-com/tree/main/apps/dtr) ana depoya aittir. Aşağıdaki önceki dağıtım bilgileri ilgili tarihin kayıtlarıdır.
+
 Tarih: **2026-09-20**. macOS, Node.js **22.23.1**, npm **10.9.8**. Bu belge yalnızca gerçekten çalıştırılan kontrolleri kaydeder.
 
 ## Sonuç
@@ -65,6 +67,6 @@ Application-local approval is not an industrial safety system. All outcomes are 
 
 ## İlk bulut yayını — 2026-09-20
 
-[GitHub Actions 35530419975](https://github.com/aserdargun/dtr-aserdargun-com/actions/runs/35530419975), `4fb1bfc5f11b4335130200d20162bc69dd487577` commitini başarıyla yayımladı: 34 çekirdek testi, 10 yerel tarayıcı testi, artifact kontrolü, yükleme, canlı SHA/dosya özetleri ve 10 üretim tarayıcı testi geçti. Azure varsayılan ortamı `main` üzerinde `Ready`; güncellenme zamanı `2026-09-20T18:53:52Z`. Azure adresi [DTR](https://yellow-plant-0cace2203.2.azurestaticapps.net). Dahili tarayıcıda üç alternatif deneyi ve boş error/warn kaydı ayrıca görüldü.
+GitHub Actions 35530419975, `4fb1bfc5f11b4335130200d20162bc69dd487577` commitini başarıyla yayımladı: 34 çekirdek testi, 10 yerel tarayıcı testi, artifact kontrolü, yükleme, canlı SHA/dosya özetleri ve 10 üretim tarayıcı testi geçti. Azure varsayılan ortamı `main` üzerinde `Ready`; güncellenme zamanı `2026-09-20T18:53:52Z`. Azure adresi [DTR](https://yellow-plant-0cace2203.2.azurestaticapps.net). Dahili tarayıcıda üç alternatif deneyi ve boş error/warn kaydı ayrıca görüldü.
 
-Bu, tarihli ilk yayın kaydıdır; güncel sürümün commit kimliği canlı `/release.json` ile son başarılı Actions çalışması arasında eşleştirilmelidir. Özel alan adı için IHS kayıtlarının doğru görünmesi tek başına HTTPS doğrulaması sayılmaz. Yayın topolojisi ve tekrar kontrol komutları [DEPLOYMENT.md](DEPLOYMENT.md) içinde yer alır.
+Bu, tarihli ilk yayın kaydıdır; güncel sürümün commit kimliği canlı `/dtr/release.json` ile son başarılı Actions çalışması arasında eşleştirilmelidir. Özel alan adı için IHS kayıtlarının doğru görünmesi tek başına HTTPS doğrulaması sayılmaz. Yayın topolojisi ve tekrar kontrol komutları [DEPLOYMENT.md](DEPLOYMENT.md) içinde yer alır.

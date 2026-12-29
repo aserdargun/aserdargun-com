@@ -80,6 +80,6 @@ for(const[f,size]of[['favicon-32.png',32],['apple-touch-icon.png',180]]){const b
 for(const f of['social-tr.png','social-en.png']){const b=await readFile('dist/'+f);ok(b.subarray(0,8).equals(pngSig),'social card is not a PNG: '+f);ok(b.readUInt32BE(16)===1200&&b.readUInt32BE(20)===630,'social card must really be 1200x630: '+f);}
 for(const f of ['content.js','interactive.js','client.js']){const text=await readFile('dist/'+f,'utf8');ok(!/\/Users\/|\/Volumes\//.test(text),'private path in JS');}
 
-const release=JSON.parse(await readFile('dist/release.json','utf8'));ok(release.origin===siteOrigin,'release origin');if(process.env.CI)ok(/^[a-f0-9]{40}$/.test(release.commit),'CI release commit identity');
+const release=JSON.parse(await readFile('dist/release.json','utf8'));ok(release.origin===siteOrigin,'release origin');ok(release.repository==='aserdargun/aserdargun-com'&&release.directory==='apps/aos','site source');if(process.env.CI)ok(/^[a-f0-9]{40}$/.test(release.commit),'CI release commit identity');
 
 console.log(`PASS: ${checks} content, reference, geometry, metadata and static asset assertions; ${pages} localized pages; ${links} internal links/assets. Site checks only.`);

@@ -1,23 +1,15 @@
-# DTR yayın yapılandırması
+# DTR yayını
 
-- GitHub: https://github.com/aserdargun/dtr-aserdargun-com (private), `main`.
-- Azure: `aserdargun subscription 4`, `a78f5745-b16b-415a-aaf9-9cfd5d19c6a3`.
-- Resource group: `rg-dtr-aserdargun-com`.
-- Static Web App: `swa-dtr-aserdargun-com`, Free, West Europe.
-- Azure adresi: https://yellow-plant-0cace2203.2.azurestaticapps.net
-- Özel alan adı: https://dtr.aserdargun.com
-- Tek yayın hattı: `.github/workflows/deploy-swa-dtr-aserdargun-com.yml`.
-- Gerekli repo secret: `AZURE_STATIC_WEB_APPS_API_TOKEN_SWA_DTR_ASERDARGUN_COM`.
+[Kaynak](https://github.com/aserdargun/aserdargun-com/tree/main/apps/dtr) ana deponun `apps/dtr` dizinindedir. [DTR doğrulaması](../../../.github/workflows/dtr-validate.yml) kaynak değişikliklerinde çalışır. [Ana yayın](../../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml) DTR’yi [aserdargun.com/dtr/](https://aserdargun.com/dtr/) yoluna yerleştirir.
 
-Workflow `main` push veya elle tetikleme ile çalışır. Aynı kaynak için yayınlar sıraya alınır. Hazır `dist/` yayımlanır; Azure içinde yeniden derleme yapılmaz. `release.json`, commit kimliği ve yayımlanan varlıkların SHA-256 özetlerini içerir. Anahtarlar ve alan adı doğrulama tokenları depoya yazılmaz.
-
-Canlı doğrulama:
+Ana deponun yayındaki sürümünde `apps/dtr` dizininden çalıştırın.
 
 ```sh
-DTR_EXPECTED_SHA=$(git rev-parse HEAD) npm run verify:live -- https://dtr.aserdargun.com
-DTR_BASE_URL=https://dtr.aserdargun.com npm run test:ui
+npm ci
+npm run validate
+DTR_EXPECTED_SHA="$(git rev-parse HEAD)" npm run verify:live -- https://aserdargun.com/dtr/
 ```
 
-IHS `aserdargun.com` bölgesinde `dtr` CNAME kaydı yukarıdaki Azure hostuna işaret eder. `_dnsauth.dtr` TXT değeri yalnızca bu Azure kaynağından alınır. DNS kaydı tek başına yayın kanıtı değildir: Azure alan adı durumu, normal TLS doğrulaması, canlı commit ve tarayıcı kontrolleri birlikte değerlendirilir.
+[`release.json`](https://aserdargun.com/dtr/release.json) ana yayın commit’ini ve son dosyaların SHA-256 özetlerini içerir. [Uygulama kaydı](https://aserdargun.com/dtr/portfolio-deployment.json) dizinin son kaynak sürümünü gösterir. Paylaşılan derleme aracı, HTML içindeki yolları değiştirdikten sonra dosya özetlerini yeniden hesaplar.
 
-Geri dönüş için önceki doğrulanmış commit yeniden `main` üzerinden yayımlanır. Eski SHA ile başarılı Actions kaydı karşılaştırılmadan sürüm doğrulandı sayılmaz. Sayısal laboratuvar tamamen sentetiktir; bulut yayını saha entegrasyonu oluşturmaz.
+Eski `dtr.aserdargun.com` adresinin yönlendirmesini [ayrı bakım iş akışı](../../../.github/workflows/legacy-addresses.yml) yayımlar. [Cloudflare kopyası](../../../cloudflare/README.md) aynı derlemeden güncellenir. Geri dönüş için ana depoda değişikliği geri alıp yayını ve dosya özetlerini yeniden doğrulayın.

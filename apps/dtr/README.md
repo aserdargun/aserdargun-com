@@ -10,11 +10,15 @@ React + TypeScript ile tarayıcı içinde çalışan, Türkçe/İngilizce bir sa
 
 ## aserdargun.com öğrenme sistemindeki yeri
 
-DTR, [ITL — Industrial Twin Lab](https://itl.aserdargun.com/) altındaki sayısal deney laboratuvarıdır. Aynı araştırma ailesindeki [PDT](https://pdt.aserdargun.com/) pompa bileşenlerini ve sentetik durum sinyallerini, DTR ise bağımsız modelle deney yapmayı, insan onayını ve tahmin–sonuç farkını inceler.
+DTR, [ITL — Industrial Twin Lab](https://aserdargun.com/itl/) altındaki sayısal deney laboratuvarıdır. Aynı araştırma ailesindeki [PDT](https://aserdargun.com/pdt/) pompa bileşenlerini ve sentetik durum sinyallerini, DTR ise bağımsız modelle deney yapmayı, insan onayını ve tahmin–sonuç farkını inceler.
 
 [Ana öğrenme sistemi](https://aserdargun.com/tr/) ve [uygulama haritası](https://aserdargun.com/tr/applications/) bu öğrenme ilişkilerini bir araya getirir. Kavramlar ve yöntem ekranında ITL, PDT, DPL, MEM, EVL ve SEC bağlantıları bulunur. Altbilgideki ana site bağlantısı seçili TR/EN dilini izler. Bağlantılar yeni sekmede açılır; mevcut koşu bellekte kalır ve diğer uygulamalara aktarılmaz. Bunlar servis, saha veya ILS entegrasyonu anlamına gelmez.
 
 ## Kurulum ve yerel çalıştırma
+
+[Canlı laboratuvar](https://aserdargun.com/dtr/) · [Herkese açık kaynak](https://github.com/aserdargun/aserdargun-com/tree/main/apps/dtr)
+
+Komutları ana deponun `apps/dtr` dizininde çalıştırın.
 
 Node.js 22.12+ ve npm gerekir. İlk kurulum paketleri indirir; uygulama çalışırken harici ağa veya API’ye ihtiyaç duymaz. Sistem yazı tipleri kullanılır.
 
@@ -65,7 +69,7 @@ npm run format                   # Kaynak biçimlendirme
 DTR_EVIDENCE_DIR=/absolute/path/to/evidence npm run test:ui
 ```
 
-PR ve geliştirme dallarında `.github/workflows/ci.yml` doğrulama çalıştırır. `main` için tek yayın hattı `.github/workflows/deploy-swa-dtr-aserdargun-com.yml` dosyasıdır: doğrulama, hazır `dist/` yükleme, canlı SHA/varlık/başlık kontrolü ve üretimde tarayıcı testleri. Yerel sonuçlar [doğrulama kaydında](docs/VALIDATION.md), yayın yapılandırması [yayın belgesinde](docs/DEPLOYMENT.md).
+[DTR iş akışı](../../.github/workflows/dtr-validate.yml) uygulamayı doğrular. [Ortak yayın iş akışı](../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml) ana dalı yayımlar. [Yayın ve sürüm kontrolü](docs/DEPLOYMENT.md) dosyasında çalıştırma adımları var.
 
 ## Belgeler ve sınırlar
 

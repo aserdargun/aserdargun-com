@@ -26,7 +26,7 @@ function build(c,install) {
   const env={...process.env,CI:'true',NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_COMMIT_SHA:revision(c)};
   if(['hns','sec','llm','gex'].includes(c))env.VITE_PORTFOLIO_BASE='/'+c+'/';
   if(next.includes(c)) env.NEXT_PUBLIC_PORTFOLIO_BASE='/'+c;
-  if(c==='aos') env.SITE_ORIGIN='https://aos.aserdargun.com';
+  if(c==='aos') env.SITE_ORIGIN='https://aserdargun.com/aos';
   const run=(cmd,...args)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit'});
   if(install)run('npm','ci','--no-audit','--no-fund',...(['agr','adp','gex','wml'].includes(c)?['--legacy-peer-deps']:[]));
   if(c==='pol') {
@@ -55,7 +55,11 @@ function relocate(c,source,dest) {
   const policy=config.globalHeaders?.['Content-Security-Policy'];
   let size=0;
   const digest=createHash('sha256');
-  for(const f of rel){
+  // DTR lists hashes of the files shipped to browsers. Its standalone build
+  // precedes URL rebasing, so finalize its manifest after the covered assets.
+  const hashes = new Map();
+  const order = c==='dtr' ? [...rel.filter(f=>f!=='release.json'),'release.json'] : rel;
+  for(const f of order){
     if(/(^|\/)(?:node_modules|package(?:-lock)?\.json|[^/]+\.map|[^/]+\.env|private-applications\.json)(\/|$)/i.test(f))throw Error('Non-public file '+c+'/'+f);
     const file=path.join(source,f);
     let bytes=readFileSync(file);
@@ -84,10 +88,26 @@ function relocate(c,source,dest) {
         config.extraHashes=[...new Set([...(config.extraHashes??[]),h])];
       }
     }
+    if(c==='dtr' && f==='release.json') {
+      const manifest=JSON.parse(bytes);
+      for(const name of Object.keys(manifest.assets)){
+        if(!hashes.has(name))throw Error('DTR release references missing file '+name);
+        manifest.assets[name]=hashes.get(name);
+      }
+      bytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');
+    }
     size+=bytes.length;
-    digest.update(f+'\0'+sha256(bytes)+'\n');
+    hashes.set(f,sha256(bytes));
     write(path.join(dest,f),bytes);
   }
+  if(c==='aos' || c==='dtr'){
+    const release=json(path.join(dest,'release.json'));
+    if(release.repository!=='aserdargun/aserdargun-com' || release.directory!=='apps/'+c)
+      throw Error('Unexpected release source for '+c);
+    if(c==='aos' && release.origin!=='https://aserdargun.com/aos')throw Error('Wrong AOS address');
+    if(c==='dtr' && release.assets['index.html']!==hashes.get('index.html'))throw Error('Wrong DTR entry digest');
+  }
+  for(const f of rel)digest.update(f+'\0'+hashes.get(f)+'\n');
   const record={code:c,repository:'aserdargun/aserdargun-com',sha:revision(c),path:prefix+'/',files:rel.length,bytes:size,sha256:digest.digest('hex'),indexSha256:sha256(readFileSync(path.join(dest,'index.html')))};
   write(path.join(dest,'portfolio-deployment.json'),JSON.stringify(record)+'\n');
   const headers=config.globalHeaders??{};

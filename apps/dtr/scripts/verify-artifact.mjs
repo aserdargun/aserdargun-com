@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const release = JSON.parse(fs.readFileSync('dist/release.json', 'utf8'));
-assert.equal(release.repository, 'aserdargun/dtr-aserdargun-com');
+assert.equal(release.repository, 'aserdargun/aserdargun-com');
+assert.equal(release.directory, 'apps/dtr');
 if (process.env.GITHUB_SHA) assert.equal(release.commit, process.env.GITHUB_SHA);
 for (const [file, sha] of Object.entries(release.assets))
   assert.equal(

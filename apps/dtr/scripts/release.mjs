@@ -33,7 +33,8 @@ fs.writeFileSync(
   JSON.stringify(
     {
       schemaVersion: 'dtr.release/1',
-      repository: 'aserdargun/dtr-aserdargun-com',
+      repository: 'aserdargun/aserdargun-com',
+      directory: 'apps/dtr',
       commit,
       builtAt: new Date().toISOString(),
       assets,

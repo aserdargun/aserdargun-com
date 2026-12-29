@@ -28,4 +28,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run validate
         env:
-          SITE_ORIGIN: https://aos.aserdargun.com
+          SITE_ORIGIN: https://aserdargun.com/aos
