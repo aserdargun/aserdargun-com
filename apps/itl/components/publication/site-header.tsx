@@ -30,14 +30,14 @@ export function SiteHeader() {
           <ul>
             {CORE_NAVIGATION.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   aria-current={
                     currentPathname === item.href ? "page" : undefined
                   }
                   href={item.href}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,3 +1,4 @@
+import { atlasPath } from "../../app/paths";
 import { BookOpen, Boxes, GitBranch, Map, Radio, ShieldCheck } from "lucide-react";
 import { portfolioHome } from "../../data/locales/portfolio";
 import type { Locale } from "../../data/types";
@@ -28,7 +29,7 @@ export function SidebarNav({ locale, currentRoute, inDialog = false }: SidebarNa
           const Icon = item.icon;
           const current = currentRoute === item.id;
           return <li key={item.id}>
-            <a href={`/${locale}${item.path ? `/${item.path}` : ""}`} aria-current={current ? "page" : undefined}>
+            <a href={atlasPath(`/${locale}${item.path ? `/${item.path}` : ""}`)} aria-current={current ? "page" : undefined}>
               <Icon aria-hidden="true" />
               <span>{locale === "tr" ? item.tr : item.en}</span>
             </a>

@@ -49,12 +49,12 @@ export function SiteFooter() {
             </li>
             {SITE_NAVIGATION.map((item, index) => (
               <li key={item.id}>
-                <a href={item.href}>
+                <Link href={item.href}>
                   <span aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{item.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ol>

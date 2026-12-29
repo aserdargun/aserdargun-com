@@ -1,3 +1,4 @@
+import { atlasPath } from "../../app/paths";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../data/types";
@@ -67,7 +68,7 @@ export function MobileNav({ locale, currentRoute, currentPath }: MobileNavProps)
         <button ref={closeRef} type="button" aria-label={closeLabel} onClick={() => setOpen(false)}><X aria-hidden="true" /></button>
       </div>
       <SidebarNav locale={locale} currentRoute={currentRoute} inDialog />
-      <a className="mobile-locale-switch" href={getLocaleCounterpart(currentPath, locale === "tr" ? "en" : "tr")} lang={locale === "tr" ? "en" : "tr"}>{locale === "tr" ? "English" : "Türkçe"}</a>
+      <a className="mobile-locale-switch" href={atlasPath(getLocaleCounterpart(currentPath, locale === "tr" ? "en" : "tr"))} lang={locale === "tr" ? "en" : "tr"}>{locale === "tr" ? "English" : "Türkçe"}</a>
     </div> : null}
   </>;
 }

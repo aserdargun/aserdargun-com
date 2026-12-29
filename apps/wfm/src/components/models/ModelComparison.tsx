@@ -1,3 +1,4 @@
+import { atlasPath } from "../../app/paths";
 import { Check, Minus, X } from "lucide-react";
 import { catalog } from "../../data/catalog";
 import type { CapabilityValue, Locale, Model } from "../../data/types";
@@ -48,7 +49,7 @@ export function ModelComparison({ locale, modelIds }: Props) {
   ];
   return <div className="comparison-scroll" role="region" aria-label={locale === "tr" ? "Kaydırılabilir model karşılaştırması" : "Scrollable model comparison"} tabIndex={0}>
     <table className="model-comparison" aria-label={locale === "tr" ? "Model karşılaştırması" : "Model comparison"}>
-      <thead><tr><th scope="col">{locale === "tr" ? "Boyut" : "Dimension"}</th>{models.map((model) => <th scope="col" key={model.id}><a href={`/${locale}/models/${catalog.locales[locale].entities[model.id]!.slug}`}>{catalog.locales[locale].entities[model.id]!.title}</a></th>)}</tr></thead>
+      <thead><tr><th scope="col">{locale === "tr" ? "Boyut" : "Dimension"}</th>{models.map((model) => <th scope="col" key={model.id}><a href={atlasPath(`/${locale}/models/${catalog.locales[locale].entities[model.id]!.slug}`)}>{catalog.locales[locale].entities[model.id]!.title}</a></th>)}</tr></thead>
       <tbody>{rows.map((row) => <tr key={row.en}><th scope="row">{locale === "tr" ? row.tr : row.en}</th>{models.map((model) => <td key={model.id}>{row.render(model)}</td>)}</tr>)}</tbody>
     </table>
   </div>;

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import test from "node:test";
 import { buildPublicSite, publicFiles } from "./public-files.mjs";
+import { portfolioGraph } from "./portfolio-graph.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workflowsDirectory = path.join(root, ".github/workflows");
@@ -197,4 +198,30 @@ test("all published apps use a single Azure deployment", async () => {
   assert.ok(targetWorkflow.includes("node tools/portfolio-build.mjs compose"));
   assert.equal(setting(targetWorkflow, "api_location"), "apps/agr/api");
   assert.ok(targetWorkflow.includes("github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"));
+});
+
+test("lesson, experiment and return destinations keep their app on a shared origin", async () => {
+  for (const app of ["adp", "arl", "dcl", "tfl", "gex"]) {
+    const file = path.join(root, "apps", app, "src", "ils", "learning-graph.json");
+    const original = JSON.parse(await readFile(file, "utf8"));
+    const graph = portfolioGraph(original);
+    assert.deepEqual(portfolioGraph(graph), graph);
+    for (const { appId, canonicalUrl, routes } of graph.applications) {
+      assert.equal(canonicalUrl, "https://aserdargun.com/" + appId + "/");
+      for (const route of routes) {
+        const url = new URL(route, canonicalUrl);
+        assert.equal(url.pathname.split("/")[1], appId);
+        assert.ok(!url.pathname.startsWith("/gex/gex/"));
+      }
+    }
+    for (const key of ["placements", "lessons", "experiments"]) {
+      graph[key].forEach(({ appId, route }, index) => {
+        if (!route) return;
+        const target = graph.applications.find(a => a.appId === appId);
+        assert.ok(target.routes.includes(route));
+        const link = new URL(route, target.canonicalUrl);
+        assert.equal(link.search, new URL(original[key][index].route, target.canonicalUrl).search);
+      });
+    }
+  }
 });

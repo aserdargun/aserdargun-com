@@ -1,3 +1,4 @@
+import { atlasPath } from "../../app/paths";
 import { ExternalLink } from "lucide-react";
 import { catalog } from "../../data/catalog";
 import type { Locale } from "../../data/types";
@@ -39,7 +40,7 @@ export function EvidenceInspector({ locale, entityId }: EvidenceInspectorProps) 
         {locale === "tr" ? "Birincil kaynağı aç" : "Open primary source"}<ExternalLink aria-hidden="true" />
       </a> : null}
     </section>
-    <a className="method-inline" href={`/${locale}/method`}>{locale === "tr" ? "Kanıt etiketleri nasıl okunur?" : "How should these evidence labels be read?"}</a>
+    <a className="method-inline" href={atlasPath(`/${locale}/method`)}>{locale === "tr" ? "Kanıt etiketleri nasıl okunur?" : "How should these evidence labels be read?"}</a>
     <p className="sr-only" role="status" aria-live="polite">{title} {locale === "tr" ? "seçildi" : "selected"}</p>
   </aside>;
 }

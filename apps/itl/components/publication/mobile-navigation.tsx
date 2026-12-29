@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { SITE_NAVIGATION } from "@/lib/data/navigation";
@@ -85,7 +86,7 @@ export function MobileNavigation() {
         <ol className="section-disclosure__list">
           {SITE_NAVIGATION.map((item, index) => (
             <li key={item.id}>
-              <a
+              <Link
                 aria-current={
                   isNavigationItemCurrent(currentPathname, item.href)
                     ? "page"
@@ -98,7 +99,7 @@ export function MobileNavigation() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{item.label}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>

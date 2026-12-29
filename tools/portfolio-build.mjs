@@ -23,8 +23,8 @@ const sha256 = b=>createHash('sha256').update(b).digest('hex');
 const revision = c=>git('log','-1','--format=%H','--','apps/'+c);
 function build(c,install) {
   const cwd=path.join(root,'apps',c);
-  const env={...process.env,CI:'true',NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_COMMIT_SHA:revision(c)};
-  if(['hns','sec','llm','gex'].includes(c))env.VITE_PORTFOLIO_BASE='/'+c+'/';
+  const env={...process.env,CI:'true',PORTFOLIO_BUILD:'1',NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_COMMIT_SHA:revision(c)};
+  if(['hns','sec','llm','gex','wfm'].includes(c))env.VITE_PORTFOLIO_BASE='/'+c+'/';
   if(next.includes(c)) env.NEXT_PUBLIC_PORTFOLIO_BASE='/'+c;
   if(c==='aos') env.SITE_ORIGIN='https://aserdargun.com/aos';
   const run=(cmd,...args)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit'});
