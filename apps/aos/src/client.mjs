@@ -64,7 +64,7 @@ renderDiagram();renderWalk();
 // English URL renders Turkish and the reader is told the page is missing in a
 // language they did not choose.
 if(document.querySelector('[data-error-lang]')){
- const wanted=location.pathname.startsWith('/en/')?'en':'tr';
+ const wanted=/^\/(aos\/)?en\//.test(location.pathname)?'en':'tr';
  for(const block of document.querySelectorAll('[data-error-lang]'))block.hidden=block.dataset.errorLang!==wanted;
  document.documentElement.lang=wanted;
  const title=wanted==='en'?'AOS - Page not found':'AOS - Sayfa bulunamadı';document.title=title;

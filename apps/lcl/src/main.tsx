@@ -14,4 +14,4 @@ import { BrowserRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
 import './styles/app.css'
 
-createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><AppRoutes /></BrowserRouter></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter basename={window.location.pathname.startsWith("/lcl/") ? "/lcl" : "/"}><AppRoutes /></BrowserRouter></StrictMode>)

@@ -23,11 +23,13 @@ export function formatMessage(
 }
 
 export function localeFromPath(pathname: string): Locale {
+  pathname = pathname.replace(/^\/evl(?=\/)/, "");
   return pathname === "/tr" || pathname.startsWith("/tr/") ? "tr" : "en";
 }
 
 export function pathForLocale(locale: Locale): string {
-  return `/${locale}`;
+  const base = typeof window !== "undefined" && window.location.pathname.startsWith("/evl/") ? "/evl" : "";
+  return `${base}/${locale}`;
 }
 
 export function metricLabel(locale: Locale, metric: string): string {

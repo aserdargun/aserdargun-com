@@ -9,7 +9,7 @@ import { AppRouter } from './app/AppRouter'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={window.location.pathname.startsWith("/ctx/") ? "/ctx" : "/"}>
       <AppRouter />
     </BrowserRouter>
   </React.StrictMode>,

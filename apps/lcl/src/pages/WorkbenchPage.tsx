@@ -108,7 +108,7 @@ export function WorkbenchPage() {
   }
 
   async function copyScenario() {
-    const url = `${window.location.origin}${location.pathname}${serializeScenarioQuery(scenario)}`
+    const url = `${window.location.origin}${window.location.pathname}${serializeScenarioQuery(scenario)}`
     setActionError('')
     try {
       if (!navigator.clipboard) throw new Error('Clipboard unavailable')

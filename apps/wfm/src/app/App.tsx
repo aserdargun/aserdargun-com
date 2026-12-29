@@ -99,5 +99,5 @@ function RouteView() {
 export function App({ routerMode = "browser", url = "/en" }: AppProps) {
   return routerMode === "static"
     ? <StaticRouter location={url}><RouteView /></StaticRouter>
-    : <BrowserRouter useTransitions={false}><RouteView /></BrowserRouter>;
+    : <BrowserRouter basename={window.location.pathname.startsWith("/wfm/") ? "/wfm" : "/"} useTransitions={false}><RouteView /></BrowserRouter>;
 }

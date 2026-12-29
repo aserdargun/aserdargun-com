@@ -7,7 +7,7 @@ import { App } from './app/App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={window.location.pathname.startsWith("/llm/") ? "/llm" : "/"}>
       <App />
     </BrowserRouter>
   </StrictMode>,

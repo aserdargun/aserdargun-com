@@ -16,7 +16,7 @@ function subscribe(onChange: () => void) {
   }
 }
 function currentPath() {
-  return window.location.pathname + window.location.search + window.location.hash
+  return window.location.pathname.slice((process.env.NEXT_PUBLIC_PORTFOLIO_BASE || "").length) + window.location.search + window.location.hash
 }
 
 export function LocaleSwitcher({ locale }: Readonly<{ locale: Locale }>) {
@@ -26,11 +26,11 @@ export function LocaleSwitcher({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <nav className="locale-switcher" aria-label={getCopy(locale).navigation.language}>
       {locales.map((target) => (
-        <Fragment key={target}><a href={localizedPath(path, target)} hrefLang={target} lang={target}
+        <Fragment key={target}><a href={(process.env.NEXT_PUBLIC_PORTFOLIO_BASE || '') + localizedPath(path, target)} hrefLang={target} lang={target}
           aria-current={locale === target ? 'true' : undefined}
           onClick={(event) => {
             // Resolve at activation as router query updates may not emit a browser event.
-            event.currentTarget.href = localizedPath(currentPath(), target)
+            event.currentTarget.href = (process.env.NEXT_PUBLIC_PORTFOLIO_BASE || '') + localizedPath(currentPath(), target)
           }}>
           {target.toUpperCase()}
         </a>{target === 'en' && <span className="locale-separator" aria-hidden="true">/</span>}</Fragment>

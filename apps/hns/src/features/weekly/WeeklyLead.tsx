@@ -9,7 +9,7 @@ export function WeeklyLead({ locale, snapshot }: { locale: Locale; snapshot: Wee
   return (
     <header className="weekly-lead">
       <div className="weekly-meta">
-        <a href={`/${locale}/weekly/${snapshot.week}`}>{snapshot.week} <span aria-hidden="true">⌄</span></a>
+        <a href={`${import.meta.env.VITE_PORTFOLIO_BASE || "/"}${locale}/weekly/${snapshot.week}`}>{snapshot.week} <span aria-hidden="true">⌄</span></a>
         <span>{locale === 'tr' ? 'Araştırma kesimi' : 'Research cutoff'} {reviewed}</span>
       </div>
       <div className="weekly-lead-grid">

@@ -30,7 +30,7 @@ export function PublicationLink({
   return (
     <a
       className="publication-link"
-      href={href}
+      href={!external && href.startsWith("/") ? (process.env.NEXT_PUBLIC_PORTFOLIO_BASE || "") + href : href}
       rel={resolvedRel}
       target={target}
       {...anchorProps}

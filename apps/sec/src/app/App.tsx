@@ -3,7 +3,7 @@ import { AppRoutes } from './routes'
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={window.location.pathname.startsWith("/sec/") ? "/sec" : "/"}>
       <AppRoutes />
     </BrowserRouter>
   )

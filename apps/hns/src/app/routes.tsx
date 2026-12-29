@@ -16,7 +16,7 @@ import { catalog } from '../content/catalog'
 function NotFound({ locale }: { locale: Locale }) {
   return (
     <section className="not-found"><p className="section-kicker">404 / HNS</p><h1>{t(copy.notFound, locale)}</h1>
-      <p>{t(copy.notFoundBody, locale)}</p><a href={`/${locale}`}>{t(copy.latestWeekly, locale)} →</a></section>
+      <p>{t(copy.notFoundBody, locale)}</p><a href={`${import.meta.env.VITE_PORTFOLIO_BASE || "/"}${locale}`}>{t(copy.latestWeekly, locale)} →</a></section>
   )
 }
 

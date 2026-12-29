@@ -8,7 +8,7 @@ import '../styles/library.css'
 
 export function App() {
   return (
-    <BrowserRouter useTransitions={false}>
+    <BrowserRouter basename={window.location.pathname.startsWith("/hns/") ? "/hns" : "/"} useTransitions={false}>
       <AppRoutes />
     </BrowserRouter>
   )

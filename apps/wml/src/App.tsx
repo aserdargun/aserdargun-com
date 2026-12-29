@@ -215,7 +215,7 @@ export default function App() {
         {say(locale, 'Skip to laboratory', 'Laboratuvara geç')}
       </a>
       <header className="site-header">
-        <a href="/" className="brand" aria-label="WML — World Model Laboratory">
+        <a href="./" className="brand" aria-label="WML — World Model Laboratory">
           <span className="brand-symbol">
             <Box size={23} />
           </span>

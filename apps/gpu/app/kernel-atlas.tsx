@@ -62,19 +62,20 @@ export default function KernelAtlas({ initialLocale }: { initialLocale: Locale }
   useEffect(() => {
     const currentUrl = new URL(window.location.href);
     const storage = acquireLocalStorage(window);
-    const pathLocale: Locale = currentUrl.pathname === "/en" || currentUrl.pathname.startsWith("/en/") ? "en" : "tr";
+    const base = currentUrl.pathname.startsWith("/gpu/") ? "/gpu" : "";
+    const pathLocale: Locale = currentUrl.pathname === base + "/en" || currentUrl.pathname.startsWith(base + "/en/") ? "en" : "tr";
     const legacyLocale = currentUrl.searchParams.get("lang");
     if ((legacyLocale === "tr" || legacyLocale === "en") && legacyLocale !== pathLocale) {
       writeLanguage(storage, legacyLocale);
       currentUrl.searchParams.delete("lang");
-      currentUrl.pathname = legacyLocale === "en" ? "/en/" : "/";
+      currentUrl.pathname = base + (legacyLocale === "en" ? "/en/" : "/");
       window.location.replace(`${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
       return;
     }
-    if (currentUrl.pathname === "/" && legacyLocale !== "tr" && legacyLocale !== "en") {
+    if (currentUrl.pathname === base + "/" && legacyLocale !== "tr" && legacyLocale !== "en") {
       const preferredLocale = readLanguage(storage) ?? detectBrowserLanguage(window);
       if (preferredLocale === "en") {
-        currentUrl.pathname = "/en/";
+        currentUrl.pathname = base + "/en/";
         window.location.replace(`${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
         return;
       }
@@ -116,7 +117,7 @@ export default function KernelAtlas({ initialLocale }: { initialLocale: Locale }
     const url = new URL(window.location.href);
     url.searchParams.delete("lang");
     writeLanguage(acquireLocalStorage(window), next);
-    url.pathname = next === "en" ? "/en/" : "/";
+    url.pathname = (url.pathname.startsWith("/gpu/") ? "/gpu" : "") + (next === "en" ? "/en/" : "/");
     window.location.assign(`${url.pathname}${url.search}${url.hash}`);
   };
 

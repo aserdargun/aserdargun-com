@@ -299,7 +299,7 @@ export default function App() {
         {t("Skip to laboratory", "Laboratuvara geç")}
       </a>
       <header>
-        <a className="brand" href="/">
+        <a className="brand" href="./">
           <b>TFL</b>
           <span>/</span>
           <span>TOKEN FLOW LABORATORY</span>

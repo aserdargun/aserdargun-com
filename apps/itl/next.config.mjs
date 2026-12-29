@@ -5,6 +5,7 @@ const withMDX = createMDX({
 });
 
 export default withMDX({
+  basePath: process.env.NEXT_PUBLIC_PORTFOLIO_BASE || "",
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   output: "export",
   trailingSlash: true,

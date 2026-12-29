@@ -199,7 +199,7 @@ function Workbench({
       <header className="site-header">
         <a
           className="brand"
-          href="/"
+          href="./"
           aria-label={t("DCL home", "DCL ana sayfa")}
         >
           <b>DCL</b>

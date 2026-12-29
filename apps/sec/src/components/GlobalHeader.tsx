@@ -6,7 +6,7 @@ export function GlobalHeader({ locale }: { locale: Locale }) {
   const copy = shellCopy[locale]
   return (
     <header className="global-header" aria-label={copy.descriptor}>
-      <a className="brand" href={`/${locale}`} aria-label={`${copy.product} — ${copy.descriptor}`}>
+      <a className="brand" href={`${import.meta.env.VITE_PORTFOLIO_BASE || "/"}${locale}`} aria-label={`${copy.product} — ${copy.descriptor}`}>
         <span className="brand-mark">{copy.product}</span>
         <span className="brand-descriptor">{copy.descriptor}</span>
       </a>

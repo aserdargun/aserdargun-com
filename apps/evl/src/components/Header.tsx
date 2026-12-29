@@ -1,3 +1,4 @@
+import { pathForLocale } from "../i18n";
 import { useEffect, useState } from "react";
 import type { Locale } from "../i18n";
 import { t } from "../i18n";
@@ -30,12 +31,12 @@ export function Header({ locale, onLocaleChange }: Props) {
       <div className="locale-control">
         <Icon name="globe" />
         <a
-          href={`/${otherLocale}`}
+          href={pathForLocale(otherLocale)}
           aria-label={otherLocale === "tr" ? "Türkçe" : "English"}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
             event.preventDefault();
-            window.history.pushState({}, "", `/${otherLocale}${window.location.hash}`);
+            window.history.pushState({}, "", `${pathForLocale(otherLocale)}${window.location.hash}`);
             onLocaleChange(otherLocale);
           }}
         >

@@ -10,7 +10,7 @@ function subscribe(onChange: () => void) {
 }
 
 function browserLocale(): Locale {
-  return /^\/tr(?:\/|$)/.test(window.location.pathname) ? 'tr' : 'en'
+  return /^\/(?:swi\/)?tr(?:\/|$)/.test(window.location.pathname) ? 'tr' : 'en'
 }
 
 function serverLocale(): null { return null }
