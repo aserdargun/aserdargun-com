@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "snapshotId": "lcl-2026-10-28-04812274ca4b",
+  "generatedAt": "2026-10-28T06:55:00.000Z",
+  "sha256": "04812274ca4bfbf2fc9dad443d76a7b39c4bf72b2171511f7a657163e225456b",
+  "bytes": 36896,
+  "catalogPath": "/data/v1/catalog.json",
+  "changesPath": "/data/v1/changes.json",
+  "appVersion": "0.1.0",
+  "sourceStatus": {
+    "current": 18,
+    "stale": 0,
+    "quarantined": 0,
+    "review": 0
+  }
+}

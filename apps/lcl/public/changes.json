@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.0.0",
+  "snapshotId": "lcl-2026-10-28-04812274ca4b",
+  "changes": [
+    {
+      "id": "change-2026-10-28-daily-price-recheck",
+      "date": "2026-10-28",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde iki kayıt hareket etti",
+        "en": "Two records moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarıyla yeniden gözlemlendi; iki kayıt hareket etti ve yedi kayıt değişmedi. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı 311.999,99 TL yerine 312.000,24 TL olarak yeniden gözlemlendi; sayfanın priceInclTax alanı 312.000,24100000004 okuyor, aynı sayfa Özel Fiyat olarak 312.000,14 TL ve tek çekimde 312.000,14 TL gösteriyor. NVIDIA DGX Spark Almanya fiyatı idealo sayfasındaki en düşük toplam fiyat olan 7.499,00 € olarak yeniden gözlemlendi, 7.440,49 € yerine; en düşük ürün fiyatı da 7.499,00 €. NVIDIA DGX Spark ABD fiyatı hâlâ 6.950 $, NVIDIA Marketplace ABD sayfası tarayıcıda açıldı. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090 hâlâ 450.899 TL, Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €, MINISFORUM ABD fiyatı hâlâ 3.919 $ ve 128GB RAM + 2TB SSD varyantı hâlâ out of stock ve Kasım sonu tahmini teslim tarihiyle satılıyor, bu yüzden ön sipariş olarak işaretli kaldı; GMKtec EVO-X2 64GB Alman fiyatı hâlâ 1.999,99 €. NVIDIA Marketplace ABD sayfası ilk denemede erişim vermedi ama tarayıcıda açıldı, idealo sayfası ve MINISFORUM ABD sayfası da tarayıcıda açıldı. openai.com/open-models sayfası da curl ile Cloudflare doğrulaması arkasında kaldı ama tarayıcıda açıldı: gpt-oss hâlâ 120B ve 20B parametre altında ve Apache 2.0 lisansıyla sunuluyor, bu yüzden açık modeller kaynağının kontrol tarihi 19 Ekimden 28 Ekime ilerledi ve ona bağlı iki iddia yeniden yazılmadan tarihleri ilerledi. Sekiz model deposunun sabitlenmiş revizyonları canlı main dalının ucuyla birebir aynı kaldı. Framework sayfası yine HTTP 403 döndürdüğü için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; two records moved and seven did not. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price was re-observed at 312,000.24 TL instead of 311,999.99 TL; the page priceInclTax field reads 312,000.24100000004, while the same page renders 312,000.14 TL as its special price and 312,000.14 TL for a single card payment. The NVIDIA DGX Spark Germany price was re-observed at the idealo lowest total price of €7,499.00 instead of €7,440.49, and the lowest item price on that page is also €7,499.00. The NVIDIA DGX Spark US price is still $6,950, with the NVIDIA Marketplace US page opened in the browser. On the Vatan Bilgisayar page the cheapest RTX 5090 is still 450,899 TL, the Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999, the MINISFORUM US price is still $3,919 with the 128GB RAM + 2TB SSD variant still sold out of stock with an estimated shipping time of late November and therefore still recorded as a pre-order, and the GMKtec EVO-X2 64GB German price is still €1,999.99. The NVIDIA Marketplace US page did not answer on the first attempt but opened in the browser, and the idealo and MINISFORUM US pages opened in the browser as well. The openai.com/open-models page also stayed behind a Cloudflare challenge to curl but opened in the browser: gpt-oss is still offered in 120B and 20B parameters under the Apache 2.0 license, so the open-models source advances from its 19 October check date to 28 October and the two claims bound to it advance without being rewritten. All eight model repositories still match the live main tip on revision. The Framework page answered HTTP 403 again, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "amd-minisforum-ms-s1-max-128",
+        "nvidia-dgx-spark"
+      ],
+      "sourceIds": [
+        "teknobiyotik-minisforum",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "minisforum-us",
+        "vatan-rtx",
+        "apple-studio",
+        "gmktec-eu",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-27-daily-price-recheck",
+      "date": "2026-10-27",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde dört kayıt hareket etti",
+        "en": "Four records moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarıyla yeniden gözlemlendi; dört kayıt hareket etti ve beş kayıt değişmedi. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090, sayfadaki MSI GeForce RTX 5090 GAMING TRIO OC 32G, 449.999 TL yerine 450.899 TL olarak yeniden gözlendi; sayfadaki tek diğer kart olan ASUS ROG ASTRAL 505.209 TL. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı 312.000,17 TL’den 311.999,99 TL’ye indi; sayfanın priceInclTax alanı 311.999,988 okuyor, aynı sayfa Özel Fiyat olarak 311.999,78 TL ve tek çekimde 311.999,79 TL gösteriyor. MINISFORUM ABD fiyatı 3.879 $ yerine 3.919 $ olarak yeniden gözlendi ve 128GB RAM + 2TB SSD varyantı artık tahmini teslim tarihi Kasım sonu olarak satılıyor, bu yüzden kayıt stokta değil ön sipariş olarak işaretlendi. NVIDIA DGX Spark Almanya fiyatı idealo sayfasındaki en düşük toplam fiyat olan 7.440,49 € olarak yeniden gözlendi, 6.599,00 € yerine; en düşük ürün fiyatı 7.437,50 € ve bu sayfada 19 teklif karşılaştırılıyor. Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €; NVIDIA DGX Spark ABD fiyatı hâlâ 6.950 $; GMKtec EVO-X2 64GB Alman fiyatı hâlâ 1.999,99 €. NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden curl ile yanıt vermedi ama tarayıcıda açıldı, idealo sayfası da tarayıcıda açıldı. openai.com/open-models sayfası Cloudflare doğrulaması arkasında kaldığı için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları canlı main dalının ucuyla birebir aynı kaldı. On iki üretici ve yayıncı sayfası yeniden okundu: NVIDIA DGX Spark hâlâ 273 GB/s bellek bant genişliği ve 128 GB, GeForce RTX 5090 hâlâ 32 GB GDDR7 ve 575 W toplam grafik gücü, AMD Ryzen AI Max+ 395, Apple Mac Studio teknik özellikleri hâlâ M5 Max için 614GB/s ve M5 Ultra için 1,2TB/s ile 512GB, Apple Mac mini teknik özellikleri ve beş Hugging Face yayıncı sayfası. Framework sayfası da HTTP 403 döndürdüğü için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; four records moved and five did not. On the Vatan Bilgisayar page the cheapest RTX 5090, the MSI GeForce RTX 5090 GAMING TRIO OC 32G, was re-observed at 450,899 TL instead of 449,999 TL, and the only other card on that page, the ASUS ROG ASTRAL, at 505,209 TL. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price fell from 312,000.17 TL to 311,999.99 TL; the page's priceInclTax field reads 311,999.988, while the same page renders 311,999.78 TL as its special price and 311,999.79 TL for a single card payment. The MINISFORUM US price was re-observed at $3,919 instead of $3,879, and the 128GB RAM + 2TB SSD variant is now sold with an estimated shipping time of late November, so the record is recorded as a pre-order rather than an in-stock item. The NVIDIA DGX Spark Germany price was re-observed at the idealo lowest total price of €7,440.49 instead of €6,599.00; the lowest item price is €7,437.50 and that page compares 19 offers. The Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999; the NVIDIA DGX Spark US price is still $6,950; and the GMKtec EVO-X2 64GB German price is still €1,999.99. The NVIDIA Marketplace US and Germany pages did not answer curl from this host but opened in the browser, and the idealo page opened in the browser as well. The openai.com/open-models page stayed behind a Cloudflare challenge, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the live main tip on revision and license tag. Twelve manufacturer and publisher pages were re-read: NVIDIA DGX Spark is still 273 GB/s memory bandwidth and 128 GB, GeForce RTX 5090 is still 32 GB GDDR7 and 575 W total graphics power, AMD Ryzen AI Max+ 395, the Apple Mac Studio technical specifications are still 614GB/s for M5 Max and 1.2TB/s with 512GB for M5 Ultra, the Apple Mac mini technical specifications and the five Hugging Face publisher pages. The Framework page also answered HTTP 403, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "nvidia-rtx-5090-reference",
+        "amd-minisforum-ms-s1-max-128",
+        "nvidia-dgx-spark",
+        "apple-mac-studio-m5-max-36",
+        "amd-gmktec-evo-x2-64"
+      ],
+      "sourceIds": [
+        "vatan-rtx",
+        "teknobiyotik-minisforum",
+        "minisforum-us",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "gmktec-eu",
+        "apple-studio",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-25-daily-price-recheck",
+      "date": "2026-10-25",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde kayıt değişmedi",
+        "en": "No record moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarına karşı yeniden gözlemlendi; beş kayıt değişmedi ve dört kayıt yeniden okunamadığı için kendi gözlem tarihlerini koruyor. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090, sayfadaki MSI GeForce RTX 5090 GAMING TRIO OC 32G, hâlâ 449.999 TL; sayfadaki tek diğer kart olan ASUS ROG ASTRAL hâlâ 504.199 TL. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı hâlâ 312.000,17 TL; sayfanın priceInclTax alanı 312.000,1668 okuyor. Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €. MINISFORUM US ve GMKtec EU sayfaları HTTP 429 ile yanıt verdiği için kendi 23 Ekim gözlem tarihlerini koruyor; NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden yanıt vermedi ve idealo sayfası HTTP 403 döndürdüğü için NVIDIA DGX Spark ABD 6.950 $ ve Almanya 6.599 € kayıtları 19 Ekim gözlem tarihlerini koruyor. openai.com/open-models sayfası da HTTP 403 döndürdüğü için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları ve lisans etiketleri canlı main dalının ucuyla birebir aynı kaldı. On iki üretici ve yayıncı sayfası yeniden okundu: NVIDIA DGX Spark hâlâ 273 GB/s bellek bant genişliği ve 128 GB, GeForce RTX 5090 hâlâ 32 GB GDDR7 ve 575 W toplam grafik gücü, AMD Ryzen AI Max+ 395, Apple Mac Studio teknik özellikleri hâlâ M5 Max için 614 GB/s ve M5 Ultra için 1,2 TB/s ile 512 GB, Apple Mac mini teknik özellikleri ve beş Hugging Face yayıncı sayfası. Framework sayfası da HTTP 403 döndürdüğü için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; five records are unchanged and four could not be re-read, so they keep their own observation dates. On the Vatan Bilgisayar page the cheapest RTX 5090, the MSI GeForce RTX 5090 GAMING TRIO OC 32G, is still 449,999 TL, and the only other card on that page, the ASUS ROG ASTRAL, is still 504,199 TL. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price is still 312,000.17 TL; the page’s priceInclTax field reads 312,000.1668. The Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999. The MINISFORUM US and GMKtec EU pages answered HTTP 429, so they keep their 23 October observation dates; the NVIDIA Marketplace US and Germany pages did not answer from this host and the idealo page answered HTTP 403, so the NVIDIA DGX Spark US $6,950 and Germany €6,599 records keep their 19 October observation dates. The openai.com/open-models page also answered HTTP 403, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the live main tip on revision and license tag. Twelve manufacturer and publisher pages were re-read: NVIDIA DGX Spark is still 273 GB/s memory bandwidth and 128 GB, GeForce RTX 5090 is still 32 GB GDDR7 and 575 W total graphics power, AMD Ryzen AI Max+ 395, the Apple Mac Studio technical specifications are still 614 GB/s for M5 Max and 1.2 TB/s with 512 GB for M5 Ultra, the Apple Mac mini technical specifications and the five Hugging Face publisher pages. The Framework page also answered HTTP 403, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "nvidia-rtx-5090-reference",
+        "amd-minisforum-ms-s1-max-128",
+        "apple-mac-studio-m5-max-36",
+        "amd-gmktec-evo-x2-64"
+      ],
+      "sourceIds": [
+        "vatan-rtx",
+        "teknobiyotik-minisforum",
+        "apple-studio",
+        "minisforum-us",
+        "gmktec-eu",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-24-daily-price-recheck",
+      "date": "2026-10-24",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde bir kayıt hareket etti",
+        "en": "One record moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarına karşı yeniden gözlemlendi; yedi kayıt değişmedi, bir kayıt hareket etti ve dört kayıt bu makineden yeniden okunamadığı için kendi gözlem tarihlerini koruyor. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090, sayfadaki MSI GeForce RTX 5090 GAMING TRIO OC 32G, hâlâ 449.999 TL; sayfadaki tek diğer kart olan ASUS ROG ASTRAL hâlâ 504.199 TL. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı 312.000,10 TL’den 312.000,17 TL’ye yükseldi; sayfanın priceInclTax alanı 312.000,1668 okuyor. Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €. MINISFORUM US ve GMKtec EU sayfaları HTTP 429 ile yanıt verdiği için kendi 23 Ekim gözlem tarihlerini koruyor; NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden yanıt vermedi ve idealo sayfası HTTP 403 döndürdüğü için NVIDIA DGX Spark ABD 6.950 $ ve Almanya 6.599 € kayıtları 19 Ekim gözlem tarihlerini koruyor. openai.com/open-models sayfası yine Cloudflare doğrulaması arkasında kaldığı için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları canlı main dalının ucuyla birebir aynı kaldı. On iki üretici ve yayıncı sayfası yeniden okundu: NVIDIA DGX Spark hâlâ 273 GB/s bellek bant genişliği ve 128 GB LPDDR5x, GeForce RTX 5090 hâlâ 32 GB GDDR7 ve 575 W toplam grafik gücü, AMD Ryzen AI Max+ 395, Apple Mac Studio teknik özellikleri hâlâ M5 Max için 614 GB/s ve M5 Ultra için 1,2 TB/s ile 512 GB, Apple Mac mini teknik özellikleri ve beş Hugging Face yayıncı sayfası. Framework sayfası da HTTP 403 döndürdüğü için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; seven records are unchanged, one record moved and four could not be re-read, so they keep their own observation dates. On the Vatan Bilgisayar page the cheapest RTX 5090, the MSI GeForce RTX 5090 GAMING TRIO OC 32G, is still 449,999 TL, and the only other card on that page, the ASUS ROG ASTRAL, is still 504,199 TL. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price rose from 312,000.10 TL to 312,000.17 TL; the page’s priceInclTax field reads 312,000.1668. The Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999. The MINISFORUM US and GMKtec EU pages answered HTTP 429, so they keep their 23 October observation dates; the NVIDIA Marketplace US and Germany pages did not answer from this host and the idealo page answered HTTP 403, so the NVIDIA DGX Spark US $6,950 and Germany €6,599 records keep their 19 October observation dates. The openai.com/open-models page stayed behind a Cloudflare challenge, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the live main tip on revision, license tag and configuration. Twelve manufacturer and publisher pages were re-read: NVIDIA DGX Spark is still 273 GB/s memory bandwidth and 128 GB LPDDR5x, GeForce RTX 5090 is still 32 GB GDDR7 and 575 W total graphics power, AMD Ryzen AI Max+ 395, the Apple Mac Studio technical specifications are still 614 GB/s for M5 Max and 1.2 TB/s with 512 GB for M5 Ultra, the Apple Mac mini technical specifications and the five Hugging Face publisher pages. The Framework page also answered HTTP 403, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "nvidia-rtx-5090-reference",
+        "amd-minisforum-ms-s1-max-128",
+        "apple-mac-studio-m5-max-36",
+        "amd-gmktec-evo-x2-64"
+      ],
+      "sourceIds": [
+        "vatan-rtx",
+        "teknobiyotik-minisforum",
+        "apple-studio",
+        "minisforum-us",
+        "gmktec-eu",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-23-daily-price-recheck",
+      "date": "2026-10-23",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde iki kayıt hareket etti",
+        "en": "Two records moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarına karşı yeniden gözlemlendi; yedi kayıt değişmedi, iki kayıt hareket etti ve iki kayıt yeniden okunamadığı için kendi gözlem tarihlerini koruyor. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090, sayfadaki MSI GeForce RTX 5090 GAMING TRIO OC 32G, 448.189 TL yerine 449.999 TL olarak yeniden gözlendi; sayfadaki tek diğer kart olan ASUS ROG ASTRAL 504.199 TL. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı 312.000,07 TL’den 312.000,10 TL’ye yükseldi; sayfanın priceInclTax alanı 312.000,1035 okuyor. Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €; MINISFORUM ABD fiyatı hâlâ 3.879 $ ve GMKtec EVO-X2 64GB Alman fiyatı hâlâ 1.999,99 €. NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden yanıt vermedi ve idealo sayfası da okunamadı, bu yüzden NVIDIA DGX Spark ABD 6.950 $ ve Almanya 6.599 € kayıtları 19 Ekim gözlem tarihlerini koruyor. openai.com/open-models sayfası Cloudflare doğrulaması arkasında kaldığı için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları canlı main dalının ucuyla birebir aynı kaldı. Framework sayfası da bu makineden okunamadığı için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; seven records are unchanged, two records moved and two could not be re-read, so they keep their own observation dates. On the Vatan Bilgisayar page the cheapest RTX 5090, the MSI GeForce RTX 5090 GAMING TRIO OC 32G, was re-observed at 449,999 TL instead of 448,189 TL, and the only other card on that page, the ASUS ROG ASTRAL, at 504,199 TL. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price rose from 312,000.07 TL to 312,000.10 TL; the page’s priceInclTax field reads 312,000.1035. The Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999; the MINISFORUM US price is still $3,879 and the GMKtec EVO-X2 64GB German price is still €1,999.99. The NVIDIA Marketplace US and Germany pages did not answer from this host and the idealo page could not be read either, so the NVIDIA DGX Spark US $6,950 and Germany €6,599 records keep their 19 October observation dates. The openai.com/open-models page stayed behind a Cloudflare challenge, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the live main tip on revision, license tag and configuration. The Framework page could not be read from this host either, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "nvidia-rtx-5090-reference",
+        "amd-minisforum-ms-s1-max-128",
+        "apple-mac-studio-m5-max-36",
+        "amd-gmktec-evo-x2-64"
+      ],
+      "sourceIds": [
+        "vatan-rtx",
+        "teknobiyotik-minisforum",
+        "apple-studio",
+        "minisforum-us",
+        "gmktec-eu",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-21-daily-price-recheck",
+      "date": "2026-10-21",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde bir kayıt hareket etti",
+        "en": "One record moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarına karşı yeniden gözlemlendi; sekiz kayıt değişmedi, bir kayıt hareket etti ve bir kayıt yeniden okunamadığı için kendi gözlem tarihini koruyor. Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı 312.000,27 TL’den 312.000,07 TL’ye indi, liste fiyatı ise 319.999,75 TL’den 319.999,98 TL’ye yükseldi; sayfa %2 havale indirimiyle 305.760,07 TL’yi gösteriyor. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090 hâlâ 448.189 TL olan MSI GeForce RTX 5090 GAMING TRIO OC 32G ve sayfadaki tek diğer kart olan ASUS ROG ASTRAL 502.179 TL; Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €; MINISFORUM ABD fiyatı hâlâ 3.879 $ ve GMKtec EVO-X2 64GB Alman fiyatı hâlâ 1.999,99 €. NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden yanıt vermedi ve idealo sayfası bu kez HTTP 403 döndürdü; bu yüzden NVIDIA DGX Spark ABD 6.950 $ ve Almanya 6.599 € kayıtları 19 Ekim gözlem tarihlerini koruyor. openai.com/open-models sayfası Cloudflare doğrulaması arkasında kaldığı için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları, lisans etiketleri ve yapılandırmaları güncel main dalının ucuyla aynı kaldı. Framework sayfası da bu makineden okunamadığı için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; eight records are unchanged, one record moved and one could not be re-read, so it keeps its own observation date. On the Teknobiyotik MS-S1 MAX 128GB+2TB listing the seller card price fell from 312,000.27 TL to 312,000.07 TL while the list price rose from 319,999.75 TL to 319,999.98 TL, and the page shows 305,760.07 TL under the 2% wire-transfer discount. On the Vatan Bilgisayar page the cheapest RTX 5090 is still the MSI GeForce RTX 5090 GAMING TRIO OC 32G at 448,189 TL and the only other card on that page, the ASUS ROG ASTRAL, is 502,179 TL; the Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999; the MINISFORUM US price is still $3,879 and the GMKtec EVO-X2 64GB German price is still €1,999.99. The NVIDIA Marketplace US and Germany pages did not answer from this host and the idealo page returned HTTP 403 this time, so the NVIDIA DGX Spark US $6,950 and Germany €6,599 records keep their 19 October observation dates. The openai.com/open-models page stayed behind a Cloudflare challenge, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the current main tip on revision, license tag and configuration. The Framework page could not be read from this host either, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "amd-minisforum-ms-s1-max-128",
+        "nvidia-rtx-5090-reference",
+        "amd-gmktec-evo-x2-64",
+        "apple-mac-studio-m5-max-36"
+      ],
+      "sourceIds": [
+        "teknobiyotik-minisforum",
+        "vatan-rtx",
+        "apple-studio",
+        "minisforum-us",
+        "gmktec-eu",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-20-daily-price-recheck",
+      "date": "2026-10-20",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde kayıt değişmedi",
+        "en": "No record moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "Dokuz perakende fiyatının tamamı birincil sayfalarına karşı yeniden gözlemlendi; yedi kayıt değişmedi ve iki kayıt yeniden okunamadığı için kendi gözlem tarihini koruyor. Vatan Bilgisayar sayfasındaki en ucuz RTX 5090 hâlâ 448.189 TL olan MSI GeForce RTX 5090 GAMING TRIO OC 32G ve sayfadaki tek diğer kart olan ASUS ROG ASTRAL 502.179 TL; Teknobiyotik MS-S1 MAX 128GB+2TB için satıcı kart fiyatı hâlâ 312.000,27 TL, liste fiyatı 319.999,75 TL; Apple Mac Studio M5 Max 36GB/512GB fiyatları hâlâ 167.999 TL, 2.499 $ ve 2.999 €; MINISFORUM ABD fiyatı hâlâ 3.879 $ ve GMKtec EVO-X2 64GB Alman fiyatı hâlâ 1.999,99 €. NVIDIA Marketplace ABD ve Almanya sayfaları bu makineden yanıt vermedi, idealo sayfası ise veri hatası sayfası gösterdi; bu yüzden NVIDIA DGX Spark ABD 6.950 $ ve Almanya 6.599 € kayıtları 19 Ekim gözlem tarihlerini koruyor. openai.com/open-models sayfası Cloudflare doğrulaması arkasında kaldığı için açık modeller kaynağı 19 Ekim tarihini koruyor ve ona bağlı iki iddia yeniden yazılmadı; sekiz model deposunun sabitlenmiş revizyonları, lisans etiketleri ve yapılandırmaları güncel main dalının ucuyla aynı kaldı. Framework sayfası da bu makineden okunamadığı için 12 Ekim tarihini koruyor.",
+        "en": "All nine retail prices were re-observed against their primary pages; seven records are unchanged and two could not be re-read, so they keep their own observation date. On the Vatan Bilgisayar page the cheapest RTX 5090 is still the MSI GeForce RTX 5090 GAMING TRIO OC 32G at 448,189 TL and the only other card on that page, the ASUS ROG ASTRAL, is 502,179 TL; the Teknobiyotik MS-S1 MAX 128GB+2TB seller card price is still 312,000.27 TL against a list price of 319,999.75 TL; the Apple Mac Studio M5 Max 36GB/512GB prices are still 167,999 TL, $2,499 and €2,999; the MINISFORUM US price is still $3,879 and the GMKtec EVO-X2 64GB German price is still €1,999.99. The NVIDIA Marketplace US and Germany pages did not answer from this host and the idealo page rendered its error state, so the NVIDIA DGX Spark US $6,950 and Germany €6,599 records keep their 19 October observation dates. The openai.com/open-models page stayed behind a Cloudflare challenge, so the open-models source keeps its 19 October check date and the two claims bound to it were not rewritten; all eight model repositories still match the current main tip on revision, license tag and configuration. The Framework page could not be read from this host either, so it keeps its 12 October date."
+      },
+      "entityIds": [
+        "nvidia-rtx-5090-reference",
+        "amd-minisforum-ms-s1-max-128",
+        "amd-gmktec-evo-x2-64",
+        "apple-mac-studio-m5-max-36"
+      ],
+      "sourceIds": [
+        "vatan-rtx",
+        "teknobiyotik-minisforum",
+        "gmktec-eu",
+        "minisforum-us",
+        "apple-studio",
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "openai-models",
+        "framework-desktop"
+      ]
+    },
+    {
+      "id": "change-2026-10-19-daily-price-recheck",
+      "date": "2026-10-19",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Günlük fiyat yeniden gözleminde üç kayıt hareket etti",
+        "en": "Three records moved in the daily price re-observation"
+      },
+      "summary": {
+        "tr": "NVIDIA DGX Spark Almanya fiyatı idealo sayfasındaki en düşük toplam fiyat olan 6.599,00 € olarak yeniden gözlendi, 6.399,00 € yerine. NVIDIA DGX Spark ABD fiyatı 6.950 $ olarak doğrulandı ve değişmedi, ancak 6.950 $ rakamını taşıyan NVIDIA blogu yerine bu rakamı taşıyan NVIDIA Marketplace sayfasına bağlandı, çünkü blog artık 64GB modelini 4.999 $ fiyatıyla öne çıkarıyor. Minisforum MS-S1 MAX 128GB+2TB Türkiye fiyatı, erken Kasım kampanyası fiyatı sona erdiği için 237.248,81 TL yerine satıcı kart fiyatı olan 312.000,27 TL olarak yeniden gözlendi, liste fiyatı 319.999,76 TL. Vatan Bilgisayar sayfasındaki RTX 5090 referans fiyatı, 290.409 TL olan kart artık listelenmediği için sayfadaki en ucuz RTX 5090 olan MSI GeForce RTX 5090 GAMING TRIO OC 32G fiyatı olan 448.189 TL olarak yeniden gözlendi; bu değişim %35 karantina eşiğinin üzerinde olduğu için bugünkü değişiklik kaydıyla açıkça kabul edildi. GMKtec EVO-X2 64GB Alman fiyatı 1.999,99 € olarak yeniden doğrulandı ve değişmedi; Mac Studio 36GB/512GB fiyatları ABD, Almanya ve Türkiye için 2.499 $, 2.999 € ve 167.999 TL olarak yeniden doğrulandı. Sekiz model deposunun sabitlenmiş revizyonları güncel main dalının ucuyla aynı kaldı ve model ile cihaz iddialarında değişen değer bulunmadı. Framework sayfası bu makineden okunamadığı için kaynağın kontrol tarihi ve ona bağlı iki iddia ile iki kıyaslama ölçümü 12 Ekim tarihini koruyor.",
+        "en": "The NVIDIA DGX Spark Germany price was re-observed at the idealo lowest total price of €6,599.00 instead of €6,399.00. The NVIDIA DGX Spark US price was confirmed at $6,950 and is unchanged, but it is now bound to the NVIDIA Marketplace page that carries that figure instead of the NVIDIA blog, because the blog now leads with the 64GB model at $4,999. The Minisforum MS-S1 MAX 128GB+2TB Türkiye price was re-observed at the seller card price of 312,000.27 TL instead of 237,248.81 TL, the early-November campaign price having ended, against a list price of 319,999.76 TL. The Vatan Bilgisayar RTX 5090 reference price was re-observed at 448,189 TL, the price of the cheapest RTX 5090 on that page, the MSI GeForce RTX 5090 GAMING TRIO OC 32G, because the 290,409 TL card is no longer listed; this move sits above the 35% quarantine threshold and was therefore explicitly acknowledged through today’s change entry rather than silently accepted. The GMKtec EVO-X2 64GB German price was re-verified at €1,999.99 and is unchanged, and the Mac Studio 36GB/512GB prices were re-verified at $2,499, €2,999 and 167,999 TL for the US, Germany and Türkiye. All eight pinned model revisions still match the current main tip of their publisher repositories, and no model or device claim value changed. The Framework page could not be read from this host, so that source keeps its 12 October check date together with the two claims and two benchmark runs bound to it."
+      },
+      "entityIds": [
+        "nvidia-dgx-spark",
+        "amd-minisforum-ms-s1-max-128",
+        "nvidia-rtx-5090-reference"
+      ],
+      "sourceIds": [
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "minisforum-us",
+        "teknobiyotik-minisforum",
+        "gmktec-eu",
+        "vatan-rtx",
+        "apple-studio"
+      ]
+    },
+    {
+      "id": "change-2026-10-12-daily-price-recheck",
+      "date": "2026-10-12",
+      "type": "price",
+      "severity": "review",
+      "title": {
+        "tr": "Donanım fiyatlarında dört kayda değer değişim",
+        "en": "Four material hardware price changes"
+      },
+      "summary": {
+        "tr": "NVIDIA DGX Spark 128GB, 2 Ekim 2026 duyurusuyla ABD listelemesinde 4.699 $ yerine 6.950 $ ve Almanya listelemesinde 4.800 € yerine 6.399 € olarak yeniden gözlendi; artış NVIDIA’nin 2 Ekim 2026 duyurusuyla belgelenmiş ve %35 karantina eşiğinin üzerinde olduğu için bugünkü değişiklik kaydıyla açıkça kabul edildi. Minisforum MS-S1 MAX 128GB+2TB ABD fiyatı 3.799 $ yerine 3.879 $ olarak yeniden gözlendi ve yapılandırma etiketi satıcıdaki varyantla eşleştirildi. MS-S1 MAX Türkiye fiyatı Akakçe sayfası doğrulanamadığı için, aynı yapılandırmayı listeleyen ve doğrudan okunabilen bir satıcıya taşındı: 308.998,92 TL yerine 237.248,81 TL. GMKtec EVO-X2 64GB Alman fiyatı 1.999,99 € olarak yeniden doğrulandı ve değişmedi. Model ve cihaz iddiaları yeniden kontrol edildi; değişen değer bulunmadı.",
+        "en": "NVIDIA DGX Spark 128GB was re-observed at the list price of $6,950 (announced 2026-10-02) in the US instead of $4,699, and at €6,399 in Germany instead of €4,800; the increase was documented by NVIDIA on 2026-10-02 and sits above the 35% quarantine threshold, so it was explicitly acknowledged through today’s change entry rather than silently accepted. The Minisforum MS-S1 MAX 128GB+2TB US price was re-observed at $3,879 instead of $3,799 and its configuration label was matched to the vendor variant. Because the Akakçe page for the MS-S1 MAX Türkiye price could not be verified, the record moved to a directly readable retailer listing the same configuration: 237,248.81 TL instead of 308,998.92 TL. The GMKtec EVO-X2 64GB German price was re-verified at €1,999.99 and is unchanged. Model and device claims were re-checked with no value change."
+      },
+      "entityIds": [
+        "nvidia-dgx-spark",
+        "amd-minisforum-ms-s1-max-128",
+        "amd-gmktec-evo-x2-64"
+      ],
+      "sourceIds": [
+        "nvidia-market-us",
+        "nvidia-market-de",
+        "minisforum-us",
+        "teknobiyotik-minisforum",
+        "gmktec-eu"
+      ]
+    },
+    {
+      "id": "change-2026-10-04-daily-price-recheck",
+      "date": "2026-10-04",
+      "type": "price",
+      "severity": "info",
+      "title": {
+        "tr": "Günlük fiyat gözlemi yeniden doğrulaması",
+        "en": "Daily price observation re-verification"
+      },
+      "summary": {
+        "tr": "GMKtec EVO-X2 64GB Alman fiyatı 1.959,99 € yerine satıcı sayfasındaki 1.999,99 € olarak, Minisforum MS-S1 MAX Türkiye fiyatı 308.999,25 TL yerine Akakçe sayfasındaki 308.998,92 TL olarak yeniden gözlendi; her iki kayıt da güncel olarak doğrulandı. Model ve cihaz iddiaları yeniden kontrol edildi, değişen değer bulunmadı; doğrulanamayan kaynaklar kendi tarihleriyle korunur.",
+        "en": "The GMKtec EVO-X2 64GB Germany price was re-observed at the seller page value of €1,999.99 instead of €1,959.99, and the Minisforum MS-S1 MAX Türkiye price at the Akakçe page value of 308,998.92 TL instead of 308,999.25 TL; both records are now verified as current. Model and device claims were re-checked with no value change; sources that could not be verified retain their original dates."
+      },
+      "entityIds": [
+        "amd-gmktec-evo-x2-64",
+        "amd-minisforum-ms-s1-max-128"
+      ],
+      "sourceIds": [
+        "gmktec-eu",
+        "akakce-minisforum"
+      ]
+    },
+    {
+      "id": "change-2026-09-10-decision-integrity",
+      "date": "2026-09-10",
+      "type": "catalog",
+      "severity": "info",
+      "title": {
+        "tr": "Karar sınırları ve veri bütünlüğü",
+        "en": "Decision boundaries and data integrity"
+      },
+      "summary": {
+        "tr": "DGX Spark sistem güç sınırı ile RTX 5090 GPU güç değeri ayrıldı. GPU fiyatı komple ana makine maliyeti olarak kullanılmaz. Kesin koşullar, eksik kanıt, öğrenme kartları ve tarayıcı kaydı düzeltildi. Önceki fiyat gözlemleri yeniden doğrulanmadı; kendi tarihleriyle korunur.",
+        "en": "DGX Spark system power and RTX 5090 GPU power are distinguished. GPU prices cannot stand in for complete host costs. Hard requirements, missing evidence, learning cards, and browser persistence were corrected. Prior price observations were not reverified and retain their original dates."
+      },
+      "entityIds": [
+        "nvidia-dgx-spark",
+        "nvidia-rtx-5090-reference"
+      ],
+      "sourceIds": [
+        "nvidia-dgx",
+        "nvidia-rtx"
+      ]
+    },
+    {
+      "id": "change-2026-09-04-language-data-refresh",
+      "date": "2026-09-04",
+      "type": "catalog",
+      "severity": "info",
+      "title": {
+        "tr": "Dil, biçim ve veri tazeliği güncellemesi",
+        "en": "Language, layout, and data-freshness update"
+      },
+      "summary": {
+        "tr": "Türkçe terimler tutarlılaştırıldı, mobil model tablosundaki taşma giderildi, güncel model ve fiyat bilgileri işlendi; doğrulanamayan Akakçe gözlemi eski olarak işaretlendi.",
+        "en": "Turkish terminology was standardized, mobile model-table overflow was fixed, current model and price facts were incorporated, and the unverified Akakçe observation was marked stale."
+      },
+      "entityIds": [
+        "deepseek-v4-flash",
+        "wan-2-2-t2v-a14b",
+        "amd-minisforum-ms-s1-max-128"
+      ],
+      "sourceIds": [
+        "hf-deepseek",
+        "hf-wan",
+        "minisforum-us",
+        "akakce-minisforum"
+      ]
+    },
+    {
+      "id": "change-2026-09-01-lcl-seed",
+      "date": "2026-09-01",
+      "type": "catalog",
+      "severity": "info",
+      "title": {
+        "tr": "İlk kanıtlı LCL anlık görüntüsü",
+        "en": "First evidence-backed LCL snapshot"
+      },
+      "summary": {
+        "tr": "Sekiz model, dokuz cihaz ve Türkiye/ABD/Almanya fiyat gözlemleri yayınlandı.",
+        "en": "Eight models, nine devices, and Türkiye/US/Germany price observations were published."
+      },
+      "entityIds": [],
+      "sourceIds": [
+        "nvidia-dgx",
+        "amd-max395",
+        "apple-studio",
+        "openai-models",
+        "hf-qwen",
+        "hf-deepseek",
+        "hf-gemma"
+      ]
+    },
+    {
+      "id": "change-2026-08-25-mac-studio-m5",
+      "date": "2026-08-25",
+      "type": "device",
+      "severity": "info",
+      "title": {
+        "tr": "M5 Max ve M5 Ultra Mac Studio",
+        "en": "M5 Max and M5 Ultra Mac Studio"
+      },
+      "summary": {
+        "tr": "M5 Max 128 GB’a, M5 Ultra 512 GB’a kadar birleşik bellekle kataloğa eklendi.",
+        "en": "M5 Max up to 128GB and M5 Ultra up to 512GB unified memory were added to the catalog."
+      },
+      "entityIds": [
+        "apple-mac-studio-m5-max-128",
+        "apple-mac-studio-m5-ultra-512"
+      ],
+      "sourceIds": [
+        "apple-studio"
+      ]
+    },
+    {
+      "id": "change-2026-08-15-qwen-3-8",
+      "date": "2026-08-15",
+      "type": "model",
+      "severity": "info",
+      "title": {
+        "tr": "Qwen3.8-27B keşfedildi",
+        "en": "Qwen3.8-27B discovered"
+      },
+      "summary": {
+        "tr": "Resmi 28B görsel-metin modeli, 262K yerel bağlam yapılandırmasıyla eklendi.",
+        "en": "The official 28B image-text model was added with its 262K local context configuration."
+      },
+      "entityIds": [
+        "qwen-3-8-27b"
+      ],
+      "sourceIds": [
+        "hf-qwen"
+      ]
+    }
+  ]
+}
