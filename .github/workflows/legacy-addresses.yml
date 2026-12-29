@@ -24,7 +24,8 @@ jobs:
           CODES: ${{ inputs.codes }}
         run: |
           node --input-type=module <<'NODE'
-          import { legacyCodes, selectCodes } from './tools/portfolio/config.mjs';
+          import { legacyApplicationCodes as legacyCodes } from './tools/application-links.mjs';
+          import { selectCodes } from './tools/portfolio/config.mjs';
           import { appendFileSync } from 'node:fs';
           const input = process.env.CODES.trim();
           const selected = selectCodes(input === 'all' ? [] : input.split(/\s+/), legacyCodes);

@@ -51,6 +51,29 @@ node tools/portfolio-build.mjs compose
 (cd apps/agr && node scripts/sync-api-contract.mjs)
 ```
 
+### Working on application packaging
+
+The site catalog and [language routes](tools/application-links.mjs) must agree.
+[Build plans](tools/portfolio/config.mjs) cover the application exports. The
+standalone redirect list is independent because new applications can start
+directly under the portal. Azure and Cloudflare share the [localized SPA
+routes and entry redirects](tools/portfolio/routes.mjs).
+
+- Run `npm run test:portfolio` for the local packaging, preview server and
+  Worker tests. They use isolated fixtures and require no cloud credentials.
+- Run `node tools/portfolio-build.mjs build agr wml` to install, build and
+  stage selected applications. AGR and WML use the [same release and preview
+  tools](tools/lab-release/) and keep their individual package commands.
+- Use `node tools/portfolio-build.mjs stage agr` to retry relocation on an
+  existing export. Rebuild after changing application source or build flags.
+- Once all exports are staged, run `node tools/portfolio-build.mjs compose`.
+  It verifies revisions, payloads and budgets and checks local HTML references
+  at their final paths. A failed composition leaves the previous output in
+  place. The separate `npm run build:site` command resets it to the portal
+  and pinned snapshot alone.
+- Run `node cloudflare/prepare.mjs` to verify the assembled application files
+  and prepare the mirror locally. This command makes no uploads.
+
 ### Hosting and legacy addresses
 
 The public hostname stays on Azure. The 36 former app hosts serve small
@@ -194,6 +217,7 @@ For focused troubleshooting, run an individual check:
 ```bash
 npm run check:js
 npm run test:deployment
+npm run test:portfolio
 npm run test:environment
 npm run test:portrait
 npm run test:server

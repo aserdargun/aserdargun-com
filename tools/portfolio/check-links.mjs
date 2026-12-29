@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { attribute, decodeHtmlReferences, elements, parseActiveHtml } from "../active-html-model.mjs";
+import { attribute, elements, parseActiveHtml } from "../active-html-model.mjs";
 import { site } from "./config.mjs";
 import { entryRedirects, spaEntry } from "./routes.mjs";
 
@@ -35,7 +35,7 @@ export function checkLinks(directory, filenames) {
       for (const key of ["src", "href", "poster"]) {
         const value = attribute(node, key);
         if (!value || value.startsWith("#") || node.tagName === "base") continue;
-        const target = new URL(decodeHtmlReferences(value), origin);
+        const target = new URL(value, origin);
         if (target.origin !== site) continue;
         references++;
         if (checked.has(target.pathname)) continue;

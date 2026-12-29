@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { legacyApplicationCodes as legacyCodes } from "../application-links.mjs";
 import { inventory, isPayload, markerName, sha256 } from "./artifact.mjs";
-import { legacyCodes, repository, site } from "./config.mjs";
+import { repository, site } from "./config.mjs";
 import { files, readJson, write } from "./files.mjs";
 
 const portable = /\.(?:js|mjs|css|html|svg|txt|xml|webmanifest)$/;

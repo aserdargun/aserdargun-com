@@ -5,10 +5,11 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { prepare, cloudflareHeaders } from "../cloudflare/prepare.mjs";
+import { legacyApplicationCodes as legacyCodes } from "./application-links.mjs";
 import { markerName, sha256, verifyArtifact } from "./portfolio/artifact.mjs";
 import { checkLinks } from "./portfolio/check-links.mjs";
 import { addAppRoutes, checkBudget, compose } from "./portfolio/compose.mjs";
-import { buildCodes, buildPlan, legacyCodes, publicCodes, repository, selectCodes } from "./portfolio/config.mjs";
+import { buildCodes, buildPlan, publicCodes, repository, selectCodes } from "./portfolio/config.mjs";
 import { files, readJson, write } from "./portfolio/files.mjs";
 import { relocate } from "./portfolio/relocate.mjs";
 import { entryRedirects, spaCodes, spaEntry } from "./portfolio/routes.mjs";
@@ -172,6 +173,13 @@ test("mounted local references resolve against real files, language routes and t
   assert.deepEqual(checkLinks(root, files(root)), { pages: 3, references: 4, targets: 4 });
   put("index.html", '<img src="/ctx/tr/missing.svg">');
   assert.throws(() => checkLinks(root, files(root)), /index.html -> \/ctx\/tr\/missing.svg/);
+});
+
+test("link checks decode HTML entities once and ignore template-only destinations", t => {
+  const { root, put } = fixture(t);
+  put("index.html", '<img src="/a&amp;amp;b.svg"><template><img src="/missing.svg"></template>');
+  put("a&amp;b.svg", "<svg/>");
+  assert.deepEqual(checkLinks(root, files(root)), { pages: 1, references: 1, targets: 1 });
 });
 
 test("shared SPA routes preserve missing assets and avoid language-prefix collisions", () => {

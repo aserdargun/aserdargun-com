@@ -6,8 +6,6 @@ export const publicCodes = Object.freeze(Object.keys(applicationLocaleRoutes).so
 // The portal copies JPA from its pinned snapshot, independently of apps/jpa.
 export const buildCodes = Object.freeze(publicCodes.filter(code => code !== "jpa"));
 
-export { legacyApplicationCodes as legacyCodes } from "../application-links.mjs";
-
 export function selectCodes(requested, allowed = buildCodes) {
   const codes = requested.length ? requested : allowed;
   for (const code of codes) {
