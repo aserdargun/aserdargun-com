@@ -1,40 +1,32 @@
-// Locks in how the publication verifier decides which run counts as a release.
-//
-// The verifier compares the recorded releaseSha against the newest successful
-// deployment. It used to read the newest successful run on the branch, which let
-// a validation workflow be reported as a publication: a repository whose quality
-// gate last passed on an older commit reported release-drifted while its
-// deployment was current.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { createHash } from "node:crypto";
+import { readApplicationRelease, readPortfolio } from "./portal-release.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-
-test("the release selector keeps only deploy workflows before taking the newest run", async () => {
-  const source = await readFile(resolve(root, "tools/verify-applications.mjs"), "utf8");
-
-  const jqIndex = source.indexOf("sort_by(.run_started_at // .created_at) | last");
-  assert.ok(jqIndex > 0, "the verifier must still order runs before taking the last one");
-  assert.ok(!source.includes("sort_by(.updated_at)"), "late metadata updates must not change release ordering");
-  const selector = source.slice(0, jqIndex);
-  assert.match(selector, /select\(\.name \| test\(.+deploy.+;.+i.+\)\)/,
-    "only workflows named for deployment may count as a release");
-  assert.match(selector, /\$deploys \| length\) > 0 then \$deploys else \.workflow_runs end/,
-    "a repository that names no deploy workflow must still be checkable");
-  assert.match(source, /per_page=30/,
-    "the window must be wide enough to reach today's deploy past older validation runs");
+const app = {
+  code: "aos", path: "/aos/", sha: "a".repeat(40), repository: "aserdargun/aserdargun-com",
+  sha256: "b".repeat(64), indexSha256: createHash("sha256").update("AOS").digest("hex"),
+};
+const release = { repository: app.repository, commit: "c".repeat(40), runId: "123", apps: [app] };
+const fixture = (marker, html = "AOS") => async address => {
+  assert.ok(address.startsWith("https://aserdargun.com/aos/"));
+  return address.endsWith("index.html") ? new Response(html) : Response.json(marker);
+};
+test("the application must match both the live index and the portal manifest", async () => {
+  const read = (marker, html) => readApplicationRelease("aos", release, fixture(marker, html));
+  assert.equal((await read(app)).sha, app.sha);
+  await assert.rejects(read(app, "stale"), /does not match/);
+  await assert.rejects(read({ ...app, sha: "f".repeat(40) }), /does not match/);
+  await assert.rejects(read({ ...app, code: "dtr" }), /does not match/);
+  await assert.rejects(readApplicationRelease("ctm", release), /Unknown/);
 });
-
-test("the verifier never treats a validation run as a release", async () => {
-  const source = await readFile(resolve(root, "tools/verify-applications.mjs"), "utf8");
-  const failureStates = ['release-drifted', 'release-unconfirmed', 'release-unrecorded'];
-  for (const state of failureStates) {
-    assert.ok(source.includes(`"${state}"`), `${state} must remain a reported state`);
-  }
-  // The reported detail names the workflow, so a future reader can tell which run
-  // was consulted instead of trusting an opaque hash.
-  assert.match(source, /detail: `\$\{run\.name\} · \$\{startedAt\}`/);
+test("only a successful portal deployment on main can confirm the live run", async () => {
+  const run = { head_sha: release.commit, head_branch: "main", conclusion: "success",
+    path: ".github/workflows/azure-static-web-apps-red-tree-06630f303.yml" };
+  const check = diff => readPortfolio(async url => Response.json(
+    url.endsWith("/123") ? { ...run, ...diff } : release), "fixture");
+  assert.deepEqual(await check({}), release);
+  await assert.rejects(check({ path: ".github/workflows/aos-validate.yml" }), /do not match/);
+  await assert.rejects(check({ conclusion: "failure" }), /do not match/);
+  await assert.rejects(check({ head_sha: app.sha }), /do not match/);
 });

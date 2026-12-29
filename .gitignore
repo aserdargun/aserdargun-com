@@ -8,3 +8,5 @@
 # tree that does not exist.
 node_modules/
 pnpm-lock.yaml
+
+.portfolio-build/

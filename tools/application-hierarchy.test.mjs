@@ -87,7 +87,7 @@ test("CPU sits left of GPU inside the same compute frame while both remain peer 
     const map = renderApplicationMap({ locale, data, today });
     assert.match(map, /data-app-code="cpu"[^>]*data-app-layer="foundation"[^>]*data-app-depth="0"/);
     assert.ok(map.includes(cpu.title[locale]));
-    assert.ok(map.includes('href="https://cpu.aserdargun.com/"'));
+    assert.ok(map.includes('href="https://aserdargun.com/cpu/"'));
   }
 });
 

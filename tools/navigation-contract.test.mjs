@@ -441,12 +441,12 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.deepEqual(
       anchors(horizon).map(({ openingTag }) => attribute(openingTag, "href")),
       [
-        "https://wfm.aserdargun.com/",
-        "https://swi.aserdargun.com/",
-        "https://itl.aserdargun.com/",
-        "https://eng.aserdargun.com/",
-        "https://ant.aserdargun.com/",
-        "https://bee.aserdargun.com/",
+        "https://aserdargun.com/wfm/",
+        "https://aserdargun.com/swi/",
+        "https://aserdargun.com/itl/",
+        "https://aserdargun.com/eng/",
+        "https://aserdargun.com/ant/",
+        "https://aserdargun.com/bee/",
       ],
     );
   });
@@ -475,7 +475,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       cards.map((card) => anchors(card).find(({ openingTag }) => (
         (attribute(openingTag, "class") ?? "").split(/\s+/).includes("learning-node-link")
       ))?.openingTag).map((openingTag) => attribute(openingTag, "href")),
-      ["https://lcl.aserdargun.com/", "https://cld.aserdargun.com/"],
+      ["https://aserdargun.com/lcl/", "https://aserdargun.com/cld/"],
     );
   });
 
@@ -496,12 +496,12 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.deepEqual(
       anchors(harnessCard).map(({ openingTag }) => attribute(openingTag, "href")),
       [
-        "https://hns.aserdargun.com/",
-        "https://dpl.aserdargun.com/",
-        "https://cul.aserdargun.com/",
-        "https://aos.aserdargun.com/",
-        "https://arl.aserdargun.com/",
-        "https://agr.aserdargun.com/",
+        "https://aserdargun.com/hns/",
+        `https://aserdargun.com/dpl/?lang=${document.locale}`,
+        `https://aserdargun.com/cul/?lang=${document.locale}`,
+        `https://aserdargun.com/aos/${document.locale}/`,
+        `https://aserdargun.com/arl/?lang=${document.locale}`,
+        `https://aserdargun.com/agr/?lang=${document.locale}`,
       ],
     );
     assert.ok(
@@ -525,7 +525,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.equal(securityCard.includes(expectedQuestion), true);
     assert.deepEqual(
       anchors(securityCard).map(({ openingTag }) => attribute(openingTag, "href")),
-      ["https://sec.aserdargun.com/"],
+      ["https://aserdargun.com/sec/"],
     );
     assert.ok(
       (learning ?? "").indexOf('<code class="learning-code">hns</code>') < (learning ?? "").indexOf(securityCard),
@@ -553,43 +553,43 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     const [svg, ...extraSvgScopes] = scopedElements(html, "svg").filter((scope) => /^<svg\b[^>]*\bclass="ld-svg"/.test(scope));
     const expectedTitle = document.locale === "tr" ? "Yeni sekmede açılır" : "Opens in a new tab";
     const expectedNodes = [
-      ["https://aia.aserdargun.com/", "AIA"],
-      ["https://cpu.aserdargun.com/", "CPU"],
-      ["https://rtx.aserdargun.com/", "RTX"],
-      ["https://gpu.aserdargun.com/", "GPU"],
-      ["https://llm.aserdargun.com/", "LLM"],
-      ["https://usl.aserdargun.com/", "USL"],
-      ["https://hns.aserdargun.com/", "HNS"],
-      ["https://ctx.aserdargun.com/", "CTX"],
-      ["https://sec.aserdargun.com/", "SEC"],
-      ["https://evl.aserdargun.com/", "EVL"],
-      ["https://lcl.aserdargun.com/", "LCL"],
-      ["https://cld.aserdargun.com/", "CLD"],
-      ["https://wfm.aserdargun.com/", "WFM"],
-      ["https://swi.aserdargun.com/", "SWI"],
-      ["https://ant.aserdargun.com/", "ANT"],
-      ["https://bee.aserdargun.com/", "BEE"],
-      ["https://itl.aserdargun.com/", "ITL"],
-      ["https://eng.aserdargun.com/", "ENG"],
-      ["https://pol.aserdargun.com/", "POL"],
-      ["https://gex.aserdargun.com/", "GEX"],
-      ["https://wml.aserdargun.com/", "WML"],
+      ["https://aserdargun.com/aia/", "AIA"],
+      ["https://aserdargun.com/cpu/", "CPU"],
+      ["https://aserdargun.com/rtx/", "RTX"],
+      ["https://aserdargun.com/gpu/", "GPU"],
+      ["https://aserdargun.com/llm/", "LLM"],
+      ["https://aserdargun.com/usl/", "USL"],
+      ["https://aserdargun.com/hns/", "HNS"],
+      ["https://aserdargun.com/ctx/", "CTX"],
+      ["https://aserdargun.com/sec/", "SEC"],
+      ["https://aserdargun.com/evl/", "EVL"],
+      ["https://aserdargun.com/lcl/", "LCL"],
+      ["https://aserdargun.com/cld/", "CLD"],
+      ["https://aserdargun.com/wfm/", "WFM"],
+      ["https://aserdargun.com/swi/", "SWI"],
+      ["https://aserdargun.com/ant/", "ANT"],
+      ["https://aserdargun.com/bee/", "BEE"],
+      ["https://aserdargun.com/itl/", "ITL"],
+      ["https://aserdargun.com/eng/", "ENG"],
+      ["https://aserdargun.com/pol/", "POL"],
+      ["https://aserdargun.com/gex/", "GEX"],
+      ["https://aserdargun.com/wml/", "WML"],
       ["https://aserdargun.com/jpa/", "JPA"],
-      ["https://pdt.aserdargun.com/", "PDT"],
-      ["https://hex.aserdargun.com/", "HEX"],
-      ["https://tfl.aserdargun.com/", "TFL"],
-      ["https://arl.aserdargun.com/", "ARL"],
-      ["https://adp.aserdargun.com/", "ADP"],
-      ["https://dcl.aserdargun.com/", "DCL"],
-      ["https://dpl.aserdargun.com/", "DPL"],
-      ["https://cul.aserdargun.com/", "CUL"],
-      ["https://aos.aserdargun.com/", "AOS"],
-      ["https://mem.aserdargun.com/", "MEM"],
-      ["https://dtr.aserdargun.com/", "DTR"],
-      ["https://agr.aserdargun.com/", "AGR"],
-      ["https://vis.aserdargun.com/", "VIS"],
-      ["https://cvl.aserdargun.com/", "CVL"],
-      ["https://ilm.aserdargun.com/", "ILM"],
+      ["https://aserdargun.com/pdt/", "PDT"],
+      ["https://aserdargun.com/hex/", "HEX"],
+      ["https://aserdargun.com/tfl/", "TFL"],
+      ["https://aserdargun.com/arl/", "ARL"],
+      ["https://aserdargun.com/adp/", "ADP"],
+      ["https://aserdargun.com/dcl/", "DCL"],
+      ["https://aserdargun.com/dpl/", "DPL"],
+      ["https://aserdargun.com/cul/", "CUL"],
+      ["https://aserdargun.com/aos/", "AOS"],
+      ["https://aserdargun.com/mem/", "MEM"],
+      ["https://aserdargun.com/dtr/", "DTR"],
+      ["https://aserdargun.com/agr/", "AGR"],
+      ["https://aserdargun.com/vis/", "VIS"],
+      ["https://aserdargun.com/cvl/", "CVL"],
+      ["https://aserdargun.com/ilm/", "ILM"],
     ];
 
     assert.ok(svg, "learning diagram SVG must remain a closed source scope");
@@ -685,7 +685,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     const html = await readFile(path.join(rootDir, document.file.replace("index.html", "journey/index.html")), "utf8");
     const studyList = scopedElements(html, "ol").find((scope) => /class="learning-study-list"/.test(scope));
     const expectedText = document.locale === "tr" ? "yeni sekmede açılır" : "opens in a new tab";
-    const expectedDestinations = ["aia", "gpu", "llm", "usl", "hns", "ctx", "sec", "evl", "lcl", "cld"].map((code) => `https://${code}.aserdargun.com/`);
+    const expectedDestinations = ["aia", "gpu", "llm", "usl", "hns", "ctx", "sec", "evl", "lcl", "cld"].map((code) => `https://aserdargun.com/${code}/`);
 
     assert.ok(studyList, "the existing study-order list must host the mobile alternate UI");
     const studySteps = scopedElements(studyList, "li");
@@ -695,7 +695,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.equal(studySteps.length, 9, "HNS, CTX, SEC, and EVL must precede the shared local and cloud decision step");
     assert.deepEqual(
       anchors(studySteps.at(-1)).map(({ openingTag }) => attribute(openingTag, "href")),
-      ["https://lcl.aserdargun.com/", "https://cld.aserdargun.com/"],
+      ["https://aserdargun.com/lcl/", "https://aserdargun.com/cld/"],
       "the final mobile step must expose local and cloud deployment as parallel choices",
     );
     assert.equal(mobileTargets.length, 10, "mobile must expose exactly one ten-link alternate target set");

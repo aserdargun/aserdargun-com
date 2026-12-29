@@ -1,0 +1,32 @@
+name: Validate ANT standalone export
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ant/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: swa-ant-aserdargun-com-production
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: apps/ant
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/ant/package-lock.json
+      - run: npm ci
+      - run: npm run validate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

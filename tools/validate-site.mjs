@@ -88,12 +88,11 @@ const expectedAssetVersion = "20261229-map-focus";
 const expectedStylesheetHref = "/styles.css?v=20261229-map-focus";
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
-  const external = ["aos", "dtr"].includes(code);
-  const repository = external ? `${code}-aserdargun-com` : `apps/${code}`;
+  const repository = `apps/${code}`;
   return {
     code, repository,
-    repositoryUrl: `https://github.com/aserdargun/${external ? repository : "aserdargun-com/tree/main/" + repository}`,
-    productLabel: code === "jpa" ? "aserdargun.com/jpa" : `${code}.aserdargun.com`,
+    repositoryUrl: `https://github.com/aserdargun/${"aserdargun-com/tree/main/" + repository}`,
+    productLabel: `aserdargun.com/${code}`,
   };
 }).map((row) => ({
   code: row.code,
@@ -264,7 +263,7 @@ function validateApplicationMapRows(locale, html) {
 }
 
 const expectedLearningCodes = ["aia", "gpu", "llm", "usl", "hns", "ctx", "sec", "evl", "lcl", "cld", "aia"];
-const expectedLearningUrls = expectedLearningCodes.map((code) => `https://${code}.aserdargun.com/`);
+const expectedLearningUrls = expectedLearningCodes.map((code) => `https://aserdargun.com/${code}/`);
 const expectedLearningQuestions = {
   en: [
     "“What exists?”",
@@ -368,7 +367,7 @@ function validateLearningSystem(locale, html) {
   const diagram = section.match(/<svg\b[^>]*class="ld-svg"[\s\S]*?<\/svg>/)?.[0] ?? "";
   check(diagram.includes("AIA") && diagram.includes("HNS") && diagram.includes("SEC") && diagram.includes("CLD") && diagram.includes("LCL") && diagram.includes("WFM") && diagram.includes("SWI") && diagram.includes("ITL") && diagram.includes("ENG") && diagram.includes("ILM"), `${locale}: learning system diagram endpoints are missing`);
   const deploymentNodes = Array.from(
-    diagram.matchAll(/<a href="https:\/\/(lcl|cld)\.aserdargun\.com\/[^\"]*"[^>]*data-learning-plane="deployment"[^>]*>[\s\S]*?<rect x="[0-9]+" y="([0-9]+)"/g),
+    diagram.matchAll(/<a href="https:\/\/aserdargun\.com\/(lcl|cld)\/[^\"]*"[^>]*data-learning-plane="deployment"[^>]*>[\s\S]*?<rect x="[0-9]+" y="([0-9]+)"/g),
     (match) => ({ code: match[1], y: match[2] }),
   );
   check(
@@ -470,11 +469,11 @@ function validateLearningPath(locale, html) {
     deploymentCardOrders.length === 0,
     `${locale}: parallel deployment cards must omit branch-number labels`,
   );
-  const urls = matches(section, /<a class="learning-node-link" href="(https:\/\/[a-z]{3}\.aserdargun\.com\/)" target="_blank" rel="noreferrer">/g);
+  const urls = matches(section, /<a class="learning-node-link" href="(https:\/\/aserdargun\.com\/[a-z]{3}\/)" target="_blank" rel="noreferrer">/g);
   check(JSON.stringify(urls) === JSON.stringify(expectedLearningUrls), `${locale}: learning system node links or order differ`);
   for (const [index, code] of expectedLearningCodes.entries()) {
     const newTabText = isTurkish ? "yeni sekmede açılır" : "opens in a new tab";
-    const link = `<a class="learning-node-link" href="${expectedLearningUrls[index]}" target="_blank" rel="noreferrer">${code}.aserdargun.com <span aria-hidden="true">↗</span> <span class="sr-only">${newTabText}</span></a>`;
+    const link = `<a class="learning-node-link" href="${expectedLearningUrls[index]}" target="_blank" rel="noreferrer">aserdargun.com/${code} <span aria-hidden="true">↗</span> <span class="sr-only">${newTabText}</span></a>`;
     check(section.includes(link), `${locale}: learning system node link is missing or malformed: ${code}`);
   }
   check(section.includes("gpu → llm") && section.includes("usl → llm") && section.includes("llm → gpu"), `${locale}: learning system feed markers are missing`);
@@ -510,7 +509,7 @@ function validateLearningHorizon(locale, html) {
     : "The horizon · what this loop serves";
   check(aside.includes(expectedKicker), `${locale}: learning horizon kicker is missing`);
   check(aside.includes("Open Humanoid Engineering"), `${locale}: learning horizon title is missing`);
-  const horizonCodes = matches(aside, /href="https:\/\/([a-z]{3})\.aserdargun\.com\/"/g);
+  const horizonCodes = matches(aside, /href="https:\/\/aserdargun\.com\/([a-z]{3})\/"/g);
   check(JSON.stringify(horizonCodes) === JSON.stringify(["wfm", "swi", "itl", "eng", "ant", "bee"]), `${locale}: learning horizon bridge, lab, and destination order differ`);
   const bridgeCopy = isTurkish
     ? "algı, tahmin, planlama ve eylem"
@@ -1126,7 +1125,12 @@ for (const destination of localDestinations) {
 }
 
 const externalAnchorPattern = /<a[^>]+href="(https:\/\/[^"#]+)"/g;
-const normalizeDestination = (href) => { const url = new URL(href); if (url.origin === "https://aserdargun.com" && url.pathname === "/jpa/") return url.origin + url.pathname; return applicationLocaleRoutes[url.hostname.split(".")[0]] && url.hostname.endsWith(".aserdargun.com") ? url.origin : href; };
+const normalizeDestination = (href) => {
+  const url = new URL(href);
+  const code = url.pathname.split("/")[1];
+  return url.origin === "https://aserdargun.com" && Object.hasOwn(applicationLocaleRoutes, code)
+    ? url.origin + "/" + code + "/" : href;
+};
 const enExternalLinks = matches(pages.en, externalAnchorPattern).map(normalizeDestination).sort();
 const trExternalLinks = matches(pages.tr, externalAnchorPattern).map(normalizeDestination).sort();
 check(JSON.stringify(enExternalLinks) === JSON.stringify(trExternalLinks), "TR/EN external links differ");
@@ -1139,8 +1143,8 @@ check(routePages.en.about.includes("AI Engineer"), "English AI Engineer status i
 check(routePages.tr.about.includes("AI Engineer"), "Turkish AI Engineer status is missing");
 check(routePages.en.about.includes("Reading direction · 08 → 01"), "English reverse-chronology explanation is missing");
 check(routePages.tr.about.includes("Okuma yönü · 08 → 01"), "Turkish reverse-chronology explanation is missing");
-check(pages.en.includes("https://gpu.aserdargun.com/") && pages.tr.includes("https://gpu.aserdargun.com/"), "Kernel Atlas link is missing");
-check(pages.en.includes("https://usl.aserdargun.com/") && pages.tr.includes("https://usl.aserdargun.com/"), "Unsloth Studio Learning link is missing");
+check(pages.en.includes("https://aserdargun.com/gpu/") && pages.tr.includes("https://aserdargun.com/gpu/"), "Kernel Atlas link is missing");
+check(pages.en.includes("https://aserdargun.com/usl/") && pages.tr.includes("https://aserdargun.com/usl/"), "Unsloth Studio Learning link is missing");
 check(routePages.en.applications.includes("One portfolio. Focused applications."), "English application map definition is missing");
 check(routePages.tr.applications.includes("Tek portföy. Odaklı uygulamalar."), "Turkish application map definition is missing");
 check(!pages.en.includes("<h3>GPU Kernel Engineer") && !pages.tr.includes("<h3>GPU Kernel Engineer"), "Legacy GPU Kernel Engineer career title is still present");

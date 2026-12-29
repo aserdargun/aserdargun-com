@@ -1,0 +1,39 @@
+name: Validate MEM standalone export
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/mem/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-mem-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/mem
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/mem/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Validate domain, build, artifact and browser flows
+        run: npm run validate:codex

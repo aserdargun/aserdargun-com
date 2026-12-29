@@ -1,3 +1,4 @@
+import { applicationUrl } from "./application-links.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -69,7 +70,7 @@ test("the portfolio registry is a deterministic public projection of application
       status: "live",
       statusLabel: { en: "Live", tr: "Yayında" },
       languages: ["tr", "en"],
-      productionUrl: "https://ctx.aserdargun.com/",
+      productionUrl: "https://aserdargun.com/ctx/",
       repositoryUrl: "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       researchCutoff: "2026-10-22",
       // Verification and deployment renewed by `npm run verify:applications`;
@@ -77,7 +78,7 @@ test("the portfolio registry is a deterministic public projection of application
       // with the served robots.txt and sitemap.xml verified in the bundle.
       lastVerified: "2026-12-29",
       lastReleased: "2026-12-29",
-      releaseSha: "06140079745988ccc4e3cd87516fe65eda7b7499",
+      releaseSha: "831f51121673a02b5e4e518ce3e8d56e8f0b1a64",
       // Counted from the live ctx workspace: content/sources.json and content/claims.json.
       sourceCount: 16,
       claimCount: 19,
@@ -106,8 +107,7 @@ test("the application map exposes distinct research, verification, and release e
   assert.match(aiaRow(english), /<dt>Status<\/dt><dd>Live<\/dd>/);
   assert.match(aiaRow(english), /<dt>Research cutoff<\/dt><dd><time datetime="2026-10-28">2026-10-28<\/time><\/dd>/);
   assert.match(aiaRow(english), /<dt>Verified<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><\/dd>/);
-  // AIA deployment confirmed by the 2026-12-29 release run for commit 06140079.
-  assert.match(aiaRow(english), /<dt>Released<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><code>06140079<\/code><\/dd>/);
+  assert.match(aiaRow(english), /<dt>Released<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><code>831f5112<\/code><\/dd>/);
   // The horizon row keeps its own distinct release evidence.
   assert.match(english, /<dt>Status<\/dt><dd>Horizon · English manifesto<\/dd>/);
   assert.match(turkish, /<dt>Durum<\/dt><dd>Ufuk · İngilizce manifesto<\/dd>/);
@@ -226,10 +226,10 @@ test("companion learning apps connect to their research parents across both loca
     // deploy workflow run for that repository. A build timestamp alone still
     // does not establish a release date.
     const confirmedDeployments = {
-      gex: ["2026-12-29", "dd38d5ad2d0909eef64a95e0b733e9a7e2168eb5"],
-      wml: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
-      hex: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
-      pdt: ["2026-12-29", "06140079745988ccc4e3cd87516fe65eda7b7499"],
+      gex: ["2026-12-29", "af0c6d1805d8340d05d7b96b12b752a2427415d8"],
+      wml: ["2026-12-29", "831f51121673a02b5e4e518ce3e8d56e8f0b1a64"],
+      hex: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
+      pdt: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
     };
     const [releasedOn, releaseSha] = confirmedDeployments[code];
     assert.equal(app.lastReleased, releasedOn, "only a confirmed deployment run establishes a release date");
@@ -238,8 +238,8 @@ test("companion learning apps connect to their research parents across both loca
       const cards = renderPracticeLabs({ locale, data });
       assert.ok(cards.includes(`data-practice-lab="${code}" data-learning-parent="${parentCode}"`));
       assert.ok(cards.includes(app.summary[locale]));
-      assert.ok(cards.includes(`href="${app.address}"`));
-      assert.ok(cards.includes(`href="${parent.address}"`));
+      assert.ok(cards.includes(`href="${applicationUrl(app, locale)}"`));
+      assert.ok(cards.includes(`href="${applicationUrl(parent, locale)}"`));
       const edges = renderLearningDiagram({ locale, data });
       assert.ok(edges.includes(`data-learning-parent="${parentCode}"`));
       assert.ok(edges.includes(`data-learning-family="${parentCode}"`));
@@ -289,8 +289,8 @@ test("DTR is registered once under ITL across the registry, catalog and learning
   assert.deepEqual(app.languages, ["tr", "en"]);
   assert.equal(app.researchCutoff, undefined, "a source review is not a research cutoff");
   assert.equal(app.lastVerified, "2026-12-29");
-  assert.equal(app.lastReleased, "2026-11-02");
-  assert.equal(app.releaseSha, "774f215cb86339ca5f2daad4fc3714aac12c6fb7");
+  assert.equal(app.lastReleased, "2026-12-29");
+  assert.equal(app.releaseSha, "831f51121673a02b5e4e518ce3e8d56e8f0b1a64");
   assert.match(app.summary.en, /synthetic.*human approval.*no LLM, field telemetry or machine commands/s);
   const focus = JSON.parse(await readFile(path.join(rootDir, "data/system-focus.json"), "utf8"));
   assert.equal(focus.additionalApplications.some(({ code }) => code === "dtr"), false);

@@ -28,7 +28,7 @@ const validData = () => ({
     title: localized("AI Ecosystem Atlas", "AI Ecosystem Atlas"),
     summary: localized("Evidence-backed research console.", "Kanıta dayalı araştırma konsolu."),
     repository: "https://github.com/aserdargun/aia-aserdargun-com",
-    address: "https://aia.aserdargun.com/",
+    address: "https://aserdargun.com/aia/",
     updatedAt: "2026-08-25",
     relatedMemoryIds: [],
   }],
@@ -415,7 +415,7 @@ test("accepts a live public horizon-bridge atlas", () => {
     systemRole: "horizon-bridge",
     title: localized("World Models Atlas", "World Models Atlas"),
     repository: "https://github.com/aserdargun/wfm-aserdargun-com",
-    address: "https://wfm.aserdargun.com/",
+    address: "https://aserdargun.com/wfm/",
   };
 
   assert.deepEqual(validateLivingSystemData(bridgeData).errors, []);
@@ -429,7 +429,7 @@ test("accepts a live public core-learning observatory", () => {
     kind: "observatory",
     title: localized("Harness Engineering Observatory", "Harness Engineering Observatory"),
     repository: "https://github.com/aserdargun/hns-aserdargun-com",
-    address: "https://hns.aserdargun.com/",
+    address: "https://aserdargun.com/hns/",
   };
 
   assert.deepEqual(validateLivingSystemData(observatoryData).errors, []);
@@ -443,7 +443,7 @@ test("accepts the SEC observatory as a canonical public core-learning applicatio
     kind: "observatory",
     title: localized("AI Systems Security Observatory", "AI Sistemleri Güvenlik Gözlemevi"),
     repository: "https://github.com/aserdargun/sec-aserdargun-com",
-    address: "https://sec.aserdargun.com/",
+    address: "https://aserdargun.com/sec/",
   };
 
   assert.deepEqual(validateLivingSystemData(observatoryData).errors, []);
@@ -457,7 +457,7 @@ test("accepts the CTX observatory as a canonical public core-learning applicatio
     kind: "observatory",
     title: localized("Context & Knowledge Engineering", "Bağlam ve Bilgi Mühendisliği"),
     repository: "https://github.com/aserdargun/ctx-aserdargun-com",
-    address: "https://ctx.aserdargun.com/",
+    address: "https://aserdargun.com/ctx/",
   };
 
   assert.deepEqual(validateLivingSystemData(observatoryData).errors, []);
@@ -471,7 +471,7 @@ test("accepts the EVL lab as a canonical public core-learning application", () =
     kind: "lab",
     title: localized("AI Evaluation & Reliability Lab", "AI Değerlendirme ve Güvenilirlik Laboratuvarı"),
     repository: "https://github.com/aserdargun/evl-aserdargun-com",
-    address: "https://evl.aserdargun.com/",
+    address: "https://aserdargun.com/evl/",
   };
 
   assert.deepEqual(validateLivingSystemData(labData).errors, []);
@@ -512,8 +512,8 @@ test("fails closed for unknown sensitive-looking nested fields", () => {
 test("rejects non-canonical public URLs including credentials and NXT suffixes", () => {
   const cases = [
     ["GitHub userinfo", (data) => { data.applications[0].repository = "https://user:pass@github.com/aserdargun/aia-aserdargun-com"; }],
-    ["explicit default HTTPS port", (data) => { data.applications[0].address = "https://aia.aserdargun.com:443/"; }],
-    ["application query", (data) => { data.applications[0].address = "https://aia.aserdargun.com/?preview=1"; }],
+    ["explicit default HTTPS port", (data) => { data.applications[0].address = "https://aserdargun.com:443/aia/"; }],
+    ["application query", (data) => { data.applications[0].address = "https://aserdargun.com/aia/?preview=1"; }],
     ["evidence fragment", (data) => { data.publicMemory.push({ ...validPublicMemory(), evidenceUrls: ["https://example.com/evidence#section"] }); }],
     ["NXT query", (data) => { data.publicMemory.push({ ...validPublicMemory(), sourceUrl: "https://nxt.aserdargun.com/p/opaque-id?draft=1" }); }],
     ["NXT fragment", (data) => { data.publicMemory.push({ ...validPublicMemory(), sourceUrl: "https://nxt.aserdargun.com/p/opaque-id#private" }); }],
@@ -593,11 +593,11 @@ test("loads and validates the committed canonical manifest", async () => {
 
   assert.equal(data.applications.length, 37);
   const expectedCanonicalApplications = {
-    hns: ["observatory", "Harness Engineering Observatory", "https://hns.aserdargun.com/"],
-    ctx: ["observatory", "Context & Knowledge Engineering", "https://ctx.aserdargun.com/"],
-    evl: ["lab", "AI Evaluation & Reliability Lab", "https://evl.aserdargun.com/"],
-    wfm: ["atlas", "World Models Atlas", "https://wfm.aserdargun.com/"],
-    sec: ["observatory", "AI Systems Security Observatory", "https://sec.aserdargun.com/"],
+    hns: ["observatory", "Harness Engineering Observatory", "https://aserdargun.com/hns/"],
+    ctx: ["observatory", "Context & Knowledge Engineering", "https://aserdargun.com/ctx/"],
+    evl: ["lab", "AI Evaluation & Reliability Lab", "https://aserdargun.com/evl/"],
+    wfm: ["atlas", "World Models Atlas", "https://aserdargun.com/wfm/"],
+    sec: ["observatory", "AI Systems Security Observatory", "https://aserdargun.com/sec/"],
   };
   for (const [code, [kind, englishTitle, address]] of Object.entries(expectedCanonicalApplications)) {
     const application = data.applications.find((candidate) => candidate.code === code);

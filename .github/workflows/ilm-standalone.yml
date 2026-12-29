@@ -1,0 +1,59 @@
+name: Validate ILM standalone export
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ilm/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-ilm-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/ilm
+
+jobs:
+  build-and-deploy:
+    name: Validate, build, and deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/ilm/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Build the production bundle
+        run: npm run build
+
+      - name: Confirm the static export exists
+        run: |
+          test -f dist/index.html
+          test -d dist/models
+          echo "static export verified"

@@ -1,0 +1,47 @@
+name: Validate PDT standalone export
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/pdt/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-pdt-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/pdt
+
+jobs:
+  build-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.23.1"
+          cache: npm
+          cache-dependency-path: apps/pdt/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint sources
+        run: npm run lint
+      - name: Verify model and state regressions
+        run: npm test
+      - name: Build production artifact
+        run: npm run build
+      - name: Verify artifact and release identity
+        run: npm run verify:artifact
+      - name: Install Chromium for interaction checks
+        run: npx playwright install --with-deps chromium
+      - name: Verify production browser interactions
+        run: npm run test:e2e

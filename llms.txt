@@ -19,50 +19,50 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 `npm run verify:applications` re-checks every application address and its newest successful deployment run, and reports staleness instead of rewriting it. A weekly scheduled workflow runs the same check.
 
 ## Foundations
-- [AIA — AI Ecosystem Atlas](https://aia.aserdargun.com/): Evidence-backed console for comparing AI products and developer ecosystems.
-- [GPU — GPU Kernel Engineering](https://gpu.aserdargun.com/): Kernel atlas for execution, memory and profiling behaviour.
-- [POL — Programming Languages](https://pol.aserdargun.com/): English-only reference for programming-language fundamentals and their trade-offs.
-- [USL — Unsloth Studio Learning Atlas](https://usl.aserdargun.com/): Adaptation, fine-tuning and dataset practice with memory estimates.
-- [GEX — GPU Execution Explorer](https://gex.aserdargun.com/): GPU Atlas companion for educational kernel, warp, memory, and matrix execution.
-- [ADP — Model Adaptation Laboratory](https://adp.aserdargun.com/): USL companion for Full FT, LoRA, QLoRA, memory estimates and synthetic training/evaluation; it does not train a real model.
-- [ILM — ILMEK: A World Rewoven](https://ilm.aserdargun.com/): the whole learning map as playable ground. Every registered application is a region with its own puzzle mechanic, and the world is restored by rediscovering how systems relate and reconnecting them. Geometry, texture and sound are generated procedurally at runtime; no accounts, API keys, paid services or live model calls. The in-game puzzles are teaching models, not the applications' own measurements.
-- [VIS — Computer Vision Knowledge Bank](https://vis.aserdargun.com/): Source-backed computer-vision field guide across seven perception layers, with a deterministic laboratory beside it.
-- [CVL — Computer Vision Laboratory](https://cvl.aserdargun.com/): VIS companion that measures those layers against a per-pixel answer key painted with the synthetic scene; nothing is measured against itself.
+- [AIA — AI Ecosystem Atlas](https://aserdargun.com/aia/): Evidence-backed console for comparing AI products and developer ecosystems.
+- [GPU — GPU Kernel Engineering](https://aserdargun.com/gpu/): Kernel atlas for execution, memory and profiling behaviour.
+- [POL — Programming Languages](https://aserdargun.com/pol/): English-only reference for programming-language fundamentals and their trade-offs.
+- [USL — Unsloth Studio Learning Atlas](https://aserdargun.com/usl/): Adaptation, fine-tuning and dataset practice with memory estimates.
+- [GEX — GPU Execution Explorer](https://aserdargun.com/gex/): GPU Atlas companion for educational kernel, warp, memory, and matrix execution.
+- [ADP — Model Adaptation Laboratory](https://aserdargun.com/adp/): USL companion for Full FT, LoRA, QLoRA, memory estimates and synthetic training/evaluation; it does not train a real model.
+- [ILM — ILMEK: A World Rewoven](https://aserdargun.com/ilm/): the whole learning map as playable ground. Every registered application is a region with its own puzzle mechanic, and the world is restored by rediscovering how systems relate and reconnecting them. Geometry, texture and sound are generated procedurally at runtime; no accounts, API keys, paid services or live model calls. The in-game puzzles are teaching models, not the applications' own measurements.
+- [VIS — Computer Vision Knowledge Bank](https://aserdargun.com/vis/): Source-backed computer-vision field guide across seven perception layers, with a deterministic laboratory beside it.
+- [CVL — Computer Vision Laboratory](https://aserdargun.com/cvl/): VIS companion that measures those layers against a per-pixel answer key painted with the synthetic scene; nothing is measured against itself.
 
 ## Model runtime and agent systems
-- [CPU Atlas — RISC-V Processor Architecture](https://cpu.aserdargun.com/): A visual knowledge and learning guide to how processors work. Twelve English/Turkish lessons connect RISC-V instructions, registers, datapaths, pipelines and caches with logic gates, transistors and physical layouts; interactive RTL/WASM examples illustrate the concepts step by step. English is the default language. CPU sits to the left of GPU inside their shared compute frame in the foundation lane. CPU and GPU remain peer applications.
-- [LLM — LLM Runtime & Serving Atlas](https://llm.aserdargun.com/): Source-backed guide to model runtimes and serving engines.
-- [TFL — Token Flow Laboratory](https://tfl.aserdargun.com/): LLM companion for simulated queueing, prefill, KV cache, decode and scheduling; metrics are educational, not benchmarks.
-- [HNS — Harness Engineering Observatory](https://hns.aserdargun.com/): Comparison of the layers that turn model capability into a reliable agent system.
-- [AGR — Agora](https://agr.aserdargun.com/): A deliberation panel of OpenRouter’s free models. Every seat answers alone, then answers the others by name, and the dissenters are invited back once more. Status: design, not yet deployed; no live session has been run.
-- [ARL — Agent Runtime Laboratory](https://arl.aserdargun.com/): HNS companion connecting context, security, evaluation and one-use approval inside a deterministic agent simulation.
-- [DPL — Decision Plane Laboratory](https://dpl.aserdargun.com/): HNS companion exploring when an agent decides, asks for evidence, waits for approval, abstains or blocks an action.
-- [CUL — Computer Use Laboratory](https://cul.aserdargun.com/): HNS companion for synthetic computer-use scenarios with targeting, approval and result verification.
-- [AOS — Agent Operating System](https://aos.aserdargun.com/): A public guide to a target agent operating-system architecture; it is a design, not a running operating system.
-- [CTX — Context & Knowledge Engineering](https://ctx.aserdargun.com/): Field guide to the information system that runs before a model answers.
-- [MEM — Agent Memory Laboratory](https://mem.aserdargun.com/): CTX companion for memory lifecycle experiments with synthetic persistence.
+- [CPU Atlas — RISC-V Processor Architecture](https://aserdargun.com/cpu/): A visual knowledge and learning guide to how processors work. Twelve English/Turkish lessons connect RISC-V instructions, registers, datapaths, pipelines and caches with logic gates, transistors and physical layouts; interactive RTL/WASM examples illustrate the concepts step by step. English is the default language. CPU sits to the left of GPU inside their shared compute frame in the foundation lane. CPU and GPU remain peer applications.
+- [LLM — LLM Runtime & Serving Atlas](https://aserdargun.com/llm/): Source-backed guide to model runtimes and serving engines.
+- [TFL — Token Flow Laboratory](https://aserdargun.com/tfl/): LLM companion for simulated queueing, prefill, KV cache, decode and scheduling; metrics are educational, not benchmarks.
+- [HNS — Harness Engineering Observatory](https://aserdargun.com/hns/): Comparison of the layers that turn model capability into a reliable agent system.
+- [AGR — Agora](https://aserdargun.com/agr/): A deliberation panel of OpenRouter’s free models. Every seat answers alone, then answers the others by name, and the dissenters are invited back once more. Status: design, not yet deployed; no live session has been run.
+- [ARL — Agent Runtime Laboratory](https://aserdargun.com/arl/): HNS companion connecting context, security, evaluation and one-use approval inside a deterministic agent simulation.
+- [DPL — Decision Plane Laboratory](https://aserdargun.com/dpl/): HNS companion exploring when an agent decides, asks for evidence, waits for approval, abstains or blocks an action.
+- [CUL — Computer Use Laboratory](https://aserdargun.com/cul/): HNS companion for synthetic computer-use scenarios with targeting, approval and result verification.
+- [AOS — Agent Operating System](https://aserdargun.com/aos/): A public guide to a target agent operating-system architecture; it is a design, not a running operating system.
+- [CTX — Context & Knowledge Engineering](https://aserdargun.com/ctx/): Field guide to the information system that runs before a model answers.
+- [MEM — Agent Memory Laboratory](https://aserdargun.com/mem/): CTX companion for memory lifecycle experiments with synthetic persistence.
 
 ## Assurance
-- [SEC — AI Systems Security Observatory](https://sec.aserdargun.com/): Identity, authorization, audit and recovery boundaries for agent systems.
-- [EVL — AI Evaluation & Reliability Lab](https://evl.aserdargun.com/): Evaluation contracts for release decisions.
+- [SEC — AI Systems Security Observatory](https://aserdargun.com/sec/): Identity, authorization, audit and recovery boundaries for agent systems.
+- [EVL — AI Evaluation & Reliability Lab](https://aserdargun.com/evl/): Evaluation contracts for release decisions.
 
 ## Deployment
-- [LCL — Local Compute Lab](https://lcl.aserdargun.com/): Local inference and hardware planning for real workloads.
-- [CLD — Cloud Provider Cost Comparison](https://cld.aserdargun.com/): Bilingual cloud provider and cost comparison.
-- [DCL — Deployment Choice Laboratory](https://dcl.aserdargun.com/): Independent deployment lab following LCL and CLD; compare workload constraints and explicit memory, privacy and cost assumptions. No live prices or universal winner are claimed.
+- [LCL — Local Compute Lab](https://aserdargun.com/lcl/): Local inference and hardware planning for real workloads.
+- [CLD — Cloud Provider Cost Comparison](https://aserdargun.com/cld/): Bilingual cloud provider and cost comparison.
+- [DCL — Deployment Choice Laboratory](https://aserdargun.com/dcl/): Independent deployment lab following LCL and CLD; compare workload constraints and explicit memory, privacy and cost assumptions. No live prices or universal winner are claimed.
 
 ## Physical AI horizon
-- [WFM — World Models Atlas](https://wfm.aserdargun.com/): Research bridge from learned prediction to planning.
+- [WFM — World Models Atlas](https://aserdargun.com/wfm/): Research bridge from learned prediction to planning.
 - [JPA — JEPA Lab](https://aserdargun.com/jpa/?lang=en) · [Türkçe](https://aserdargun.com/jpa/?lang=tr) — Predict masked features, train on synthetic motion and compare actions. Includes 12 primary works and a glossary.
-- [WML — World Model Laboratory](https://wml.aserdargun.com/): WFM companion for observation, prediction, planning, and simulated counterfactual experiments.
-- [SWI — Swarm Intelligence](https://swi.aserdargun.com/): Collective-intelligence research platform with reproducible colony experiments.
-- [ANT — Ant Colony Intelligence Laboratory](https://ant.aserdargun.com/): SWI companion for pheromone-trail and foraging simulations.
-- [BEE — Honey Bee Collective Intelligence Laboratory](https://bee.aserdargun.com/): SWI companion for waggle-dance recruitment and collective foraging simulations.
-- [ITL — Industrial Twin Lab](https://itl.aserdargun.com/): Industrial digital-twin practice with synthetic condition signals.
-- [PDT — P-101 Interactive Digital Twin](https://pdt.aserdargun.com/): ITL companion with simplified pump geometry and synthetic condition signals.
-- [DTR — Digital Triplet Laboratory](https://dtr.aserdargun.com/): ITL companion with six synthetic pumping scenarios, independent twin experiments, human approval, prediction–outcome comparison and JSON records. Browser-only rules; no LLM, field telemetry or machine control.
-- [ENG — Open Humanoid Engineering](https://eng.aserdargun.com/): English manifesto for the long-term humanoid engineering direction.
-- [HEX — Humanoid Engineering Explorer](https://hex.aserdargun.com/): ENG companion for humanoid anatomy, joints, sensors, and illustrative kinematics.
-- [VIS — Computer Vision Knowledge Bank](https://vis.aserdargun.com/): the computer-vision knowledge bank in the foundation lane, beside GPU and LLM and derived by the AIA architect lane. Seven perception layers, each naming what it is not for and each bound to a primary source, beside a deterministic laboratory that measures the same ideas against a per-pixel answer key. The knowledge bank explains and cites; the laboratory measures. Classical operators, a CNN trained at runtime on a pool that excludes the evaluated scene, monocular depth cues and optical flow, on a CPU path by default and an honestly probed WebGPU path when available. Fully synthetic; no real camera, pretrained model, backend or account.
+- [WML — World Model Laboratory](https://aserdargun.com/wml/): WFM companion for observation, prediction, planning, and simulated counterfactual experiments.
+- [SWI — Swarm Intelligence](https://aserdargun.com/swi/): Collective-intelligence research platform with reproducible colony experiments.
+- [ANT — Ant Colony Intelligence Laboratory](https://aserdargun.com/ant/): SWI companion for pheromone-trail and foraging simulations.
+- [BEE — Honey Bee Collective Intelligence Laboratory](https://aserdargun.com/bee/): SWI companion for waggle-dance recruitment and collective foraging simulations.
+- [ITL — Industrial Twin Lab](https://aserdargun.com/itl/): Industrial digital-twin practice with synthetic condition signals.
+- [PDT — P-101 Interactive Digital Twin](https://aserdargun.com/pdt/): ITL companion with simplified pump geometry and synthetic condition signals.
+- [DTR — Digital Triplet Laboratory](https://aserdargun.com/dtr/): ITL companion with six synthetic pumping scenarios, independent twin experiments, human approval, prediction–outcome comparison and JSON records. Browser-only rules; no LLM, field telemetry or machine control.
+- [ENG — Open Humanoid Engineering](https://aserdargun.com/eng/): English manifesto for the long-term humanoid engineering direction.
+- [HEX — Humanoid Engineering Explorer](https://aserdargun.com/hex/): ENG companion for humanoid anatomy, joints, sensors, and illustrative kinematics.
+- [VIS — Computer Vision Knowledge Bank](https://aserdargun.com/vis/): the computer-vision knowledge bank in the foundation lane, beside GPU and LLM and derived by the AIA architect lane. Seven perception layers, each naming what it is not for and each bound to a primary source, beside a deterministic laboratory that measures the same ideas against a per-pixel answer key. The knowledge bank explains and cites; the laboratory measures. Classical operators, a CNN trained at runtime on a pool that excludes the evaluated scene, monocular depth cues and optical flow, on a CPU path by default and an honestly probed WebGPU path when available. Fully synthetic; no real camera, pretrained model, backend or account.
 
-- [RTX Spark Atlas — N1X 128 GB](https://rtx.aserdargun.com/): Bilingual interactive 3D architecture atlas with Blender assets, selectable components, exploded layers and animated data flows. NVIDIA-source-backed educational interpretation, not a measured physical blueprint. Use ?lang=en or ?lang=tr for a direct language entry.
+- [RTX Spark Atlas — N1X 128 GB](https://aserdargun.com/rtx/): Bilingual interactive 3D architecture atlas with Blender assets, selectable components, exploded layers and animated data flows. NVIDIA-source-backed educational interpretation, not a measured physical blueprint. Use ?lang=en or ?lang=tr for a direct language entry.

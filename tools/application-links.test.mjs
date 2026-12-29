@@ -14,11 +14,11 @@ test('every diagram and catalog application has an explicit language route', () 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/'],
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
-    bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/gex/anatomy?lang=en', '/gex/anatomy?lang=tr'] };
+    bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {
     const app = applications.find(app => app.code === code);
-    assert.equal(applicationUrl(app, 'en'), `https://${code}.aserdargun.com${en}`);
-    assert.equal(applicationUrl(app, 'tr'), `https://${code}.aserdargun.com${tr}`);
+    assert.equal(applicationUrl(app, 'en'), `https://aserdargun.com/${code}${en}`);
+    assert.equal(applicationUrl(app, 'tr'), `https://aserdargun.com/${code}${tr}`);
   }
 });
 
@@ -28,7 +28,7 @@ for (const locale of ['en', 'tr']) {
     for (const path of [`${prefix}index.html`, `${prefix}applications/index.html`]) {
       const source = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
       const html = source.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
-      const links = [...html.matchAll(/href="(https:\/\/([a-z]{3})\.aserdargun\.com[^\"]*)"/g)];
+      const links = [...html.matchAll(/href="(https:\/\/aserdargun\.com\/([a-z]{3})\/[^\"]*)"/g)].filter(([, , code]) => Object.hasOwn(applicationLocaleRoutes, code));
       assert.ok(links.length >= 30);
       for (const [, href, code] of links) assert.equal(href, applicationUrl(applications.find(app => app.code === code), locale), `${path}: ${code}`);
     }

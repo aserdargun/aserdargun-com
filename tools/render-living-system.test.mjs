@@ -296,7 +296,7 @@ test("renders populated public-memory allowlist cards with localized evidence an
     assert.match(html, /<time datetime="2026-08-25">2026-08-25<\/time>/);
     assert.match(html, /<li>Living systems<\/li>/);
     assert.match(html, /<li>Decision log<\/li>/);
-    assert.match(html, /<a[^>]+href="https:\/\/aia\.aserdargun\.com\/"[^>]*><code>aia<\/code>/);
+    assert.match(html, /<a[^>]+href="https:\/\/aserdargun\.com\/aia\/"[^>]*><code>aia<\/code>/);
     assert.match(html, /<a[^>]+href="https:\/\/example\.com\/evidence\/public-memory"[^>]*>/);
     assert.match(html, /<a[^>]+href="https:\/\/nxt\.aserdargun\.com\/p\/approved-snapshot-01"[^>]*>NXT public snapshot/);
     assert.doesNotMatch(html, /<(?:base|form|input)\b|type=["']search["']/i);
@@ -576,7 +576,7 @@ test("attaches supplied journey evidence to an existing stage without deriving m
   for (const html of [english, turkish]) {
     assert.match(html, /class="journey-evidence-card__period">1999–2003<\/p>/);
     assert.match(html, /href="https:\/\/example\.com\/evidence\/mechanics"/);
-    assert.match(html, /href="https:\/\/aia\.aserdargun\.com\/"/);
+    assert.match(html, /href="https:\/\/aserdargun\.com\/aia\/"/);
   }
 
   const minimal = await readFixtureData();
@@ -1563,6 +1563,6 @@ test("check mode reports stale files without writing the fixture", async () => {
 
  test("archive headers reject removed external navigation links", async (t) => {
   const fixtureDir = await createArchiveFilesystemFixture(t);
-  await mutateFixture(fixtureDir, "now/archive/2026-W34/index.html", (html) => html.replace("  </header>", '<a href="https://eng.aserdargun.com/">Removed destination</a></header>'));
+  await mutateFixture(fixtureDir, "now/archive/2026-W34/index.html", (html) => html.replace("  </header>", '<a href="https://aserdargun.com/eng/">Removed destination</a></header>'));
   await assert.rejects(readArchiveLinks(fixtureDir, { expectedCardCount: 3 }), /external navigation/);
 });

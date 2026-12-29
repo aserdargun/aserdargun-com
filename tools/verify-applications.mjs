@@ -1,34 +1,10 @@
-// Public verification pass over the registered application catalog.
-//
-// Checks, for every registered application:
-//   1. the published address answers 200 over HTTPS and still serves that
-//      application's own identity (code and registered title token);
-//   2. when a releaseSha is recorded, the newest successful deployment workflow
-//      run of that application repository still points at the same commit;
-//   3. how old the recorded verification date is.
-//
-// The script never mutates the catalog. It reports what it observed so a human
-// can decide whether a verification date may be renewed.
-//
-// Usage:
-//   node tools/verify-applications.mjs                 # full check (needs network)
-//   node tools/verify-applications.mjs --offline       # staleness only
-//   node tools/verify-applications.mjs --json report.json
-//   STALE_AFTER_DAYS=30 node tools/verify-applications.mjs
-//
-// Repository checks need a GitHub token that can read the application
-// repositories (for example an authenticated `gh` CLI). Without one they are
-// reported as "repository-check-unavailable" instead of failing the run.
-
-import { readJpaRelease } from "./portal-release.mjs";
+// Compare the catalog with the live portal manifest and each application index.
+import { readApplicationRelease, readPortfolio } from "./portal-release.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { access } from "node:fs/promises";
-import { execFile } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 
-const execFileAsync = promisify(execFile);
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STALE_AFTER_DAYS = Number.parseInt(process.env.STALE_AFTER_DAYS ?? "30", 10);
 
@@ -46,17 +22,6 @@ function ageInDays(dateOnly) {
   if (!match) return null;
   const [, year, month, day] = match.map(Number);
   return daysBetween(new Date(Date.UTC(year, month - 1, day)), todayUtc());
-}
-
-function repositorySlug(repository) {
-  const code = /^https:\/\/github\.com\/aserdargun\/aserdargun-com\/tree\/main\/apps\/([a-z]{3})$/.exec(repository)?.[1];
-  if (code) return `aserdargun/aserdargun-com/actions/workflows/deploy-swa-${code}-aserdargun-com.yml`;
-  const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)$/.exec(repository ?? "");
-  return match ? `${match[1]}/${match[2]}` : null;
-}
-
-function stripHtml(html) {
-  return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
 }
 
 async function fetchPage(address) {
@@ -86,50 +51,6 @@ function pageIdentity({ application, html }) {
   };
 }
 
-async function defaultBranch(slug) {
-  const { stdout } = await execFileAsync("gh", ["api", `repos/${slug}`, "--jq", ".default_branch"], { timeout: 30000 });
-  const branch = stdout.trim();
-  return branch || "main";
-}
-
-// Standalone projects may have a different default branch. All monorepo
-// deployments target main and each has its own workflow.
-const defaultBranchCache = new Map();
-
-async function latestSuccessfulDeployment(slug) {
-  const scoped = slug.includes("/actions/workflows/");
-  if (!scoped && !defaultBranchCache.has(slug)) defaultBranchCache.set(slug, await defaultBranch(slug));
-  const branch = scoped ? "main" : defaultBranchCache.get(slug);
-  const endpoint = scoped ? slug : `${slug}/actions`;
-  const { stdout } = await execFileAsync("gh", [
-    "api",
-    `repos/${endpoint}/runs?branch=${encodeURIComponent(branch)}&status=success&per_page=30`,
-    "--jq",
-    // GitHub may update old runs long after deployment, for instance on log expiration.
-    // Use the start of the latest successful attempt, including a manual rerun.
-    // Only a deploy workflow publishes. A validation or quality workflow on the
-    // same branch is not a release, so it must not be reported as one. Fall back
-    // to the newest successful run if a repository names none of its workflows
-    // with "deploy", so an unusual naming convention cannot orphan it.
-    "[.workflow_runs[] | select(.name | test(\"deploy\"; \"i\"))] as $deploys "
-    + "| (if ($deploys | length) > 0 then $deploys else .workflow_runs end) "
-    + "| [.[] | {id, head_sha, created_at, run_started_at, name}] | sort_by(.run_started_at // .created_at) | last",
-  ], { timeout: 30000 });
-  const run = JSON.parse(stdout);
-  return run && run.head_sha ? run : null;
-}
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// The catalog publishes a source and claim count for each application, and the
-// application map now renders them. Those numbers drifted from the repositories
-// they describe: SWI was published as 4 sources and 6 claims while its own
-// content files held 11 and 13. The check below reads the sibling checkout when
-// one is available and reports the difference; it never rewrites the catalog.
-//
-// Only applications whose repositories expose a canonical JSON evidence file are
-// checked. Anything else is reported as unverified rather than guessed, because
-// an invented count is exactly the failure this is meant to catch.
 const evidenceFiles = {
   swi: { sources: "content/sources.json", claims: "content/claims.json" },
   ctx: { sources: "content/sources.json", claims: "content/claims.json" },
@@ -192,80 +113,15 @@ async function checkEvidenceCounts(application, workspace) {
   return { state: "counts-drifted", detail: problems.join(" · "), actualSources, actualClaims };
 }
 
-// The runs index behind `status=success` is only eventually consistent. It
-// intermittently answers with a stale page that hides the newest successful
-// deployment, which makes a correct catalog look drifted. Observed repeatedly on
-// 2026-09-30: the same catalog read as drifted for aia, usl, hex, dcl, bee, eng
-// and gpu, and an immediate identical query returned the recorded SHA every
-// time. So a single drift reading is never trusted on its own: the query is
-// repeated, and only a second disagreeing answer counts as a real drift.
-const DRIFT_CONFIRM_ATTEMPTS = 2;
-const DRIFT_CONFIRM_DELAY_MS = 2000;
-
-async function confirmDeploymentDrift(slug, run) {
-  for (let attempt = 1; attempt < DRIFT_CONFIRM_ATTEMPTS; attempt += 1) {
-    await sleep(DRIFT_CONFIRM_DELAY_MS);
-    let retry;
-    try {
-      retry = await latestSuccessfulDeployment(slug);
-    } catch {
-      return run; // The re-read failed; keep the original reading rather than invent one.
-    }
-    if (!retry) continue;
-    if (retry.head_sha !== run.head_sha) return retry;
-  }
-  return run;
-}
-
+let portfolio;
 async function checkRepository(application) {
-  if (application.code === "jpa") {
-    try {
-      const { sha, url } = await readJpaRelease();
-      const matches = application.releaseSha === sha;
-      return { state: matches ? "release-matches" : "release-drifted", deployedSha: sha,
-        detail: `${url} · ${sha.slice(0, 8)}` };
-    } catch (error) {
-      return { state: "release-unconfirmed", detail: error.message };
-    }
-  }
-  const slug = repositorySlug(application.repository);
-  if (!slug) return { state: "repository-check-unavailable", detail: "unrecognized repository URL" };
   try {
-    let run = await latestSuccessfulDeployment(slug);
-    if (!run) return { state: "release-unconfirmed", detail: "no successful deployment run found" };
-    if (application.releaseSha && run.head_sha !== application.releaseSha) {
-      run = await confirmDeploymentDrift(slug, run);
-    }
-    const startedAt = run.run_started_at ?? run.created_at;
-    const releasedOn = startedAt.slice(0, 10);
-    if (slug.includes("/actions/workflows/")) {
-      const url = new URL("/portfolio-deployment.json", application.address);
-      const marker = await fetch(url, { signal: AbortSignal.timeout(20000) })
-        .then(response => response.ok ? response.json() : null).catch(() => null);
-      if (marker?.sha !== run.head_sha || marker?.code !== application.code ||
-          marker?.repository !== "aserdargun/aserdargun-com" || String(marker?.runId) !== String(run.id)) {
-        return { state: "release-unconfirmed", detail: "live deployment does not match the successful app workflow" };
-      }
-    }
-    if (!application.releaseSha) {
-      return {
-        state: "release-unrecorded",
-        detail: `deployed ${run.head_sha.slice(0, 8)} · ${startedAt} is not recorded in the catalog`,
-        deployedSha: run.head_sha,
-        releasedOn,
-      };
-    }
-    if (run.head_sha === application.releaseSha) {
-      return { state: "release-matches", detail: `${run.name} · ${startedAt}`, deployedSha: run.head_sha, releasedOn };
-    }
-    return {
-      state: "release-drifted",
-      detail: `recorded ${application.releaseSha.slice(0, 8)} · deployed ${run.head_sha.slice(0, 8)} · ${startedAt}`,
-      deployedSha: run.head_sha,
-      releasedOn,
-    };
+    portfolio ??= readPortfolio();
+    const { sha, url } = await readApplicationRelease(application.code, await portfolio);
+    return { state: application.releaseSha === sha ? "release-matches" : "release-drifted",
+      deployedSha: sha, detail: url + " · " + sha.slice(0, 8) };
   } catch (error) {
-    return { state: "repository-check-unavailable", detail: String(error.stderr ?? error.message).trim().slice(0, 200) };
+    return { state: "release-unconfirmed", detail: error.message };
   }
 }
 

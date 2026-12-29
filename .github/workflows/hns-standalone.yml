@@ -1,0 +1,59 @@
+name: Validate HNS standalone export
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/hns/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swa-hns-aserdargun-com-production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: apps/hns
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/hns/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate and build
+        run: npm run check
+
+      - name: Run browser acceptance
+        run: npm run test:e2e
+
+      - name: Verify static artifact
+        run: |
+          test -f dist/index.html
+          test -f dist/staticwebapp.config.json
+          test -f dist/favicon.svg
+          test -f dist/robots.txt
+
+      - name: Stamp release identity
+        run: |
+          node scripts/stamp-release.mjs
+          test -f dist/release.json
+          grep -F "${GITHUB_SHA}" dist/release.json

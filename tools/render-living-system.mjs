@@ -485,7 +485,7 @@ export function renderPracticeLabs({ locale, data }) {
         `            <p class="swarm-lab__identity"><code>${parentCodes} → ${app.code.toUpperCase()}</code><span>${escapeHtml(app.statusLabel[locale])}</span></p>`,
         `            <h4>${escapeHtml(app.guidingQuestion[locale])}</h4>`,
         `            <p>${escapeHtml(app.summary[locale])}</p>`,
-        ...parents.map((parent) => `            <a class="learning-horizon-link" href="${escapeHtml(parent.address)}" target="_blank" rel="noreferrer">${label(locale, "Research", "Araştırma")} · ${parent.code.toUpperCase()} ↗</a>`),
+        ...parents.map((parent) => `            <a class="learning-horizon-link" href="${escapeHtml(relatedAppUrl(parent, locale))}" target="_blank" rel="noreferrer">${label(locale, "Research", "Araştırma")} · ${parent.code.toUpperCase()} ↗</a>`),
         `            <a class="learning-horizon-link" href="${escapeHtml(relatedAppUrl(app, locale))}" target="_blank" rel="noreferrer">${label(locale, "Explore", "Keşfet")} · ${app.code.toUpperCase()} ↗</a>`,
         "          </article>",
       ].join("\n");

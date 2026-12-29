@@ -26,6 +26,7 @@ const quiet = process.argv.includes("--quiet");
 export const CANONICAL_ACTION_PINS = new Map([
   ["actions/checkout", { sha: "3d3c42e5aac5ba805825da76410c181273ba90b1", version: "v7.0.1" }],
   ["actions/setup-node", { sha: "820762786026740c76f36085b0efc47a31fe5020", version: "v7.0.0" }],
+  ["actions/download-artifact", { sha: "37930b1c2abaa49bbe596cd826c3c89aef350131", version: "v7" }],
   ["actions/upload-artifact", { sha: "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a", version: "v7.0.1" }],
   ["actions/cache", { sha: "55cc8345863c7cc4c66a329aec7e433d2d1c52a9", version: "v6.1.0" }],
   // The `v1` tag of this action still points at a 2021 commit while the `v1`

@@ -29,11 +29,27 @@ current page. Existing application names remain their canonical product names;
 
 ## Application source
 
-See [the application index](apps/README.md) for the public source directories,
-setup instructions, deployment workflows and original Git history. The portal
-uses an explicit public file list. Application source files and build tools
-stay outside the portal upload. Each subdomain has an independent deployment.
-AOS and DTR use separate private repositories.
+[The application index](apps/README.md) links the source, validation workflows
+and original Git history. The portal publishes 36 application builds including
+[AOS](apps/aos/) and [DTR](apps/dtr/) under their three-letter paths, plus the
+pinned JEPA Lab snapshot. CTM stays unpublished. INF, NXT and STK remain separate.
+
+The Azure workflow installs each application's locked dependencies and builds
+six batches. The final job checks the source revision and file hashes before
+merging the static exports with the portal. Only the production branch deploys.
+AGR uses the managed Functions API at `/api/archive`. Configure its existing
+storage target in the production Azure application settings.
+
+To reproduce a complete build in a clean checkout with Node.js 22, run
+
+```sh
+npm ci
+npm test
+node tools/portfolio-build.mjs build
+npm run build:site
+node tools/portfolio-build.mjs compose
+(cd apps/agr && node scripts/sync-api-contract.mjs)
+```
 
 ### JEPA Lab under /jpa/
 
@@ -107,14 +123,11 @@ npm run verify:applications:offline    # staleness only, no network
 npm run verify:applications -- --json verify-report.json
 ```
 
-The command reads `data/living-system.json` and checks, for every registered
-application, that the published address answers 200 and still serves its own
-identity, and that the newest successful deployment workflow run of its
-repository matches the recorded `releaseSha`. It reports what it observed and
-never rewrites the catalog; renewing a date stays a human decision. Repository
-correlation needs a GitHub token with read access to the application
-repositories (`gh auth login` locally); without one those checks are reported as
-unavailable instead of failing.
+The verifier reads `data/living-system.json`, checks the identity of each live
+application and validates its entry page against the published SHA-256 digest.
+It compares the source revision with the release in the catalog. With a
+`GH_TOKEN` that can read Actions, it also verifies the exact production run
+and its commit. The command never rewrites the catalog.
 
 The weekly `Verify published applications` workflow runs the same command with a
 30-day staleness window and uploads `verify-report.json`. A red scheduled run

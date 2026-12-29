@@ -38,11 +38,7 @@ jobs:
 
       - name: Verify every published application
         env:
-          # Repository release correlation needs read access to the application
-          # repositories. Add a VERIFY_APPS_TOKEN secret to enable it; the
-          # default token can only read this repository, so those checks are
-          # reported as unavailable instead of failing the run.
-          GH_TOKEN: ${{ secrets.VERIFY_APPS_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
           STALE_AFTER_DAYS: '30'
         run: npm run verify:applications -- --json verify-report.json
 
