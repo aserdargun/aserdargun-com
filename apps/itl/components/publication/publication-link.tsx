@@ -10,6 +10,12 @@ type PublicationLinkProps = Omit<
 
 const isExternalHref = (href: string) => /^(?:https?:)?\/\//u.test(href);
 
+export function publicationHref(href: string): string {
+  return /^\/(?!\/)/u.test(href)
+    ? (process.env.NEXT_PUBLIC_PORTFOLIO_BASE || "") + href
+    : href;
+}
+
 const secureRel = (rel: string | undefined) => {
   const tokens = new Set(rel?.split(/\s+/u).filter(Boolean));
   tokens.add("noopener");
@@ -30,11 +36,7 @@ export function PublicationLink({
   return (
     <a
       className="publication-link"
-      href={
-        !external && href.startsWith("/")
-          ? (process.env.NEXT_PUBLIC_PORTFOLIO_BASE || "") + href
-          : href
-      }
+      href={publicationHref(href)}
       rel={resolvedRel}
       target={target}
       {...anchorProps}

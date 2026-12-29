@@ -1,3 +1,4 @@
+import { publicationHref } from "./components/publication/publication-link";
 import type { MDXComponents } from "mdx/types";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -5,7 +6,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h1: (props) => <h1 data-publication-heading="1" {...props} />,
     h2: (props) => <h2 data-publication-heading="2" {...props} />,
     h3: (props) => <h3 data-publication-heading="3" {...props} />,
-    a: (props) => <a data-publication-link {...props} />,
+    a: ({ href, ...props }) => (
+      <a
+        data-publication-link
+        {...props}
+        href={href ? publicationHref(href) : href}
+      />
+    ),
     table: (props) => <table data-publication-table {...props} />,
     thead: (props) => <thead {...props} />,
     tbody: (props) => <tbody {...props} />,
