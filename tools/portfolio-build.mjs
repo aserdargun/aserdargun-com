@@ -66,7 +66,8 @@ function relocate(c,source,dest) {
     let bytes=readFileSync(file);
     if(portable.test(f)){
       let s=moveLinks(bytes.toString());
-      if(c!=='gex'){
+      // These builds already emit final URLs, including dynamically composed asset paths.
+      if(!['gex','prh','rsi'].includes(c)){
         // Only prefix known local resources. Preserve URLs, protocol-relative links,
         // API endpoints, client-side route patterns and in-memory JSON pointers.
         s=s.replace(asset,'$1'+prefix+'/');
@@ -97,6 +98,8 @@ function relocate(c,source,dest) {
       }
       bytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');
     }
+    if(['prh','rsi'].includes(c) && !bytes.equals(readFileSync(file)))
+      throw Error('Changed path-native lab asset: '+c+'/'+f);
     size+=bytes.length;
     hashes.set(f,sha256(bytes));
     write(path.join(dest,f),bytes);

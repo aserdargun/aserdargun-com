@@ -31,3 +31,19 @@ test('freeze before test, roll back and restart', async ({ page }) => {
   await page.getByText('Restart', { exact: true }).click()
   await expect(result).toHaveText('?')
 })
+
+test('images are loaded from the application directory', async ({ page }) => {
+  await page.goto('./?lang=tr')
+  const images = page.locator('header img,.picture img')
+  await expect(images).toHaveCount(2)
+  await expect
+    .poll(() =>
+      images.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const image = node as HTMLImageElement
+          return image.naturalWidth ? new URL(image.currentSrc).pathname : ''
+        }),
+      ),
+    )
+    .toEqual(['/rsi/mark.svg', '/rsi/lesson.webp'])
+})

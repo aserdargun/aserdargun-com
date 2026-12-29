@@ -228,6 +228,7 @@ function Lab({
     tabs[d.experiments.some(([slug]) => page === slug) ? 2 : tabs.findIndex(([id]) => id === page)]
   const main = useRef<HTMLElement>(null)
   const name = code.toUpperCase() + ' Lab'
+  const assets = import.meta.env.BASE_URL
   useEffect(() => {
     function changed() {
       show(route())
@@ -322,7 +323,7 @@ function Lab({
       <header>
         <div className="wrap mast">
           <a className="brand" href="#explore">
-            <img alt="" src={'/' + code + '/mark.svg'} />
+            <img alt="" src={assets + 'mark.svg'} />
             {name}
           </a>
           <nav aria-label={t('Ana menü', 'Main menu')}>
@@ -372,7 +373,7 @@ function Lab({
               <div className="stage">
                 <div className="picture">
                   <img
-                    src={'/' + code + '/lesson.webp'}
+                    src={assets + 'lesson.webp'}
                     alt={d.alt}
                     width="1672"
                     height="941"

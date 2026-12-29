@@ -33,7 +33,23 @@ test('shuffled control saturates for a full neighbourhood', async ({ page }) => 
   await page.getByRole('slider').first().fill('85')
   await expect(page.locator('.stats b').nth(1)).toHaveText('100%')
   await page.locator('a[href="#controls"]').click()
-  await page.getByRole('slider', {name:'Neighbours (k)'}).press('End')
+  await page.getByRole('slider', { name: 'Neighbours (k)' }).press('End')
   await expect(page.locator('.stats b').nth(2)).toHaveText('100%')
   await expect(page.locator('.reason')).toContainText('list is full')
+})
+
+test('images are loaded from the application directory', async ({ page }) => {
+  await page.goto('./?lang=tr')
+  const images = page.locator('header img,.picture img')
+  await expect(images).toHaveCount(2)
+  await expect
+    .poll(() =>
+      images.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const image = node as HTMLImageElement
+          return image.naturalWidth ? new URL(image.currentSrc).pathname : ''
+        }),
+      ),
+    )
+    .toEqual(['/prh/mark.svg', '/prh/lesson.webp'])
 })
