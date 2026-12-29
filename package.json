@@ -1,0 +1,41 @@
+{
+  "name": "jpa-aserdargun-com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:codex": "npm run stop && npm run dev",
+    "stop": "node scripts/stop.mjs",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && node scripts/release.mjs",
+    "verify:artifact": "node scripts/verify.mjs",
+    "test:e2e": "playwright test",
+    "validate": "npm test && npm run build && npm run verify:artifact && npm run test:e2e && git diff --check",
+    "validate:codex": "npm run stop && npm run validate",
+    "verify:live": "node scripts/live.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/source-serif-4": "6.0.2",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
