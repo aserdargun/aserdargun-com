@@ -1,8 +1,13 @@
 name: Weekly official data
 on:
-  push:
-    branches: [codex/cld-actions-20261230]
-    paths: ['tools/weekly/cld.py', '.github/workflows/weekly-data.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified changes after checks
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 17 * * 3'
 
 concurrency:
   group: weekly-portfolio-data
@@ -13,10 +18,15 @@ permissions:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 80
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
     permissions:
-      contents: read
+      contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -37,6 +47,18 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check all CLD prices, terms and ECB observations
         run: python tools/weekly/cld.py
+      - name: Refresh the portfolio, prepare both languages and verify the candidate
+        run: bash tools/weekly/prepare.sh
+      - name: Publish verified revisions and wait for Azure
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/weekly/publish.sh
+      - name: Check the live release and desktop and mobile paths
+        if: github.event_name == 'schedule' || inputs.publish
+        run: node tools/weekly/live.mjs
+      - name: Surface an incomplete CLD package after independent updates
+        run: jq -e .complete "$WEEKLY_REPORT/cld.json"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:

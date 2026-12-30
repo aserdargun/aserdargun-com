@@ -12,7 +12,7 @@ import {
 } from "./render-living-system.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const today = new Date("2026-12-30T12:00:00Z");
+const today = new Date();
 
 async function readData() {
   return JSON.parse(await readFile(path.join(rootDir, "data", "living-system.json"), "utf8"));
@@ -23,10 +23,10 @@ test("the public application contract keeps verification, research, and release 
 
   // Educational and design applications assert no research cutoff of their own.
   for (const application of data.applications.filter(({ code }) => !["cpu", "rtx", "swi", "ant", "bee", "gex", "wml", "pdt", "hex", "tfl", "arl", "adp", "dcl", "pol", "dtr", "dpl", "cul", "aos", "mem", "agr", "vis", "cvl", "ilm"].includes(code))) {
-    assert.match(application.researchCutoff, /^2026-\d{2}-\d{2}$/, `${application.code} research cutoff`);
-    assert.match(application.lastVerified, /^2026-\d{2}-\d{2}$/, `${application.code} verification date`);
+    assert.match(application.researchCutoff, /^\d{4}-\d{2}-\d{2}$/, `${application.code} research cutoff`);
+    assert.match(application.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${application.code} verification date`);
     assert.ok(new Date(application.lastVerified) <= today, `${application.code} verification must not be in the future`);
-    assert.match(application.lastReleased, /^2026-\d{2}-\d{2}$/, `${application.code} release date`);
+    assert.match(application.lastReleased, /^\d{4}-\d{2}-\d{2}$/, `${application.code} release date`);
     assert.match(application.releaseSha, /^[a-f0-9]{40}$/, `${application.code} release SHA`);
     assert.deepEqual(application.languages, ["eng", "itl"].includes(application.code) ? ["en"] : ["tr", "en"], `${application.code} language contract`);
     assert.ok(Array.isArray(application.upstreamApps), `${application.code} upstream relationships`);
@@ -101,13 +101,15 @@ test("the application map exposes distinct research, verification, and release e
   // Scope these to the aia row rather than the first match in the page. A whole-page
   // regex silently asserts whichever application happens to render first, so the
   // assertions drifted onto unrelated rows when another app's dates moved.
-  const aiaRow = (html) => html.slice(html.indexOf('data-app-code="aia"'));
+  const aia = data.applications.find(({ code }) => code === "aia");
+  const aiaRow = (html) => html.split('data-app-code="aia"')[1].split('data-app-code=')[0];
+  const day = value => `<time datetime="${value}">${value}</time>`;
 
   assert.match(aiaRow(english), /<dt>Kind<\/dt>\s*<dd>Atlas<\/dd>/);
   assert.match(aiaRow(english), /<dt>Status<\/dt><dd>Live<\/dd>/);
-  assert.match(aiaRow(english), /<dt>Research cutoff<\/dt><dd><time datetime="2026-10-28">2026-10-28<\/time><\/dd>/);
-  assert.match(aiaRow(english), /<dt>Verified<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><\/dd>/);
-  assert.match(aiaRow(english), /<dt>Released<\/dt><dd><time datetime="2026-12-29">2026-12-29<\/time><code>831f5112<\/code><\/dd>/);
+  assert.ok(aiaRow(english).includes('<dt>Research cutoff</dt><dd>'+day(aia.researchCutoff)+'</dd>'));
+  assert.ok(aiaRow(english).includes('<dt>Verified</dt><dd>'+day(aia.lastVerified)+'</dd>'));
+  assert.ok(aiaRow(english).includes('<dt>Released</dt><dd>'+day(aia.lastReleased)+'<code>'+aia.releaseSha.slice(0,8)+'</code></dd>'));
   // The horizon row keeps its own distinct release evidence.
   assert.match(english, /<dt>Status<\/dt><dd>Horizon · English manifesto<\/dd>/);
   assert.match(turkish, /<dt>Durum<\/dt><dd>Ufuk · İngilizce manifesto<\/dd>/);

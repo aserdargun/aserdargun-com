@@ -45,12 +45,12 @@ def visible(body, rows=False):
     return norm(soup.get_text(' ', strip=True))
 
 
-def fetch(url, path, extra_hosts=()):
+def fetch(url, path, extra_hosts=(), *, quick=False):
     check(url.startswith('https://') and not urlsplit(url).username, 'HTTPS required')
     result = subprocess.run([
         'curl', '--silent', '--show-error', '--compressed', '--location', '--proto', '=https',
-        '--max-redirs', '5', '--connect-timeout', '12', '--max-time', '100',
-        '--retry', '2', '--retry-delay', '3', '--max-filesize', '85000000',
+        '--max-redirs', '5', '--connect-timeout', '12', '--max-time', '28' if quick else '100',
+        '--retry', '1' if quick else '2', '--retry-max-time', '38' if quick else '230', '--retry-delay', '3', '--max-filesize', '12000000' if quick else '85000000',
         '--header', 'Accept-Language: en-US,en;q=0.9', '--output', str(path),
         '--write-out', '%{response_code}\t%{url_effective}', url,
     ], capture_output=True, text=True, timeout=325)
@@ -71,11 +71,11 @@ class Sources:
         self.issues = []
         self.cache = {}
 
-    def collect(self, urls, hosts=(), workers=5):
+    def collect(self, urls, hosts=(), workers=5, *, quick=False):
         def retrieve(url):
             filename = self.directory / hashlib.sha256(url.encode()).hexdigest()
             try:
-                return fetch(url, filename, hosts), filename
+                return fetch(url, filename, hosts, quick=quick), filename
             except Exception as err:
                 return {'url': url, 'error': str(err)[:230]}, None
         unique = list(dict.fromkeys(urls.values()))
