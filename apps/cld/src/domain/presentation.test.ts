@@ -223,13 +223,10 @@ describe('presentation models', () => {
     expect(getCatalogStats(catalog)).toEqual({
       providerCount: 8,
       offerCount: 41,
-      sourceCount: 77,
-      // Latest provider/offer/free-tier verification date, which trails the catalog
-      // snapshot clock: the snapshot moved to re-read the ECB rate, but no pricing
-      // record itself was re-verified.
-      latestVerificationDate: '2026-10-13',
+      sourceCount: 70,
+      latestVerificationDate: '2026-12-30',
     })
-    expect(catalogSnapshotDate).toBe('2026-10-28')
+    expect(catalogSnapshotDate).toBe('2026-12-30')
   })
 
   it('keeps only evidence-eligible estimates in the top three', () => {
@@ -271,7 +268,7 @@ describe('presentation models', () => {
   })
 
   it('keeps valid EUR evidence eligible and selects only a rate on or before the offer date', () => {
-    const ecbSource = catalog.sources.find((source) => source.id === 'ecb-daily-exr')!
+    const ecbSource = catalog.sources.find((source) => source.id === catalog.exchangeRates[0]!.sourceId)!
     const assessment = assessEstimateEvidence(
       estimate('hetzner', 10, 'current', { currency: 'EUR', verifiedAt: '2026-09-29' }),
       catalog.providers,
@@ -326,7 +323,7 @@ describe('presentation models', () => {
     ])
   })
 
-  it('attributes all 12 seeded partial estimates only to the aggregate estimate root cause', () => {
+  it('attributes all 13 seeded partial estimates only to the aggregate estimate root cause', () => {
     const partialAssessments = catalog.scenarios.flatMap((scenario) => (
       catalog.providers.map((provider) => {
         const providerEstimate = estimateProvider(
@@ -354,6 +351,7 @@ describe('presentation models', () => {
       'small-web-app:cloudflare',
       'small-web-app:digitalocean',
       'small-web-app:vultr',
+      'database-saas:hetzner',
       'database-saas:digitalocean',
       'database-saas:vultr',
       'static-site:oracle',

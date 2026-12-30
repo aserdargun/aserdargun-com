@@ -24,7 +24,7 @@ export interface ComparisonState {
   setFreeOnly: (value: boolean) => void
   setIncludeStale: (value: boolean) => void
   resetScenario: () => void
-  showArchive: () => void
+  showAllOffers: (includeExpired: boolean) => void
   clearOfferFilters: () => void
   resetOfferFiltersForScenario: () => void
 }
@@ -110,12 +110,12 @@ export function useComparisonState(
     ))
   }, [scenarioPresets])
 
-  const showArchive = useCallback(() => {
+  const showAllOffers = useCallback((includeExpired: boolean) => {
     setSelectedProviderIds(new Set(providerIds))
     setSelectedCategories(new Set(serviceCategories))
     setSelectedRegionKeys(providerRegionKeys(providers))
     setFreeOnly(false)
-    setIncludeStale(true)
+    setIncludeStale(includeExpired)
   }, [providers])
 
   const clearOfferFilters = useCallback(() => {
@@ -149,7 +149,7 @@ export function useComparisonState(
     setFreeOnly,
     setIncludeStale,
     resetScenario,
-    showArchive,
+    showAllOffers,
     clearOfferFilters,
     resetOfferFiltersForScenario,
   }

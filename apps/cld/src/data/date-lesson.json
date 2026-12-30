@@ -3,5 +3,41 @@
   "priceDay": "2026-10-13",
   "alternateRateDay": "2026-10-27",
   "firstDecisionDay": "2026-10-28",
-  "exampleEUR": 100
+  "exampleEUR": 100,
+  "rates": [
+    {
+      "id": "ecb-eur-usd-2026-10-27",
+      "base": "EUR",
+      "quote": "USD",
+      "rate": 1.115,
+      "date": "2026-10-27",
+      "sourceId": "ecb-daily-exr"
+    },
+    {
+      "id": "ecb-eur-usd-2026-10-13",
+      "base": "EUR",
+      "quote": "USD",
+      "rate": 1.1188,
+      "date": "2026-10-13",
+      "sourceId": "ecb-daily-exr-2026-10-13"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ecb-daily-exr-2026-10-13",
+      "owner": "ecb",
+      "title": "ECB daily EUR reference exchange rate for USD on 13 October 2026",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-13&endPeriod=2026-10-13&format=csvdata",
+      "kind": "exchange-rate",
+      "accessedAt": "2026-10-28"
+    },
+    {
+      "id": "ecb-daily-exr",
+      "owner": "ecb",
+      "title": "ECB daily EUR reference exchange rate for USD on 27 October 2026",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-10-27&endPeriod=2026-10-27&format=csvdata",
+      "kind": "exchange-rate",
+      "accessedAt": "2026-10-28"
+    }
+  ]
 }

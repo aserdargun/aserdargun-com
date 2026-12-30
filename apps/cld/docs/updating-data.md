@@ -2,11 +2,11 @@
 
 Katalog kaynak denetlenebilirliğini korumak için fiyat, ücretsiz katman, sağlayıcı ve kur verilerini uygulama kodundan ayrı JSON dosyalarında tutar. Güncelleme yalnız resmî sağlayıcı sayfası/API'si veya ECB referans kuru ile yapılır; üçüncü taraf fiyat siteleri, arama sonucu özetleri, bloglar, reseller sayfaları ve hatırlanan değerler kanıt değildir.
 
-## Arşiv ve güncel fiyat yayını
+## Güncel fiyat yayını
 
-30 Aralık 2026 eğitim sürümünün `validate:archive` kontrolü altı geçmiş veri dosyasının özetlerini, 28 Ekim kataloğunun iç tutarlılığını ve 76 kaydın gerçek UTC gününde süresinin dolduğunu doğrular. Herhangi bir teklifin güncel sayılması veya geçersiz bir kaydın arşive karışması bu kontrolü durdurur. Bağımsız `src/data/reference-rate.json` gözlemi tarihli ECB kaynağı ile eşleşmeli ve yeni bir sürüm yayımlanırken geçerli olmalıdır. Bu gözlemi eklemek eski fiyatları yeniden doğrulamaz.
+`npm run check` veri güncelliğini gerçek UTC gününde denetler. Fiyatlar ve kotalar doğru kaynaklara bağlanmalı, avro tekliflerinde uygun tarihli bir ECB gözlemi bulunmalıdır. Gün değişiminde geçerlilik yeniden hesaplanır. Yeni kur kontrolü sağlayıcı fiyatının doğrulama gününü değiştirmez.
 
-Güncel fiyatları etkinleştirmek için aşağıdaki birincil kaynak incelemesini tamamlayın. `npm run validate:data` ve gerçek saatli testler geçmeden fiyatları güncel olarak yayımlamayın. Yenilenen katalogla `check` adımında arşiv denetiminin yerini tekrar bu sıkı güncellik denetimi alır. Arşiv özetlerini yeni fiyatları kabul edecek biçimde değiştirmeyin.
+İleri bir gün için ilan edilmiş birim fiyatı, fiyat bileşeninin `change` alanına `effectiveOn` ve `price` ile kaydedin. Başlangıç günü geldiğinde her yeni doğrulamada geçerli tutarı asıl fiyata taşıyıp eski değişim kaydını kaldırın. Denetim hem kontrol gününü hem de ilan edilmiş tarife değişikliklerini sınar.
 
 ## Zorunlu sıra
 
@@ -34,7 +34,7 @@ Pencere bir ürün sözleşmesidir; kapıyı yeşile çevirmek için genişletil
 - `src/data/providers.json`: satın alma durumu, not, kaynaklar ve bölgeler
 - `src/data/offers.json`: servis, kategori, kapasite, fiyat bileşenleri, kaynaklar ve hariç tutulan kalemler
 - `src/data/free-tiers.json`: ücretsiz sınıf, kota, süre, uygunluk, aşım ve otomatik ücret notu
-- `src/data/exchange-rates.json`: özgün para birimini USD'ye dönüştüren tarihli ECB oranı
+- `src/data/reference-rate.json`: özgün para birimini USD'ye dönüştüren tarihli ECB oranı
 - `src/data/sources.json`: kaynak sahibi, türü, URL'si ve erişim tarihi
 - `src/data/scenarios.json`: hesaplayıcı senaryoları ve gereksinimleri
 
@@ -63,5 +63,7 @@ Doğrulayıcı, alternatif sağlayıcı kanıtlarını gerçek senaryonun katego
 - [ ] Dinamik/bot korumalı veya semantik olarak yeniden doğrulanamayan kaynaklar raporlandı; tarihi yalnız sayfa açıldı diye güncellenmedi.
 
 ## Değişiklik kaydı
+
+- [30 Aralık 2026 tarihli fiyat ve kota doğrulaması](verification-2026-12-30.md). Dersin iki eski kuru `date-lesson.json` içinde yalıtıldı. `durationDays` yalnızca bir defaya mahsus tanışma kredileri için geçerlidir.
 
 Her veri güncellemesi; değişen kaynakları, eski/yeni değeri, yeniden hesaplanan temsilî senaryoyu, erişim sınırlamalarını ve çalıştırılan kontrolleri commit veya inceleme raporunda belirtmelidir. Belirsiz bir değeri tahmin etmek yerine satırı sıralama dışı bırakmak ya da kapsamdan çıkarmak tercih edilir.

@@ -386,7 +386,7 @@ describe('ProviderCompare', () => {
   })
 
   it('keeps a valid EUR estimate eligible with evidence bounded by the offer date', () => {
-    const ecbSource = catalog.sources.find((source) => source.id === 'ecb-daily-exr')!
+    const ecbSource = catalog.sources.find((source) => source.id === catalog.exchangeRates[0]!.sourceId)!
     const datedRates: ExchangeRate[] = [
       {
         id: 'ecb-before-offer',

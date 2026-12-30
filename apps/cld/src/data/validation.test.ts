@@ -39,9 +39,9 @@ describe('catalog validator policy', () => {
   })
 
   it.each([
-    ['offer', 'azure-b2s-westeurope', 'azure-purchase-methods'],
-    ['offer', 'azure-b2s-westeurope', 'gcp-compute-pricing'],
-    ['free tier', 'azure-functions-flex-executions', 'azure-retail-vm-b2s'],
+    ['offer', 'azure-b2ls-v2-westeurope', 'azure-purchase-methods'],
+    ['offer', 'azure-b2ls-v2-westeurope', 'gcp-compute-pricing'],
+    ['free tier', 'azure-functions-flex-executions', 'azure-retail-vm-b2ls-v2'],
     ['free tier', 'azure-functions-flex-executions', 'gcp-free-program'],
   ] as const)('rejects an existing source with the wrong owner or kind for a %s', (recordType, recordId, sourceId) => {
     const catalog = clonedCatalog()
@@ -155,7 +155,7 @@ describe('catalog validator policy', () => {
       .filter((offer) => offer.providerId === 'hetzner')
       .map((offer) => offer.id)
 
-    expect(hetznerOfferIds).toEqual(['hetzner-cx23-nuremberg', 'hetzner-cax11-nuremberg'])
+    expect(hetznerOfferIds).toEqual(['hetzner-cpx22-nuremberg', 'hetzner-cpx32-nuremberg'])
     expect(validateCatalog(catalog)).not.toContain(expect.stringContaining('alternative provider hetzner has'))
   })
 
@@ -288,7 +288,7 @@ describe('wall-clock freshness gate', () => {
       `catalog freshness: ${stale.length} record(s) are past the 30-day verification window as of ${farFuture}; the live EUR to USD conversion and USD ranking stay suppressed until they are re-verified`,
     )
     expect(failures).toEqual(expect.arrayContaining([
-      expect.stringMatching(/^stale offer azure-b2s-westeurope verified \d{4}-\d{2}-\d{2} is \d+ days old \(window 30 days\); /),
+      expect.stringMatching(/^stale offer azure-b2ls-v2-westeurope verified \d{4}-\d{2}-\d{2} is \d+ days old \(window 30 days\); /),
       expect.stringMatching(/^stale free tier azure-vm-750-hours verified \d{4}-\d{2}-\d{2} is \d+ days old \(window 30 days\); /),
       `stale exchange rate ${ecbRate} verified ${ecbRateDate} is ${daysBetween(ecbRateDate, farFuture)} days old (window 30 days); re-verify it against its official source and advance its date`,
     ]))
@@ -310,7 +310,7 @@ describe('wall-clock freshness gate', () => {
 
   it('never repairs stale data silently: moving a date into the window clears only that record', () => {
     const catalog = clonedCatalog()
-    const stillStale = 'azure-b2s-westeurope'
+    const stillStale = 'azure-b2ls-v2-westeurope'
     const refreshed = 'gcp-e2-standard-2-belgium'
     // Move one record forward to the boundary and read the catalog after that boundary
     // closes, so the untouched records are stale and only the refreshed one is not.

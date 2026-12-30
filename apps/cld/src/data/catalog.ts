@@ -14,7 +14,7 @@ import {
   sourceEvidenceSetIssues,
   type SourceEvidenceIssue,
 } from '../domain/sourceEvidence'
-import exchangeRates from './exchange-rates.json'
+import reference from './reference-rate.json'
 import freeTiers from './free-tiers.json'
 import offers from './offers.json'
 import providers from './providers.json'
@@ -22,7 +22,29 @@ import scenarios from './scenarios.json'
 import sources from './sources.json'
 import { catalogSchema } from './schemas'
 
-const bundledCatalog = { providers, sources, offers, freeTiers, exchangeRates, scenarios }
+const bundledCatalog = {
+  providers,
+  sources: [...sources, reference.source],
+  offers,
+  freeTiers,
+  exchangeRates: [reference.rate],
+  scenarios,
+}
+
+// A quoted future tariff applies to new subscriptions from the published UTC
+// date. The observation date never moves, including when the new price starts.
+export function catalogOn(catalog: Catalog, day: Date): Catalog {
+  const date = day.toISOString().slice(0, 10)
+  return {
+    ...catalog,
+    offers: catalog.offers.map((offer) => ({
+      ...offer,
+      prices: offer.prices.map((p) =>
+        p.change && date >= p.change.effectiveOn ? { ...p, price: p.change.price } : p,
+      ),
+    })),
+  }
+}
 
 export function loadCatalog(input: unknown = bundledCatalog): Catalog {
   return localizedData(catalogSchema.parse(input))

@@ -86,6 +86,17 @@ export function DateNotice({ dates }: { dates: PricingDates }) {
         <strong>
           {t('Değerlendirme günü')} · <Day day={dates.today} /> UTC
         </strong>
+        {dates.freeCurrent > 0 && (
+          <p>
+            <a href="#ucretsiz-katmanlar">
+              {tf('{0} ücretsiz kullanım koşulunu incele', [dates.freeCurrent])}
+            </a>
+            {' · '}
+            {t(
+              'Liste fiyatına dâhil haklar hesaba katılır. Hesaba özel kredi ve kotalar otomatik düşülmez.',
+            )}
+          </p>
+        )}
         {dates.stale + dates.staleFree > 0 && (
           <p>
             {tf(

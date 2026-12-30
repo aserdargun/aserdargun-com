@@ -20,15 +20,15 @@ const sourceBackedOffer = {
   region: 'westeurope',
   specs: {},
   prices: [],
-  sourceIds: ['azure-retail-vm-b2s'],
+  sourceIds: ['azure-retail-vm-b2ls-v2'],
   verifiedAt: catalogSnapshotDate,
   notes: [],
 }
 
 describe('catalog schemas', () => {
   it.each([
-    ['2026-11-26', 'current'],
-    ['2026-11-27', 'stale'],
+    ['2027-01-28', 'current'],
+    ['2027-01-29', 'stale'],
     ['2026-10-17', 'invalid'],
   ] as const)('checks ECB rate age at the UTC day boundary on %s', (date, status) => {
     const catalog = loadCatalog()
@@ -44,17 +44,17 @@ describe('catalog schemas', () => {
 
   it('rejects a future ECB source access date even when the rate date is valid', () => {
     const catalog = loadCatalog()
-    catalog.sources.find((source) => source.owner === 'ecb')!.accessedAt = '2026-11-10'
-    const health = getCatalogHealth(catalog, new Date('2026-10-10T00:00:00Z'))
+    catalog.sources.find((source) => source.owner === 'ecb')!.accessedAt = '2026-12-31'
+    const health = getCatalogHealth(catalog, new Date('2026-12-30T00:00:00Z'))
     expect(getUsableExchangeRates(catalog, health)).toEqual([])
   })
 
   it('keeps a newly verified EUR offer out of ranking when only an expired ECB rate exists', () => {
     const catalog = loadCatalog()
-    // 2026-11-27 is the first day on which every bundled ECB rate is older than the
+    // 2027-01-29 is the first day on which every bundled ECB rate is older than the
     // 30-day verification window, so no EUR estimate may be ranked from it.
-    catalog.offers.forEach((offer) => { offer.verifiedAt = '2026-11-27' })
-    const health = getCatalogHealth(catalog, new Date('2026-11-27T00:00:00Z'))
+    catalog.offers.forEach((offer) => { offer.verifiedAt = '2027-01-29' })
+    const health = getCatalogHealth(catalog, new Date('2027-01-29T00:00:00Z'))
     const scenario = {
       ...catalog.scenarios[0]!,
       requiredCategories: ['compute' as const],
@@ -185,9 +185,9 @@ describe('catalog schemas', () => {
 
   it('accepts explicit offer and component applicability on a free tier', () => {
     const catalog = loadCatalog()
-    const freeTier = catalog.freeTiers[0]
+    const freeTier = catalog.freeTiers.find((tier) => tier.id === 'azure-postgres-flex-750-hours')
     const compatibleOffer = catalog.offers.find(
-      (offer) => offer.providerId === freeTier?.providerId && offer.category === freeTier.category,
+      (offer) => freeTier?.compatibleOfferIds.includes(offer.id),
     )
     if (!freeTier || !compatibleOffer) throw new Error('Seeded compatible free tier and offer are required')
 
@@ -205,7 +205,7 @@ describe('catalog schemas', () => {
     const freeTier = catalog.freeTiers[freeTierIndex]!
     const invalidTiers = [
       { ...freeTier, compatibleOfferIds: ['gcp-cloud-run-requests-belgium'] },
-      { ...freeTier, compatibleOfferIds: ['azure-b2s-westeurope'] },
+      { ...freeTier, compatibleOfferIds: ['azure-b2ls-v2-westeurope'] },
       { ...freeTier, compatiblePriceKinds: ['outbound-gb' as const] },
       { ...freeTier, compatibleOfferIds: [], compatiblePriceKinds: ['requests-million' as const] },
     ]
@@ -387,7 +387,7 @@ describe('catalog schemas', () => {
       'provider:azure:purchase:missing-purchase-source',
       `provider:azure:region:${azure.regions[0]!.id}:missing-region-source`,
     ]))
-    expect(health.statusByOfferId['azure-b2s-westeurope']).toBe('current')
+    expect(health.statusByOfferId['azure-b2ls-v2-westeurope']).toBe('current')
   })
 
   it('accepts a nonempty offer with a known official source', () => {
@@ -446,7 +446,7 @@ describe('catalog schemas', () => {
     ['wrong owner', 'gcp-compute-pricing'],
   ])('invalidates only an offer backed by an existing source with the %s', (_, sourceId) => {
     const catalog = loadCatalog()
-    const affectedOfferId = 'azure-b2s-westeurope'
+    const affectedOfferId = 'azure-b2ls-v2-westeurope'
     const parsed = loadCatalog({
       ...catalog,
       offers: catalog.offers.map((offer) =>
@@ -473,7 +473,7 @@ describe('catalog schemas', () => {
   })
 
   it.each([
-    ['wrong kind', 'azure-retail-vm-b2s'],
+    ['wrong kind', 'azure-retail-vm-b2ls-v2'],
     ['wrong owner', 'gcp-free-program'],
   ])('invalidates a free tier backed by an existing source with the %s', (_, sourceId) => {
     const catalog = loadCatalog()
@@ -488,7 +488,7 @@ describe('catalog schemas', () => {
 
     expect(health.statusByFreeTierId[affectedTierId]).toBe('invalid')
     expect(health.invalidReferences).toContain(
-      `free-tier:${affectedTierId}:${sourceId}:${sourceId === 'azure-retail-vm-b2s' ? 'wrong-kind' : 'wrong-owner'}`,
+      `free-tier:${affectedTierId}:${sourceId}:${sourceId === 'azure-retail-vm-b2ls-v2' ? 'wrong-kind' : 'wrong-owner'}`,
     )
     expect(health.statusByFreeTierId['gcp-cloud-run-functions-2m']).toBe('current')
   })

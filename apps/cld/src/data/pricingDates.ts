@@ -7,35 +7,17 @@ import {
 import { exchangeRateSchema, sourceSchema } from './schemas'
 import type { Catalog, CatalogHealth } from '../domain/catalog'
 import { selectEurUsdExchangeRate } from '../domain/pricing'
-import { sourceEvidenceIssue } from '../domain/sourceEvidence'
-import reference from './reference-rate.json'
+import exercise from './date-lesson.json'
 
-// A reference observation is independent of the date of the price book.
-// Do not add it to the historical snapshot or move any offer's verification day.
-export function withReferenceRate(catalog: Catalog, today: Date): Catalog {
-  const observation = exchangeRateSchema.safeParse(reference.rate)
-  const evidence = sourceSchema.safeParse(reference.source)
-  if (!observation.success || !evidence.success) return catalog
-  const { data: rate } = observation
-  const { data: source } = evidence
-  const url = new URL(source.url)
-  if (
-    source.id !== rate.sourceId ||
-    sourceEvidenceIssue(source, 'ecb', 'exchange-rate') ||
-    url.hostname !== 'data-api.ecb.europa.eu' ||
-    url.pathname !== '/service/data/EXR/D.USD.EUR.SP00.A' ||
-    url.searchParams.get('startPeriod') !== rate.date ||
-    url.searchParams.get('endPeriod') !== rate.date ||
-    rate.date > source.accessedAt ||
-    verificationAgeInDays(source.accessedAt, today) < 0 ||
-    catalog.exchangeRates.some((r) => r.id === rate.id || r.date === rate.date) ||
-    catalog.sources.some((s) => s.id === source.id)
-  )
-    return catalog
+// This exercise deliberately uses a different clock from the current price book.
+export function lessonCatalog(): Catalog {
   return {
-    ...catalog,
-    sources: [...catalog.sources, source],
-    exchangeRates: [...catalog.exchangeRates, rate],
+    exchangeRates: exercise.rates.map((r) => exchangeRateSchema.parse(r)),
+    sources: exercise.sources.map((s) => sourceSchema.parse(s)),
+    providers: [],
+    offers: [],
+    freeTiers: [],
+    scenarios: [],
   }
 }
 
@@ -66,6 +48,9 @@ export function pricingDates(catalog: Catalog, health: CatalogHealth, today: Dat
     stale,
     staleFree,
     total: catalog.offers.length,
+    freeCurrent: catalog.freeTiers.filter(
+      (tier) => health.statusByFreeTierId[tier.id] === 'current',
+    ).length,
     eligible: eligible.length,
     eur: eur.length,
     eurWithRate,

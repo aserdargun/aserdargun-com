@@ -38,7 +38,7 @@ const appProvenanceMutations: Array<{
 
 describe('App', () => {
   it('renders the source-backed page sections in the required order', () => {
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
 
     expect(
       screen.getByRole('heading', {
@@ -53,7 +53,7 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('8 sağlayıcı')).toBeInTheDocument()
     expect(screen.getByText('41 teklif')).toBeInTheDocument()
-    expect(screen.getByText('77 resmî kaynak')).toBeInTheDocument()
+    expect(screen.getByText('70 resmî kaynak')).toBeInTheDocument()
     expect(screen.getByText('Genel liste fiyatı · Vergiler hariç · USD')).toBeInTheDocument()
     expect(document.getElementById('genel-bakis')).toHaveTextContent('Tekliflerin kontrol günleri')
 
@@ -142,7 +142,7 @@ describe('App', () => {
 
   it('updates a high-traffic scenario and shows a monthly USD ranking', async () => {
     const user = userEvent.setup()
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
 
     await user.selectOptions(screen.getByLabelText('Kullanım senaryosu'), 'high-traffic')
     const ranking = screen.getByRole('region', { name: 'Karar özeti' })
@@ -164,7 +164,7 @@ describe('App', () => {
 
   it('applies a provider-region toggle to both ranking coverage and detailed offers', async () => {
     const user = userEvent.setup()
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
     await openOfferExplorer(user)
     await openOfferFilters(user)
 
@@ -194,7 +194,7 @@ describe('App', () => {
 
   it('constrains rankings and detailed offers with provider and category filters', async () => {
     const user = userEvent.setup()
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
     await openOfferExplorer(user)
     await openOfferFilters(user)
 
@@ -202,11 +202,11 @@ describe('App', () => {
     const comparison = screen.getByRole('region', { name: 'Servis karşılaştırma tablosu' })
     const ranking = screen.getByRole('region', { name: 'Karar özeti' })
 
-    expect(comparison).toHaveTextContent('Azure Virtual Machines Standard B2s Linux')
+    expect(comparison).toHaveTextContent('Azure Virtual Machines Standard B2ls v2 Linux')
     expect(comparison).toHaveTextContent('Compute Engine e2-standard-2 VM')
 
     await user.click(within(filters).getByRole('button', { name: 'Azure' }))
-    expect(comparison).not.toHaveTextContent('Azure Virtual Machines Standard B2s Linux')
+    expect(comparison).not.toHaveTextContent('Azure Virtual Machines Standard B2ls v2 Linux')
     expect(ranking).not.toHaveTextContent('Microsoft Azure')
 
     await user.click(within(filters).getByRole('button', { name: 'Hesaplama' }))
@@ -216,7 +216,7 @@ describe('App', () => {
 
   it('keeps filters available when clear-all empties offers and restores the table for the scenario', async () => {
     const user = userEvent.setup()
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
     await openOfferExplorer(user)
     await openOfferFilters(user)
 
@@ -242,7 +242,7 @@ describe('App', () => {
 
   it('never applies free-tier savings without an explicit eligibility choice', async () => {
     const user = userEvent.setup()
-    render(<App today={new Date('2026-10-27T12:00:00Z')} />)
+    render(<App today={new Date('2026-12-30T12:00:00Z')} />)
 
     await user.selectOptions(screen.getByLabelText('Kullanım senaryosu'), 'api-backend')
 
@@ -262,7 +262,7 @@ describe('App', () => {
       render(
         <App
           loadCatalogData={() => catalog}
-          today={new Date('2026-10-15T00:00:00.000Z')}
+          today={new Date('2026-12-30T00:00:00.000Z')}
         />,
       )
 

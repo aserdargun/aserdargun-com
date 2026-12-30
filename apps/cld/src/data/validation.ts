@@ -237,6 +237,9 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (!offer.prices.some((component) => component.price > 0)) failures.push(`offer ${offer.id} lacks a positive paid component`)
     if (offer.notes.length === 0) failures.push(`offer ${offer.id} lacks a major-exclusion note`)
     for (const component of offer.prices) {
+      if (component.change && component.change.effectiveOn <= offer.verifiedAt) {
+        failures.push('price changes must start after the quote date for ' + offer.id)
+      }
       if (component.monthlyCap !== undefined && !(component.monthlyCap > 0)) {
         failures.push(`offer ${offer.id} has non-positive monthly cap ${component.monthlyCap}`)
       }

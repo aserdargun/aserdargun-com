@@ -67,7 +67,7 @@ describe('ProviderDetails', () => {
       expect(row).toHaveTextContent('Sınırlamalar')
       expect(row).toHaveTextContent(provider.limitations[0]!)
       expect(row).toHaveTextContent(provider.regions[0]!.name)
-      expect(within(row).getByText('13 Ağustos 2026')).toHaveAttribute(
+      expect(within(row).getByText('30 Aralık 2026')).toHaveAttribute(
         'datetime',
         provider.verifiedAt,
       )

@@ -63,6 +63,12 @@ Hetzner, Oracle Cloud, DigitalOcean ve Vultr için en az iki ayrı teklif; aynı
 
 İnsan tarafından onaylanan dar kapsam istisnasıyla Cloudflare için tek savunulabilir fiyat avantajı kanıtı yeterlidir: statik site senaryosunun yalnız depolama boyutunu içeren projeksiyonunda R2 Standard. Çıkış trafiği CDN kategorisine atanır; işlem/istek karışımı bu senaryoda sıfırdır ve hariç tutulur. Bu, Cloudflare'a uydurma ikinci bir kanıt eklemek yerine ürün yapısındaki farklılığı açıkça kabul eden bir kapsam politikasıdır. Workers Paid görünür bir teklif olabilir ancak avantaj kanıtı sayılmaz.
 
+## Teklif tarihi ve hesap koşulları
+
+[30 Aralık 2026 incelemesi](verification-2026-12-30.md) yeni bir aboneliğin liste fiyatını esas alır. Aylık tahmin, değerlendirme günündeki birim ücretle hesaplanır. Ay içinde fiyat değişirse iki ayrı tarife dönemini tek faturada birleştirmez. Fiyatın etkinleşmesi 30 günlük kontrol süresini uzatmaz.
+
+Teklifin standart paketinde yer alan miktarlar bir kez düşülür. Kullanıcıya özel ücretsiz kullanım, hesap kredileri ve promosyonlar bilgi amaçlıdır. Karşılaştırma için hesap kimliği veya ödeme bilgisi gerekmez. Azure ve Google Cloud tanışma kredilerinin gün cinsinden süreleri takvim ayına çevrilmez.
+
 ## Yeniden üretilebilir örnekler
 
 - Çok bileşenli USD örneği, DigitalOcean Spaces ve statik site senaryosu: `5 USD sabit + max(50 - 250, 0) × 0,02 + max(500 - 1.024, 0) × 0,01 = 5 USD/ay`.
@@ -70,4 +76,4 @@ Hetzner, Oracle Cloud, DigitalOcean ve Vultr için en az iki ayrı teklif; aynı
 
 Yuvarlatılmış arayüz gösterimi ile hesap motorunun tam hassasiyetli değeri farklı basamak sayısına sahip olabilir.
 
-Fiyat ve tarih kontrolünün davranış sürümü **2026-12-30**. Süreli ücretsiz katmanda hesap yaşı tamamlanan ay olarak değerlendirilir: yaş, kota süresinden küçük olmalıdır. Örneğin 12 aylık hak 12. ay tamamlandığında sona erer. Negatif veya sonlu olmayan hesap yaşı hak oluşturmaz; taşan sayısal tutarlar fiyat sıralamasına alınmaz.
+Fiyat ve tarih kontrolünün davranış sürümü **2026-12-30.2**. Süreli ücretsiz katmanda hesap yaşı tamamlanan ay olarak değerlendirilir: yaş, kota süresinden küçük olmalıdır. Örneğin 12 aylık hak 12. ay tamamlandığında sona erer. Negatif veya sonlu olmayan hesap yaşı hak oluşturmaz; taşan sayısal tutarlar fiyat sıralamasına alınmaz.

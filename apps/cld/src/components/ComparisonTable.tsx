@@ -1,3 +1,4 @@
+import { quotaAmount } from '../domain/quota'
 import { t, tf } from '../i18n'
 import { useMemo, useState } from 'react'
 import { ChevronsUpDown } from 'lucide-react'
@@ -177,7 +178,7 @@ function quotaText(offer: Offer, freeTiers: readonly FreeTier[]): string[] {
     ? [t('Yok')]
     : compatible.map((freeTier) => {
         const period = freeTier.quota.period === 'month' ? t('ay') : t('tek sefer')
-        return `${freeTier.quota.amount.toLocaleString('en-US')} ${freeTier.quota.unit}/${period}`
+        return `${quotaAmount(freeTier)}/${period}`
       })
 }
 

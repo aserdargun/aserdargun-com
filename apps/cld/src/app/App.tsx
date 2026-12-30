@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { pricingDates, withReferenceRate } from '../data/pricingDates'
+import { pricingDates, lessonCatalog } from '../data/pricingDates'
 import { DateNotice } from '../components/PricingDates'
 import { DateLesson } from '../components/DateLesson'
 import { locale, t } from '../i18n'
-import { getCatalogHealth, getUsableExchangeRates, loadCatalog } from '../data/catalog'
+import { catalogOn, getCatalogHealth, getUsableExchangeRates, loadCatalog } from '../data/catalog'
 import type { Catalog, Offer, ProviderId } from '../domain/catalog'
 import { getCatalogStats, rankEvidenceEligibleEstimates } from '../domain/presentation'
 import { estimateProvider } from '../domain/ranking'
@@ -101,7 +101,7 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
       <Hero stats={stats} dates={dates} />
 
       <main className="app-main">
-        <DateLesson catalog={catalog} />
+        <DateLesson catalog={lessonCatalog()} />
         <DateNotice dates={dates} />
         <section className="scenario-workspace" id="senaryolar" aria-label={t('Senaryolar')}>
           <div className="scenario-workspace__grid">
@@ -127,7 +127,7 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
 
         <OfferExplorer
           dates={dates}
-          showArchive={state.showArchive}
+          showAllOffers={state.showAllOffers}
           setIncludeStale={state.setIncludeStale}
           offers={detailedOffers}
           filterBar={<FilterBar state={state} providers={catalog.providers} />}
@@ -203,5 +203,5 @@ export function App({ loadCatalogData = loadCatalog, today: fixedDay }: AppProps
     )
   }
 
-  return <Dashboard catalog={withReferenceRate(catalog, today)} today={today} />
+  return <Dashboard catalog={catalogOn(catalog, today)} today={today} />
 }

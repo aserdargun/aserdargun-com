@@ -1,3 +1,4 @@
+import { quotaAmount } from '../domain/quota'
 import { t, tf } from '../i18n'
 import { useState } from 'react'
 import type {
@@ -27,10 +28,11 @@ const typeLabels: Record<FreeTierType, string> = {
 
 function quotaText(freeTier: FreeTier): string {
   const period = freeTier.quota.period === 'month' ? t('aylık') : t('tek sefer')
-  return `${freeTier.quota.amount.toLocaleString('en-US')} ${freeTier.quota.unit} · ${period}`
+  return `${quotaAmount(freeTier)} · ${period}`
 }
 
-function durationText(durationMonths: number | null): string {
+function durationText({ durationMonths, durationDays }: FreeTier): string {
+  if (durationDays) return tf('{0} gün', [durationDays])
   return durationMonths === null ? t('Süre sınırı yok') : tf('{0} ay', [durationMonths])
 }
 
@@ -93,6 +95,10 @@ export function FreeTierGuide({ freeTiers, providers, sources, health }: FreeTie
               count: providerTiers.length,
               hasCredit: providerTiers.some((tier) => tier.type === 'new-account-credit'),
               hasAlwaysFree: providerTiers.some((tier) => tier.type === 'always-free'),
+              maximumDurationDays: Math.max(
+                0,
+                ...providerTiers.map((tier) => tier.durationDays ?? 0),
+              ),
               maximumDurationMonths: Math.max(
                 0,
                 ...providerTiers.map((tier) => tier.durationMonths ?? 0),
@@ -133,7 +139,9 @@ export function FreeTierGuide({ freeTiers, providers, sources, health }: FreeTie
                 <span>
                   {summary.maximumDurationMonths > 0
                     ? tf('En uzun süreli teklif: {0} ay', [summary.maximumDurationMonths])
-                    : t('Süreli teklif yok')}
+                    : summary.maximumDurationDays > 0
+                      ? tf('En uzun süreli teklif {0} gün', [summary.maximumDurationDays])
+                      : t('Süreli teklif yok')}
                 </span>
                 <span>{t('Aşım davranışı kayıt bazında değişir')}</span>
                 <span>
@@ -171,7 +179,7 @@ export function FreeTierGuide({ freeTiers, providers, sources, health }: FreeTie
                   </div>
                   <div>
                     <dt>{t('Süre')}</dt>
-                    <dd>{durationText(freeTier.durationMonths)}</dd>
+                    <dd>{durationText(freeTier)}</dd>
                   </div>
                   <div>
                     <dt>{t('Kota')}</dt>

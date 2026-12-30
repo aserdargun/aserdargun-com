@@ -194,7 +194,7 @@ test('mobile flow uses a visible scenario select, stacked inputs, and table-owne
   const azureProviderRow = page.getByRole('listitem', { name: 'Microsoft Azure' })
   const visibleSourceDate = azureProviderRow.locator('.provider-details__sources .source-link time').first()
   await expect(visibleSourceDate).toBeVisible()
-  await expect(visibleSourceDate).toHaveAttribute('datetime', '2026-08-13')
+  await expect(visibleSourceDate).toHaveAttribute('datetime', catalogSnapshotDate)
   const providerSourceLinkHeight = await visibleSourceDate.locator('..').evaluate(
     (element) => element.getBoundingClientRect().height,
   )
@@ -238,6 +238,8 @@ test('mobile flow uses a visible scenario select, stacked inputs, and table-owne
 
   await page.keyboard.press('Tab')
   await expect(page.locator('#karsilastirma .price-scope a')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Tüm teklifleri göster' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.locator('.filter-bar__summary')).toBeFocused()
   await page.keyboard.press('Tab')
@@ -358,7 +360,7 @@ test('advanced input remains usable and stale catalog never produces a current w
   await expect(input).toBeVisible()
   await expect(input).toHaveValue('125')
   await page.getByRole('button', { name: 'Varsayılan değerlere sıfırla' }).click()
-  await page.clock.setFixedTime(new Date('2026-12-01T12:00:00Z'))
+  await page.clock.setFixedTime(new Date('2027-01-31T12:00:00Z'))
   await page.reload()
   await expect(page.locator('.catalog-notice').filter({ hasText: '30 günden eski' })).toBeVisible()
   await expect(page.getByRole('listitem', { name: /doğrulanmış tahmin/i })).toHaveCount(0)

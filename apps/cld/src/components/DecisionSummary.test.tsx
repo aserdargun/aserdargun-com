@@ -337,13 +337,13 @@ describe('DecisionSummary', () => {
 
     const result = screen.getByRole('listitem', { name: 'Hetzner doğrulanmış tahmin' })
     const priceBasis = within(result).getByText('Fiyat tabanı').closest('div')
-    const rateDate = within(priceBasis!).getByText('27 Ekim 2026')
+    const rateDate = within(priceBasis!).getByText('29 Aralık 2026')
 
     expect(priceBasis).toHaveTextContent('Vergiler hariç genel liste fiyatı')
     expect(priceBasis).toHaveTextContent('Özgün para birimi: EUR')
-    expect(priceBasis).toHaveTextContent('ECB dönüşümü: 1 EUR = 1,115 USD')
-    expect(rateDate).toHaveAttribute('datetime', '2026-10-27')
-    expect(priceBasis).toHaveTextContent('ECB daily EUR reference exchange rate for USD on 27 October 2026')
+    expect(priceBasis).toHaveTextContent('ECB dönüşümü: 1 EUR = 1,0662 USD')
+    expect(rateDate).toHaveAttribute('datetime', '2026-12-29')
+    expect(priceBasis).toHaveTextContent('ECB · EUR/USD · 2026-12-29')
   })
 
   it('deduplicates and maps every region actually used by a multi-region estimate', () => {

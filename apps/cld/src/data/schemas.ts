@@ -31,6 +31,7 @@ export const priceComponentSchema = z
     currency: z.enum(['USD', 'EUR']),
     includedQuantity: nonNegativeNumber,
     monthlyCap: positiveNumber.optional(),
+    change: z.object({ effectiveOn: isoDate, price: positiveNumber }).strict().optional(),
   })
   .strict()
 
@@ -126,6 +127,7 @@ export const freeTierSchema = z
       })
       .strict(),
     durationMonths: nonNegativeNumber.nullable(),
+    durationDays: z.number().int().positive().optional(),
     eligibilityNote: nonEmptyString,
     overageNote: nonEmptyString,
     automaticChargeNote: nonEmptyString,
@@ -133,6 +135,12 @@ export const freeTierSchema = z
     verifiedAt: isoDate,
   })
   .strict()
+  .refine(
+    (tier) => tier.durationDays === undefined ||
+      (tier.durationMonths === null && tier.type === 'new-account-credit' &&
+       tier.quota.period === 'once' && tier.compatibleOfferIds.length === 0),
+    'Day-based welcome credits are informational and must not discount a monthly price',
+  )
 
 export const exchangeRateSchema = z
   .object({

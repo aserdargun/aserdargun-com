@@ -2,7 +2,7 @@
 
 [CLD](https://aserdargun.com/cld/?lang=tr), bulut maliyetlerini Türkçe ve İngilizce öğrenmek için kullanılan bir karşılaştırma aracıdır. [Kur deneyinde](https://aserdargun.com/cld/?lang=tr#kur-deneyi) örnek bir fiyatı, gerçek ECB kayıtlarını ve 30 günlük sınırı deneyebilirsin.
 
-**30 Aralık 2026 sürümü arşiv ve eğitim amaçlıdır.** Katalogdaki 41 teklif ile 23 ücretsiz kullanım kaydı güncel karşılaştırma süresini aşmıştır. Teklifler bölümünden eski birim fiyatlarını ve kaynaklarını inceleyebilirsin. Güncel sağlayıcı sıralaması kapalıdır.
+**30 Aralık 2026 fiyat kontrolü tamamlandı.** Sekiz sağlayıcıdan 41 teklif, 23 ücretsiz kullanım kaydı ve 29 Aralık ECB kuru doğrulandı. Altı senaryoda eksiksiz ve geçerli sonuçlar vergiler hariç USD cinsinden sıralanır. [Fiyat ve kota incelemesi](docs/verification-2026-12-30.md)
 
 ## Neler sunar?
 
@@ -95,9 +95,9 @@ npm run check
 npm run e2e
 ```
 
-Canlı denemede [TR](https://aserdargun.com/cld/?lang=tr) ve [EN](https://aserdargun.com/cld/?lang=en) girişlerinden başlayın. Arşiv tekliflerinin güncel toplam oluşturmadığını kontrol edin. Fiyat motorunun tarihsel örnekleri yerel testlerde sabit bir saatle çalışır.
+[Türkçe](https://aserdargun.com/cld/?lang=tr#senaryolar) veya [İngilizce](https://aserdargun.com/cld/?lang=en#senaryolar) hesaplayıcıda bir senaryo seçin. Aylık kullanımı değiştirip karar özetini ve tekliflerin resmî kaynaklarını kontrol edin. Ücretsiz kullanım bölümünde hak sahibini, süreyi ve aşım ücretini karşılaştırın.
 
-Bu sürümde `npm run check` kodu, birim testlerini, arşiv bütünlüğünü ve üretim derlemesini denetler. `npm run validate:data` güncel fiyat yayını için ayrı ve zorunlu kontroldür.
+`npm run check` gerçek UTC gününde `npm run validate:data` çalıştırır. Bir fiyat, kota veya kur 30 günün dışına çıkarsa güncellik denetimi başarısız olur. Açık sayfalarda gün değişiminde uygunluk yeniden hesaplanır.
 
 Codex proje aksiyonları aynı repo komutlarına bağlıdır:
 
@@ -125,10 +125,10 @@ Fiyatlar ve uygunluk koşulları sağlayıcılar tarafından değiştirilebilir.
 
 ## Tarihlerin anlamı
 
-- Katalog sürümü 28 Ekim 2026. 39 teklif 3 Ekim’de, 2 teklif 13 Ekim’de kontrol edildi. Ücretsiz kullanım için 23 kaydın tarihi 3 Ekim. Bu tarihler fiyatların yürürlüğe giriş gününü belirtmez.
-- Fiyat kataloğundaki eski ECB kayıtları 12–27 Ekim arasındadır. Bağımsız 29 Aralık EUR/USD gözlemi 30 Aralık’ta ECB günlük XML ve [tarihli veri servisi](https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-29&endPeriod=2026-12-29&format=csvdata) ile karşılaştırıldı. Bu gözlem Ekim fiyatlarına uygulanmaz.
+- Fiyatlar ile ücretsiz kullanım kayıtları 30 Aralık 2026 tarihinde kontrol edildi. Tarife değişiklikleri ilan edilen günde uygulanır. Yürürlük tarihi son doğrulama tarihini değiştirmez.
+- [29 Aralık 2026 ECB kuru](https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-29&endPeriod=2026-12-29&format=csvdata) 30 Aralık’ta kontrol edildi. 1 EUR = 1,0662 USD. Ekim kayıtları yalnız öğretici deneyde kullanılır.
 - Derleme günü, arayüzün üretildiği UTC günüdür. Kaynağın açıldığı gün, fiyatın kontrol edildiği gün ve kurun gözlem tarihi ayrı tutulur.
-- Ders sürümü `1.0.0` ve arayüz davranış sürümü `2026-12-30`. Alıştırmada fiyat kurgusaldır. Hesap yalnız seçili örnek değerlendirme gününe aittir. Ders verileri hesaplayıcıya, sıralamaya ve kişisel notlara aktarılmaz.
+- Ders sürümü `1.0.0` ve arayüz davranış sürümü `2026-12-30.2`. Alıştırmada fiyat kurgusaldır. Hesap yalnız seçili örnek değerlendirme gününe aittir. Ders verileri hesaplayıcıya, sıralamaya ve kişisel notlara aktarılmaz.
 - LCL, DCL, WFM ve SWI bağlantıları dil tercihini taşır. Uygulamalar arasında fiyat veya not aktarılmaz.
 
 [Güncelleme kılavuzu](docs/updating-data.md) · [Hesap yöntemi](docs/methodology.md)

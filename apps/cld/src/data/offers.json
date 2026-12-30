@@ -1,8 +1,8 @@
 [
   {
-    "id": "azure-b2s-westeurope",
+    "id": "azure-b2ls-v2-westeurope",
     "providerId": "azure",
-    "serviceName": "Azure Virtual Machines Standard B2s Linux",
+    "serviceName": "Azure Virtual Machines Standard B2ls v2 Linux",
     "category": "compute",
     "rankable": true,
     "region": "westeurope",
@@ -19,12 +19,12 @@
       }
     ],
     "sourceIds": [
-      "azure-retail-vm-b2s",
-      "azure-b-series-specs"
+      "azure-retail-vm-b2ls-v2",
+      "azure-bsv2-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Retail Prices API'deki tüketim türü Linux fiyatıdır; Windows lisansı, işletim sistemi diskleri, genel IP, ağ çıkışı ve vergi hariçtir."
+      "Linux tüketim tarifesi, 2 vCPU ve 4 GiB bellek. B2ls v2, ücretsiz B2pts v2 ve B2ats v2 boyutlarından farklıdır. Disk, IP, ağ çıkışı ve vergi hariçtir."
     ]
   },
   {
@@ -50,7 +50,7 @@
       "azure-retail-vm-d4as-v5",
       "azure-dasv5-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Retail Prices API'deki normal Linux tüketim fiyatıdır; spot/low-priority ve Windows satırları kullanılmadı. Disk, genel IP, ağ çıkışı, lisans ve vergi hariçtir."
     ]
@@ -78,7 +78,7 @@
       "azure-retail-vm-d8as-v5",
       "azure-dasv5-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Retail Prices API'deki normal Linux tüketim fiyatıdır; spot/low-priority ve Windows satırları kullanılmadı. Disk, genel IP, ağ çıkışı, lisans ve vergi hariçtir."
     ]
@@ -108,7 +108,7 @@
       "azure-retail-gpu-t4",
       "azure-gpu-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Normal Linux tüketim fiyatıdır; spot/low-priority ve Windows satırları kullanılmadı. Disk, genel IP, ağ çıkışı, lisans ve vergi hariçtir."
     ]
@@ -138,7 +138,7 @@
       "azure-retail-gpu-a100",
       "azure-a100-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Retail Prices API'deki normal Linux tüketim fiyatıdır; spot/low-priority ve Windows satırları kullanılmadı. Disk, genel IP, ağ çıkışı, lisans ve vergi hariçtir."
     ]
@@ -162,7 +162,7 @@
     "sourceIds": [
       "azure-retail-blob-hot"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "İlk kullanım katmanındaki depolanan veri fiyatıdır; işlem, veri erişimi, çoğaltma dışı özellikler, ağ çıkışı ve vergi hariçtir."
     ]
@@ -190,7 +190,7 @@
       "azure-retail-postgres-b1ms",
       "azure-postgres-compute-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Burstable B1MS hesaplama sayacıdır; depolama, yedekleme, IOPS, yüksek kullanılabilirlik, ağ çıkışı ve vergi hariçtir."
     ]
@@ -214,15 +214,15 @@
     "sourceIds": [
       "azure-retail-functions"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "API'nin 10 yürütme başına 0.000004 USD sayacı milyon yürütmeye çevrildi; yürütme belleği/süresi, ağ, depolama ve vergi hariçtir."
     ]
   },
   {
-    "id": "azure-front-door-standard-zone1",
+    "id": "azure-front-door-standard-zone6",
     "providerId": "azure",
-    "serviceName": "Azure Front Door Standard data transfer out",
+    "serviceName": "Azure Front Door Standard · Europe (Zone 6)",
     "category": "cdn-network",
     "rankable": true,
     "region": "westeurope",
@@ -230,17 +230,18 @@
     "prices": [
       {
         "kind": "outbound-gb",
-        "price": 0.17,
+        "price": 0.0825,
         "currency": "USD",
         "includedQuantity": 0
       }
     ],
     "sourceIds": [
-      "azure-retail-front-door"
+      "azure-retail-front-door-eu",
+      "azure-front-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Zone 1 ilk 10 TB veri aktarımı katmanıdır; istekler, taban ücretleri, kurallar, origin trafiği, güvenlik özellikleri ve vergi hariçtir."
+      "Avrupa uç noktalarından istemciye giden ilk 10 TB için Zone 6 birim fiyatı. Bu tahmin taban ücretini, istekleri, kaynak sunucu trafiğini, güvenlik özelliklerini ve vergiyi kapsamaz."
     ]
   },
   {
@@ -262,7 +263,7 @@
     "sourceIds": [
       "azure-retail-aks"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Yalnızca Standard katman kontrol düzlemi uptime SLA saatidir; worker node, disk, load balancer, IP, ağ çıkışı ve vergi hariçtir."
     ]
@@ -289,7 +290,7 @@
     "sourceIds": [
       "gcp-compute-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî Compute Engine fiyat sayfasında Belgium ve varsayılan on-demand seçimiyle tam VM saatidir; kalıcı disk, genel IP, ağ çıkışı, işletim sistemi lisansı ve vergi hariçtir."
     ]
@@ -316,7 +317,7 @@
     "sourceIds": [
       "gcp-compute-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî Compute Engine fiyat sayfasında Belgium ve varsayılan on-demand seçimiyle tam VM saatidir; kalıcı disk, genel IP, ağ çıkışı, işletim sistemi lisansı ve vergi hariçtir."
     ]
@@ -343,7 +344,7 @@
     "sourceIds": [
       "gcp-compute-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî Compute Engine fiyat sayfasında Belgium ve varsayılan on-demand seçimiyle tam VM saatidir; kalıcı disk, genel IP, ağ çıkışı, işletim sistemi lisansı ve vergi hariçtir."
     ]
@@ -370,7 +371,7 @@
     "sourceIds": [
       "gcp-gpu-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî GPU fiyat sayfasında Belgium ve on-demand seçimi kullanıldı; bağlı sanal makine, disk, ağ çıkışı, Virtual Workstation lisansı ve vergi hariçtir."
     ]
@@ -394,7 +395,7 @@
     "sourceIds": [
       "gcp-storage-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî fiyat sayfasında Belgium, Region ve aylık görünüm seçildi; Class A/B işlemleri, retrieval, replikasyon dışı özellikler, ağ çıkışı ve vergi hariçtir."
     ]
@@ -421,7 +422,7 @@
     "sourceIds": [
       "gcp-sql-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Belgium Enterprise fiyatından 1 vCPU × 0.0413 + 3.75 GiB × 0.007 = 0.06755 USD/saat hesaplandı; HA, depolama, IOPS, yedekleme, ağ ve vergi hariçtir."
     ]
@@ -445,7 +446,7 @@
     "sourceIds": [
       "gcp-run-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî sayfada Belgium, Services ve request-based billing seçildi; vCPU-saniye, GiB-saniye, ağ çıkışı, Cloud Build/Registry ve vergi hariçtir."
     ]
@@ -469,7 +470,7 @@
     "sourceIds": [
       "gcp-cdn-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Europe 0–10 TiB aylık cache data transfer out katmanıdır; cache lookup, cache fill, origin, load balancer ve vergi hariçtir."
     ]
@@ -493,7 +494,7 @@
     "sourceIds": [
       "gcp-gke-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Standart küme yönetim ücreti cluster başına saattir; worker node, Autopilot pod kaynakları, disk, ağ, uzatılmış destek ve vergi hariçtir."
     ]
@@ -520,9 +521,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lightsail-pricing"
+      "aws-lightsail-pricing",
+      "aws-ls-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Genel amaçlı Linux/Unix public IPv4 paketi 80 GB SSD ve 4 TB aktarım içerir; aktarım aşımı, snapshot, ek disk/IP, lisans ve vergi hariçtir."
     ]
@@ -549,9 +551,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lightsail-pricing"
+      "aws-lightsail-pricing",
+      "aws-ls-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Genel amaçlı Linux/Unix public IPv4 paketi 320 GB SSD ve 6 TB aktarım içerir; aktarım aşımı, snapshot, ek disk/IP, lisans ve vergi hariçtir."
     ]
@@ -578,9 +581,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lightsail-pricing"
+      "aws-lightsail-pricing",
+      "aws-ls-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Genel amaçlı Linux/Unix public IPv4 paketi 640 GB SSD ve 7 TB aktarım içerir; aktarım aşımı, snapshot, ek disk/IP, lisans ve vergi hariçtir."
     ]
@@ -611,7 +615,7 @@
       "aws-sagemaker-price-list",
       "aws-g5-specs"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "AWS Price List SKU VXE3WDJXX6P8ECXB için eu-central-1 on-demand Training saatidir; EBS/S3, model artifact, ağ çıkışı, diğer SageMaker özellikleri ve vergi hariçtir."
     ]
@@ -636,9 +640,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lightsail-pricing"
+      "aws-lightsail-pricing",
+      "aws-ls-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Paket 100 GB depolama ve 250 GB aktarım içerir; kapasite/aktarım aşımı, istekler, çoğaltma dışı özellikler ve vergi hariçtir."
     ]
@@ -664,9 +669,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lightsail-pricing"
+      "aws-lightsail-pricing",
+      "aws-ls-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Standart plan 100 GB aktarım içerir ve veri şifreleme sunmaz; HA, aktarım aşımı, snapshot/yedekleme dışı kullanımlar ve vergi hariçtir."
     ]
@@ -688,9 +694,10 @@
       }
     ],
     "sourceIds": [
-      "aws-lambda-pricing"
+      "aws-lambda-pricing",
+      "aws-lambda-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "İstek fiyatı milyon başınadır; GB-saniye işlem, provisioned concurrency, SnapStart, ağ çıkışı, diğer AWS servisleri ve vergi hariçtir."
     ]
@@ -717,7 +724,7 @@
     "sourceIds": [
       "aws-cloudfront-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Pro plan dağıtım başına 10 milyon istek, 50 TB veri aktarımı ve 50 GB S3 Standard kredisi içerir ve aşım ücreti yoktur; vergi ve plan dışı AWS kaynakları hariçtir. Katalog kapasitesi resmî 50 TB değerini 50.000 GB olarak temsil eder."
     ]
@@ -739,71 +746,72 @@
       }
     ],
     "sourceIds": [
-      "aws-eks-pricing"
+      "aws-eks-pricing",
+      "aws-eks-sku"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Standart Kubernetes sürüm desteğindeki cluster saatidir; EC2/Fargate node, EBS, load balancer, public IPv4, ağ çıkışı, extended support ve vergi hariçtir."
     ]
   },
   {
-    "id": "hetzner-cx23-nuremberg",
+    "id": "hetzner-cpx22-nuremberg",
     "providerId": "hetzner",
-    "serviceName": "Hetzner Cloud CX23",
+    "serviceName": "Hetzner Cloud CPX22 · IPv4",
     "category": "compute",
     "rankable": true,
     "region": "nbg1",
     "specs": {
       "vcpu": 2,
       "ramGb": 4,
-      "storageGb": 40
+      "storageGb": 80
     },
     "prices": [
       {
         "kind": "instance-hour",
-        "price": 0.0088,
+        "price": 0.0272,
         "currency": "EUR",
         "includedQuantity": 0,
-        "monthlyCap": 5.49
+        "monthlyCap": 16.99
       }
     ],
     "sourceIds": [
-      "hetzner-price-adjustment",
-      "hetzner-cloud-specs"
+      "hetzner-regular",
+      "hetzner-cost"
     ],
-    "verifiedAt": "2026-10-13",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "15 Haziran 2026 sonrası Almanya/Finlandiya KDV hariç fiyatıdır; paylaşımlı CPU, birincil IPv4, snapshot/backup, ek trafik ve vergi hariçtir."
+      "Almanya için paylaşımlı AMD işlemci ve birincil IPv4 dâhil saatlik ücret, aylık tavanla sınırlıdır. CX23 ve CAX11 siparişe kapalı görünüyor. Yedekler, ek trafik ve vergi hariçtir."
     ]
   },
   {
-    "id": "hetzner-cax11-nuremberg",
+    "id": "hetzner-cpx32-nuremberg",
     "providerId": "hetzner",
-    "serviceName": "Hetzner Cloud CAX11 Arm",
+    "serviceName": "Hetzner Cloud CPX32 · IPv4",
     "category": "compute",
     "rankable": true,
     "region": "nbg1",
     "specs": {
-      "vcpu": 2,
-      "ramGb": 4,
-      "storageGb": 40
+      "vcpu": 4,
+      "ramGb": 8,
+      "storageGb": 160
     },
     "prices": [
       {
         "kind": "instance-hour",
-        "price": 0.0096,
+        "price": 0.0489,
         "currency": "EUR",
         "includedQuantity": 0,
-        "monthlyCap": 5.99
+        "monthlyCap": 30.49
       }
     ],
     "sourceIds": [
-      "hetzner-price-adjustment",
-      "hetzner-cloud-specs"
+      "hetzner-regular",
+      "hetzner-cost"
     ],
-    "verifiedAt": "2026-10-13",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "15 Haziran 2026 sonrası Almanya/Finlandiya KDV hariç Arm fiyatıdır; paylaşımlı CPU, birincil IPv4, snapshot/backup, ek trafik ve vergi hariçtir."
+      "Almanya için paylaşımlı AMD işlemci ve birincil IPv4 dâhil saatlik ücret, aylık tavanla sınırlıdır. CX23 ve CAX11 siparişe kapalı görünüyor. Yedekler, ek trafik ve vergi hariçtir."
     ]
   },
   {
@@ -830,9 +838,9 @@
       "oracle-price-json",
       "oracle-a1-flex-shape"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Ampere A1’de her OCPU tek donanım yürütme iş parçacığıdır. B93297 2 × 0,01 + B93298 bellek 6 × 0,0015 = 0,029 USD/saat olarak birleştirildi; önyükleme birimi, genel IP, ağ çıkışı, ek hizmetler ve vergi hariçtir."
+      "Kota sonrası liste fiyatı, 2 OCPU × 0,01 USD ve 6 GB × 0,0015 USD toplamıdır. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
     ]
   },
   {
@@ -859,9 +867,9 @@
       "oracle-price-json",
       "oracle-a1-flex-shape"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Ampere A1’de her OCPU tek donanım yürütme iş parçacığıdır. B93297 2 × 0,01 + B93298 bellek 12 × 0,0015 = 0,038 USD/saat olarak birleştirildi; önyükleme birimi, genel IP, ağ çıkışı, ek hizmetler ve vergi hariçtir."
+      "Kota sonrası liste fiyatı, 2 OCPU × 0,01 USD ve 12 GB × 0,0015 USD toplamıdır. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
     ]
   },
   {
@@ -884,7 +892,7 @@
       "oracle-price-list",
       "oracle-price-json"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "B91628 listesinde ilk 10 GB sonrası standart depolama fiyatıdır; istekler, retrieval, replikasyon, ağ çıkışı ve vergi hariçtir."
     ]
@@ -914,7 +922,7 @@
     "sourceIds": [
       "cloudflare-workers-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Paid plan hesabı aylık 5 USD'den başlar ve 10 milyon istek içerir; CPU süresi aşımı, Durable Objects/diğer ürünler ve vergi hariçtir."
     ]
@@ -932,15 +940,19 @@
         "kind": "storage-gb-month",
         "price": 0.015,
         "currency": "USD",
-        "includedQuantity": 10
+        "includedQuantity": 10,
+        "change": {
+          "effectiveOn": "2027-01-01",
+          "price": 0.0185
+        }
       }
     ],
     "sourceIds": [
       "cloudflare-r2-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "İlk 10 GB-ay sonrasında standart depolama ücreti uygulanır; internet çıkışı ücretsizdir. Class A/B işlemleri, Infrequent Access ücretleri ve vergi hariçtir."
+      "Yeni abonelik için ilk 10 GB-ay ücretsiz. Sonraki GB-ay başına 1 Ocak 2027’den itibaren 0,0185 USD alınır. Daha önce başlayan aboneliklerde 0,015 USD tarifesi 15 Mart 2027’ye kadar sürer. İşlemler, özel sözleşmeler ve vergi hariçtir."
     ]
   },
   {
@@ -968,9 +980,9 @@
     "sourceIds": [
       "digitalocean-droplets-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Paket 4.000 GiB aktarım içerir; 60 saniye minimum faturalama uygulanır. Yedekleme, snapshot, ek birim/IP, aktarım aşımı ve vergi hariçtir."
+      "Saniyelik ücretlendirmede en az 60 saniye veya 0,01 USD tutarından yüksek olanı ödenir. Aylık tavan geçerlidir. Yedekler, ek disk, trafik aşımı ve vergi hariçtir."
     ]
   },
   {
@@ -998,9 +1010,9 @@
     "sourceIds": [
       "digitalocean-droplets-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
-      "Resmî Basic plan 8 vCPU, 16 GiB bellek, 320 GiB disk ve 6.000 GiB aktarım içerir; 60 saniye minimum faturalama uygulanır. Yedekleme, snapshot, ek birim/IP, aktarım aşımı ve vergi hariçtir."
+      "Saniyelik ücretlendirmede en az 60 saniye veya 0,01 USD tutarından yüksek olanı ödenir. Aylık tavan geçerlidir. Yedekler, ek disk, trafik aşımı ve vergi hariçtir."
     ]
   },
   {
@@ -1034,7 +1046,7 @@
     "sourceIds": [
       "digitalocean-spaces-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Abonelik 250 GiB depolama ve 1,024 GiB outbound içerir; aşım bileşenleri kaydedildi. CDN dışı ek ürünler ve vergi hariçtir."
     ]
@@ -1064,7 +1076,7 @@
     "sourceIds": [
       "vultr-plans-api"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî API planı isteğe bağlıdır (on-demand), Frankfurt’ta kullanılabilir ve 3.072 GB bant genişliği içerir; lisans, yedekleme, snapshot, ek IP, aşım ve vergi hariçtir."
     ]
@@ -1094,7 +1106,7 @@
     "sourceIds": [
       "vultr-plans-api"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Resmî API planı isteğe bağlıdır (on-demand), Frankfurt’ta kullanılabilir ve 4.096 GB bant genişliği içerir; lisans, yedekleme, snapshot, ek IP, aşım ve vergi hariçtir."
     ]
@@ -1130,7 +1142,7 @@
     "sourceIds": [
       "vultr-object-pricing"
     ],
-    "verifiedAt": "2026-10-03",
+    "verifiedAt": "2026-12-30",
     "notes": [
       "Paket 1,000 GB depolama ve 1,000 GB outbound içerir; aşım bileşenleri kaydedildi. Ek özellikler, API operasyonları ve vergi hariçtir."
     ]

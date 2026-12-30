@@ -54,6 +54,7 @@ export interface PriceComponent {
   currency: Currency
   includedQuantity: number
   monthlyCap?: number
+  change?: { effectiveOn: string; price: number }
 }
 
 export interface Offer {
@@ -131,6 +132,7 @@ export interface FreeTier {
   type: FreeTierType
   quota: { amount: number; unit: string; period: 'once' | 'month' }
   durationMonths: number | null
+  durationDays?: number
   eligibilityNote: string
   overageNote: string
   automaticChargeNote: string

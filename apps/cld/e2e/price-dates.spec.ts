@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 
 for (const language of ['tr', 'en']) {
   test(
-    language + ' · observe the quote, rate and build separately, then explore the archive',
+    language + ' · observe the quote, rate and build separately, then compare verified prices',
     async ({ page }) => {
       const tr = language === 'tr'
       await page.clock.setFixedTime(new Date('2026-12-30T12:00:00Z'))
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/?lang=' + language)
       await expect(page.locator('html')).toHaveAttribute('lang', language)
-      await expect(page.locator('.hero__trust time')).toHaveCount(5)
+      await expect(page.locator('.hero__trust time')).toHaveCount(4)
       await expect(page.locator('.hero__status')).toContainText('41')
       await expect(page.locator('.hero__trust a')).toContainText(tr ? '1,0662 USD' : '1.0662 USD')
       await expect(page.locator('.hero__trust a')).toHaveAttribute('href', /startPeriod=2026-12-29/)
@@ -43,20 +43,16 @@ for (const language of ['tr', 'en']) {
       await page.locator('.offer-explorer header button').click()
       await page.locator('.archive-count button').click()
       await expect(page.locator('[data-offer]')).toHaveCount(41)
-      await expect(page.locator('.decision-summary__featured')).toHaveCount(0)
-      await expect(page.locator('.comparison-table')).not.toContainText(/Sıralanabilir|Rankable/)
-      // An archived flat monthly unit is still visible in the evidence.
-      // The modeled total column must have no active amount in any row.
-      await expect(page.locator('[data-offer] .data-table__numeric')).toHaveText(
-        Array(41).fill(tr ? 'Archived price' : 'Arşiv fiyatı'),
-      )
+      await expect(page.locator('.decision-summary__featured').first()).toBeVisible()
+      await expect(page.locator('[data-offer] [data-status=stale]')).toHaveCount(0)
       await expect(page.locator('[data-offer="aws-lightsail-linux-4gb-frankfurt"]')).toContainText(
         '$24.00',
       )
-      await expect(page.locator('[data-offer="hetzner-cx23-nuremberg"]')).toContainText(
-        '2026-10-13',
-      )
-      await expect(page.locator('.comparison-table')).not.toContainText(/1[.,]0662 USD/)
+      const cpx = page.locator('[data-offer="hetzner-cpx22-nuremberg"]')
+      await cpx.locator('summary').click()
+      await expect(cpx).toContainText('2026-12-30')
+      await expect(cpx).toContainText('€16.99')
+      await expect(cpx).toContainText('2026-12-29')
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     },
   )

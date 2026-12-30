@@ -6,7 +6,7 @@ import type { Offer } from '../domain/catalog'
 
 interface OfferExplorerProps {
   dates?: PricingDates
-  showArchive?: () => void
+  showAllOffers?: (includeExpired: boolean) => void
   setIncludeStale?: (value: boolean) => void
   offers: readonly Offer[]
   filterBar: ReactNode
@@ -18,7 +18,7 @@ export function OfferExplorer({
   filterBar,
   comparisonTable,
   dates,
-  showArchive,
+  showAllOffers,
   setIncludeStale,
 }: OfferExplorerProps) {
   const [open, setOpen] = useState(false)
@@ -53,21 +53,24 @@ export function OfferExplorer({
       {dates && <PricingScope dates={dates} />}
       {open ? (
         <>
-          {archive && (
-            <div className="archive-count">
-              <p>
-                {tf('Seçili filtrelere göre {0} / {1} arşiv kaydı gösteriliyor.', [
-                  offers.length,
-                  dates.total,
-                ])}
-              </p>
-              {offers.length < dates.total && (
-                <button type="button" onClick={showArchive}>
-                  {t('Tüm arşivi göster')}
-                </button>
-              )}
-            </div>
-          )}
+          {dates &&
+            (archive || (dates.eligible === dates.total && offers.length < dates.total)) && (
+              <div className="archive-count">
+                <p>
+                  {tf(
+                    archive
+                      ? 'Seçili filtrelere göre {0} / {1} arşiv kaydı gösteriliyor.'
+                      : 'Filtrelerle {0} / {1} teklif gösteriliyor.',
+                    [offers.length, dates.total],
+                  )}
+                </p>
+                {offers.length < dates.total && (
+                  <button type="button" onClick={() => showAllOffers?.(Boolean(archive))}>
+                    {archive ? t('Tüm arşivi göster') : t('Tüm teklifleri göster')}
+                  </button>
+                )}
+              </div>
+            )}
           {filterBar}
           {offers.length > 0 ? (
             comparisonTable

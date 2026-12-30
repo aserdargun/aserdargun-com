@@ -207,10 +207,10 @@ describe('FreeTierGuide', () => {
     await user.click(within(guide).getByRole('button', { name: /Microsoft Azure/ }))
 
     expect(screen.getByRole('article', { name: 'Azure free account credit' })).toHaveTextContent(
-      '200 USD credit · tek sefer',
+      '200 USD kredi · tek sefer',
     )
     expect(screen.getByRole('article', { name: 'Azure virtual machines' })).toHaveTextContent(
-      '750 instance-hours · aylık',
+      '750 sunucu saati · aylık',
     )
     expect(guide).not.toHaveTextContent('950')
   })

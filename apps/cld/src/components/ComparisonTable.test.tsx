@@ -240,7 +240,7 @@ describe('ComparisonTable', () => {
     expect(azure).toHaveTextContent('2 vCPU · 4 GB RAM')
     expect(azure).toHaveTextContent('$0.05/saat')
     expect(azure).toHaveTextContent('$5.00/ay')
-    expect(azure).toHaveTextContent('750 instance-hours/ay')
+    expect(azure).toHaveTextContent('750 sunucu saati/ay')
     expect(azure).toHaveTextContent('100 GB dahil')
     expect(azure).toHaveTextContent('Sıralanabilir')
     expect(azure).toHaveTextContent('Disk, yedekleme ve lisans dahil değildir.')
@@ -456,7 +456,7 @@ describe('ComparisonTable', () => {
     const catalog = loadCatalog()
     const highTraffic = catalog.scenarios.find((candidate) => candidate.id === 'high-traffic')!
     const selectedOffers = catalog.offers.filter((offer) => [
-      'azure-b2s-westeurope',
+      'azure-b2ls-v2-westeurope',
       'azure-d8as-v5-westeurope',
     ].includes(offer.id))
 
@@ -470,7 +470,7 @@ describe('ComparisonTable', () => {
       scenario: highTraffic,
     })
 
-    const undersized = screen.getByRole('row', { name: /Standard B2s/ })
+    const undersized = screen.getByRole('row', { name: /Standard B2ls v2/ })
     const complete = screen.getByRole('row', { name: /Standard D8as v5/ })
     expect(within(undersized).getAllByRole('cell')[4]).toHaveTextContent('$0.048/saat')
     expect(within(undersized).getAllByRole('cell')[3]).toHaveTextContent('Kapasite yetersiz')
@@ -875,12 +875,12 @@ describe('ComparisonTable', () => {
   })
 
   it.each([
-    ['wrong-owner rate source', 'hetzner-price-adjustment'],
+    ['wrong-owner rate source', 'hetzner-regular'],
     ['missing rate source', 'missing-rate-source'],
   ])('marks an undersized EUR row invalid with a %s while preserving original evidence', (_, sourceId) => {
     const catalog = loadCatalog()
     const highTraffic = catalog.scenarios.find((candidate) => candidate.id === 'high-traffic')!
-    const hetzner = catalog.offers.find((offer) => offer.id === 'hetzner-cx23-nuremberg')!
+    const hetzner = catalog.offers.find((offer) => offer.id === 'hetzner-cpx22-nuremberg')!
     const exchangeRates = catalog.exchangeRates.map((rate) => ({ ...rate, sourceId }))
     const mutatedCatalog = { ...catalog, exchangeRates }
     const mutatedHealth = getCatalogHealth(mutatedCatalog, new Date(`${catalogSnapshotDate}T00:00:00.000Z`))
@@ -895,10 +895,10 @@ describe('ComparisonTable', () => {
       scenario: highTraffic,
     })
 
-    const row = screen.getByRole('row', { name: /Hetzner Cloud CX23/ })
+    const row = screen.getByRole('row', { name: /Hetzner Cloud CPX22/ })
     const cells = within(row).getAllByRole('cell')
-    expect(cells[4]).toHaveTextContent('€0.0088/saat · Doğrulanamadı')
-    expect(cells[4]).toHaveTextContent('aylık üst sınır €5.49')
+    expect(cells[4]).toHaveTextContent('€0.0272/saat · Doğrulanamadı')
+    expect(cells[4]).toHaveTextContent('aylık üst sınır €16.99')
     expect(cells[4]).not.toHaveTextContent('$')
     expect(cells[4]).not.toHaveTextContent('Kur:')
     expect(cells[3]).toHaveTextContent('Kapasite yetersiz')
