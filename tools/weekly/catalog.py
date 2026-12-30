@@ -3,7 +3,7 @@ import json
 import re
 import subprocess
 import sys
-from evidence import ROOT, REPORT, TODAY, read, save, check
+from evidence import ROOT, TODAY, read, check
 
 
 def pin(codes):

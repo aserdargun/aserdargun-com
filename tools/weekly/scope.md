@@ -14,7 +14,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | dpl | src/data/methods.ts, src/data/policies.ts | Anthropic mühendislik yazıları | Belge farkı raporu | Kural, maliyet ve karar örnekleri |
 | cul | src/content/sources.ts | Playwright ve Anthropic belgeleri | Playwright kararlı sürümü | Araç davranışı ve güvenli kullanım senaryosu |
 | aos | src/content.mjs | Tarihli 13 mimari belge | Sabit | Tasarım kararları ve erişim sınırları |
-| sec | content/sources.json, content/framework-mappings.json | NIST, NCCoE ve OWASP yayınları | Belge farkı raporu | Risk, kontrol eşlemesi ve normatif yorum |
+| sec | content/sources.json, content/framework-mappings.json | NIST, NCCoE, OWASP, MITRE ATLAS ve ACS yayınları | Belge ve kararlı sürüm farkı | Risk, kontrol eşlemesi ve normatif yorum |
 | ctx | content/sources.json | Makaleler, OpenAI ve Anthropic belgeleri | arXiv revizyonu ve tarihi | İddia, bağlam tekniği ve eğitim örnekleri |
 | mem | src/data/methods.ts, src/data/scenarios.ts | LangChain ve Anthropic belgeleri | Belge farkı raporu | Bellek yöntemi, sentetik kayıtlar |
 | evl | src/data/evidence.ts, src/data/targets.ts | NIST ve üreticilerin değerlendirme belgeleri | Belge farkı raporu | Sabit hedefler, puan ve değerlendirme eşikleri |
@@ -24,7 +24,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | cld | src/data/offers.json, src/data/free-tiers.json, src/data/sources.json, src/data/providers.json, src/data/reference-rate.json | Sekiz sağlayıcı, ECB EXR günlük XML ve tarihli CSV | Fiyat, tavan, güvenle ayrışan kota, ilan edilen geçiş ve kur | Uygunluk ve ürün anlamı değişirse paket bekler. Kur dersi sabittir |
 | lcl | src/data/catalog-seed.ts, public/data/v1/catalog.json, src/data/change-log.ts | Ülke mağazaları ve yayıncı kartları | Eşleşen Apple yapılandırması, piyasa ve vergi bazlı tutar, model revizyon gözlemi | Belirsiz stok, başka SKU, üçüncü taraf fiyatı, yüzde 35 eşiği, yerel ölçüm, uyum ve model sabitlemeleri |
 | wfm | research/sources.json, src/data/catalog/sources.ts | Dünya modeli makaleleri ve araştırma laboratuvarları | Makale revizyonu ve yayın geçmişi | Araştırma adayları, kavramlar ve model iddiaları |
-| swi | content/sources.json, content/studies.json | Makaleler, DOI ve yayıncı kayıtları | arXiv revizyonları | Çalışmanın yorumu, türler ve çıkarımlar |
+| swi | content/sources.json, content/studies.json | Makaleler, DOI ve yayıncı kayıtları | arXiv revizyonları ve DOI ilişkileri | Çalışmanın yorumu, türler ve çıkarımlar |
 | ant | src/experiments/catalog.ts | Kaynak makalelerin DOI kayıtları | Sabit | Karınca simülasyonundaki katsayı ve gözlemler |
 | bee | src/experiments/evidence.ts | Kaynak makaleler, PMC ve DOI | Sabit | Arı simülasyonu, deney ve sonuçlar |
 | itl | lib/data/field-update.ts | EUR-Lex, DTC ve Modelica yayınları | Belge farkı raporu | Standartlar, mevzuat, olgunluk sınıflaması |
@@ -36,12 +36,12 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | rsi | src/lesson.ts | Derste belirtilen arXiv makaleleri | Makale revizyonları | Öğretici deney ve iddialar |
 | adp | src/core/models.ts, src/lessons/lessons.ts | PEFT yayınları ve eğitim modeli | PEFT kararlı sürümü | Bellek, eğitim süresi ve sentetik parametreler |
 | wml | src/lessons/sources.ts | Makaleler ve Nature | arXiv revizyonları | Dünya modeli deneyleri ve adaptörler |
-| jpa | src/sources.ts, src/Research.tsx | JEPA makaleleri, OpenReview ve Meta depoları | Makale revizyonları | Sabitlenmiş yayın, temsil deneyi ve kaynak yorumu |
+| jpa | src/sources.ts, src/Research.tsx | JEPA makaleleri, OpenReview ve Meta depoları | Makale ve depo revizyonları | Sabitlenmiş yayın, temsil deneyi ve kaynak yorumu |
 | prh | src/lesson.ts | Teorem makalesi ve hipotezin özgün yayını | Makale revizyonları | Teorem varsayımları, hizalama ve örnekler |
 | dtr | src/sources.ts | Pompa, NIST ve araştırma belgeleri | Belge farkı raporu | Dijital üçüzdeki fizik ve örnek saha sinyalleri |
 | pdt | src/modelState.ts, docs/ASSET-SPEC.md | KSB, ifm ve SKF referans varlık belgeleri | Sabit | Sunum geometrisi ve simüle edilen sinyaller |
 | hex | src/data/content.ts | MIT ve üreticilerin teknik belgeleri | Belge farkı raporu | Mekanik sınırlar ve örnek kontrol parametreleri |
 | dcl | src/ils/sources.json, src/data/candidates.ts, src/data/defaults.ts | vLLM, Azure Architecture, FinOps, Google SRE ve makaleler | vLLM sürümü, makale revizyonu | Dağıtım varsayımları, kullanıcı fiyatı ve senaryolar. CLD fiyatı otomatik kopyalanmaz |
-| vis | src/content/library.ts | Kaynak makaleler ve üniversite yayınları | arXiv revizyonları | Yöntemlerin tarihsel anlatımı |
+| vis | src/content/library.ts | Kaynak makaleler ve üniversite yayınları | DOI kayıt ilişkileri | Yöntemlerin tarihsel anlatımı |
 | cvl | src/content/experiments.ts, src/content/i18n.ts | Yerel görüntü işleme deney tanımları | Sabit | Katmanlar, performans deneyi ve kullanıcı görüntüsü |
 | ilm | src/catalog/regions.ts, public/models/ATTRIBUTION.md | Yerel dünya kurgusu ve varlık lisansları | Sabit | Oyun dünyası, kayıtlar, atıf ve varlıklar |

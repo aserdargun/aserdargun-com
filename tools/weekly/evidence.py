@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
@@ -105,4 +104,3 @@ class Sources:
             action()
         except Exception as error:
             self.issues.append({'record': label, 'reason': str(error)[:320]})
-

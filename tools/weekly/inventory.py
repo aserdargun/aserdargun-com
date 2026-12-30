@@ -6,14 +6,13 @@ from pathlib import Path
 import re
 import time
 from urllib.parse import urlsplit
-from evidence import ROOT, WORK, REPORT, Sources, read, save, check, fetch
+from evidence import ROOT, REPORT, Sources, read, save, check, fetch
 
 APPS = ROOT / 'apps'
 SCOPE = Path(__file__).with_name('scope.md')
 APPLE = {'price-'+m+'-mac-studio-base': 'https://www.apple.com/'+prefix+'shop/buy-mac/mac-studio'
          for m,prefix in [('us',''),('de','de/'),('tr','tr/')]}
 ROUTER = 'https://openrouter.ai/api/v1/models'
-# Public consumer price and payment pages, kept separate from launch announcements.
 
 FIXED = set('cpu aos pol ant bee pdt cvl ilm'.split())
 REPOS = {
@@ -63,6 +62,15 @@ def registry():
             continue
         if code in ['hns','sec','ctx','wfm']:
             urls = [row['url'] for row in read(base/policy['files'][0])]
+        elif code=='jpa':
+            catalog = (base/'src/sources.ts').read_text()
+            entries = re.findall(r"^    id: '([^']+)'",catalog,re.M)
+            check(len(entries)==catalog.count('    year: ') and entries,'JPA bibliography format changed')
+            urls = [v if v.startswith('https://') else 'https://arxiv.org/abs/'+v for v in entries]
+            urls += ['https://github.com/facebookresearch/'+s for s in re.findall(r"code: repo \+ '([\w.-]+)'",catalog)]
+            urls += re.findall(r"code: '(https://github.com/[^']+)'",catalog)
+        elif code=='swi':
+            urls = {r['url'] for f in policy['files'] for r in read(base/f) if r.get('url')}
         elif code=='lcl':
             catalog = read(base/'public/data/v1/catalog.json')
             for item in catalog['prices']:
@@ -70,7 +78,6 @@ def registry():
                     add(code,item['sourceUrl'],'listing')
             for u in APPLE.values():
                 add(code,u,'apple')
-
             urls = [r['url'] for r in catalog['sources']] + [r['modelCardUrl'] for r in catalog['models']]
         elif code=='aia':
             source = (base/'src/data/sources.ts').read_text()
@@ -89,7 +96,9 @@ def registry():
                 continue
             if site=='github.com':
                 m = re.match(r'https://github.com/([\w.-]+/[\w.-]+)(?:/|$)',u)
-                if m and code in ['llm','hns','aia','jpa']:
+                if m and code=='jpa':
+                    add(code,'https://api.github.com/repos/'+m[1]+'/commits/HEAD','commit')
+                elif m and code in ['llm','hns','aia','sec','ctx','gpu','arl','hex','dtr']:
                     repos.add(m[1])
                 continue
             if site=='huggingface.co':
@@ -104,7 +113,7 @@ def registry():
                 add(code,'https://arxiv.org/abs/'+paper[1],'paper')
                 continue
             if site=='doi.org':
-                if code=='vis':
+                if code in ('vis','swi','jpa','dtr','prh','ctx'):
                     add(code, 'https://api.crossref.org/works/'+u.split('doi.org/')[1],'doi')
                 continue
             if (code=='usl' and 'unsloth.ai' not in site) or u.endswith(('.sh','.png','.jpg','.zip','.pdf','.svg','.css')):
@@ -123,7 +132,7 @@ def collect():
     lanes = defaultdict(list)
     for url,r in rules.items():
         cat = r['kind']
-        lanes[cat if cat in ['paper','release','model','doi'] else 'web'].append(url)
+        lanes[cat if cat in ['paper','release','commit','model','doi'] else 'web'].append(url)
     def series(group):
         kind,urls = group
         result = {}
@@ -136,7 +145,7 @@ def collect():
                 result[url] = fetch(url,file,quick=True)
             except Exception as e:
                 result[url] = dict(url=url,error=str(e)[:140])
-            time.sleep({'paper':3.1,'release':0.5,'model':0.55,'doi':1.05}[kind])
+            time.sleep({'paper':3.1,'release':0.5,'commit':0.65,'model':0.55,'doi':1.05}[kind])
         return result
     print('Source queues', {k:len(v) for k,v in lanes.items()},flush=True)
     with ThreadPoolExecutor(5) as pool:

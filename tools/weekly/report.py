@@ -22,7 +22,7 @@ def summary():
               'Belge sayısı bir iddianın yeniden doğrulandığı anlamına gelmez.', '',
               '| Uygulama | Kaynak | Yapılandırılmış | Belge | İnceleme | Doğrulanamadı |',
               '|---|---:|---:|---:|---:|---:|']
-    for code,r in result['apps'].items():
+    for code,r in sorted(result['apps'].items()):
         row = 'Sabit' if r['fixed'] else str(r['sources'])
         lines.append(f"| {code.upper()} | {row} | {r['observed']} | {r['documents']} | {r['review']} | {r['unavailable']} |")
     for item in result['changes']:

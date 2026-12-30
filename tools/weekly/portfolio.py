@@ -1,10 +1,8 @@
 """Project reviewed fields independently. Store review evidence outside the public site."""
-import collections
 import datetime as dt
 import hashlib
 import re
-from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 from lxml import html
 from evidence import ROOT, REPORT, TODAY, Sources, check, norm, read, save
 from inventory import registry, policies, FIXED, APPS, APPLE
@@ -29,6 +27,13 @@ def machine(kind, url, data):
               and unquote(data['html_url']).lower()==f'https://github.com/{repo}/releases/tag/{tag}'.lower(),
               'wrong project or unstable release '+str(tag)[:90])
         return dict(tag=tag, published=date(data['published_at']))
+    if kind=='commit':
+        repo = url.split('/repos/')[1].split('/commits/')[0]
+        revision = data['sha']
+        check(re.fullmatch('[a-f0-9]{40}',revision) and
+              data['html_url'].lower()==f'https://github.com/{repo}/commit/{revision}'.lower(),
+              'repository HEAD does not match cited repository')
+        return dict(revision=revision,modified=date(data['commit']['committer']['date']))
     if kind=='model':
         name = url.split('/api/models/')[1]
         check(name.lower()==data['modelId'].lower() and re.fullmatch('[a-f0-9]{40}',data['sha'])
@@ -135,7 +140,7 @@ class Observations:
         self.fresh.add(url)
 
     def scan(self,url,kind):
-        if kind in ['model','release','doi','openrouter']:
+        if kind in ['model','release','commit','doi','openrouter']:
             self.record(url,machine(kind,url,self.s.json(url)))
         elif kind=='paper':
             self.record(url,paper(url,self.source(url).read_bytes()))

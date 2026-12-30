@@ -15,6 +15,26 @@ class WeeklyTests(unittest.TestCase):
         self.assertTrue(all('cld' not in x['apps'] for x in reports.values()))
         self.assertTrue(all(set(r['apps']).isdisjoint(FIXED) for r in reports.values()))
 
+    def test_constructed_urls_and_secondary_collections(self):
+        rules = registry()
+        def urls(code,kind):
+            return {url for url,r in rules.items() if code in r['apps'] and r['kind']==kind}
+        self.assertIn('https://arxiv.org/abs/2301.08243',urls('jpa','paper'))
+        self.assertGreaterEqual(len(urls('jpa','paper')),11)
+        self.assertIn('https://api.github.com/repos/facebookresearch/ijepa/commits/HEAD',urls('jpa','commit'))
+        self.assertNotIn('https://arxiv.org/abs/',rules)
+        self.assertIn('https://arxiv.org/abs/2308.00352',urls('swi','paper'))
+        self.assertIn('https://api.github.com/repos/mitre-atlas/atlas-data/releases/latest',urls('sec','release'))
+        self.assertNotIn('https://github.com/facebookresearch/',rules)
+
+    def test_repository_identity_is_bound_to_revision(self):
+        url='https://api.github.com/repos/org/p/commits/HEAD'
+        row=dict(sha='a'*40,html_url='https://github.com/org/p/commit/'+'a'*40,
+                 commit={'committer':{'date':'2025-01-10T12:00:00Z'}})
+        self.assertEqual(machine('commit',url,row)['revision'],row['sha'])
+        with self.assertRaises(ValueError):
+            machine('commit',url,dict(row,sha='c'*40))
+
     def test_reject_missing_ambiguous_and_nonpositive(self):
         for value in [0,-1,'NaN','Infinity']:
             with self.assertRaises(ValueError):

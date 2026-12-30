@@ -38,6 +38,18 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://api.crossref.org/works/10.1007/BF00462870": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1007/bf00462870",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://api.crossref.org/works/10.1016/0004-3702(81)90024-2": {
       "apps": [
         "vis"
@@ -69,6 +81,18 @@
       "kind": "doi",
       "value": {
         "doi": "10.1109/34.888718",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/3477.484436": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/3477.484436",
         "updates": [],
         "relations": []
       },
@@ -184,6 +208,18 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://api.crossref.org/works/10.1162/106454699568700": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1162/106454699568700",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://api.github.com/repos/Aider-AI/aider/releases/latest": {
       "apps": [
         "hns"
@@ -195,6 +231,28 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://api.github.com/repos/Dao-AILab/flash-attention/releases/latest": {
+      "apps": [
+        "gpu"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v2.8.3.post2",
+        "published": "2026-10-13"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/GenAI-Security-Project/agent-control-standard/releases/latest": {
+      "apps": [
+        "sec"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.1.6",
+        "published": "2026-12-03"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://api.github.com/repos/InternLM/lmdeploy/releases/latest": {
       "apps": [
         "llm"
@@ -203,6 +261,17 @@
       "value": {
         "tag": "v0.18.0",
         "published": "2026-09-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/KhronosGroup/glTF-Blender-IO/releases/latest": {
+      "apps": [
+        "hex"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "2.79",
+        "published": "2020-02-20"
       },
       "checkedAt": "2026-12-30"
     },
@@ -283,6 +352,50 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://api.github.com/repos/facebookresearch/ijepa/commits/HEAD": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "commit",
+      "value": {
+        "revision": "52c1ae95d05f743e000e8f10a1f3a79b10cff048",
+        "modified": "2023-06-13"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/facebookresearch/jepa/commits/HEAD": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "commit",
+      "value": {
+        "revision": "51c59d518fc63c08464af6de585f78ac0c7ed4d5",
+        "modified": "2025-02-27"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/facebookresearch/vjepa2/commits/HEAD": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "commit",
+      "value": {
+        "revision": "204698b45b3712590f06245fbfba32d3be539812",
+        "modified": "2026-03-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/galilai-group/lejepa/commits/HEAD": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "commit",
+      "value": {
+        "revision": "c293d291ca87cd4fddee9d3fffe4e914c7272052",
+        "modified": "2026-01-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest": {
       "apps": [
         "llm"
@@ -357,6 +470,17 @@
       "value": {
         "tag": "v1.66.1",
         "published": "2026-12-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/mitre-atlas/atlas-data/releases/latest": {
+      "apps": [
+        "sec"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v2026.12",
+        "published": "2026-12-23"
       },
       "checkedAt": "2026-12-30"
     },
@@ -459,6 +583,17 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://api.github.com/repos/triton-lang/Triton-to-tile-IR/releases/latest": {
+      "apps": [
+        "gpu"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v3.7.1-tileir-13.4.0",
+        "published": "2026-09-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://api.github.com/repos/turboderp-org/exllamav3/releases/latest": {
       "apps": [
         "llm"
@@ -492,6 +627,17 @@
       "value": {
         "tag": "v0.36.0",
         "published": "2026-12-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/0709.1916": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2007-09-12"
       },
       "checkedAt": "2026-12-30"
     },
@@ -630,6 +776,7 @@
     },
     "https://arxiv.org/abs/2301.08243": {
       "apps": [
+        "jpa",
         "prh"
       ],
       "kind": "paper",
@@ -661,6 +808,17 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://arxiv.org/abs/2305.14325": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2023-05-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://arxiv.org/abs/2305.14627": {
       "apps": [
         "ctx"
@@ -680,6 +838,28 @@
       "value": {
         "version": 3,
         "revised": "2023-11-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2308.00352": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 7,
+        "revised": "2024-11-01"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2308.08155": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2023-10-03"
       },
       "checkedAt": "2026-12-30"
     },
@@ -751,12 +931,46 @@
     },
     "https://arxiv.org/abs/2404.08471": {
       "apps": [
+        "jpa",
         "wfm"
       ],
       "kind": "paper",
       "value": {
         "version": 1,
         "revised": "2024-02-15"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2406.04692": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2024-06-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2407.01489": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2024-10-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2503.13657": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2025-10-26"
       },
       "checkedAt": "2026-12-30"
     },
@@ -771,6 +985,94 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://arxiv.org/abs/2506.09985": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2025-06-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2507.02915": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2026-09-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2510.10047": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2025-10-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2511.08544": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2025-11-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2512.08296": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-04-08"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2512.10942": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2026-02-02"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2603.14482": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-06-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2603.19312": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-06-03"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://arxiv.org/abs/2604.18572": {
       "apps": [
         "prh"
@@ -779,6 +1081,17 @@
       "value": {
         "version": 3,
         "revised": "2026-10-01"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2605.29790": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2026-10-13"
       },
       "checkedAt": "2026-12-30"
     },
@@ -793,6 +1106,39 @@
       },
       "checkedAt": "2026-12-30"
     },
+    "https://arxiv.org/abs/2606.09646": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-10-30"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2607.12861": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2026-07-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2608.06587": {
+      "apps": [
+        "swi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2026-08-06"
+      },
+      "checkedAt": "2026-12-30"
+    },
     "https://arxiv.org/abs/2610.39302": {
       "apps": [
         "prh"
@@ -801,6 +1147,28 @@
       "value": {
         "version": 1,
         "revised": "2026-10-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2611.08156": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2026-11-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2612.28528": {
+      "apps": [
+        "jpa"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2026-12-17"
       },
       "checkedAt": "2026-12-30"
     },
