@@ -10,9 +10,11 @@
     "stop": "node tools/stop.mjs",
     "check:js": "node --check scripts.js",
     "test:deployment": "node --test tools/deployment.test.mjs tools/public-files.test.mjs tools/verify-action-pins.test.mjs",
+    "test:portfolio": "node --test tools/portfolio-build.test.mjs tools/lab-release.test.mjs cloudflare/*.test.mjs",
     "test:environment": "node --test tools/environment.test.mjs",
     "test:portrait": "node --test tools/validate-portrait-canvas.mjs",
-    "test:data": "node --test tools/verify-applications.test.mjs tools/living-system-data.test.mjs tools/portfolio-phase-one.test.mjs tools/application-hierarchy.test.mjs tools/pol-integration.test.mjs tools/pol-companion.test.mjs",    "generate:portfolio": "node tools/portfolio-registry.mjs",
+    "test:data": "node --test tools/verify-applications.test.mjs tools/living-system-data.test.mjs tools/portfolio-phase-one.test.mjs tools/application-hierarchy.test.mjs tools/pol-integration.test.mjs tools/pol-companion.test.mjs",
+    "generate:portfolio": "node tools/portfolio-registry.mjs",
     "check:portfolio": "node tools/portfolio-registry.mjs --check",
     "generate:site": "node tools/portfolio-registry.mjs && node tools/render-living-system.mjs",
     "check:generated": "node tools/portfolio-registry.mjs --check && node tools/render-living-system.mjs --check",
@@ -29,7 +31,7 @@
     "audit:releases": "node tools/audit-release-identities.mjs",
     "validate:site": "node tools/validate-site.mjs",
     "validate:codex": "npm test",
-    "test": "npm run check:js && npm run test:deployment && npm run test:environment && npm run test:portrait && npm run test:stop && npm run test:data && npm run test:archive && npm run test:render && npm run check:generated && npm run test:navigation && npm run validate:site",
+    "test": "npm run check:js && npm run test:deployment && npm run test:portfolio && npm run test:environment && npm run test:portrait && npm run test:stop && npm run test:data && npm run test:archive && npm run test:render && npm run check:generated && npm run test:navigation && npm run validate:site",
     "build:site": "node tools/public-files.mjs"
   }
 }

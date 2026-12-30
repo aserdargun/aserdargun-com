@@ -1,3 +1,4 @@
+import { archiveUrls, escapeHtml, label as localeText } from "./site-markup.mjs";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -19,26 +20,6 @@ const USAGE = "Usage: node tools/archive-now.mjs --week YYYY-Www";
 const SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
 const XML_PREDEFINED_ENTITIES = new Set(["amp", "lt", "gt", "quot", "apos"]);
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
-
-function localeText(locale, english, turkish) {
-  return locale === "tr" ? turkish : english;
-}
-
-function archiveUrls(week) {
-  return {
-    en: `https://aserdargun.com/now/archive/${week}/`,
-    tr: `https://aserdargun.com/tr/now/archive/${week}/`,
-  };
-}
 
 export function planNowArchive({ rootDir, data, week }) {
   if (typeof rootDir !== "string" || rootDir.trim() === "") {

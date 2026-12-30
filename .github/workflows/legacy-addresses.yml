@@ -24,10 +24,11 @@ jobs:
           CODES: ${{ inputs.codes }}
         run: |
           node --input-type=module <<'NODE'
-          import { legacyApplicationCodes as allowed } from './tools/application-links.mjs';
+          import { legacyApplicationCodes as legacyCodes } from './tools/application-links.mjs';
+          import { selectCodes } from './tools/portfolio/config.mjs';
           import { appendFileSync } from 'node:fs';
-          const selected = process.env.CODES.trim() === 'all' ? allowed : process.env.CODES.trim().split(/\s+/);
-          if (selected.some(c => !allowed.includes(c)) || new Set(selected).size !== selected.length) throw Error('Invalid selection');
+          const input = process.env.CODES.trim();
+          const selected = selectCodes(input === 'all' ? [] : input.split(/\s+/), legacyCodes);
           const release = await fetch('https://aserdargun.com/portfolio-release.json').then(r => r.json());
           for (const code of selected) {
             const marker = release.apps.find(app => app.code === code);

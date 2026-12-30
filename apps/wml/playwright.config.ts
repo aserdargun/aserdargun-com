@@ -2,7 +2,10 @@ import { defineConfig } from '@playwright/test'
 const production = !!process.env.WML_E2E_PRODUCTION
 const remoteURL = process.env.WML_E2E_URL
 const previewPort = process.env.WML_E2E_PORT || '5189'
-const baseURL = remoteURL || (production ? `http://127.0.0.1:${previewPort}` : 'http://127.0.0.1:5188')
+const previewURL = `http://127.0.0.1:${previewPort}`
+const devURL = 'http://127.0.0.1:5188'
+const localDevelopment = !production && !remoteURL
+const reuseExistingServer = !process.env.CI
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 45000,
@@ -10,7 +13,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   use: {
-    baseURL,
+    baseURL: remoteURL || (production ? previewURL : devURL),
     viewport: { width: 1440, height: 1040 },
     headless: true,
     trace: 'retain-on-failure',
@@ -23,13 +26,19 @@ export default defineConfig({
       ],
     },
   },
-  webServer: remoteURL ? undefined : {
-    // The production run must serve the artifact with the Azure globalHeaders
-    // applied; `vite preview` omits them, which is how a policy that breaks the
-    // page used to pass CI and fail only on the public site.
-    command: production ? `npm run preview:release -- --port ${previewPort}` : 'npm run dev',
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 30000,
-  },
+  // Vite's dev server has its own headers. The policy and WebAssembly checks
+  // must exercise the exported files under the production headers in both modes.
+  projects: localDevelopment ? [
+    { name: 'development', testIgnore: '**/security-headers.spec.ts' },
+    { name: 'release-headers', testMatch: '**/security-headers.spec.ts', use: { baseURL: previewURL } },
+  ] : undefined,
+  webServer: remoteURL ? undefined : [
+    ...(localDevelopment ? [{ command: 'npm run dev', url: devURL, reuseExistingServer }] : []),
+    {
+      command: `${localDevelopment ? 'npm run build && ' : ''}npm run preview:release -- --port ${previewPort}`,
+      url: previewURL,
+      reuseExistingServer,
+      timeout: 60000,
+    },
+  ],
 })

@@ -7,7 +7,7 @@ import { readApplicationRelease, readPortfolio } from "./portal-release.mjs";
 
 const app = {
   code: "aos", path: "/aos/", sha: "a".repeat(40), repository: "aserdargun/aserdargun-com",
-  sha256: "b".repeat(64), indexSha256: createHash("sha256").update("AOS").digest("hex"),
+  files: 1, bytes: 3, sha256: "b".repeat(64), indexSha256: createHash("sha256").update("AOS").digest("hex"),
 };
 const release = { repository: app.repository, commit: "c".repeat(40), runId: "123", apps: [app] };
 const fixture = (marker, html = "AOS") => async address => {
@@ -20,6 +20,9 @@ test("the application must match both the live index and the portal manifest", a
   await assert.rejects(read(app, "stale"), /does not match/);
   await assert.rejects(read({ ...app, sha: "f".repeat(40) }), /does not match/);
   await assert.rejects(read({ ...app, code: "dtr" }), /does not match/);
+  for (const key of ["bytes", "files"]) {
+    await assert.rejects(read({ ...app, [key]: app[key] + 1 }), /does not match/);
+  }
   await assert.rejects(readApplicationRelease("ctm", release), /Unknown/);
 });
 test("only a successful portal deployment on main can confirm the live run", async () => {

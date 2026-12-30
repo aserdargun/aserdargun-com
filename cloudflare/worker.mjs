@@ -1,10 +1,8 @@
 import { archive } from "./archive.mjs";
-
-const largeFile = "/cpu/physical/rv32im.gds";
-const localeApp = /^\/(ctx|evl|hns|lcl|llm|sec)\/(tr|en)(\/|$)/;
+import { entryRedirects, largeAsset, spaEntry } from "../tools/portfolio/routes.mjs";
 
 async function streamAsset(request, assets) {
-  const parts = await Promise.all([0,1].map(i=>assets.fetch(new URL(largeFile+"."+i, request.url))));
+  const parts = await Promise.all([0,1].map(i=>assets.fetch(new URL(largeAsset+"."+i, request.url))));
   if (parts.some(p=>p.status !== 200)) return new Response("Asset unavailable", {status:502});
   const length = parts.reduce((n,p)=>n+Number(p.headers.get("Content-Length")),0);
   const headers = {
@@ -29,16 +27,16 @@ export default {
     const path = url.pathname;
     if (path === "/api/archive") return archive(request, env.AZURE_STORAGE_TARGET);
     if (!["GET","HEAD"].includes(request.method)) return new Response("Method not allowed", {status:405});
-    if (path === largeFile) return streamAsset(request, env.ASSETS);
+    if (path === largeAsset) return streamAsset(request, env.ASSETS);
     const next = /^\/en(\/|$)/.test(path) ? "/" :
-      path === "/ctx/" ? "/ctx/en/pipeline" : path === "/evl/" ? "/evl/en/" : null;
+      entryRedirects[path];
     if (next) {
       url.pathname = next;
       return Response.redirect(url.href, next === "/" ? 301 : 302);
     }
-    const route = path.match(localeApp);
-    if (route && !/\.[\w]{1,9}$/.test(path)) {
-      url.pathname = "/"+route[1]+"/";
+    const entry = spaEntry(path);
+    if (entry) {
+      url.pathname = entry;
       return env.ASSETS.fetch(new Request(url, request));
     }
     return env.ASSETS.fetch(request);

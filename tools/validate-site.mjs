@@ -1,3 +1,4 @@
+import { publicCodes as expectedPublicApplicationCodes } from "./portfolio/config.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { applicationUrl, applicationLocaleRoutes } from "./application-links.mjs";
 import { systemFocusApplications } from "./system-focus.mjs";
@@ -20,11 +21,6 @@ import {
   validatePublicIndexCoverage,
 } from "./public-html-contract.mjs";
 
-const expectedPublicApplicationCodes = [
-  "aia", "cpu", "rtx", "llm", "hns", "dpl", "cul", "aos", "sec", "ctx", "mem", "evl", "usl", "gpu",
-  "pol", "cld", "lcl", "wfm", "swi", "ant", "bee", "itl", "eng", "gex", "tfl", "arl",
-  "adp", "wml", "jpa", "prh", "rsi", "dtr", "pdt", "hex", "dcl", "agr", "vis", "cvl", "ilm",
-].sort();
 // Copy that describes a structure the site no longer has must not come back.
 const retiredOverviewCopy = /five connected layers|five\s*[—-]\s*layer|beş katman/i;
 const expectedPrivateApplicationCodes = ["nxt", "stk", "inf"].sort();
@@ -85,26 +81,19 @@ const expectedTurkishBridges = [
 ];
 const expectedAnchors = ["top", "learning"];
 const expectedAssetVersion = "20261229-map-focus";
-const expectedStylesheetHref = "/styles.css?v=20261229-map-focus";
+const expectedStylesheetHref = `/styles.css?v=${expectedAssetVersion}`;
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
-const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => {
-  const repository = `apps/${code}`;
-  return {
-    code, repository,
-    repositoryUrl: `https://github.com/aserdargun/${"aserdargun-com/tree/main/" + repository}`,
-    productLabel: `aserdargun.com/${code}`,
-  };
-}).map((row) => ({
-  code: row.code,
-  repository: row.repository,
-  repositoryUrl: row.repositoryUrl,
+const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => ({
+  code,
+  repository: `apps/${code}`,
+  repositoryUrl: `https://github.com/aserdargun/aserdargun-com/tree/main/apps/${code}`,
   repositoryTarget: "_blank",
   repositoryRel: "noreferrer",
   repositoryArrow: "↗",
   repositoryArrowAriaHidden: "true",
   productTarget: "_blank",
   productRel: "noreferrer",
-  productLabel: row.productLabel,
+  productLabel: `aserdargun.com/${code}`,
   productArrow: "↗",
   productArrowAriaHidden: "true",
 }));

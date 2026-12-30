@@ -12,9 +12,13 @@ export const applicationLocaleRoutes = {
   gex: { en: '/anatomy?lang=en', tr: '/anatomy?lang=tr' },
 };
 
-// Path-native lessons have never had a standalone Azure hostname.
-export const legacyApplicationCodes = Object.keys(applicationLocaleRoutes)
-  .filter(code => !['jpa', 'prh', 'rsi'].includes(code)).sort();
+// These are provisioned hostnames. Adding a catalog entry must never create a
+// redirect target or assume the corresponding Azure credentials exist.
+export const legacyApplicationCodes = Object.freeze([
+  "adp", "agr", "aia", "ant", "aos", "arl", "bee", "cld", "cpu", "ctx", "cul", "cvl",
+  "dcl", "dpl", "dtr", "eng", "evl", "gex", "gpu", "hex", "hns", "ilm", "itl", "lcl",
+  "llm", "mem", "pdt", "pol", "rtx", "sec", "swi", "tfl", "usl", "vis", "wfm", "wml",
+]);
 
 export function applicationUrl(application, locale) {
   if (!['en', 'tr'].includes(locale)) throw new Error(`Unsupported site locale: ${locale}`);
