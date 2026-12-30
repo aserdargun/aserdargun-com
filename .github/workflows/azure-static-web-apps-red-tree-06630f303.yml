@@ -4,10 +4,10 @@ on:
   push:
     branches:
       - main
-    paths-ignore: ['apps/ctm/**', 'cloudflare/**', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
+    paths-ignore: ['apps/ctm/**', 'cloudflare/README.md', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   pull_request:
     branches: [main]
-    paths-ignore: ['apps/ctm/**', 'cloudflare/**', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
+    paths-ignore: ['apps/ctm/**', 'cloudflare/README.md', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   workflow_dispatch:
 
 permissions:
@@ -100,3 +100,47 @@ jobs:
           production_branch: main
           output_location: ""
           skip_app_build: true
+
+  deploy_cloudflare:
+    name: Publish and verify Cloudflare mirror
+    needs: build_and_deploy_job
+    if: github.repository == 'aserdargun/aserdargun-com' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: cloudflare
+      url: https://aserdargun-com.aserdargun.workers.dev
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: '.nvmrc'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: portfolio-*
+          path: .portfolio-build/
+          merge-multiple: true
+      - name: Assemble and validate this run's public assets
+        run: |
+          node tools/portfolio-build.mjs compose
+          node cloudflare/prepare.mjs
+          npm ci --prefix cloudflare/cli --ignore-scripts --no-audit --no-fund
+          cloudflare/cli/node_modules/.bin/wrangler deploy --config cloudflare/wrangler.jsonc --keep-vars --dry-run
+      - name: Verify the exact Azure release before mirroring
+        run: node cloudflare/verify-release.mjs azure
+      - name: Publish only the existing portfolio Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing Cloudflare deployment credentials"; exit 1; }
+          cloudflare/cli/node_modules/.bin/wrangler deploy --config cloudflare/wrangler.jsonc --keep-vars
+      - name: Compare the Worker with the verified Azure release
+        run: |
+          node cloudflare/verify-release.mjs cloudflare
+          echo "Azure and [Cloudflare](https://aserdargun-com.aserdargun.workers.dev/) verified for $GITHUB_SHA (run $GITHUB_RUN_ID). Checked all application entries, both homepages, weekly data, CPU layout and a read-only archive request." >> "$GITHUB_STEP_SUMMARY"

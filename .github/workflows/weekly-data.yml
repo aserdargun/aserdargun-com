@@ -49,7 +49,7 @@ jobs:
         run: python tools/weekly/cld.py
       - name: Refresh the portfolio, prepare both languages and verify the candidate
         run: bash tools/weekly/prepare.sh
-      - name: Publish verified revisions and wait for Azure
+      - name: Publish verified revisions and wait for Azure and Cloudflare
         if: github.event_name == 'schedule' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}

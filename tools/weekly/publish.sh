@@ -8,8 +8,8 @@ git merge-base --is-ancestor "$GITHUB_SHA" "$sha"
 [[ $(gh api "repos/$repo/commits/main" --jq .sha) == "$GITHUB_SHA" ]] || { echo "::error::main changed. Rerun from the new main commit."; exit 1; }
 if [[ "$sha" != "$GITHUB_SHA" ]]; then
   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
-elif curl --fail --silent --max-time 30 https://aserdargun.com/portfolio-release.json | jq -e --arg sha "$sha" '.commit == $sha' >/dev/null; then
-  echo "No changes. The current commit is already live."
+elif node cloudflare/verify-release.mjs current "$sha"; then
+  echo "No changes. Azure and Cloudflare already serve the current release."
   exit 0
 fi
 # Push events caused by GITHUB_TOKEN do not start deployment workflows.

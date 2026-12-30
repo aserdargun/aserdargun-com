@@ -87,7 +87,8 @@ redirect itself changes. Keep these resources while DNS still points at them.
 
 [The Cloudflare mirror](https://aserdargun-com.aserdargun.workers.dev/) serves
 the same static release from Workers and shares AGR's append-only data store.
-The [release guide](cloudflare/README.md) explains how to sync a verified build.
+GitHub Actions publishes and checks this copy after each successful Azure deployment.
+See the [release guide](cloudflare/README.md) for verification and recovery.
 
 ### JEPA Lab under /jpa/
 

@@ -4,7 +4,34 @@ The Worker uses the Azure release artifacts for the public portfolio, its 38
 application subdirectories and the pinned JEPA Lab snapshot. The deployment has
 a workers.dev address. Its configuration contains no custom domains or DNS rules.
 
-## Release
+## Automatic deployment
+
+The portal workflow runs a separate Cloudflare job after its production Azure
+upload succeeds on `main`. Pull requests can test the adapter without publishing.
+The job reuses the same six build artifacts, verifies their hashes and rebuilds
+the release manifest with the exact Git commit and GitHub run ID. A dry run
+and live checks on aserdargun.com must pass before Wrangler can publish.
+
+The GitHub environment `cloudflare` allows only the `main` branch. Store
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` there. Use a Cloudflare
+[account token](https://developers.cloudflare.com/workers/authorization/)
+scoped to **Specified Workers** with **Individual Workers Editor** on
+`aserdargun-com`. No DNS or zone access is required. Only the upload step
+receives these secrets. The CLI and its dependencies are locked in `cli/`.
+
+Both endpoints must match the local manifest and application entry hashes,
+including the pinned JEPA snapshot. The checks also compare both homepages,
+weekly-data.json and the reassembled CPU layout, and check the archive with a
+read-only request. A mismatch fails the workflow. The weekly data job waits
+for this workflow and initiates a fresh deployment if no data changed but
+the mirror is missing or serving a different release or data file.
+
+If Cloudflare fails after Azure is live, fix the cause and rerun the failed
+job while that Azure release is still current and its artifacts are available.
+Otherwise run the portal workflow on the current main branch. A fresh
+deployment replaces both copies. The local procedure below is a fallback.
+
+## Manual recovery
 
 Use Node.js 22, the authenticated GitHub CLI and an authenticated Wrangler CLI.
 Fetch the current main branch and run these commands from the repo root while
@@ -24,7 +51,7 @@ The script checks the published run and source commit, uses a temporary Git
 worktree to reproduce the public release, compares the manifests and uploads
 the Worker with `--keep-vars`. If GitHub has already expired the artifacts,
 run the main portal workflow again, confirm the new production release and
-repeat the sync. The mirror is updated explicitly after a release.
+let the automatic mirror job finish.
 
 ## Runtime checks
 
