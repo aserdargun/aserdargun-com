@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "applications": [
     {
       "code": "aia",
@@ -759,8 +759,8 @@
       },
       "shortName": "CLD",
       "description": {
-        "en": "A source-backed decision tool comparing pre-tax USD costs for cloud services available from Türkiye.",
-        "tr": "Türkiye’den erişilebilen bulut servislerini kaynaklı, vergiler hariç USD maliyetleriyle karşılaştıran karar destek aracı."
+        "tr": "Bulut fiyatlarının ve ECB kurlarının tarihlerini bir örnekle incele. 41 arşiv teklifini kaynaklarıyla karşılaştır. Güncel fiyat sıralaması kapalı.",
+        "en": "Explore how cloud price dates and ECB rates interact. Inspect 41 archived offers and their sources. Current price ranking is disabled."
       },
       "type": "tool",
       "status": "live",
@@ -774,11 +774,11 @@
       ],
       "productionUrl": "https://aserdargun.com/cld/",
       "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cld",
-      "researchCutoff": "2026-10-23",
-      "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "167c2929c4f3be7b06a8d1ee4d2f022acde5ab9e",
-      "sourceCount": 77,
+      "researchCutoff": "2026-12-29",
+      "lastVerified": "2026-12-30",
+      "lastReleased": "2026-12-30",
+      "releaseSha": "89d01d6c312420b5d043aeacb60a5224cd4a20ec",
+      "sourceCount": 78,
       "claimCount": null,
       "evidencePolicy": "primary-source-backed",
       "upstreamApps": [
