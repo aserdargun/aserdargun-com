@@ -231,7 +231,7 @@
     "versions": []
   },
   "https://claude.com/connectors": {
-    "sha256": "c51c56f37baad24c7f4254da8144c45e7398232e8e9abd63264e29334c9f88e6",
+    "sha256": "6784827384854f6202fe054e04a37c64b0e10660915c5dfb650e9986d69c9a5d",
     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
     "sections": [
       "Popular plugins",
@@ -922,7 +922,7 @@
     "versions": []
   },
   "https://docs.langchain.com/oss/javascript/concepts/memory": {
-    "sha256": "f002bd0db189614262a9bf71115dc6aefee97ae9d7c51f4a4c616af19ce0cc4e",
+    "sha256": "a5f59a62f88df0b16eb82c4abc05e809a5a24265a7c69fc10243743c75b1058c",
     "title": "Memory overview - Docs by LangChain",
     "sections": [
       "Short-term memory",
@@ -933,7 +933,7 @@
     "versions": []
   },
   "https://docs.langchain.com/oss/javascript/langgraph/persistence": {
-    "sha256": "d0027484e32ac939e703855946492ef40e71d70f07cd89ede7f923bd7960710e",
+    "sha256": "74148a78ed07b27f29b14efbddf821b27ccaa4468ed27f9af6ba8cd0eb4d04d6",
     "title": "Persistence - Docs by LangChain",
     "sections": [
       "Quickstart",
@@ -1414,7 +1414,7 @@
     ]
   },
   "https://docs.nvidia.com/dynamo/dev/": {
-    "sha256": "2413887c3b963809b95fd1ab8e9b82fe10a4a4d672b53ceb3953b40335d82bef",
+    "sha256": "3092684d2713e775c121a72825813e175a8692203a43f8f8e43a06b01d46829b",
     "title": "Dynamo | NVIDIA Dynamo Documentation",
     "sections": [
       "See Dynamo in action",
@@ -1711,6 +1711,155 @@
       "Key features #",
       "Install #",
       "Deploy your first model #"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/latest/design/paged_attention/": {
+    "sha256": "0a530f152e295a485fee1f1366c7d082b42139d2f57637da8e731cedb2271cb7",
+    "title": "Paged Attention - vLLM",
+    "sections": [
+      "Paged Attention ¶",
+      "Inputs ¶",
+      "Concepts ¶",
+      "Query ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/latest/examples/disaggregated/disaggregated_encoder/": {
+    "sha256": "928f5b98de869d479a6cadb4aeac058c64cc8bf30dda08468a1bccbe064aabb2",
+    "title": "Disaggregated Encoder - vLLM",
+    "sections": [
+      "Disaggregated Encoder ¶",
+      "Run the examples ¶",
+      "Configure workers manually ¶",
+      "Proxy Instance Flags ( disagg_epd_proxy.py ) ¶"
+    ],
+    "versions": [
+      "0.0.0",
+      "127.0.0"
+    ]
+  },
+  "https://docs.vllm.ai/en/latest/features/quantization/online/": {
+    "sha256": "3445ea9c8f1303bfb700774b6907c1fcf07e747a379731270383b05693b8bd97",
+    "title": "Online Quantization - vLLM",
+    "sections": [
+      "Online Quantization ¶",
+      "Quick Start ¶",
+      "Supported Schemes ¶",
+      "ROCm Gemma 4 GELU + FP8 fusion ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/latest/features/speculative_decoding/acceptance_metrics/": {
+    "sha256": "e3a4cc084267a556ab5335581e0d65f8fe17d406bb5366bc031f1255825dd3dc",
+    "title": "Per-Request Acceptance Metrics - vLLM",
+    "sections": [
+      "Per-Request Acceptance Metrics ¶",
+      "Enabling ¶",
+      "Response Format ¶",
+      "Streaming ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/latest/getting_started/installation/gpu/": {
+    "sha256": "9f0a61e70692287afd0545f08c8d1b7842bdc894eac0c2e3c2bed306a8c992be",
+    "title": "GPU - vLLM",
+    "sections": [
+      "GPU ¶",
+      "Requirements ¶",
+      "Set up using Python ¶",
+      "Create a new Python environment ¶"
+    ],
+    "versions": [
+      "0.14.0",
+      "0.18.0",
+      "7.2.1",
+      "7.0.2",
+      "0.33.0",
+      "0.32.0"
+    ]
+  },
+  "https://docs.vllm.ai/en/latest/serving/context_parallel_deployment/": {
+    "sha256": "bd0ef0348496d2171c1c4ff47b65ae74abecbf57bf1d61f0ccb29a6b652f173f",
+    "title": "Context Parallel Deployment - vLLM",
+    "sections": [
+      "Context Parallel Deployment ¶",
+      "Parallelism modes ¶",
+      "Sizing GPUs and parallel dimensions ¶",
+      "GPU count ¶"
+    ],
+    "versions": [
+      "0.7.6"
+    ]
+  },
+  "https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/": {
+    "sha256": "a730dddf677e9e9580e9bc24011307cd1e6a7aeb3b3c03a5534ab930c97b3544",
+    "title": "Expert Parallel Deployment - vLLM",
+    "sections": [
+      "Expert Parallel Deployment ¶",
+      "Prerequisites ¶",
+      "DeepEP GIN barrier patch diagnostics ¶",
+      "Backend Selection Guide ¶"
+    ],
+    "versions": [
+      "2.30.4",
+      "0.3.14",
+      "1.2.4",
+      "168.1.100",
+      "192.168.1"
+    ]
+  },
+  "https://docs.vllm.ai/en/stable/": {
+    "sha256": "af5b853ad00d51a2fc126cab795ead5d5207cc18035c2ec601de020fd27c9c86",
+    "title": "vLLM",
+    "sections": [
+      "Welcome to vLLM ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/stable/design/cuda_graphs/": {
+    "sha256": "f3966dcdddf369f8b455fa9ab6a7d07bdab8276f4e1313ba81741f58ff5c8eb9",
+    "title": "CUDA Graphs - vLLM",
+    "sections": [
+      "CUDA Graphs ¶",
+      "Motivation ¶",
+      "CudagraphModes ¶",
+      "Detailed Design ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/stable/design/metrics/": {
+    "sha256": "c4e67f2df3c5254e3e1f0554f4c35ee99999f90be7e74aff64c483458b4cc3fd",
+    "title": "Metrics - vLLM",
+    "sections": [
+      "Metrics ¶",
+      "Objectives ¶",
+      "Background ¶",
+      "Metrics Overview ¶"
+    ],
+    "versions": [
+      "0.0.0"
+    ]
+  },
+  "https://docs.vllm.ai/en/stable/features/quantization/": {
+    "sha256": "dab3fbf7bc4401742c439e7184c9be76aa40bfd7d78cd931e720c943b6379f12",
+    "title": "Quantization - vLLM",
+    "sections": [
+      "Quantization ¶",
+      "Selecting Linear Backends ¶",
+      "Hadamard Input Transforms (QuIP) ¶",
+      "Activation Quantization Fallbacks ¶"
+    ],
+    "versions": []
+  },
+  "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/": {
+    "sha256": "938a8786a44014de6935125f9050b6231cb78f566c0e83a6e45d21742c840955",
+    "title": "Parallelism and Scaling - vLLM",
+    "sections": [
+      "Parallelism and Scaling ¶",
+      "Distributed inference strategies for a single-model replica ",
+      "Distributed serving of Mixture of Experts ( MoE ) models ¶",
+      "Single-node deployment ¶"
     ],
     "versions": []
   },
@@ -2043,7 +2192,7 @@
     "versions": []
   },
   "https://help.openai.com/en/articles/10169521-projects-in-chatgpt": {
-    "sha256": "62bd3edfe145354b850cf390b962b1219291baeed754b5f8313e350035322a17",
+    "sha256": "7ba339d87368720160e2e3d17031fc0a7495b6fa2886be4e073b0d8f6f44ecc2",
     "title": "Projects in ChatGPT | OpenAI Help Center",
     "sections": [
       "Projects in ChatGPT",
@@ -2054,7 +2203,7 @@
     "versions": []
   },
   "https://help.openai.com/en/articles/10291617-tasks-in-chatgpt": {
-    "sha256": "ebd188674995def29d70171ac134b390d2236b9931e7f2794b1c264d0afb84d3",
+    "sha256": "4b34f556d9c31532f010fb22ad8ff47db158a1aec104b23f3b999dbb468e8198",
     "title": "Scheduled tasks in ChatGPT | OpenAI Help Center",
     "sections": [
       "Scheduled tasks in ChatGPT",
@@ -2065,7 +2214,7 @@
     "versions": []
   },
   "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt": {
-    "sha256": "cc79adeabe4351389e2773f9a020f4dd7733431e9c7d9264cfeeb72a85c11b7a",
+    "sha256": "72ca4723bfeb7441a2ab1deb9c8a690b1f4b6a1ba2434fc4e31f2f3577cca929",
     "title": "Deep research in ChatGPT | OpenAI Help Center",
     "sections": [
       "Deep research in ChatGPT",
@@ -2098,7 +2247,7 @@
     "versions": []
   },
   "https://help.openai.com/en/articles/8590148-memory-faq": {
-    "sha256": "93719273952fa31a193a2aea70ab9b86db300191bc9f374470bc2354bdde040c",
+    "sha256": "69f3a876bd6b283975a39a7e78ddc64636df4e86b81a8ee607d0e86278b6d412",
     "title": "Memory in ChatGPT | OpenAI Help Center",
     "sections": [
       "Memory in ChatGPT",
@@ -2109,7 +2258,7 @@
     "versions": []
   },
   "https://huggingface.co/Qwen/models": {
-    "sha256": "4c9b46cca60d95cccf44d4cc5f5475eef96862a2c9010ad5004d39c57100f635",
+    "sha256": "3592fe4fe25347c328bec16f2b8f7810b51959824b260936b866cb1bec2f2e48",
     "title": "Qwen (Qwen) – Models",
     "sections": [
       "AI & ML interests",
@@ -2120,7 +2269,7 @@
     "versions": []
   },
   "https://huggingface.co/deepseek-ai/models": {
-    "sha256": "0f1a39298f3225b810d0fda2237928327d50f59cf51ed29de28791a7510d3f59",
+    "sha256": "dbf7122bbf15850f801ea74bdef426dc66e0f025c0be2a2bc71727a1e6fe0a5a",
     "title": "deepseek-ai (DeepSeek) – Models",
     "sections": [
       "AI & ML interests",
@@ -2131,7 +2280,7 @@
     "versions": []
   },
   "https://huggingface.co/openai": {
-    "sha256": "04da20e2b90bc984b4a09a364010b655a69ef57b1d4435e3fee0d63af24adab3",
+    "sha256": "419ee6ba77836542edd99a9af4c69408fb8b96399ac5dc35e8f4c94436c6025d",
     "title": "openai (OpenAI)",
     "sections": [
       "AI & ML interests",
@@ -3705,7 +3854,7 @@
     ]
   },
   "https://unsloth.ai/docs/models/tutorials/qwen3-how-to-run-and-fine-tune": {
-    "sha256": "71d6cc2ff036ba361aa8e40b5934a8ab913515700750b0135cc0b59babfefeed",
+    "sha256": "53a9fcf0945227f99d2c886c48fb3f06004c30d71d61ce9fb8c2dac9659890d2",
     "title": "Qwen3 - How to Run & Fine-tune | Unsloth Documentation",
     "sections": [
       "🖥️ Running Qwen3",
@@ -3925,13 +4074,13 @@
     "versions": []
   },
   "https://www.nature.com/articles/nature03236": {
-    "sha256": "af56d7057439f9d0ba29faea7498e5b3cc164069a211382ac52cac93cf7db417",
+    "sha256": "bbdda60fe17d5b53795d6a1b4c853cd5fbc66cb79c44db46499c8e8dc13b5713",
     "title": "Effective leadership and decision-making in animal groups on the move | Nature",
     "sections": [
       "Abstract",
+      "Access options",
       "Explore related subjects",
-      "Main",
-      "Methods"
+      "References"
     ],
     "versions": []
   },
