@@ -237,6 +237,9 @@ test('mobile flow uses a visible scenario select, stacked inputs, and table-owne
     .toBeLessThanOrEqual(2)
 
   await page.keyboard.press('Tab')
+  await expect(page.locator('#karsilastirma .price-scope a')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.filter-bar__summary')).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(tableRegion).toBeFocused()
   const focusStyle = await tableRegion.evaluate((element) => {

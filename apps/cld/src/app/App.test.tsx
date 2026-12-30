@@ -55,7 +55,7 @@ describe('App', () => {
     expect(screen.getByText('41 teklif')).toBeInTheDocument()
     expect(screen.getByText('77 resmî kaynak')).toBeInTheDocument()
     expect(screen.getByText('Genel liste fiyatı · Vergiler hariç · USD')).toBeInTheDocument()
-    expect(document.getElementById('genel-bakis')).toHaveTextContent('En son kayıt doğrulaması')
+    expect(document.getElementById('genel-bakis')).toHaveTextContent('Tekliflerin kontrol günleri')
 
     const sectionIds = [
       'genel-bakis',

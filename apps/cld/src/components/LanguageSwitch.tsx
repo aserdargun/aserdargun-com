@@ -7,6 +7,9 @@ export function LanguageSwitch() {
         <a
           key={language}
           href={languageHref(language)}
+          onClick={(event) => {
+            event.currentTarget.href = languageHref(language)
+          }}
           lang={language}
           hrefLang={language}
           aria-current={language === locale ? 'page' : undefined}

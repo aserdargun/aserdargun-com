@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { loadCatalog } from '../data/catalog'
 import {
   providerIds,
+  serviceCategories,
   type Provider,
   type ProviderId,
   type Scenario,
@@ -23,6 +24,7 @@ export interface ComparisonState {
   setFreeOnly: (value: boolean) => void
   setIncludeStale: (value: boolean) => void
   resetScenario: () => void
+  showArchive: () => void
   clearOfferFilters: () => void
   resetOfferFiltersForScenario: () => void
 }
@@ -108,6 +110,14 @@ export function useComparisonState(
     ))
   }, [scenarioPresets])
 
+  const showArchive = useCallback(() => {
+    setSelectedProviderIds(new Set(providerIds))
+    setSelectedCategories(new Set(serviceCategories))
+    setSelectedRegionKeys(providerRegionKeys(providers))
+    setFreeOnly(false)
+    setIncludeStale(true)
+  }, [providers])
+
   const clearOfferFilters = useCallback(() => {
     setSelectedProviderIds(new Set())
     setSelectedCategories(new Set())
@@ -139,6 +149,7 @@ export function useComparisonState(
     setFreeOnly,
     setIncludeStale,
     resetScenario,
+    showArchive,
     clearOfferFilters,
     resetOfferFiltersForScenario,
   }

@@ -1,0 +1,18 @@
+{
+  "rate": {
+    "id": "ecb-eur-usd-2026-12-29",
+    "base": "EUR",
+    "quote": "USD",
+    "rate": 1.0662,
+    "date": "2026-12-29",
+    "sourceId": "ecb-exr-2026-12-29"
+  },
+  "source": {
+    "id": "ecb-exr-2026-12-29",
+    "owner": "ecb",
+    "title": "ECB · EUR/USD · 2026-12-29",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-29&endPeriod=2026-12-29&format=csvdata",
+    "kind": "exchange-rate",
+    "accessedAt": "2026-12-30"
+  }
+}

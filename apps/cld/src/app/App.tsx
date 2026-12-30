@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+import { pricingDates, withReferenceRate } from '../data/pricingDates'
+import { DateNotice } from '../components/PricingDates'
+import { DateLesson } from '../components/DateLesson'
 import { locale, t } from '../i18n'
 import { getCatalogHealth, getUsableExchangeRates, loadCatalog } from '../data/catalog'
 import type { Catalog, Offer, ProviderId } from '../domain/catalog'
@@ -31,9 +35,17 @@ function tryLoadCatalog(loader: () => Catalog): Catalog | null {
 }
 
 function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
+  // Vite delivers the page shell before React mounts the target of an incoming link.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return
+    const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const state = useComparisonState(catalog.scenarios, catalog.providers)
   const health = getCatalogHealth(catalog, today)
   const stats = getCatalogStats(catalog)
+  const dates = pricingDates(catalog, health, today)
   const usableExchangeRates = getUsableExchangeRates(catalog, health)
   const eligibleFreeTierIds: readonly string[] = []
 
@@ -46,7 +58,7 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
     (offer) =>
       state.selectedProviderIds.has(offer.providerId) &&
       state.selectedRegionKeys.has(providerRegionKey(offer.providerId, offer.region)) &&
-      eligibleByStatus(offer),
+      health.statusByOfferId[offer.id] === 'current',
   )
   const pricingContext = {
     exchangeRates: usableExchangeRates,
@@ -86,31 +98,16 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
 
   return (
     <div className="app-shell">
-      <Hero stats={stats} />
+      <Hero stats={stats} dates={dates} />
 
       <main className="app-main">
-        {usableExchangeRates.length === 0 ? (
-          <p className="catalog-notice" role="status">
-            {t(
-              'Güncel ve kaynaklı ECB EUR/USD kuru yok. EUR fiyatlar için USD toplamı ve sıralama üretilmez.',
-            )}{' '}
-            {t('Katalogdaki kur tarihi: ')}
-            {catalog.exchangeRates.map((rate) => rate.date).join(', ') || t('kayıt yok')}.
-          </p>
-        ) : null}
-        {health.staleCount > 0 ? (
-          <p className="catalog-notice" role="status">
-            {health.staleCount}
-            {t(' teklif veya ücretsiz katman kaydı 30 günden eski.')}{' '}
-            {t(
-              'Bu kayıtlar güncel fiyat sıralamasına alınmaz. Satın almadan önce resmî kaynakları yeniden kontrol edin.',
-            )}
-          </p>
-        ) : null}
+        <DateLesson catalog={catalog} />
+        <DateNotice dates={dates} />
         <section className="scenario-workspace" id="senaryolar" aria-label={t('Senaryolar')}>
           <div className="scenario-workspace__grid">
             <ScenarioCalculator state={state} scenarios={catalog.scenarios} />
             <DecisionSummary
+              dates={dates}
               estimates={estimates}
               providers={catalog.providers}
               exchangeRates={catalog.exchangeRates}
@@ -129,6 +126,9 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
         />
 
         <OfferExplorer
+          dates={dates}
+          showArchive={state.showArchive}
+          setIncludeStale={state.setIncludeStale}
           offers={detailedOffers}
           filterBar={<FilterBar state={state} providers={catalog.providers} />}
           comparisonTable={
@@ -176,7 +176,23 @@ function Dashboard({ catalog, today }: { catalog: Catalog; today: Date }) {
   )
 }
 
-export function App({ loadCatalogData = loadCatalog, today = new Date() }: AppProps) {
+function useDay() {
+  const [day, setDay] = useState(() => new Date().toISOString().slice(0, 10))
+  useEffect(() => {
+    const refresh = () => setDay(new Date().toISOString().slice(0, 10))
+    const timer = window.setInterval(refresh, 60_000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
+  return new Date(day + 'T00:00:00Z')
+}
+
+export function App({ loadCatalogData = loadCatalog, today: fixedDay }: AppProps) {
+  const currentDay = useDay()
+  const today = fixedDay ?? currentDay
   const catalog = tryLoadCatalog(loadCatalogData)
 
   if (catalog === null) {
@@ -187,5 +203,5 @@ export function App({ loadCatalogData = loadCatalog, today = new Date() }: AppPr
     )
   }
 
-  return <Dashboard catalog={catalog} today={today} />
+  return <Dashboard catalog={withReferenceRate(catalog, today)} today={today} />
 }

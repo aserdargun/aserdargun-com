@@ -1,4 +1,6 @@
-import { formatLocale, t } from '../i18n'
+import { DateStrip } from './PricingDates'
+import type { PricingDates } from '../data/pricingDates'
+import { t, tf } from '../i18n'
 import { LanguageSwitch } from './LanguageSwitch'
 import { Menu } from 'lucide-react'
 import { useRef } from 'react'
@@ -7,14 +9,8 @@ import { ThemeToggle } from './ThemeToggle'
 
 interface HeroProps {
   stats: CatalogStats
+  dates: PricingDates
 }
-
-const dateFormatter = new Intl.DateTimeFormat(formatLocale, {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
 
 const navigationItems = [
   { href: '#senaryolar', label: t('Hesapla') },
@@ -37,11 +33,8 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-export function Hero({ stats }: HeroProps) {
+export function Hero({ stats, dates }: HeroProps) {
   const mobileMenuRef = useRef<HTMLDetailsElement>(null)
-  const formattedDate = dateFormatter.format(
-    new Date(`${stats.latestVerificationDate}T00:00:00.000Z`),
-  )
   const closeMobileMenu = () => mobileMenuRef.current?.removeAttribute('open')
 
   return (
@@ -82,49 +75,40 @@ export function Hero({ stats }: HeroProps) {
             'Türkiye’den erişilebilen servisler için kaynaklı, vergiler hariç liste fiyatı analizi.',
           )}
         </p>
+        <p className="hero__status">
+          {dates.total > 0 && dates.stale === dates.total
+            ? tf('{0} teklif arşivde. Güncel fiyat sıralaması kapalı.', [dates.total])
+            : tf('{0} / {1} teklif tarih kontrolünü geçti', [dates.eligible, dates.total])}
+        </p>
         <div className="hero__actions">
-          <a className="button button--primary" href="#senaryolar">
+          <a className="button button--primary" href="#kur-deneyi">
+            {t('Örneği dene')}
+          </a>
+          <a className="button button--ghost" href="#senaryolar">
             {t('Hesaplamaya başla')}
           </a>
-          <a className="button button--ghost" href="#metodoloji">
+          <a className="hero__method" href="#metodoloji">
             {t('Yöntemi ve kaynakları incele')}
           </a>
         </div>
-        <dl className="hero__trust" aria-label={t('Katalog güven özeti')}>
-          <div>
-            <dt>{t('En son kayıt doğrulaması')}</dt>
-            <dd>
-              <time dateTime={stats.latestVerificationDate}>{formattedDate}</time>
-            </dd>
-          </div>
-          <div>
-            <dt>{t('Kapsam')}</dt>
-            <dd>
-              {stats.providerCount}
-              {t(' sağlayıcı')}
-            </dd>
-          </div>
-          <div>
-            <dt>{t('Fiyat kataloğu')}</dt>
-            <dd>
-              {stats.offerCount}
-              {t(' teklif')}
-            </dd>
-          </div>
-          <div>
-            <dt>{t('Kanıt')}</dt>
-            <dd>
-              {stats.sourceCount}
-              {t(' resmî kaynak')}
-            </dd>
-          </div>
-        </dl>
-        <p className="hero__basis">{t('Genel liste fiyatı · Vergiler hariç · USD')}</p>
-        <p className="hero__basis">
-          {t(
-            'Her kaydın tarihi ayrıdır; en son tarih tüm kataloğun güncel olduğu anlamına gelmez.',
-          )}
-        </p>
+        <DateStrip dates={dates} />
+        <div className="hero__basis">
+          <span>
+            {stats.providerCount}
+            {t(' sağlayıcı')}
+          </span>{' '}
+          ·{' '}
+          <span>
+            {stats.offerCount}
+            {t(' teklif')}
+          </span>{' '}
+          ·{' '}
+          <span>
+            {stats.sourceCount}
+            {t(' resmî kaynak')}
+          </span>{' '}
+          · <span>{t('Genel liste fiyatı · Vergiler hariç · USD')}</span>
+        </div>
       </section>
     </div>
   )

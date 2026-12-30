@@ -2,7 +2,7 @@
 
 ## Amaç ve veri fotoğrafı
 
-Uygulama, Türkiye’den erişilebilen genel bulut tekliflerini kaynaklı ve tekrar denetlenebilir biçimde karşılaştırır. Mevcut katalog fotoğrafı **2026-09-04** tarihlidir. Her görünür fiyat, ücretsiz katman, bölge, satın alma notu ve döviz kuru arayüzde resmî kaynak ve erişim tarihiyle ilişkilidir.
+Uygulama, Türkiye’den erişilebilen genel bulut tekliflerini kaynaklı ve tekrar denetlenebilir biçimde karşılaştırır. Mevcut katalog fotoğrafı **2026-10-28** tarihlidir. Her görünür fiyat, ücretsiz katman, bölge, satın alma notu ve döviz kuru arayüzde resmî kaynak ve erişim tarihiyle ilişkilidir.
 
 Bu çalışma teklif, fatura tahmini garantisi, vergi danışmanlığı veya sağlayıcı önerisi değildir. Fiyatların ve uygunluk koşullarının satın alma öncesinde yeniden doğrulanması gerekir.
 
@@ -45,7 +45,7 @@ En ucuz sonuç otomatik olarak en uygun çözüm değildir. Mimari, CPU türü v
 
 ## Veri sağlığı
 
-- Bir fiyat ya da ücretsiz katman doğrulama tarihinden **30 gün** sonra “yeniden doğrulanmalı” olur.
+- Bir fiyat, ücretsiz kullanım kaydı veya kur UTC takvimine göre 30. günde hâlâ geçerlidir. 31. günden başlayarak yeniden doğrulanmalıdır.
 - Zorunlu alanı, resmî kaynak bağlantısı veya geçerli döviz kuru eksik kayıt “doğrulanamadı” olur. Var olan bir kaynak kimliği de yalnız beklenen sağlayıcıya ve kanıt türüne (fiyat, ücretsiz katman, bölge, satın alma veya kur) aitse geçerlidir.
 - Eski kayıtlar istenirse tabloda görülebilir; geçersiz ve eksik toplamlar sıralamaya alınmaz.
 - Eksik veya çözülemeyen bir değer hiçbir zaman sıfıra çevrilmez.
@@ -66,8 +66,8 @@ Hetzner, Oracle Cloud, DigitalOcean ve Vultr için en az iki ayrı teklif; aynı
 ## Yeniden üretilebilir örnekler
 
 - Çok bileşenli USD örneği, DigitalOcean Spaces ve statik site senaryosu: `5 USD sabit + max(50 - 250, 0) × 0,02 + max(500 - 1.024, 0) × 0,01 = 5 USD/ay`.
-- EUR→USD örneği, Hetzner CX23 ve 730 saat: önce `min(730 × 0,0088 EUR, 5,49 EUR) = 5,49 EUR`; ardından 2026-08-13 tarihli `1 EUR = 1,1534 USD` ECB kuru ile `5,49 × 1,1534 = 6,332166 USD/ay`.
+- 13 Ekim 2026 tarihinde kontrol edildiği varsayılan 100 EUR tutarındaki kurgusal bir aylık fiyat için 28 Ekim’de kullanılabilen son uygun ECB kuru 13 Ekim tarihli 1,1188’dir. Örnek tutar 111,88 USD olur. 27 Ekim kuru fiyat gününden sonradır. 13 Kasım’da 31 gün geçtiği için örnek hesap durur.
 
 Yuvarlatılmış arayüz gösterimi ile hesap motorunun tam hassasiyetli değeri farklı basamak sayısına sahip olabilir.
 
-Fiyat modelinin davranış sürümü: **2026-09-21**. Süreli ücretsiz katmanda hesap yaşı tamamlanan ay olarak değerlendirilir: yaş, kota süresinden küçük olmalıdır. Örneğin 12 aylık hak 12. ay tamamlandığında sona erer. Negatif veya sonlu olmayan hesap yaşı hak oluşturmaz; taşan sayısal tutarlar fiyat sıralamasına alınmaz.
+Fiyat ve tarih kontrolünün davranış sürümü **2026-12-30**. Süreli ücretsiz katmanda hesap yaşı tamamlanan ay olarak değerlendirilir: yaş, kota süresinden küçük olmalıdır. Örneğin 12 aylık hak 12. ay tamamlandığında sona erer. Negatif veya sonlu olmayan hesap yaşı hak oluşturmaz; taşan sayısal tutarlar fiyat sıralamasına alınmaz.

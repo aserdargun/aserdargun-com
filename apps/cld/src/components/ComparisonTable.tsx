@@ -250,12 +250,12 @@ export function ComparisonTable({
               .amountUsd === null,
         )
         const effectiveEvidenceStatus: VerificationStatus =
-          offerEvidenceStatus === 'invalid' || hasInvalidCurrencyEvidence
+          offerEvidenceStatus === 'invalid' || (offerEvidenceStatus === 'current' && hasInvalidCurrencyEvidence)
             ? 'invalid'
             : offerEvidenceStatus
         const coverage = inScope ? evaluateCategoryCoverage(offer, scenario, offer.category) : null
         const estimate =
-          inScope && coverage?.complete
+          offerEvidenceStatus === 'current' && inScope && coverage?.complete
             ? estimateOffer(offer, projectScenarioForCategory(scenario, offer.category), {
                 exchangeRates: usableExchangeRates,
                 freeTiers,
@@ -288,7 +288,7 @@ export function ComparisonTable({
         const monthlyGroup = (row: (typeof rows)[number]) => {
           if (!row.inScope) return 2
           return !row.coverage?.complete ||
-            row.estimate?.status === 'invalid' ||
+            row.estimate?.status !== 'current' ||
             row.estimate?.totalUsd === null
             ? 1
             : 0
@@ -375,20 +375,25 @@ export function ComparisonTable({
                     ? (estimate?.status ?? effectiveEvidenceStatus)
                     : effectiveEvidenceStatus
                 return (
-                  <tr key={offer.id}>
+                  <tr key={offer.id} data-offer={offer.id}>
                     <th className="data-table__sticky" scope="row">
                       {provider?.name ?? t('Doğrulanamadı')}
                     </th>
                     <td>
                       <strong>{offer.serviceName}</strong>
                       <span className="data-table__meta">
-                        {offer.rankable ? t('Sıralanabilir') : t('Yalnızca bileşen')}
+                        {t('Fiyat kontrolü')} · <time dateTime={offer.verifiedAt}>{offer.verifiedAt}</time>
+                      </span>
+                      <span className="data-table__meta">
+                        {effectiveEvidenceStatus !== 'current' ? t('Sıralama dışı') : offer.rankable ? t('Sıralanabilir') : t('Yalnızca bileşen')}
                       </span>
                     </td>
                     <td>{regionText(offer, providers)}</td>
                     <td>{capacityText(offer)}</td>
                     <td className="data-table__numeric">
-                      {!inScope ? (
+                      {offerEvidenceStatus === 'stale' ? (
+                        t('Arşiv fiyatı')
+                      ) : !inScope ? (
                         t('Senaryo kapsamı dışında')
                       ) : !coverage?.complete ? (
                         <>
@@ -413,13 +418,15 @@ export function ComparisonTable({
                       >
                         {statusLabels[status]}
                       </span>
+                      {offer.prices.some(p => p.currency === 'EUR') && effectiveEvidenceStatus !== 'current' &&
+                        <span className="data-table__meta">{t('Fiyat ve kur birlikte geçerli değil. USD sıralaması yok.')}</span>}
                       <details className="comparison-table__evidence">
                         <summary aria-label={t('Teklif kanıtını göster')}>
                           {t('Ayrıntıları göster')}
                         </summary>
                         <dl className="comparison-table__evidence-list">
                           <div>
-                            <dt>{t('Birim fiyat')}</dt>
+                            <dt>{offerEvidenceStatus === 'stale' ? t('Arşivdeki birim fiyat') : t('Birim fiyat')}</dt>
                             <dd>
                               {offerEvidenceStatus === 'invalid' || offer.prices.length === 0
                                 ? t('Doğrulanamadı')
@@ -428,7 +435,7 @@ export function ComparisonTable({
                                       className="data-table__line"
                                       key={`${component.kind}-${index}`}
                                     >
-                                      {priceText(component, offer, usableExchangeRates, sources)}
+                                      {priceText(component, offer, offerEvidenceStatus === 'current' ? usableExchangeRates : [], sources)}
                                     </span>
                                   ))}
                             </dd>
@@ -443,13 +450,13 @@ export function ComparisonTable({
                               {trafficText(
                                 offer,
                                 offerEvidenceStatus,
-                                usableExchangeRates,
+                                offerEvidenceStatus === 'current' ? usableExchangeRates : [],
                                 sources,
                               )}
                             </dd>
                           </div>
                           <div>
-                            <dt>{t('Doğrulama')}</dt>
+                            <dt>{t('Fiyat kontrolü')}</dt>
                             <dd>
                               <time dateTime={offer.verifiedAt}>{offer.verifiedAt}</time>
                             </dd>

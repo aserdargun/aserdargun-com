@@ -742,7 +742,7 @@ describe('ComparisonTable', () => {
         },
       ],
       health: health({
-        statusByOfferId: { 'hetzner-cx23': 'stale' },
+        statusByOfferId: { 'hetzner-cx23': 'current' },
         statusByFreeTierId: {},
         statusByExchangeRateId: {
           'eur-usd-2026-09-29': 'current',
@@ -756,6 +756,69 @@ describe('ComparisonTable', () => {
     expect(row).toHaveTextContent('aylık üst sınır €5.49 · $6.04')
     expect(row).toHaveTextContent('Kur: 1 EUR = 1.10 USD · 2026-09-29')
     expect(row).toHaveTextContent('$6.04/ay')
+    expect(row).toHaveTextContent('Güncel')
+  })
+
+  it('keeps expired EUR prices inspectable without a monthly total or a ranking', () => {
+    const hetznerOffer: Offer = {
+      id: 'hetzner-cx23',
+      providerId: 'hetzner',
+      serviceName: 'Hetzner Cloud CX23',
+      category: 'compute',
+      rankable: true,
+      region: 'nbg1',
+      specs: { vcpu: 2, ramGb: 4 },
+      prices: [
+        {
+          kind: 'instance-hour',
+          price: 0.0088,
+          currency: 'EUR',
+          includedQuantity: 0,
+          monthlyCap: 5.49,
+        },
+      ],
+      sourceIds: ['hetzner-price'],
+      verifiedAt: '2026-09-29',
+      notes: [],
+    }
+
+    renderTable({
+      offers: [hetznerOffer],
+      freeTiers: [],
+      scenario: { ...scenario, hoursPerMonth: 730 },
+      exchangeRates: [
+        {
+          id: 'eur-usd-2026-09-29',
+          base: 'EUR',
+          quote: 'USD',
+          rate: 1.1,
+          date: '2026-09-29',
+          sourceId: 'ecb-rate',
+        },
+        {
+          id: 'eur-usd-2026-09-30',
+          base: 'EUR',
+          quote: 'USD',
+          rate: 1.25,
+          date: '2026-09-30',
+          sourceId: 'ecb-rate',
+        },
+      ],
+      health: health({
+        statusByOfferId: { 'hetzner-cx23': 'stale' },
+        statusByFreeTierId: {},
+        statusByExchangeRateId: {
+          'eur-usd-2026-09-29': 'current',
+          'eur-usd-2026-09-30': 'current',
+        },
+      }),
+    })
+
+    const row = screen.getByRole('row', { name: /Hetzner Cloud CX23/ })
+    expect(row).toHaveTextContent('€0.0088/saat')
+    expect(row).toHaveTextContent('aylık üst sınır €5.49')
+    expect(row).not.toHaveTextContent('$')
+    expect(row).toHaveTextContent('Sıralama dışı')
     expect(row).toHaveTextContent('30 günden eski')
   })
 

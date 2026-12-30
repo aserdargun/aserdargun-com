@@ -54,9 +54,7 @@ test('current-date notices and portfolio context stay visible on desktop and mob
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/?lang=tr')
-    // main.tsx sets one document title for both languages; the Turkish body copy is
-    // asserted below, so the title expectation follows the application contract.
-    await expect(page).toHaveTitle('CLD — Cloud Provider Cost Comparison')
+    await expect(page).toHaveTitle('CLD — Bulut Sağlayıcı Maliyet Karşılaştırması')
     await expect(
       page.getByText('Güncel ve kaynaklı ECB EUR/USD kuru yok.', { exact: false }),
     ).toBeVisible()
@@ -68,7 +66,7 @@ test('current-date notices and portfolio context stay visible on desktop and mob
     await system.scrollIntoViewIfNeeded()
     await expect(
       system.getByRole('link', { name: 'DCL · Ortak CLD / LCL laboratuvarı' }),
-    ).toHaveAttribute('href', 'https://dcl.aserdargun.com/?lang=tr')
+    ).toHaveAttribute('href', 'https://aserdargun.com/dcl/?lang=tr')
     await expect(system).toContainText('ortak karar laboratuvarıdır')
     await expect(system.getByRole('link')).toHaveCount(5)
     await page.getByText('Eğitim açıklamalarının resmî kaynakları', { exact: true }).click()

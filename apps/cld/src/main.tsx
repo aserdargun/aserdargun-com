@@ -4,10 +4,11 @@ import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { applyTheme, getInitialTheme } from './app/theme'
 import './styles/global.css'
+import './styles/price-dates.css'
 
 document.documentElement.lang = locale
+document.title = locale === 'tr' ? 'CLD — Bulut Sağlayıcı Maliyet Karşılaştırması' : 'CLD - Cloud Provider Cost Comparison'
 if (locale === 'en') {
-  document.title = 'CLD - Cloud Provider Cost Comparison'
   document
     .querySelector('meta[name="description"]')
     ?.setAttribute(
@@ -17,7 +18,7 @@ if (locale === 'en') {
 }
 document
   .querySelector('link[rel="canonical"]')
-  ?.setAttribute('href', `https://cld.aserdargun.com/?lang=${locale}`)
+  ?.setAttribute('href', `https://aserdargun.com/cld/?lang=${locale}`)
 applyTheme(getInitialTheme())
 
 const root = document.getElementById('root')

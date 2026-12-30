@@ -57,7 +57,7 @@ test('English entry translates the calculator, evidence, providers and all in-pa
   ).toHaveAttribute('href', /^https:/)
   await expect(page.getByRole('link', { name: 'LCL · Local deployment' })).toHaveAttribute(
     'href',
-    'https://lcl.aserdargun.com/en/',
+    'https://aserdargun.com/lcl/en/',
   )
   const missingTargets = await page
     .locator('a[href^="#"]')

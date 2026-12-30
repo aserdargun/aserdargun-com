@@ -1,0 +1,11 @@
+{
+  "snapshot": "2026-10-28",
+  "sha256": {
+    "providers.json": "40a6da3beeb8c1b2306ede626ea6bbc63f43ee7f30e090468ed9daca77334337",
+    "offers.json": "63ac6025d1b7dc889775f45fe2661fb0454163e71b87311a503f88d10d6c707c",
+    "free-tiers.json": "42c9ef2df13465b7f353953de961ce25c1f1b706c99e9af6d14f6f9a1858b067",
+    "sources.json": "7d51dd3ce418e5b236825a7016595c85385496ca9028c32b4feffa96b269594c",
+    "scenarios.json": "d0ef343689c1a76a7a28e1d9e2b2beae73e0bae7a9e4aac2698d5a49c0054d91",
+    "exchange-rates.json": "db221be1cb73c161a66853f579c3236fbc4bf65be569273d057a100357369ebd"
+  }
+}

@@ -1,4 +1,6 @@
 import { formatLocale, t, tf } from '../i18n'
+import type { PricingDates } from '../data/pricingDates'
+import { PricingScope } from './PricingDates'
 import { ChevronDown } from 'lucide-react'
 import type {
   ExchangeRate,
@@ -410,6 +412,7 @@ function MissingEvidence({
 }
 
 interface DecisionSummaryProps {
+  dates?: PricingDates
   estimates: readonly RankedProviderEstimate[]
   providers: readonly Provider[]
   exchangeRates: readonly ExchangeRate[]
@@ -418,6 +421,7 @@ interface DecisionSummaryProps {
 }
 
 export function DecisionSummary({
+  dates,
   estimates,
   providers,
   exchangeRates,
@@ -442,6 +446,7 @@ export function DecisionSummary({
         <p>{t('Eksiksiz ve güncel tahminler fiyat sırasıyla gösterilir.')}</p>
       </header>
 
+      {dates && <PricingScope dates={dates} />}
       {groups.featured.length === 0 ? (
         <p className="decision-summary__empty">{t('Bu senaryo için eksiksiz tahmin bulunamadı')}</p>
       ) : (

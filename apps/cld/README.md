@@ -1,6 +1,8 @@
 # Bulut sağlayıcı maliyet karşılaştırması
 
-`cld-aserdargun-com`, Türkiye'den satın alınabilen genel kullanıma açık bulut servislerini resmî kaynaklara dayalı, vergiler hariç USD maliyetleriyle karşılaştıran Türkçe bir karar destek uygulamasıdır. Katalog bir satış teklifi ya da satın alma garantisi değildir; tarihli bir araştırma fotoğrafıdır.
+[CLD](https://aserdargun.com/cld/?lang=tr), bulut maliyetlerini Türkçe ve İngilizce öğrenmek için kullanılan bir karşılaştırma aracıdır. [Kur deneyinde](https://aserdargun.com/cld/?lang=tr#kur-deneyi) örnek bir fiyatı, gerçek ECB kayıtlarını ve 30 günlük sınırı deneyebilirsin.
+
+**30 Aralık 2026 sürümü arşiv ve eğitim amaçlıdır.** Katalogdaki 41 teklif ile 23 ücretsiz kullanım kaydı güncel karşılaştırma süresini aşmıştır. Teklifler bölümünden eski birim fiyatlarını ve kaynaklarını inceleyebilirsin. Güncel sağlayıcı sıralaması kapalıdır.
 
 ## Neler sunar?
 
@@ -93,9 +95,9 @@ npm run check
 npm run e2e
 ```
 
-Canlı sürümün aynı tarayıcı senaryolarıyla doğrulanması için `CLD_E2E_BASE_URL=https://cld.aserdargun.com npm run e2e` kullanılır; bu kip yerel sunucu başlatmaz.
+Canlı denemede [TR](https://aserdargun.com/cld/?lang=tr) ve [EN](https://aserdargun.com/cld/?lang=en) girişlerinden başlayın. Arşiv tekliflerinin güncel toplam oluşturmadığını kontrol edin. Fiyat motorunun tarihsel örnekleri yerel testlerde sabit bir saatle çalışır.
 
-`npm run check`; kod kalitesi, birim/bileşen testleri, katalog doğrulaması ve üretim derlemesini birlikte çalıştırır.
+Bu sürümde `npm run check` kodu, birim testlerini, arşiv bütünlüğünü ve üretim derlemesini denetler. `npm run validate:data` güncel fiyat yayını için ayrı ve zorunlu kontroldür.
 
 Codex proje aksiyonları aynı repo komutlarına bağlıdır:
 
@@ -115,24 +117,18 @@ Ayrıntılar için [fiyat metodolojisini](docs/methodology.md) ve [veri güncell
 
 ## Yayın
 
-`main` dalındaki doğrulanmış statik `dist/` çıktısı GitHub Actions ile Free Azure Static Web Apps kaynağına dağıtılır. Azure tarafından üretilen adres `https://black-field-04b19f003.7.azurestaticapps.net`, özel alan adı ise `https://cld.aserdargun.com` adresidir. Üretim workflow'u derleme öncesinde kilitli bağımlılık kurulumunu, kalite kontrollerini, katalog doğrulamasını, statik artefakt kontrolünü ve Playwright testlerini yeniden çalıştırır.
+Uygulama monorepodaki `apps/cld/` dizininden derlenir. Ortak yayın iş akışı `https://aserdargun.com/cld/` adresini üretir. Eski alt alan adı aynı yola yönlendirir.
 
 ## Uyarı
 
 Fiyatlar ve uygunluk koşulları sağlayıcılar tarafından değiştirilebilir. Son satın alma kararından önce arayüzdeki resmî kaynak, bölge, ölçüm birimi, doğrulama tarihi ve hariç tutulan bileşenler yeniden kontrol edilmelidir.
 
-## Portföy ve güncellik sınırı
+## Tarihlerin anlamı
 
-CLD, aserdargun.com öğrenme sisteminin bulut maliyeti aracıdır. LCL yerel çalıştırma koludur; DCL her ikisinin ortak karar laboratuvarıdır. WFM ve SWI paralel araştırma devamlarıdır. Bu bağlantılar fiyat, kişisel not veya senaryo aktarımı gerçekleştirmez. Bağlantı açıklamaları TR/EN sunulur; mevcut hesaplayıcı ve eğitim arayüzü Türkçedir. Tam İngilizce arayüz henüz uygulanmamıştır.
+- Katalog sürümü 28 Ekim 2026. 39 teklif 3 Ekim’de, 2 teklif 13 Ekim’de kontrol edildi. Ücretsiz kullanım için 23 kaydın tarihi 3 Ekim. Bu tarihler fiyatların yürürlüğe giriş gününü belirtmez.
+- Fiyat kataloğundaki eski ECB kayıtları 12–27 Ekim arasındadır. Bağımsız 29 Aralık EUR/USD gözlemi 30 Aralık’ta ECB günlük XML ve [tarihli veri servisi](https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-29&endPeriod=2026-12-29&format=csvdata) ile karşılaştırıldı. Bu gözlem Ekim fiyatlarına uygulanmaz.
+- Derleme günü, arayüzün üretildiği UTC günüdür. Kaynağın açıldığı gün, fiyatın kontrol edildiği gün ve kurun gözlem tarihi ayrı tutulur.
+- Ders sürümü `1.0.0` ve arayüz davranış sürümü `2026-12-30`. Alıştırmada fiyat kurgusaldır. Hesap yalnız seçili örnek değerlendirme gününe aittir. Ders verileri hesaplayıcıya, sıralamaya ve kişisel notlara aktarılmaz.
+- LCL, DCL, WFM ve SWI bağlantıları dil tercihini taşır. Uygulamalar arasında fiyat veya not aktarılmaz.
 
-2026-09-21 içerik düzenlemesi, tüm katalog fiyatlarının yeniden doğrulandığı anlamına gelmez. Sürümlü fiyat fotoğrafı 2026-09-04 olarak korunur; kayıtların çoğunun doğrulama tarihi 2026-08-13’tür. Güncel kullanımda 30 günü aşan kayıtlar sıralanmaz. `validate:data` ve sabit tarihli tarayıcı testleri bu tarihli fotoğrafın bütünlüğünü sınar; güncel ticari doğrulama kanıtı değildir. `validate:data` ayrıca aynı 30 günlük pencereyi gerçek duvar saatine karşı sınar: pencere aşılmışsa hangi kaydın kaç gün gecikmeyle yeniden doğrulanması gerektiğini satır satır listeleyip hata koduyla durur. Güncel tarihle tarayıcı kontrolü ayrıca yapılmalıdır.
-
-EUR dönüşümlerinde ECB kurunun tarihi ve kaynağı da kontrol edilir. 30 günden eski veya ileri tarihli kur, güncel bir EUR teklifini dahi USD sıralamasına sokamaz. Davranış sürümü 2026-09-21, eğitim içeriği sürümü 2026-09-21’dir. Mevcut arayüz senaryo dışa aktarımı sunmaz.
-
-## Monorepo geçişi
-
-Normal yayınlarda `npm run check` fiyat ve kur bilgilerinin son 30 gün içinde
-doğrulanmış olmasını gerektirir. Eski kayıtlar sıralama dışında kalır.
-Elle başlatılan `reproduce_import` seçeneği yalnızca 2b21b7de sürümünün yedi
-dosyasını birebir geri yükleyebilir. Ek veya farklı bir dosya varsa işlem
-durur. Bu işlem fiyatları, döviz kurlarını ve doğrulama tarihlerini yenilemez.
+[Güncelleme kılavuzu](docs/updating-data.md) · [Hesap yöntemi](docs/methodology.md)

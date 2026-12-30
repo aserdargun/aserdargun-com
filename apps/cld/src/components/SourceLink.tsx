@@ -14,10 +14,27 @@ export function SourceLink({ sourceId, sources }: SourceLinkProps) {
     return <span className="source-link source-link--missing">{t('Doğrulanamadı')}</span>
   }
 
+  if (source.id === 'hetzner-price-adjustment') {
+    return (
+      <span className="source-link">
+        {t('Eski fiyat duyurusu artık açılmıyor.')}{' '}
+        <a href="https://www.hetzner.com/cloud/" target="_blank" rel="noreferrer">
+          {t('Sağlayıcının ürün sayfası')} ↗
+        </a>
+      </span>
+    )
+  }
+
   return (
     <a className="source-link" href={source.url} target="_blank" rel="noopener noreferrer">
       <span>{source.title}</span>
-      <time dateTime={source.accessedAt}>{source.accessedAt}</time>
+      <time
+        dateTime={source.accessedAt}
+        data-label={t('Erişim')}
+        aria-label={t('Erişim') + ' ' + source.accessedAt}
+      >
+        {source.accessedAt}
+      </time>
       <ExternalLink aria-hidden="true" size={15} strokeWidth={1.9} />
     </a>
   )

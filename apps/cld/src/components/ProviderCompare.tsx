@@ -237,7 +237,9 @@ export function ProviderCompare({
         </p>
       </header>
 
-      <ProviderCompareSelection key={comparableSignature} comparable={comparable} />
+      {comparable.length === 0
+        ? <p className="provider-compare__empty">{t('Bu senaryoda yan yana gösterilebilecek güncel ve eksiksiz iki tahmin yok.')}</p>
+        : <ProviderCompareSelection key={comparableSignature} comparable={comparable} />}
     </section>
   )
 }
