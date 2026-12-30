@@ -1,4 +1,5 @@
 // Compare the catalog with the live portal manifest and each application index.
+import { hasDistinctEcbSource } from "./cld-evidence.mjs";
 import { readApplicationRelease, readPortfolio } from "./portal-release.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { access } from "node:fs/promises";
@@ -56,7 +57,7 @@ const evidenceFiles = {
   ctx: { sources: "content/sources.json", claims: "content/claims.json" },
   hns: { sources: "content/sources.json", claims: "content/claims.json" },
   sec: { sources: "content/sources.json", claims: "content/claims.json" },
-  cld: { sources: "src/data/sources.json" },
+  cld: { sources: "src/data/sources.json", reference: "src/data/reference-rate.json" },
   aos: { sources: "docs/SOURCE_PROVENANCE.json", sourcesKey: "documents" },
 };
 
@@ -92,17 +93,28 @@ async function checkEvidenceCounts(application, workspace) {
     ? path.join(rootDir, "apps", application.code)
     : path.join(workspace, `${application.code}-aserdargun-com`);
   const sources = await readJsonIfPresent(path.join(repo, spec.sources));
+  if (!sources && spec.reference) {
+    return { state: "counts-drifted", detail: "missing or invalid price archive in " + spec.sources };
+  }
   if (!sources) {
     return { state: "not-checked", detail: "evidence file not available locally" };
   }
 
-  const actualSources = (Array.isArray(sources) ? sources : sources[spec.sourcesKey])?.length ?? null;
+  const entries = Array.isArray(sources) ? sources : sources[spec.sourcesKey];
+  let actualSources = entries?.length ?? null;
+  if (spec.reference) {
+    const reference = await readJsonIfPresent(path.join(repo, spec.reference));
+    if (!hasDistinctEcbSource(entries, reference)) {
+      return { state: "counts-drifted", detail: "missing, invalid or duplicate ECB source in " + spec.reference };
+    }
+    actualSources += 1;
+  }
   const claimsDoc = spec.claims ? await readJsonIfPresent(path.join(repo, spec.claims)) : null;
   const actualClaims = Array.isArray(claimsDoc) ? claimsDoc.length : null;
 
   const problems = [];
   if (actualSources !== null && application.sourceCount !== undefined && application.sourceCount !== null && actualSources !== application.sourceCount) {
-    problems.push(`sources ${application.sourceCount} recorded, ${actualSources} in ${spec.sources}`);
+    problems.push(`sources ${application.sourceCount} recorded, ${actualSources} in ${[spec.sources, spec.reference].filter(Boolean).join(" + ")}`);
   }
   if (actualClaims !== null && application.claimCount !== undefined && application.claimCount !== null && actualClaims !== application.claimCount) {
     problems.push(`claims ${application.claimCount} recorded, ${actualClaims} in ${spec.claims}`);

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { hasDistinctEcbSource } from "./cld-evidence.mjs";
 import { createHash } from "node:crypto";
 import { readApplicationRelease, readPortfolio } from "./portal-release.mjs";
 
@@ -29,4 +31,21 @@ test("only a successful portal deployment on main can confirm the live run", asy
   await assert.rejects(check({ path: ".github/workflows/aos-validate.yml" }), /do not match/);
   await assert.rejects(check({ conclusion: "failure" }), /do not match/);
   await assert.rejects(check({ head_sha: app.sha }), /do not match/);
+});
+
+test("CLD counts the dated ECB observation exactly once and checks its provenance", () => {
+  const data = (name) => JSON.parse(readFileSync(new URL("../apps/cld/src/data/" + name, import.meta.url), "utf8"));
+  const archive = data("sources.json");
+  const observation = data("reference-rate.json");
+  const { rate, source } = observation;
+  assert.equal(hasDistinctEcbSource(archive, observation), true);
+  assert.equal(hasDistinctEcbSource(archive, null), false);
+  assert.equal(hasDistinctEcbSource([...archive, { id: source.id }], observation), false);
+  assert.equal(hasDistinctEcbSource([...archive, { url: source.url }], observation), false);
+  for (const change of [{ rate: 0 }, { sourceId: "other" }, { date: "2001-11-02" }, { base: "USD" }]) {
+    assert.equal(hasDistinctEcbSource(archive, { source, rate: { ...rate, ...change } }), false);
+  }
+  for (const change of [{ accessedAt: "2000-01-01" }, { accessedAt: "2026-02-30" }, { url: "https://example.org" }]) {
+    assert.equal(hasDistinctEcbSource(archive, { rate, source: { ...source, ...change } }), false);
+  }
 });
