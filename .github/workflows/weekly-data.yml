@@ -1,0 +1,46 @@
+name: Weekly official data
+on:
+  push:
+    branches: [codex/cld-actions-20261230]
+    paths: ['tools/weekly/cld.py', '.github/workflows/weekly-data.yml']
+
+concurrency:
+  group: weekly-portfolio-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: .nvmrc
+      - name: Isolate evidence and reports
+        run: |
+          echo "WEEKLY_WORK=$RUNNER_TEMP/source-bodies" >> "$GITHUB_ENV"
+          echo "WEEKLY_REPORT=$RUNNER_TEMP/weekly" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/weekly-env"
+          "$RUNNER_TEMP/weekly-env/bin/pip" install --disable-pip-version-check -r tools/weekly/requirements.txt
+          echo "$RUNNER_TEMP/weekly-env/bin" >> "$GITHUB_PATH"
+          cd apps/cld
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check all CLD prices, terms and ECB observations
+        run: python tools/weekly/cld.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: weekly-evidence
+          path: ${{ runner.temp }}/weekly/
+          if-no-files-found: error
+          retention-days: 60

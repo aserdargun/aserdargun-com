@@ -1,0 +1,102 @@
+{
+  "azure-retail-vm-b2ls-v2": {
+    "armRegionName": "westeurope",
+    "meterId": "6ce2d815-aab1-523a-8df1-a415089b7adb",
+    "meterName": "B2ls v2",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Virtual Machines Bsv2 Series",
+    "skuName": "B2ls v2",
+    "armSkuName": "Standard_B2ls_v2"
+  },
+  "azure-retail-vm-d4as-v5": {
+    "armRegionName": "westeurope",
+    "meterId": "b69c5dbc-6df2-5b78-8822-fb32b72f3d64",
+    "meterName": "D4as v5",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Virtual Machines Dasv5 Series",
+    "skuName": "Standard_D4as_v5",
+    "armSkuName": "Standard_D4as_v5"
+  },
+  "azure-retail-vm-d8as-v5": {
+    "armRegionName": "westeurope",
+    "meterId": "caee42fb-5e41-5ffa-8aa6-65e1d871b269",
+    "meterName": "D8as v5",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Virtual Machines Dasv5 Series",
+    "skuName": "Standard_D8as_v5",
+    "armSkuName": "Standard_D8as_v5"
+  },
+  "azure-retail-gpu-t4": {
+    "armRegionName": "westeurope",
+    "meterId": "cfd5e14f-6efd-5839-aac9-a94673bfdb8c",
+    "meterName": "NC4as T4 v3",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Virtual Machines NCasT4 v3 Series",
+    "skuName": "NC4as T4 v3",
+    "armSkuName": "Standard_NC4as_T4_v3"
+  },
+  "azure-retail-gpu-a100": {
+    "armRegionName": "westeurope",
+    "meterId": "9bb4061e-2703-51e4-ba90-455804907f3b",
+    "meterName": "NC24ads_A100_v4",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "NCads A100 v4 Series Linux",
+    "skuName": "Standard_NC24ads_A100_v4",
+    "armSkuName": "Standard_NC24ads_A100_v4"
+  },
+  "azure-retail-blob-hot": {
+    "armRegionName": "westeurope",
+    "meterId": "10e5ee74-8fd6-4972-909f-65a83f92f0ce",
+    "meterName": "Hot LRS Data Stored",
+    "unitOfMeasure": "1 GB/Month",
+    "tierMinimumUnits": 0.0,
+    "productName": "General Block Blob v2",
+    "skuName": "Hot LRS",
+    "armSkuName": ""
+  },
+  "azure-retail-postgres-b1ms": {
+    "armRegionName": "westeurope",
+    "meterId": "5e31969e-0b91-5186-81a1-7475fabe1262",
+    "meterName": "B1MS",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Azure Database for PostgreSQL Flexible Server Burstable BS Series Compute",
+    "skuName": "B1MS",
+    "armSkuName": "B1MS"
+  },
+  "azure-retail-functions": {
+    "armRegionName": "westeurope",
+    "meterId": "13bbc1e0-136c-573b-8c2b-bab44bbc2179",
+    "meterName": "On Demand Total Executions",
+    "unitOfMeasure": "10",
+    "tierMinimumUnits": 25000.0,
+    "productName": "Flex Consumption",
+    "skuName": "On Demand",
+    "armSkuName": "On Demand"
+  },
+  "azure-retail-front-door-eu": {
+    "armRegionName": "Zone 6",
+    "meterId": "6176f9d6-751b-5b7a-a291-88f160acc825",
+    "meterName": "Standard Data Transfer Out",
+    "unitOfMeasure": "1 GB",
+    "tierMinimumUnits": 0.0,
+    "productName": "Azure Front Door",
+    "skuName": "Standard",
+    "armSkuName": ""
+  },
+  "azure-retail-aks": {
+    "armRegionName": "westeurope",
+    "meterId": "251a08e1-40d6-48e6-8368-4c3e5ee3bbff",
+    "meterName": "Standard Uptime SLA",
+    "unitOfMeasure": "1 Hour",
+    "tierMinimumUnits": 0.0,
+    "productName": "Azure Kubernetes Service",
+    "skuName": "Standard",
+    "armSkuName": ""
+  }
+}
