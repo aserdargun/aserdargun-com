@@ -945,17 +945,17 @@
         "tr": "Bulut Sağlayıcı Maliyet Karşılaştırması"
       },
       "summary": {
-        "tr": "Bulut fiyatlarının ve ECB kurlarının tarihlerini bir örnekle incele. 41 arşiv teklifini kaynaklarıyla karşılaştır. Güncel fiyat sıralaması kapalı.",
-        "en": "Explore how cloud price dates and ECB rates interact. Inspect 41 archived offers and their sources. Current price ranking is disabled."
+        "tr": "Sekiz sağlayıcının 41 teklifini altı senaryoda karşılaştır. Aylık maliyeti hesapla, 23 ücretsiz kullanım koşulunu incele ve kur seçimini dene.",
+        "en": "Compare 41 offers from eight providers across six scenarios. Estimate monthly costs, check 23 free usage terms and try the exchange rate exercise."
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/cld",
       "address": "https://aserdargun.com/cld/",
       "updatedAt": "2026-12-30",
-      "researchCutoff": "2026-12-29",
+      "researchCutoff": "2026-12-30",
       "lastVerified": "2026-12-30",
       "lastReleased": "2026-12-30",
-      "releaseSha": "89d01d6c312420b5d043aeacb60a5224cd4a20ec",
-      "sourceCount": 78,
+      "releaseSha": "8bb63bc92087eeff8f85080da24ef3be9c44100e",
+      "sourceCount": 70,
       "claimCount": null,
       "evidencePolicy": "primary-source-backed",
       "upstreamApps": [

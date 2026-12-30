@@ -94,7 +94,7 @@ async function checkEvidenceCounts(application, workspace) {
     : path.join(workspace, `${application.code}-aserdargun-com`);
   const sources = await readJsonIfPresent(path.join(repo, spec.sources));
   if (!sources && spec.reference) {
-    return { state: "counts-drifted", detail: "missing or invalid price archive in " + spec.sources };
+    return { state: "counts-drifted", detail: "missing or invalid price catalog in " + spec.sources };
   }
   if (!sources) {
     return { state: "not-checked", detail: "evidence file not available locally" };

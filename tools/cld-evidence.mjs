@@ -4,7 +4,7 @@ function validDay(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-// The ECB observation is maintained separately from the frozen price catalog.
+// The ECB observation is maintained separately from the provider price catalog.
 export function hasDistinctEcbSource(archive, reference) {
   const { rate, source } = reference ?? {};
   if (!Array.isArray(archive) || !rate || !source || !source.id || rate.sourceId !== source.id) return false;
