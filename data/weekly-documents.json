@@ -1,0 +1,4230 @@
+{
+  "https://adk.dev/integrations/code-exec-agent-runtime/": {
+    "sha256": "eda4ffe2a7cf2cf1d2b7c337f3234c371082dde01d2e764b4ecb7667b9b0dc53",
+    "title": "Agent Runtime Code Execution tool for ADK - Agent Development Kit (ADK)",
+    "sections": [
+      "Agent Runtime Code Execution tool for ADK ¶",
+      "Use the Tool ¶",
+      "How it works ¶",
+      "Key benefits ¶"
+    ],
+    "versions": [
+      "v1.17.0"
+    ]
+  },
+  "https://adk.dev/integrations/restate/": {
+    "sha256": "6785f77549c240d43482a8c58ec7ff2facdbf58584ea6e47490e3a4c8fe1e90f",
+    "title": "Restate plugin for ADK - Agent Development Kit (ADK)",
+    "sections": [
+      "Restate plugin for ADK ¶",
+      "Use cases ¶",
+      "Prerequisites ¶",
+      "Installation ¶"
+    ],
+    "versions": []
+  },
+  "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start": {
+    "sha256": "c1b12b3e0b2b0e43c53b798ead9ed1cc3a773b8b3e58f7af6460dac797faa154",
+    "title": "When does enforcement start? | AI Act Service Desk",
+    "sections": [],
+    "versions": []
+  },
+  "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/": {
+    "sha256": "6d5ae4d45c8217ba60af06a13f461610c45f190640fb5225ea4541de1aa46da9",
+    "title": "Introducing the V-JEPA 2 world model and new benchmarks for physical reasoning",
+    "sections": [
+      "Introducing the V-JEPA 2 world model and new benchmarks for ",
+      "Benchmarking physical understanding",
+      "Next steps along the path to advanced machine intelligence",
+      "Join us in the pursuit of what’s possible with AI."
+    ],
+    "versions": []
+  },
+  "https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/": {
+    "sha256": "c3f3b36dfaef727c16c76b678e23e14e4a4aa27887e69527e3ed92bc78db6a97",
+    "title": "V-JEPA: The next step toward advanced machine intelligence",
+    "sections": [
+      "V-JEPA: The next step toward Yann LeCun’s vision of advanced",
+      "Takeaways:",
+      "Video JEPA in focus",
+      "Masking methodology"
+    ],
+    "versions": []
+  },
+  "https://api-docs.deepseek.com/": {
+    "sha256": "82ca2e5eb9a8f7db1aa70a7cad202c5a9f6120cfbec7e24045051843211520ba",
+    "title": "Your First API Call | DeepSeek API Docs",
+    "sections": [
+      "Your First API Call",
+      "Integrate with Agent Tools ​",
+      "Invoke The Chat API ​"
+    ],
+    "versions": []
+  },
+  "https://api-docs.deepseek.com/guides/json_mode/": {
+    "sha256": "29fa43abcde6181ab683d06a0349fb7ae71494697d84cca9e60bf765fa2069e2",
+    "title": "JSON Output | DeepSeek API Docs",
+    "sections": [
+      "JSON Output",
+      "Notice ​",
+      "Sample Code ​"
+    ],
+    "versions": []
+  },
+  "https://api-docs.deepseek.com/guides/kv_cache/": {
+    "sha256": "7bd463d3083dc50debf0e5ab420de313933fe91d550e4f66703579c7eef39837",
+    "title": "Context Caching | DeepSeek API Docs",
+    "sections": [
+      "Context Caching",
+      "Cache Persistence and Hit Rules ​",
+      "When cache prefixes are persisted: ​",
+      "Example 1: Multi-round Conversation ​"
+    ],
+    "versions": []
+  },
+  "https://api-docs.deepseek.com/guides/thinking_mode/": {
+    "sha256": "0e7a76d44447a712ad19ea82a996d2897fb719c6550a21113b3a688157fec9e8",
+    "title": "Thinking Mode | DeepSeek API Docs",
+    "sections": [
+      "Thinking Mode",
+      "Thinking Mode Toggle and Effort Control ​",
+      "Input and Output Parameters ​",
+      "Multi-turn Conversation ​"
+    ],
+    "versions": [
+      "2026-04-19",
+      "2026-04-20"
+    ]
+  },
+  "https://api-docs.deepseek.com/guides/tool_calls/": {
+    "sha256": "9a0093efe764f0e668e9a6c65e8b2c8328bdb98d2de925352b5eae1afa1e48c2",
+    "title": "Tool Calls | DeepSeek API Docs",
+    "sections": [
+      "Tool Calls",
+      "Non-thinking Mode ​",
+      "Sample Code ​",
+      "Thinking Mode ​"
+    ],
+    "versions": []
+  },
+  "https://api-docs.deepseek.com/guides/vision/": {
+    "sha256": "b3de93e2ac230b167f0ce5587c763ddd0b550767a4aba408bcd5ff1e035ea55e",
+    "title": "Vision | DeepSeek API Docs",
+    "sections": [
+      "Vision",
+      "Sending Images ​",
+      "1. Base64-encoded image (inline) ​",
+      "2. External image URL ​"
+    ],
+    "versions": [
+      "2025-04-14"
+    ]
+  },
+  "https://api-docs.deepseek.com/updates/": {
+    "sha256": "4ce3910b6a3f449c238a61f2c55b88b37635b146383c28bee349be2c348937c6",
+    "title": "Change Log | DeepSeek API Docs",
+    "sections": [
+      "Change Log",
+      "Date: 2026-12-25 ​",
+      "Search API now supports image search ​",
+      "Date: 2026-12-14 ​"
+    ],
+    "versions": [
+      "2026-12-25",
+      "2026-12-14",
+      "2026-11-13",
+      "2026-10-17",
+      "v1.0.6",
+      "0.2.1"
+    ]
+  },
+  "https://arxiv.org/abs/cs/0309048": {
+    "sha256": "66711e94760bef32b90cd78038fa507c158bb68a62cc0fb55b5c2407b9b579e3",
+    "title": "[cs/0309048] Goedel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements",
+    "sections": [
+      "Computer Science > Logic in Computer Science",
+      "Title: Goedel Machines: Self-Referential Universal Problem S",
+      "Submission history",
+      "Access Paper:"
+    ],
+    "versions": []
+  },
+  "https://autoclaw.z.ai/blog/model/glm-5.3-flash/": {
+    "sha256": "5184af537ff26377ceb183d4b6d2170e6a196c23b808b0a58eb69f3e2667d5ac",
+    "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
+    "sections": [
+      "Architecture for Efficient Inference",
+      "Complex Tasks and Agentic Performance",
+      "Native Multimodal Intelligence",
+      "Bringing Visual Feedback into the Workflow"
+    ],
+    "versions": [
+      "v1.0.6"
+    ]
+  },
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2-generally-available/": {
+    "sha256": "42cc4c1ca561fe4da21ef03648fb8ed724b6a13a86c08f0d8597d6c2761aaa30",
+    "title": "Gemini Embedding 2 is now generally available",
+    "sections": [
+      "Gemini Embedding 2 is now generally available.",
+      "Related stories",
+      "60 of our biggest announcements in 2026",
+      "The latest AI news we announced in December 2026"
+    ],
+    "versions": []
+  },
+  "https://blog.modelcontextprotocol.io/posts/2026-07-28/": {
+    "sha256": "118ed526e3fd62b54638f87c845fb6c33ae09571ebb6f6a17b3e7a13767cf63f",
+    "title": "The 2026-07-28 Specification | Model Context Protocol Blog",
+    "sections": [
+      "What changed #",
+      "No handshake or sessions #",
+      "Multi Round-Trip Requests (MRTR) #",
+      "Header-based routing #"
+    ],
+    "versions": [
+      "2026-07-28"
+    ]
+  },
+  "https://chatgpt.com/pricing/": {
+    "sha256": "899529b42708b0564b016424a40a836b1b4050ecea2f381ffe62d856c3616cc1",
+    "title": "Plans and Pricing | ChatGPT",
+    "sections": [
+      "Pricing",
+      "Free",
+      "Go",
+      "Plus"
+    ],
+    "versions": []
+  },
+  "https://claude.com/": {
+    "sha256": "5aa63159ab4075ace24752d2a30463762e943b96c3f9069eed898138854a7838",
+    "title": "Claude by Anthropic | The AI for problem solvers",
+    "sections": [
+      "Question what’s next",
+      "Explore plans",
+      "Free",
+      "Pro"
+    ],
+    "versions": []
+  },
+  "https://claude.com/blog/cowork-is-now-claude": {
+    "sha256": "ddd91d46f0b7cce1a24d108c4d530368001dfab9d064716c45ae6374c3641542",
+    "title": "Claude Cowork and chat are now one Claude | Claude by Anthropic",
+    "sections": [
+      "What it looks like",
+      "Getting started",
+      "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "Turn ideas into physical objects with Claude 3D Builds"
+    ],
+    "versions": []
+  },
+  "https://claude.com/blog/memory": {
+    "sha256": "e4f8107893ed93cb7b782ca71a65c35e4d92e8d2fb2561d0aed9c23b050c589b",
+    "title": "Bringing memory to teams | Claude by Anthropic",
+    "sections": [
+      "Memory built for work",
+      "Incognito chat",
+      "Starting with teams at work",
+      "Getting started"
+    ],
+    "versions": []
+  },
+  "https://claude.com/connectors": {
+    "sha256": "c51c56f37baad24c7f4254da8144c45e7398232e8e9abd63264e29334c9f88e6",
+    "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+    "sections": [
+      "Popular plugins",
+      "Google Drive",
+      "Gmail",
+      "Google Calendar"
+    ],
+    "versions": []
+  },
+  "https://claude.com/docs/connectors/overview": {
+    "sha256": "cb2483b4e9f061228bf02dac8a8d7537a693af5cf3a1afa79af9efa354e98206",
+    "title": "Get started with connectors - Claude.ai Documentation",
+    "sections": [
+      "Before you begin",
+      "Add a connector from the directory",
+      "Use the connector in a conversation",
+      "Choose when Claude loads connector tools"
+    ],
+    "versions": []
+  },
+  "https://claude.com/pricing": {
+    "sha256": "cd741f865593e4c62334f71e10b7ddd71ada4ff97e58011a983a62316ad7785e",
+    "title": "Plans & pricing | Claude by Anthropic",
+    "sections": [
+      "Pricing",
+      "Free",
+      "Pro",
+      "Max"
+    ],
+    "versions": []
+  },
+  "https://claude.com/solutions/enterprise": {
+    "sha256": "5ce3f2c693a5c6c020637ba18f82873f4987605869e5a8c56c3e036d26135733",
+    "title": "Claude Enterprise | Enterprise AI software and solutions",
+    "sections": [
+      "Claude Enterprise",
+      "Leading companies use Claude",
+      "Standards you can count on",
+      "Claude is tested to resist misuse"
+    ],
+    "versions": []
+  },
+  "https://code.claude.com/docs/en/cli-reference": {
+    "sha256": "7ac7a734ebd99ec12eaf9b7e12eb17e84b790b27566e4397a01eeba1cafa687a",
+    "title": "CLI reference - Claude Code Docs",
+    "sections": [
+      "CLI commands",
+      "CLI flags",
+      "System prompt flags",
+      "See also"
+    ],
+    "versions": [
+      "2.1.118",
+      "v2.1.316",
+      "v2.1.268",
+      "v2.1.318",
+      "v2.1.290",
+      "v2.1.208"
+    ]
+  },
+  "https://code.claude.com/docs/en/hooks": {
+    "sha256": "f703b064562c71d9c14797b522221e6f0ae37dd609f51646e4a3859344988b33",
+    "title": "Hooks reference - Claude Code Docs",
+    "sections": [
+      "Hook lifecycle",
+      "How a hook resolves",
+      "Configuration",
+      "Hook locations"
+    ],
+    "versions": [
+      "v2.1.229",
+      "v2.1.267",
+      "v2.1.317",
+      "v2.1.314",
+      "v2.1.199",
+      "v2.1.295"
+    ]
+  },
+  "https://code.claude.com/docs/en/mcp": {
+    "sha256": "45d692054fe0838f6e1f5a607dc7ef2e8fec96d79d73ee62a853dbbc590ea427",
+    "title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+    "sections": [
+      "What you can do with MCP",
+      "Find and build MCP servers",
+      "Installing MCP servers",
+      "Option 1: Add a remote HTTP server"
+    ],
+    "versions": [
+      "v2.1.265",
+      "v2.1.296",
+      "v2.1.207",
+      "v2.1.221",
+      "v2.1.238",
+      "v2.1.323"
+    ]
+  },
+  "https://code.claude.com/docs/en/memory": {
+    "sha256": "5b69444ae9106c47bff8e044151d93359cbbae07cda8ccf22f50247812ad543d",
+    "title": "How Claude remembers your project - Claude Code Docs",
+    "sections": [
+      "CLAUDE.md vs auto memory",
+      "CLAUDE.md files",
+      "When to add to CLAUDE.md",
+      "Choose where to put CLAUDE.md files"
+    ],
+    "versions": [
+      "v2.1.283",
+      "v2.1.211",
+      "v2.1.239",
+      "v2.1.277",
+      "v2.1.285",
+      "v2.1.276"
+    ]
+  },
+  "https://code.claude.com/docs/en/overview": {
+    "sha256": "4ebbdf7e08ee8e63b82f23eb97cf19fd2cc34710f6bb6583da4278c3fbc6a7e6",
+    "title": "Overview - Claude Code Docs",
+    "sections": [
+      "Get started",
+      "What you can do",
+      "Use Claude Code everywhere",
+      "Next steps"
+    ],
+    "versions": []
+  },
+  "https://code.claude.com/docs/en/permissions": {
+    "sha256": "608f211136c36cfc5edbc727c26062231e9333ed10579f1ecc6dec3adf9dba58",
+    "title": "Configure permissions - Claude Code Docs",
+    "sections": [
+      "Permission system",
+      "Add a comment when you answer a permission prompt",
+      "Manage permissions",
+      "Permission modes"
+    ],
+    "versions": [
+      "v2.1.235",
+      "v2.1.234",
+      "v2.1.317",
+      "v2.1.352",
+      "v2.1.325",
+      "v2.1.290"
+    ]
+  },
+  "https://code.claude.com/docs/en/plugins": {
+    "sha256": "9e819739f0e6448ee2ad3cb456c5ba6d3f7df10b1e36554b2d0aad524da244ee",
+    "title": "Plugins overview - Claude Code Docs",
+    "sections": [
+      "Understand what a plugin is",
+      "Decide whether you need a plugin",
+      "What an enabled plugin adds to your sessions",
+      "Get plugins from a marketplace"
+    ],
+    "versions": []
+  },
+  "https://code.claude.com/docs/en/sandboxing": {
+    "sha256": "e8242a562ca09d3c0444599fda039c87fa670fff67884bf6d172a7b9aec87849",
+    "title": "Bash sandboxing overview - Claude Code Docs",
+    "sections": [
+      "When to use Bash sandboxing",
+      "Commands that Bash sandboxing covers",
+      "Tools and programs that run outside the sandbox",
+      "How permissions and sandboxing work together"
+    ],
+    "versions": []
+  },
+  "https://code.claude.com/docs/en/security": {
+    "sha256": "bfc6bd36d2574e91835e2ce3bd535a78b05e2ace944287de0bd1ec9dc3d03ab9",
+    "title": "Security - Claude Code Docs",
+    "sections": [
+      "How we approach security",
+      "Security foundation",
+      "Permission-based architecture",
+      "Built-in protections"
+    ],
+    "versions": []
+  },
+  "https://code.claude.com/docs/en/settings": {
+    "sha256": "b505335c9b169dfc200746f6c5c733f77489c4081fc386083ba6aaa6c7fc1763",
+    "title": "Settings files and precedence - Claude Code Docs",
+    "sections": [
+      "Settings files and who they affect",
+      "Compare the scope of each settings file",
+      "Find or create your settings files",
+      "Share settings with your team"
+    ],
+    "versions": [
+      "v2.1.211",
+      "v2.1.246",
+      "v2.1.242",
+      "v2.1.257",
+      "v2.1.339",
+      "v2.1.314"
+    ]
+  },
+  "https://code.claude.com/docs/en/skills": {
+    "sha256": "c89f6fa030f9bd3ddaad3cbda03b506c058a11e4b9c82e055d0170a711df7827",
+    "title": "Extend Claude with skills - Claude Code Docs",
+    "sections": [
+      "Bundled skills",
+      "Check your setup with /doctor",
+      "Run and verify your app",
+      "Run your checks before each commit"
+    ],
+    "versions": [
+      "v2.1.305",
+      "v2.1.283",
+      "v2.1.286",
+      "v2.1.221",
+      "v2.1.236",
+      "v2.1.307"
+    ]
+  },
+  "https://code.claude.com/docs/en/sub-agents": {
+    "sha256": "6f75e7b2cd70fbc13fd9bc2d6bb03bd91ac7832d30ab16ef6bfb6ac3ad203ee5",
+    "title": "Create custom subagents - Claude Code Docs",
+    "sections": [
+      "Built-in subagents",
+      "Quickstart: create your first subagent",
+      "Configure subagents",
+      "Choose the subagent scope"
+    ],
+    "versions": [
+      "v2.1.349",
+      "v2.1.198",
+      "v2.1.197",
+      "v2.1.281",
+      "v2.1.205",
+      "v2.1.261"
+    ]
+  },
+  "https://code.claude.com/docs/en/whats-new/2026-w32": {
+    "sha256": "330a20f02106b79b7e6d7e63d358c0eb3b92d319f78e5aaf03a5ac91635ccbb0",
+    "title": "Week 32 · August 3–7, 2026 - Claude Code Docs",
+    "sections": [],
+    "versions": [
+      "v2.1.220",
+      "v2.1.224"
+    ]
+  },
+  "https://csrc.nist.gov/pubs/sp/800/207/final": {
+    "sha256": "d7cecedff988fb933d6001d10183bae6d5f05ebdf250298fa5fa1d98aff4eb92",
+    "title": "SP 800-207, Zero Trust Architecture | CSRC",
+    "sections": [
+      "NIST SP 800-207",
+      "Zero Trust Architecture"
+    ],
+    "versions": []
+  },
+  "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final": {
+    "sha256": "e837364f7a51429273e686973f00fc1bf6f275b6c1824efcd982f328536d6ad4",
+    "title": "SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations | CSRC",
+    "sections": [
+      "NIST SP 800-53 Rev. 5",
+      "Security and Privacy Controls for Information Systems and Or"
+    ],
+    "versions": [
+      "5.2.0"
+    ]
+  },
+  "https://de.gmktec.com/en/products/gmktec-evo-x2-amd-ryzen%E2%84%A2-ai-max-395-mini-pc-1": {
+    "sha256": "bffd81f5be4ab2dec073155b1392948c0d38505d82c141ef8ea49930fc1040fe",
+    "title": "GMKtec EVO-X2 AMD Ryzen™ AI Max+ 395 Mini PC – GMKtec EU",
+    "sections": [
+      "GMKtec EVO-X2 AMD Ryzen™ AI Max+ 395 Mini PC",
+      "Share",
+      "Prices are based on EU warehouse fulfillment (Germany where ",
+      "128G Version - Local AI Performance Benchmark"
+    ],
+    "versions": []
+  },
+  "https://decart.ai/oasis": {
+    "sha256": "f889b0ea3568b3329227459f07a49d1053461f1027d1b8cf17c10f3860f5dff4",
+    "title": "Decart AI Lab | Oasis",
+    "sections": [
+      "The Interactive World Model for Physical AI",
+      "We train for every world. Before it matters.",
+      "The real world doesn’t give second takes",
+      "Oasis 3 gives you every scenario, on demand. Because the bes"
+    ],
+    "versions": []
+  },
+  "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/": {
+    "sha256": "46a2cc002cb9a3287c89bc827fe47243b255ebf1ebb22c2a1d4fb15739dbde59",
+    "title": "Gemini Robotics 2 brings whole body intelligence to robots — Google DeepMind",
+    "sections": [
+      "Gemini Robotics 2 brings whole body intelligence to robots",
+      "Humanoids in motion: Managing whole-body tasks",
+      "Bringing advanced dexterity to hands and grippers",
+      "Unlocking advanced tasks with agentic reasoning and multi-ro"
+    ],
+    "versions": []
+  },
+  "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/": {
+    "sha256": "9ea791b36350b77183ab1e1991bd39c205ee7f77b069d87f0ae6174e5f4a0507",
+    "title": "Genie 3: A new frontier for world models — Google DeepMind",
+    "sections": [
+      "Genie 3: A new frontier for world models",
+      "Towards world simulation",
+      "Genie 3’s capabilities include:",
+      "Modelling physical properties of the world"
+    ],
+    "versions": []
+  },
+  "https://deepseek-harness.github.io/deepseek-harness/en/guide/mcp-memory": {
+    "sha256": "29308462dfc4339f885da34cb4e5c9d02f8391219b1f212332e89858eb5d0f10",
+    "title": "Connect a third-party memory MCP server | DeepSeek Harness",
+    "sections": [
+      "Connect a third-party memory MCP server ​",
+      "What DSH does ​",
+      "Choose one ​",
+      "Enable one ​"
+    ],
+    "versions": [
+      "1.3.0",
+      "v1.20.0",
+      "1.25.10"
+    ]
+  },
+  "https://devblogs.microsoft.com/agent-framework/the-microsoft-agent-framework-harness-is-now-released/": {
+    "sha256": "bd05c24a6086ac07a6d2178b2001d5c8b837b9bf557b8d3dd2232d07b4261700",
+    "title": "The Microsoft Agent Framework Harness is now released | Microsoft Agent Framework",
+    "sections": [
+      "What is an agent harness?",
+      "What you can do with it",
+      "A basic harness agent",
+      "Basic Chat Client Agent vs Harness Agent"
+    ],
+    "versions": []
+  },
+  "https://developer.konghq.com/ai-gateway/": {
+    "sha256": "d2453645274a777b6041ac99ddf116299a5efc3dbdd2cbac242f8e6a2e8bc898",
+    "title": "Kong AI Gateway | Kong Docs",
+    "sections": [
+      "AI Gateway",
+      "Introducing AI Gateway",
+      "Get started with AI Gateway",
+      "Three traffic types, unified control"
+    ],
+    "versions": []
+  },
+  "https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/": {
+    "sha256": "66ec4fe52d0b591bf0da8bb55eef58106493b57bb32dcbb4dd9ec44965f4360e",
+    "title": "Develop Humanoid Robot Policies End-to-End with NVIDIA Isaac GR00T | NVIDIA Technical Blog",
+    "sections": [
+      "Develop Humanoid Robot Policies End-to-End with NVIDIA Isaac",
+      "AI-Generated Summary",
+      "Next Steps",
+      "Accelerate end-to-end humanoid development"
+    ],
+    "versions": []
+  },
+  "https://developer.nvidia.com/blog/how-to-evaluate-general-purpose-robot-policies-for-real-world-deployment/": {
+    "sha256": "7e11e65f7e96581de3d1bd4431313970c7536be688a83d3637b72075f33deabc",
+    "title": "How to Evaluate General-Purpose Robot Policies for Real-World Deployment | NVIDIA Technical Blog",
+    "sections": [
+      "How to Evaluate General-Purpose Robot Policies for Real-Worl",
+      "AI-Generated Summary",
+      "Next Steps",
+      "Why current benchmarks fall short"
+    ],
+    "versions": []
+  },
+  "https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts/": {
+    "sha256": "59f34462b0185cbbb3b9a65369db61ebd9c31753321b89feb5697f08339d30d8",
+    "title": "LLM Inference Benchmarking: Fundamental Concepts | NVIDIA Technical Blog",
+    "sections": [
+      "LLM Inference Benchmarking: Fundamental Concepts",
+      "AI-Generated Summary",
+      "Next Steps",
+      "Load testing and performance benchmarking"
+    ],
+    "versions": []
+  },
+  "https://developer.nvidia.com/blog/nvidia-cuda-13-1-powers-next-gen-gpu-programming-with-nvidia-cuda-tile-and-performance-gains/": {
+    "sha256": "f5aa7912190a051853fd6cc2a622ac2f2def4b2ae4430aa2ddbd64c968fba872",
+    "title": "NVIDIA CUDA 13.1 Powers Next-Gen GPU Programming with NVIDIA CUDA Tile and Performance Gains | NVIDIA Technical Blog",
+    "sections": [
+      "NVIDIA CUDA 13.1 Powers Next-Gen GPU Programming with NVIDIA",
+      "AI-Generated Summary",
+      "Next Steps",
+      "CUDA Tile programming"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/": {
+    "sha256": "72dff85ea07e05769437ea77b0ce7c1255f5a73b58f36569fe0d8d3cd4617325",
+    "title": "OpenAI Developers",
+    "sections": [
+      "OpenAI for developers",
+      "API Platform",
+      "Codex",
+      "Plugins"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/changelog": {
+    "sha256": "a46cd067257afb0da6dfb811873a3c1e42afde3bd335098ccde9726f583ac008",
+    "title": "Updates | OpenAI API",
+    "sections": [
+      "What’s new",
+      "Share live video in a voice session",
+      "Test an organization webhook",
+      "Check an agent’s work"
+    ],
+    "versions": [
+      "2026-04-21",
+      "2025-06-26",
+      "2025-12-15",
+      "2025-10-06",
+      "2025-12-08",
+      "2025-03-20"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/agents": {
+    "sha256": "7ee80849b98abc89bca9b829c95068338d5edd09a77712da394d1758ba4cce0b",
+    "title": "Agents | OpenAI API",
+    "sections": [
+      "Choose your starting point",
+      "Compare agent runtime options",
+      "Add tools, skills, and prompt caching"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/background": {
+    "sha256": "e18a030d3d29e0ab8b4fec973c686f125d79bcf8da5c68493d77fe44ed00a349",
+    "title": "Background mode | OpenAI API",
+    "sections": [
+      "Choose a completion window",
+      "Start a background request",
+      "Receive results with webhooks",
+      "Use discounted completion windows"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/compaction": {
+    "sha256": "4556f9d19b3e7c241d07cbdb3fb13259db1f66dd34f55e16b6242fe973251fcd",
+    "title": "Compaction | OpenAI API",
+    "sections": [
+      "Overview",
+      "Server-side compaction",
+      "Developer-added tools",
+      "User journey"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/graders": {
+    "sha256": "c45d6ac53417b367065cbae61809b275ed1a187cec297a7960ee8c62e46606d4",
+    "title": "Graders | OpenAI API",
+    "sections": [
+      "Archived grader reference",
+      "Overview",
+      "Templating",
+      "Item namespace"
+    ],
+    "versions": [
+      "2025-04-14",
+      "2024-08-06",
+      "2024-07-18",
+      "2024-12-17",
+      "2025-01-31",
+      "2025-04-16"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/image-generation": {
+    "sha256": "72a06bf2e090a229106e629394a5a7ed099a3b138395940a781e3236e8558a13",
+    "title": "Image generation | OpenAI API",
+    "sections": [
+      "Overview",
+      "Image API",
+      "Responses API",
+      "Choosing the right API"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/prompt-caching": {
+    "sha256": "052f771c5afafbd390fb55aff2986694eb24d44371f0d05d036cbf6c1bdabb7f",
+    "title": "Prompt caching | OpenAI API",
+    "sections": [
+      "Why prompt caching matters",
+      "What is the prompt cache?",
+      "Switching between WebSocket and HTTP with tool images",
+      "How caching works"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/responses-multi-agent": {
+    "sha256": "172e92ff2b7d3a4be097d926dcb166c620df1ee756d9eca0a8e24080c4f15915",
+    "title": "Multi-agent | OpenAI API",
+    "sections": [
+      "Overview",
+      "When to use Multi-agent",
+      "Quickstart",
+      "How Multi-agent works"
+    ],
+    "versions": [
+      "v3.99.0"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/retrieval": {
+    "sha256": "4a9a61c90b77ed47a574533ff94b4e82daa61d432176c1d46abcf89732e2c433",
+    "title": "Retrieval | OpenAI API",
+    "sections": [
+      "Quickstart",
+      "Semantic search",
+      "Performing semantic search",
+      "Query rewriting"
+    ],
+    "versions": [
+      "2024-01-01",
+      "2024-03-20"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/tools": {
+    "sha256": "7b3e50aac9b659d6704817298d73d45ce17b6362cee701b105696b5f1bd131cb",
+    "title": "Using tools | OpenAI API",
+    "sections": [
+      "Available tools",
+      "Usage in the API",
+      "Agents API",
+      "Usage in the Agents SDK"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/guides/tools-computer-use": {
+    "sha256": "b3d05aeb2f76fc24364495c560c7fb42d72af3fef85119ff1b72717cb8009851",
+    "title": "Computer use | OpenAI API",
+    "sections": [
+      "Get started with computer use",
+      "Use the SDK",
+      "Connect a hosted environment",
+      "Run your first task"
+    ],
+    "versions": [
+      "127.0.0",
+      "3.31.0",
+      "1.61.0",
+      "7.33.0",
+      "1.61.1"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/tools-connectors-mcp": {
+    "sha256": "6a18d68bcc826f5f95b1fe4d31000d92cd5b0509c61e6d2865f651219f4b77e6",
+    "title": "MCP servers | OpenAI API",
+    "sections": [
+      "Secure MCP Tunnel",
+      "Quickstart",
+      "How it works",
+      "Step 1: Listing available tools"
+    ],
+    "versions": [
+      "2025-03-26"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/tools-web-search": {
+    "sha256": "bcbf724a1fa347891d5e2b175d1654ff45eced6de172da26666cb8ae07bed5df",
+    "title": "Web search | OpenAI API",
+    "sections": [
+      "Choose an integration",
+      "Output and citations",
+      "Migrating from legacy web search",
+      "Search context size"
+    ],
+    "versions": [
+      "2026-07-23"
+    ]
+  },
+  "https://developers.openai.com/api/docs/guides/webhooks": {
+    "sha256": "089cce34a61a7f2d59ff33d1f4a7b79d893ff8ccf1983ebfc2830f01e83481e6",
+    "title": "Webhooks | OpenAI API",
+    "sections": [
+      "Creating webhook endpoints",
+      "Handling webhook requests on a server",
+      "Testing webhooks locally",
+      "Verifying webhook signatures"
+    ],
+    "versions": [
+      "127.0.0",
+      "5.0.0"
+    ]
+  },
+  "https://developers.openai.com/api/docs/models": {
+    "sha256": "2aacfbb9fd6c9053bf5910bf23464d518639f6ccbfd9656ab323bf3a0d524794",
+    "title": "Models | OpenAI API",
+    "sections": [
+      "Models",
+      "Choosing a model",
+      "Flagship models",
+      "Specialized models"
+    ],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-5.6-luna": {
+    "sha256": "04e1d47de7a77183294cddfd680e8283501037eb36b4ece28870102a43b02dd6",
+    "title": "GPT-5.6 Luna Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-5.6-sol": {
+    "sha256": "202f216b7b4cde710fda7429201b3290056d58175e5725f348ef30b0518d82da",
+    "title": "GPT-5.6 Sol Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-5.6-terra": {
+    "sha256": "8c3ce858f6c41c7aaa55429d5fab65bffa841d87d810f21384005072ede9f8a9",
+    "title": "GPT-5.6 Terra Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-6-astra": {
+    "sha256": "5600f5ad3cf9ab884cf1460ab1e7d6132850ff1710c7ec1ab28c60a98b859ea2",
+    "title": "GPT-6 Astra Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-6-luna": {
+    "sha256": "b91a3ab12da419ff1a95758cb32dfa38c1f5db40f5246ca4a190ae4b84b6b707",
+    "title": "GPT-6 Luna Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-6-sol": {
+    "sha256": "8ab75d79c999a720669ffadd76c3a45966da959ad43ac655e36ac98ba117be42",
+    "title": "GPT-6 Sol Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://developers.openai.com/api/docs/models/gpt-6.1-sol": {
+    "sha256": "c3c383165f9644045ccbc8695836b06e08c155442c62dfec883ed60ba616b02a",
+    "title": "GPT-6.1 Sol Model | OpenAI API",
+    "sections": [],
+    "versions": []
+  },
+  "https://docs.cline.bot/features/auto-approve": {
+    "sha256": "06e9c2c8ec1005e32767d60131eaf877492b9b75b4db55a59364390b67f13662",
+    "title": "Auto Approve & YOLO Mode - Cline",
+    "sections": [
+      "How It Works",
+      "Permissions",
+      "Safe vs Approval-Required Commands",
+      "Recommendations"
+    ],
+    "versions": []
+  },
+  "https://docs.cloud.google.com/generative-ai-app-builder/docs/builder-apis": {
+    "sha256": "412504a2da08d2f93d5ba756afb23fde1b941fdfb6da89005af7414fc8a00d57",
+    "title": "Vertex AI APIs for building search and RAG experiences | Agent Search | Google Cloud Documentation",
+    "sections": [
+      "Vertex AI APIs for building search and RAG experiences Stay ",
+      "Retrieval and generation",
+      "Retrieval",
+      "Generation"
+    ],
+    "versions": [
+      "2026-12-10"
+    ]
+  },
+  "https://docs.cohere.com/docs/rerank-overview": {
+    "sha256": "e87cd64e51a4cc0d85e09ed21881a269fd31aaeb2ed5b1455805bff8e1621098",
+    "title": "An Overview of Cohere's Rerank Model | Cohere",
+    "sections": [
+      "How Rerank Works",
+      "Get Started",
+      "Example with Texts",
+      "Example with Structured Data"
+    ],
+    "versions": []
+  },
+  "https://docs.docker.com/ai/model-runner/": {
+    "sha256": "9b9f53db6d86256afbaaa70158d5941f4995c7f43788f5c8dc5c5d09e7124bd6",
+    "title": "Docker Model Runner | Docker Docs",
+    "sections": [
+      "Key features",
+      "Requirements",
+      "How Docker Model Runner works",
+      "Inference engines"
+    ],
+    "versions": [
+      "575.57.08"
+    ]
+  },
+  "https://docs.gpt4all.io/index.html": {
+    "sha256": "fed5da37cb3fa65c20edc53f28e9933960639cf2e38c98173d47d9da3a11021e",
+    "title": "GPT4All",
+    "sections": [
+      "GPT4All Documentation"
+    ],
+    "versions": []
+  },
+  "https://docs.langchain.com/oss/javascript/concepts/memory": {
+    "sha256": "f002bd0db189614262a9bf71115dc6aefee97ae9d7c51f4a4c616af19ce0cc4e",
+    "title": "Memory overview - Docs by LangChain",
+    "sections": [
+      "Short-term memory",
+      "Manage short-term memory",
+      "Long-term memory",
+      "Semantic memory"
+    ],
+    "versions": []
+  },
+  "https://docs.langchain.com/oss/javascript/langgraph/persistence": {
+    "sha256": "d0027484e32ac939e703855946492ef40e71d70f07cd89ede7f923bd7960710e",
+    "title": "Persistence - Docs by LangChain",
+    "sections": [
+      "Quickstart",
+      "Checkpointer vs. store",
+      "Troubleshooting common issues",
+      "PostgresSaver: thread_id too long"
+    ],
+    "versions": []
+  },
+  "https://docs.langchain.com/oss/python/concepts/products": {
+    "sha256": "b65359d65b2c7720c5f468a0437f05d05e606708a48dfd2cbb50ef2def2361c1",
+    "title": "Runtimes, frameworks, and harnesses - Docs by LangChain",
+    "sections": [
+      "Agent frameworks (like LangChain)",
+      "When to use LangChain",
+      "Agent runtimes (like LangGraph)",
+      "When to use LangGraph"
+    ],
+    "versions": []
+  },
+  "https://docs.litellm.ai/docs/": {
+    "sha256": "d2ec2387bf35d1f52250a3e4d989d358672cde4f35da74234065f925fb5ac9d1",
+    "title": "Getting Started | LiteLLM",
+    "sections": [
+      "Installation ​",
+      "A leaner SDK installation ​",
+      "Quick Start ​",
+      "Response Format ​"
+    ],
+    "versions": [
+      "2024-02-01",
+      "0.0.0",
+      "2023-07-01"
+    ]
+  },
+  "https://docs.nvidia.com/compute-sanitizer/": {
+    "sha256": "84235686575cc6fe0f89149191a4b4ccd3e3e23aee752eef2d062b153f6746f2",
+    "title": "Compute Sanitizer — Compute Sanitizer",
+    "sections": [
+      "Compute Sanitizer #",
+      "Tools #",
+      "Developer Interfaces #",
+      "Copyright And Licenses #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/compute-sanitizer/ReleaseNotes/index.html": {
+    "sha256": "d965e14239a35020014aba1dc318c976d328bf42cb4885d983bfce36628ef502",
+    "title": "Release Notes — Compute Sanitizer",
+    "sections": [
+      "Release Notes #",
+      "Updates in 2026.4 #",
+      "Updates in 2026.3 #",
+      "Updates in 2026.2.1 #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html": {
+    "sha256": "430d97b3a585dadbc1fff833c0fa3956957801d6fcd7eeb05fa211097b5a1de7",
+    "title": "CUDA Best Practices Guide — CUDA C++ Best Practices Guide 13.5 documentation",
+    "sections": [
+      "1. Overview ",
+      "2. Preface ",
+      "2.1. Who Should Read This Guide? ",
+      "2.2. Assess, Parallelize, Optimize, Deploy "
+    ],
+    "versions": [
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.2.4",
+      "4.1.1",
+      "4.1.2"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/": {
+    "sha256": "5dce51ab3af6299bac326dd77c95da82bfe77243f9e3aa13ffc11737968a3e6f",
+    "title": "1. Introduction — NVIDIA CUDA Compiler Driver 13.5 documentation",
+    "sections": [
+      "1. Introduction ",
+      "1.1. Overview ",
+      "1.1.1. CUDA Programming Model ",
+      "1.1.2. CUDA Sources "
+    ],
+    "versions": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3",
+      "4.2.1",
+      "4.2.2",
+      "4.2.3"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/": {
+    "sha256": "65420f09ff7746239472239f4e07d37a18fcbec0032f76be74b40a3ca5e9eb0d",
+    "title": "CUDA Installation Guide for Linux — Installation Guide for Linux 13.5 documentation",
+    "sections": [
+      "1. Overview ",
+      "2. Introduction ",
+      "2.1. System Requirements ",
+      "2.2. OS Support Policy "
+    ],
+    "versions": [
+      "6.12.0",
+      "14.3.1",
+      "5.14.0",
+      "11.5.0",
+      "4.18.0",
+      "8.5.0"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-programming-guide/": {
+    "sha256": "7110c2ebaff95c0fe3b686448cc8a9791961204a359e243202db4724a7d5f442",
+    "title": "CUDA Programming Guide — CUDA Programming Guide",
+    "sections": [
+      "CUDA Programming Guide #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html": {
+    "sha256": "88ec0b37c5f420fd410c452ffc11ad5111e95045d9fdf6d703dd39606e8a9e5b",
+    "title": "1.2. Programming Model — CUDA Programming Guide",
+    "sections": [
+      "1.2. Programming Model #",
+      "1.2.1. Heterogeneous Systems #",
+      "1.2.2. GPU Hardware Model #",
+      "1.2.2.1. Thread Blocks and Grids #"
+    ],
+    "versions": [
+      "1.2.1",
+      "3.2.2",
+      "1.2.2",
+      "1.2.3"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html": {
+    "sha256": "4d2c4686af6bf5b3f48751db2c4d066b97d7bbd491edbef571583a7f175ede13",
+    "title": "2.3. Writing SIMT Kernels — CUDA Programming Guide",
+    "sections": [
+      "2.3. Writing SIMT Kernels #",
+      "2.3.1. Basics of SIMT #",
+      "2.3.2. Thread Hierarchy #",
+      "2.3.2.1. Thread Block Synchronization #"
+    ],
+    "versions": [
+      "2.3.1",
+      "1.2.2",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html": {
+    "sha256": "80adc8f8d8d43901edabc5841467ff40717e38d1736aca2498856e5c0ead108a",
+    "title": "3.2. Advanced Kernel Programming — CUDA Programming Guide",
+    "sections": [
+      "3.2. Advanced Kernel Programming #",
+      "3.2.1. Using PTX #",
+      "3.2.2. Hardware Implementation #",
+      "3.2.2.1. SIMT Execution Model #"
+    ],
+    "versions": [
+      "3.2.1",
+      "1.3.3",
+      "3.2.2",
+      "3.2.3",
+      "3.2.4",
+      "5.4.5"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html": {
+    "sha256": "7110c2ebaff95c0fe3b686448cc8a9791961204a359e243202db4724a7d5f442",
+    "title": "CUDA Programming Guide — CUDA Programming Guide",
+    "sections": [
+      "CUDA Programming Guide #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cuda/cutile-python/generated/release_notes.html": {
+    "sha256": "d9ed1806370b77a55e0fc48a94306e26674d2ca27972d93d748974de5bcb3322",
+    "title": "Release Notes — cuTile Python",
+    "sections": [
+      "Release Notes #",
+      "1.9.0 (2026-12-18) #",
+      "Features #",
+      "Python Features #"
+    ],
+    "versions": [
+      "1.9.0",
+      "2026-12-18",
+      "1.8.1",
+      "13.5.1",
+      "2026-11-12",
+      "1.8.0"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/cutile-python/quickstart.html": {
+    "sha256": "dad61f25dea471546459e61f9d79953d56247bfee2297c55af6c4efe7e0284fe",
+    "title": "Quickstart — cuTile Python",
+    "sections": [
+      "Quickstart #",
+      "Prerequisites #",
+      "Installing cuTile Python #",
+      "Other Packages #"
+    ],
+    "versions": [
+      "9.0.1",
+      "1.6.0"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/gpudirect-rdma/": {
+    "sha256": "a38b97776acb5246474b273bc575e22fb750cff6352b045d800bef54f12e514f",
+    "title": "1. Overview — GPUDirect RDMA 13.5 documentation",
+    "sections": [
+      "1. Overview ",
+      "1.1. How GPUDirect RDMA Works ",
+      "1.2. Standard DMA Transfer ",
+      "1.3. GPUDirect RDMA Transfers "
+    ],
+    "versions": [
+      "2.1.1",
+      "2.1.2",
+      "2.1.3",
+      "2.1.4",
+      "525.105.17",
+      "5.4.1"
+    ]
+  },
+  "https://docs.nvidia.com/cuda/tile-ir/main/sections/introduction.html": {
+    "sha256": "ebbafbb3fb5fe902a4d44d9a665a770e95169d307b2704fa529cac3d2467c8dc",
+    "title": "1. Introduction — Tile IR",
+    "sections": [
+      "1. Introduction #",
+      "1.1. Scalable Data Parallel Computing with Tiles on GPU #",
+      "1.2. Goals and Scope #",
+      "1.3. Document Structure #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/CHANGELOG.html": {
+    "sha256": "440a90c71e46c09f9c4203e52bcd867cc360ba7674295c5e5724a9a2af6f0416",
+    "title": "Changelog — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Changelog #",
+      "CUTLASS 4.x #",
+      "4.9.1 (2026-12-22) #",
+      "CuTe DSL #"
+    ],
+    "versions": [
+      "4.9.1",
+      "2026-12-22",
+      "4.9.0",
+      "v0.4.1",
+      "2026-12-01",
+      "v0.4.0"
+    ]
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_cluster_launch_control.html": {
+    "sha256": "8f4bae4ec5446d18c53769bad4b7c40dc1406f56f90f0d0f0d0f590010d347e8",
+    "title": "Blackwell Cluster Launch Control — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Blackwell Cluster Launch Control #",
+      "Overview #",
+      "Static Scheduler #",
+      "Dynamic Scheduler with Cluster Launch Control #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell_functionality.html": {
+    "sha256": "e95b84a51dd344c74faadc3601c51d1f43c2cec5054a3490e364a20b7e38432a",
+    "title": "Blackwell SM100 GEMMs — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Blackwell SM100 GEMMs #",
+      "New in Blackwell SM100 #",
+      "Block Scaled GEMMs #",
+      "Blackwell Narrow Precision Data Types #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/code_organization.html": {
+    "sha256": "f90a22c94275eeed9f9f9ba2f9b8ce5fa5134db444ff30bf3cd867bf47a93b64",
+    "title": "Code Organization — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Code Organization #",
+      "CUTLASS Template Library #",
+      "CuTe #",
+      "Tools #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html": {
+    "sha256": "5d3c7638a735a7b7947885577404ccf928aa137830ade873143f848f55bdd638",
+    "title": "Efficient GEMM in CUDA — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Efficient GEMM in CUDA #",
+      "Hierarchical Structure #",
+      "Threadblock-level GEMM #",
+      "Warp-level GEMM #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/functionality.html": {
+    "sha256": "2de044b7beb360c04dcac94a256678e079534457b5b2e882e0f928688cb31d72",
+    "title": "Functionality — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Functionality #",
+      "Device-level GEMM #",
+      "CUTLASS 3.x Kernels #",
+      "CUTLASS 2.x Kernels #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/gemm_api.html": {
+    "sha256": "12ab28e7eaec34b7f8a5401cce26f655755b96c220ade87c8d3d1c7abb3b331d",
+    "title": "CUTLASS GEMM API — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "CUTLASS GEMM API #",
+      "CUTLASS GEMM Model #",
+      "CUTLASS GEMM Components #",
+      "Device-wide GEMM API #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/gemm_api_3x.html": {
+    "sha256": "adb2812913cb2c768ce7de3a0d2a514e41caee1358904eeee97612f6055c4473",
+    "title": "CUTLASS 3.0 GEMM API — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "CUTLASS 3.0 GEMM API #",
+      "CUTLASS GEMM Model #",
+      "CUTLASS GEMM Components #",
+      "Collective API #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/grouped_scheduler.html": {
+    "sha256": "6309775db7a0310e54077e1bace95b7849c5664ed7293ea6cf7db04bc200fa95",
+    "title": "Grouped Kernel Schedulers — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Grouped Kernel Schedulers #",
+      "Introduction to Grouped Kernel Schedulers #",
+      "Grouped GEMM Scheduler #",
+      "Computing the schedule for a given block #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/cutlass/latest/overview.html": {
+    "sha256": "77bbebf9a0fc836aa57a90e461846d467f1efa6c7613a5e5490c37912e62f72e",
+    "title": "Overview — NVIDIA CUTLASS Documentation",
+    "sections": [
+      "Overview #",
+      "CUTLASS 4.9.1 #",
+      "What’s New in CUTLASS 4.9 #",
+      "CuTe DSL #"
+    ],
+    "versions": [
+      "4.9.1",
+      "4.9.0",
+      "v0.4.1",
+      "0.3.0",
+      "3.5.1",
+      "7.5.0"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2312/release-notes/rel_2-31-2.html": {
+    "sha256": "aa69daacc9dbe503496ac1e9acf17d5f7e7862142a96246bbaaf30c03cda59a5",
+    "title": "Release Notes :: NVIDIA Deep Learning NCCL Documentation",
+    "sections": [
+      "NCCL Release 2.31.2",
+      "Compatibility",
+      "Key Features and Enhancements",
+      "Fixed Issues"
+    ],
+    "versions": [
+      "2.31.2"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2312/user-guide/docs/usage/deviceapi.html": {
+    "sha256": "3e8d2a80dddcbe80624662025a8c228f74bed352cfb307984c785e72051c1b3a",
+    "title": "Device-Initiated Communication — NCCL 2.31.2 documentation",
+    "sections": [
+      "Device-Initiated Communication ",
+      "Device API ",
+      "Requirements ",
+      "Cross-Version Compatibility "
+    ],
+    "versions": [
+      "2.31.2",
+      "2.28.3",
+      "2.28.7",
+      "510.40.3",
+      "3.1.0",
+      "610.43.02"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/release-notes/": {
+    "sha256": "08d2ed518cfbbf31609576fc37173714b636ef81b265341ea9e276b1645f6861",
+    "title": "Release Notes :: NVIDIA Deep Learning NCCL Documentation",
+    "sections": [
+      "NCCL Release Notes"
+    ],
+    "versions": [
+      "2.32.7"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/release-notes/rel_2-28-3.html": {
+    "sha256": "d3f106c542977ac8a770b373563f10cfeddf895a87700473cc8d9b8c8a6e8a76",
+    "title": "Release Notes :: NVIDIA Deep Learning NCCL Documentation",
+    "sections": [
+      "NCCL Release 2.28.3",
+      "Compatibility",
+      "Key Features and Enhancements",
+      "Fixed Issues"
+    ],
+    "versions": [
+      "2.28.3"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/release-notes/rel_2-32-3.html": {
+    "sha256": "b28ac9c7218c619dc225f1e3e7cb47d59bb4c07c545b1058e95fd018e87b1f96",
+    "title": "Release Notes :: NVIDIA Deep Learning NCCL Documentation",
+    "sections": [
+      "NCCL Release 2.32.3",
+      "Compatibility",
+      "Key Features and Enhancements",
+      "Fixed Issues"
+    ],
+    "versions": [
+      "2.32.3"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/api/device.html": {
+    "sha256": "2abcb2036890ada97f677ef59e6d153bb8ff029f6426b5f6a14d47f37d42d3bf",
+    "title": "Device API — NCCL 2.32.3 documentation",
+    "sections": [
+      "Device API "
+    ],
+    "versions": [
+      "2.32.3"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting/gpu_troubleshooting.html": {
+    "sha256": "f57299764428b915ea167fe84f02b6f3404e47331126fa5cb6e6280b4f731274",
+    "title": "GPU troubleshooting — NCCL 2.32.3 documentation",
+    "sections": [
+      "GPU troubleshooting ",
+      "GPU Direct ",
+      "GPU-to-GPU communication ",
+      "Linux bare-metal IOMMU and PCIe peer-to-peer "
+    ],
+    "versions": [
+      "2.32.3"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/streams.html": {
+    "sha256": "e84cd0373334989243db0914711e911f5512a099bd1b922c86f096349daa1c58",
+    "title": "CUDA Stream Semantics — NCCL 2.32.3 documentation",
+    "sections": [
+      "CUDA Stream Semantics ",
+      "Mixing Multiple Streams within the same ncclGroupStart/End()"
+    ],
+    "versions": [
+      "2.32.3"
+    ]
+  },
+  "https://docs.nvidia.com/deeplearning/tensorrt/latest/architecture/how-trt-works.html": {
+    "sha256": "241e0c818c8c31f8535ea212f9514f54c90da5e091730f0d8fb030df9a7a1102",
+    "title": "How TensorRT Works — NVIDIA TensorRT",
+    "sections": [
+      "How TensorRT Works #",
+      "Object Lifetimes #",
+      "Engine Deserialization and the Trust Boundary #",
+      "Error Handling and Logging #"
+    ],
+    "versions": [
+      "11.2.1",
+      "11.1.0"
+    ]
+  },
+  "https://docs.nvidia.com/dynamo/dev/": {
+    "sha256": "2413887c3b963809b95fd1ab8e9b82fe10a4a4d672b53ceb3953b40335d82bef",
+    "title": "Dynamo | NVIDIA Dynamo Documentation",
+    "sections": [
+      "See Dynamo in action",
+      "Scale the system around the model",
+      "Bring your inference engine",
+      "Run where your workloads run"
+    ],
+    "versions": [
+      "v1.8.0",
+      "v1.7.1",
+      "v1.7.0",
+      "v1.6.2",
+      "v1.6.1",
+      "v1.6.0"
+    ]
+  },
+  "https://docs.nvidia.com/multi-node-nvlink-systems/": {
+    "sha256": "c89bf7ffc66e3e666d0a004974f3220861b1bf1e4c6846b9b0e88aa60aa81731",
+    "title": "NVIDIA Multi-Node NVLink Systems - NVIDIA Docs",
+    "sections": [
+      "User Guides",
+      "Partition Guides",
+      "Other Links"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/nsight-compute/ReleaseNotes/": {
+    "sha256": "0dfbd7324c66ec0bca55d6f58c7c56e5566f6d7ae3a00fde7cf0abd3d3844411",
+    "title": "1. Release Notes — NsightCompute",
+    "sections": [
+      "1. Release Notes #",
+      "1.1. Release Notes #",
+      "1.1.1. Updates in 2026.4.1 #",
+      "1.1.2. Updates in 2026.4 #"
+    ],
+    "versions": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3",
+      "1.1.4",
+      "1.1.5",
+      "1.1.6"
+    ]
+  },
+  "https://docs.nvidia.com/nvshmem/api/latest/using.html": {
+    "sha256": "99dcccb971d8d7016d52a9eb1f2167a18cb20aca20eca78e08511d5caf90ced0",
+    "title": "Using NVSHMEM — NVSHMEM APIs",
+    "sections": [
+      "Using NVSHMEM #",
+      "Example NVSHMEM Program #",
+      "Using GPUDirect Async Kernel-Initiated Communication #",
+      "Selecting and Enabling a GDAKI Transport #"
+    ],
+    "versions": [
+      "510.40.3",
+      "2.2.1",
+      "2.4.1"
+    ]
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/gpu-identification.html": {
+    "sha256": "2a59ae8023f7d2d64504030e4863428e33df4ab96344091231f1892f395d1f61",
+    "title": "RTX Spark GPU Identification — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "RTX Spark GPU Identification #",
+      "PCIe Device Identification #",
+      "Example Usage #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html": {
+    "sha256": "c0ec48bb779239b351c0d9917e744a9b55190fdad19ae38ff450259b80274589",
+    "title": "System Overview — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "System Overview #",
+      "Key Specifications #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/porting/simd.html": {
+    "sha256": "0ddcefdf01a841ca4f188caccf32938f9807a3ec8aac2f8f707f25ff3060763d",
+    "title": "CPU Instruction Extensions — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "CPU Instruction Extensions #",
+      "AVX2 and AVX-512 #",
+      "VLA: Scalable Vectors #",
+      "VLS: Fixed-Length Vectors #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/power/index.html": {
+    "sha256": "45d40dffcb5c24fb58be703eb72757b50fcc403e78aa7255adbe4fa18b4b7204",
+    "title": "Power — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "Power #",
+      "Battery Mode Recommendations for Gaming and AI Workloads #",
+      "Querying Battery Mode (System-Level) #",
+      "Querying GPU Power State (Fine-Tuning) #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/uma/index.html": {
+    "sha256": "733306178e544ca25299836e7bacc54a8dcceda31d38aa3bf823bdbf0c96a137",
+    "title": "Unified Memory Architecture — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "Unified Memory Architecture #"
+    ],
+    "versions": []
+  },
+  "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/uma/umacuda.html": {
+    "sha256": "28df3e571d21ef0cc1b8a8826a827be0ca6c53261530ecdfa8c978863396e311",
+    "title": "Usage with CUDA APIs — NVIDIA Windows on Arm Porting Guide",
+    "sections": [
+      "Usage with CUDA APIs #",
+      "iGPU Detection #",
+      "Allocating Memory on iGPU #",
+      "cudaMalloc / cudaMallocAsync — GPU-Exclusive Allocations #"
+    ],
+    "versions": []
+  },
+  "https://docs.ollama.com/quickstart": {
+    "sha256": "ba4146ad7e298319e08cf6ec6fc984c878edfd74e24bfad37b27c43eea41afe4",
+    "title": "Quickstart - Ollama",
+    "sections": [
+      "Get started",
+      "Connect a desktop app",
+      "Use a coding agent",
+      "Build an application"
+    ],
+    "versions": [
+      "2023-06-01"
+    ]
+  },
+  "https://docs.openhands.dev/sdk/index": {
+    "sha256": "41bcacbde73d8bffa0220b2b85cba02d93228a8fb8f1bf60ad9b306d46e1d03a",
+    "title": "Software Agent SDK - OpenHands Docs",
+    "sections": [
+      "Features",
+      "Single Python API",
+      "Pre-defined Tools",
+      "REST-based Agent Server"
+    ],
+    "versions": []
+  },
+  "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai.html": {
+    "sha256": "a537388609bcbc41435b5061625878145ebbfac84ac4a55075048ad7d9f0e269",
+    "title": "Inference with OpenVINO GenAI — OpenVINO™ documentation",
+    "sections": [
+      "Inference with OpenVINO GenAI #",
+      "Chat-bot use case - step by step #",
+      "Running the model #",
+      "Streaming the Output #"
+    ],
+    "versions": []
+  },
+  "https://docs.openwebui.com/": {
+    "sha256": "6b523ed7def5432a1bfa7b6788138a42f1c150d20128d6385cc7d46e5b077899",
+    "title": "Home / Open WebUI",
+    "sections": [
+      "Quick Start ​",
+      "Getting Started ​",
+      "Explore ​",
+      "Agentic Execution with Open Terminal ​"
+    ],
+    "versions": []
+  },
+  "https://docs.pytorch.org/docs/main/generated/torch.nn.functional.scaled_dot_product_attention.html": {
+    "sha256": "579fdcac6344ae12ea766c87778d3a558e519f5e8454e131e2c8e8660333b1be",
+    "title": "torch.nn.functional.scaled_dot_product_attention — PyTorch main documentation",
+    "sections": [
+      "torch.nn.functional.scaled_dot_product_attention #"
+    ],
+    "versions": []
+  },
+  "https://docs.pytorch.org/executorch/stable/index.html": {
+    "sha256": "78bba310241b2a2d552c10d256eb53ef298660b0553a093060dffb65217c18db",
+    "title": "Welcome to the ExecuTorch Documentation — ExecuTorch 1.7 documentation",
+    "sections": [
+      "Welcome to the ExecuTorch Documentation #",
+      "Start here #",
+      "Why ExecuTorch #",
+      "Proven on real products #"
+    ],
+    "versions": []
+  },
+  "https://docs.pytorch.org/tutorials/advanced/custom_ops_landing_page.html": {
+    "sha256": "04f7129a78861184088f8110f6572e8522567ebddea5b8047d95935dc33e0595",
+    "title": "PyTorch Custom Operators — PyTorch Tutorials 2.16.0+cu132 documentation",
+    "sections": [
+      "PyTorch Custom Operators #",
+      "Authoring a custom operator from Python #",
+      "Integrating custom C++ and/or CUDA code with PyTorch #",
+      "The Custom Operators Manual #"
+    ],
+    "versions": []
+  },
+  "https://docs.pytorch.org/tutorials/recipes/torch_compile_user_defined_triton_kernel_tutorial.html": {
+    "sha256": "ef446215370e9a4f6eeb7a977d6097c5916cc97c5a867a046df5eeb897048bb4",
+    "title": "Using User-Defined Triton Kernels with torch.compile — PyTorch Tutorials 2.16.0+cu132 documentation",
+    "sections": [
+      "Using User-Defined Triton Kernels with torch.compile #",
+      "Prerequisites #",
+      "Basic Usage #",
+      "Advanced Usage #"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/developer-guides/administration/workspace": {
+    "sha256": "cee341e145706baa584d8691f1868d2dda90dc57d3c64fcf1459ed01708ec70f",
+    "title": "Workspaces - QwenCloud",
+    "sections": [
+      "​ Overview",
+      "​ Workspaces and regions",
+      "​ Create a workspace",
+      "​ Manage workspaces"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/developer-guides/getting-started/model-selection": {
+    "sha256": "9a49e75e0122afec77178f5b821b92d5d3d017e28399c31a6d554198a8052ad3",
+    "title": "Choose models - QwenCloud",
+    "sections": [
+      "​ Text",
+      "​ Text generation",
+      "qwen4-max",
+      "qwen3.7-plus"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/developer-guides/getting-started/pricing": {
+    "sha256": "ee28211f82cc974b1cb6274f5d7d3628a01becef677f7308e25074968303d4b3",
+    "title": "Pricing - QwenCloud",
+    "sections": [
+      "​ Text generation",
+      "​ File input from URLs",
+      "​ Qwen4-Max prices",
+      "​ General text generation billing"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models": {
+    "sha256": "9b6bf3dd93ff14dab61f3b2aa24db29b9a181e9b8683017cde57a5f664f76ead",
+    "title": "Text generation and visual understanding - QwenCloud",
+    "sections": [
+      "​ Choose a model",
+      "​ Using OpenClaw or Claude Code?",
+      "​ Migrate from closed-source models",
+      "​ For other applications"
+    ],
+    "versions": [
+      "2026-06-08",
+      "2026-05-20",
+      "2026-05-17",
+      "2026-05-26",
+      "2026-07-15",
+      "2026-04-16"
+    ]
+  },
+  "https://docs.qwencloud.com/developer-guides/security-compliance/audit-logs": {
+    "sha256": "00118283a545a58056f6b5982aa0993f5d2f226f727cf72528f4889c0e1583c4",
+    "title": "Audit & access logs - QwenCloud",
+    "sections": [
+      "​ Analytics dashboard",
+      "​ Learn more"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/developer-guides/security-compliance/data-security": {
+    "sha256": "93469e7bd4a56bb8bc9abfc9607b1ebc12381c31f8d5c8c803f04c5386f9af8f",
+    "title": "Data security & privacy - QwenCloud",
+    "sections": [
+      "​ Encryption",
+      "​ Regions and data location",
+      "​ API key security",
+      "​ Content moderation"
+    ],
+    "versions": []
+  },
+  "https://docs.qwencloud.com/token-plan/overview": {
+    "sha256": "6e414a53e68a1f14d092518a7f9da77aebaa002952336ed50dd05a5166b7fa40",
+    "title": "Token Plan - QwenCloud",
+    "sections": [
+      "​ Quick start",
+      "1. Buy a plan",
+      "2. Get an API key",
+      "3. Quick connect an AI tool"
+    ],
+    "versions": []
+  },
+  "https://docs.ray.io/en/latest/serve/llm/index.html": {
+    "sha256": "f1880a0019f45a6aa8f8ef87da5ad322ec538c6e3f9a7fbba32a2e1c8de4288e",
+    "title": "Serving LLMs — Ray 2.61.0",
+    "sections": [
+      "Serving LLMs #",
+      "Key features #",
+      "Install #",
+      "Deploy your first model #"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/api-reference/llm/chat-completion": {
+    "sha256": "9d25ecc750cccad382911b2d100757976ce1c5061e0d85fc1b1a0922a26fac44",
+    "title": "Chat Completion - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [],
+    "versions": []
+  },
+  "https://docs.z.ai/api-reference/tools/web-reader": {
+    "sha256": "0b32fde0e3a4c88f3fa31ae788f471bd32243835a8589b6ebe9b839dbe08e4d5",
+    "title": "Web Reader - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [],
+    "versions": []
+  },
+  "https://docs.z.ai/devpack/mcp/search-mcp-server": {
+    "sha256": "48eab731d559b68a276aa3093761da47ba6edddb003ea941b51714fadcfc35a5",
+    "title": "Web Search MCP Server - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Features",
+      "Web Search",
+      "Real-time Information",
+      "Remote Service"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/devpack/overview": {
+    "sha256": "d4c53f2d7aa4971429768476b476d7b7f6bc209f42f7a8345897d937be91e67a",
+    "title": "Overview - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Usage",
+      "Coding",
+      "Office Work",
+      "Advantages"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/devpack/resources/memory-mechanism": {
+    "sha256": "6a66c7aea9bbf2d7790b933020e939094749c267699514fb003c4d625e1b88fd",
+    "title": "Memory-mechanism - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Why do coding agents need memory?",
+      "A complete memory architecture for modern coding agents",
+      "Core memory types in coding agents",
+      "The standard memory pattern used by coding agents"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/devpack/teamplan": {
+    "sha256": "3b9198a422214fe501f5ccf9933a8194e28e51990e6563777df72a4183e9ad46",
+    "title": "Team Plan Benefits - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Exclusive Capabilities",
+      "Usage Details",
+      "Usage Credit Allowance",
+      "Credit Calculation"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/devpack/tool/others": {
+    "sha256": "11210ac00428b43ee27ec2fe8d744e29e664b4ce586fe87cfd44a390d44f03bb",
+    "title": "Tool Integration - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Supported Tools",
+      "1. Coding Agent Tool",
+      "ZCode",
+      "Claude Code"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/guides/agents/slide": {
+    "sha256": "7834df563a096ae5655995374d308461e80ec33fd7ec5294f61af32be61b9160",
+    "title": "GLM Slide/Poster Agent(beta) - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Resources",
+      "Examples",
+      "Prompt"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/guides/audio/glm-asr-2512": {
+    "sha256": "40579fab0c06e471d4a7e63d27701ea46e7e3e2168b77ec72a0c32a55600e64d",
+    "title": "GLM-ASR-2512 - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Input Modality",
+      "Output Modality",
+      "Upload Restrictions"
+    ],
+    "versions": []
+  },
+  "https://docs.z.ai/guides/capabilities/function-calling": {
+    "sha256": "a6d9cced021933a1e91b1217b726757ffbb32aea63cd6b8e80607c131a9905b2",
+    "title": "Function Calling - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Features",
+      "Core Parameter Description",
+      "Response Parameter Description",
+      "Code Examples"
+    ],
+    "versions": [
+      "0.2.3"
+    ]
+  },
+  "https://docs.z.ai/guides/image/glm-image": {
+    "sha256": "1a56a12b365eb2d95c2766833764c1210cd2a997f30ee3c5830f1bfe0f7e286d",
+    "title": "GLM-Image - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Price",
+      "Input Modality",
+      "Output Modality"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/guides/llm/glm-5": {
+    "sha256": "af038b5dc22ef3ed0760c463eb1a2e7ba2b0d60f6f369c7fba963a57f049dceb",
+    "title": "GLM-5 - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Positioning",
+      "Input Modalities",
+      "Output Modalitie"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/guides/llm/glm-5-turbo": {
+    "sha256": "e05fcd5dedcc882b37281bf831d272e9f02a6be7ac342dfb8f38cded5d09458c",
+    "title": "GLM-5-Turbo - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Positioning",
+      "Input Modalities",
+      "Output Modalitie"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/guides/llm/glm-5.2": {
+    "sha256": "a8ed032ca54427075892e9d78ba2dc2f62c298faaf22f4d5fa1bad825587baea",
+    "title": "GLM-5.2 - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Positioning",
+      "Input Modalities",
+      "Output Modalitie"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/guides/llm/glm-5.3": {
+    "sha256": "b6090d0f75cfdf13c14ee0faf79d75100218dc49436d7ce91b8fa721c1bd3fb7",
+    "title": "GLM-5.3 - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Feature Changes",
+      "How to Use",
+      "Capability Support"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/guides/overview/quick-start": {
+    "sha256": "1d49369dc7f5d7b20a14a46f70894bfec3459e621f549f8c94e74168baa7cc40",
+    "title": "Quick Start - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Getting Started",
+      "Z.AI Open Platform",
+      "API Keys Management",
+      "GLM-5.4"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5",
+      "2.20.1"
+    ]
+  },
+  "https://docs.z.ai/guides/tools/web-search": {
+    "sha256": "a13bfaba78ddbd6cd799b5ff1d0e538d91c4d96ef1111f4de7acb8de563db5ae",
+    "title": "Web Search - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Product Overview",
+      "Web Search API",
+      "MCP Server",
+      "Web Search in Chat"
+    ],
+    "versions": [
+      "2025-05-23",
+      "0.45.6",
+      "2025-04-23",
+      "2025-04-16",
+      "2025-04-14",
+      "2025-01-01"
+    ]
+  },
+  "https://docs.z.ai/guides/vlm/autoglm-phone-multilingual": {
+    "sha256": "9459f7cb38c2183208800e70b99bc537bd71f3c1c7ad01c1864d441b85a9a302",
+    "title": "AutoGLM-Phone-Multilingual - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Input Modality",
+      "Output Modality",
+      "Supported Languages"
+    ],
+    "versions": [
+      "1.0.41",
+      "36.0.0",
+      "22.4.0"
+    ]
+  },
+  "https://docs.z.ai/guides/vlm/glm-5.3-flash": {
+    "sha256": "b290f4dd73df6c9e72bc6e47ba6a5370b48650f3c13978a419964faa0eff6345",
+    "title": "GLM-5.3-Flash/FlashX - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Model Overview",
+      "Input Modality",
+      "Output Modality",
+      "Context Length"
+    ],
+    "versions": [
+      "v4.1.1",
+      "2.1.207"
+    ]
+  },
+  "https://docs.z.ai/guides/vlm/glm-5v-turbo": {
+    "sha256": "639bc53cff87b131ac4cf524e13b42398466cdcf56d2ae3d1894c51d2492f773",
+    "title": "GLM-5V-Turbo - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Overview",
+      "Positioning",
+      "Input Modality",
+      "Output Modality"
+    ],
+    "versions": [
+      "0.2.3",
+      "0.3.5"
+    ]
+  },
+  "https://docs.z.ai/release-notes/new-released": {
+    "sha256": "9c8fe8122afcba3ee81482378811b705096e50916ce4433781631006c0afaa36",
+    "title": "New Released - Overview - Z.AI DEVELOPER DOCUMENT",
+    "sections": [
+      "Models"
+    ],
+    "versions": [
+      "2026-08-26",
+      "2026-08-18",
+      "2026-06-16",
+      "2026-04-07",
+      "2026-02-12",
+      "2026-01-14"
+    ]
+  },
+  "https://genai.owasp.org/llmrisk/llm01-prompt-injection/": {
+    "sha256": "2923887d4c298e2b484a6fe76db7056681276d972afe832b256513b43fa2494f",
+    "title": "LLM01:2025 Prompt Injection - OWASP Gen AI Security Project",
+    "sections": [
+      "LLM01:2025 Prompt Injection",
+      "Types of Prompt Injection Vulnerabilities",
+      "Prevention and Mitigation Strategies",
+      "Example Attack Scenarios"
+    ],
+    "versions": []
+  },
+  "https://genai.owasp.org/resource/agent-control-standard-acs/": {
+    "sha256": "126123f21f0ab47645e51d89f7c8fa03c434e6d81eaadf54fb62336ef7fc60f0",
+    "title": "Agent Control Standard (ACS) - OWASP Gen AI Security Project",
+    "sections": [
+      "Agent Control Standard (ACS)",
+      "About",
+      "Additional Resources",
+      "OWASP Top 10 for Agentic Applications 2026 RU"
+    ],
+    "versions": []
+  },
+  "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/": {
+    "sha256": "687e676d18228c8b0412f996bc449298fe22d852a93cd1a500d0eee3ace77bc1",
+    "title": "OWASP Top 10 for Agentic Applications for 2026 - OWASP Gen AI Security Project",
+    "sections": [
+      "OWASP Top 10 for Agentic Applications for 2026",
+      "About",
+      "Additional Resources",
+      "OWASP Top 10 for Agentic Applications 2026 RU"
+    ],
+    "versions": []
+  },
+  "https://goose-docs.ai/blog/2026/04/07/goose-moves-to-aaif/": {
+    "sha256": "b86250d156a77353ec9e8232fd2554b5e9d69cf13fd37d5efe64658e146a15da",
+    "title": "goose has a new home - the Agentic AI Foundation (AAIF) | goose | Your open source AI agent",
+    "sections": [
+      "New Documentation site ​",
+      "Updated GitHub repository ​",
+      "Update your remotes ​",
+      "Migration in progress ​"
+    ],
+    "versions": []
+  },
+  "https://goose-docs.ai/docs/guides/custom-distributions/": {
+    "sha256": "f41455cb005a007e59cdf3669a9f5a80b778ce9d7e3ad37efde792624cd6b258",
+    "title": "Custom Distributions | goose | Your open source AI agent",
+    "sections": [
+      "What you can customize ​",
+      "Getting started ​",
+      "Quick example: ship goose with a local model ​"
+    ],
+    "versions": []
+  },
+  "https://gvisor.dev/docs/": {
+    "sha256": "41cefc54b23544f50fbbb2e900a348536daa804b640da18d19cca2b98ae288a8",
+    "title": "What is gVisor? - gVisor",
+    "sections": [
+      "What is gVisor?",
+      "What does gVisor do?",
+      "How is this different?",
+      "Why Go?"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/10169521-projects-in-chatgpt": {
+    "sha256": "62bd3edfe145354b850cf390b962b1219291baeed754b5f8313e350035322a17",
+    "title": "Projects in ChatGPT | OpenAI Help Center",
+    "sections": [
+      "Projects in ChatGPT",
+      "Overview",
+      "Get started with projects",
+      "Benefits of using a project"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/10291617-tasks-in-chatgpt": {
+    "sha256": "ebd188674995def29d70171ac134b390d2236b9931e7f2794b1c264d0afb84d3",
+    "title": "Scheduled tasks in ChatGPT | OpenAI Help Center",
+    "sections": [
+      "Scheduled tasks in ChatGPT",
+      "Overview",
+      "Create a scheduled task",
+      "View scheduled tasks"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt": {
+    "sha256": "cc79adeabe4351389e2773f9a020f4dd7733431e9c7d9264cfeeb72a85c11b7a",
+    "title": "Deep research in ChatGPT | OpenAI Help Center",
+    "sections": [
+      "Deep research in ChatGPT",
+      "Overview",
+      "How deep research works",
+      "When to use deep research"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/8265053-what-is-chatgpt-enterprise": {
+    "sha256": "82a475ce0eb5a8cc5fc2018623ff37f2c7990373ea297d1ff4e7d48e8d4b7492",
+    "title": "What is ChatGPT Enterprise? | OpenAI Help Center",
+    "sections": [
+      "What is ChatGPT Enterprise?",
+      "Overview",
+      "Availability",
+      "Get access for your organization"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/8555545-file-uploads-faq": {
+    "sha256": "c2d61348e5b3b7875d53c1c96247f17a255c8d4290a956c022fdaebf89cf15ba",
+    "title": "Uploading files, audio, and videos to ChatGPT | OpenAI Help Center",
+    "sections": [
+      "Uploading files, audio, and videos to ChatGPT",
+      "Overview",
+      "Availability",
+      "Which models can transcribe an uploaded audio file?"
+    ],
+    "versions": []
+  },
+  "https://help.openai.com/en/articles/8590148-memory-faq": {
+    "sha256": "93719273952fa31a193a2aea70ab9b86db300191bc9f374470bc2354bdde040c",
+    "title": "Memory in ChatGPT | OpenAI Help Center",
+    "sections": [
+      "Memory in ChatGPT",
+      "Overview",
+      "Manage memory settings",
+      "What happens to my dot if I turn off ChatGPT Memory?"
+    ],
+    "versions": []
+  },
+  "https://huggingface.co/Qwen/models": {
+    "sha256": "4c9b46cca60d95cccf44d4cc5f5475eef96862a2c9010ad5004d39c57100f635",
+    "title": "Qwen (Qwen) – Models",
+    "sections": [
+      "AI & ML interests",
+      "Recent Activity",
+      "Papers",
+      "Team members 187"
+    ],
+    "versions": []
+  },
+  "https://huggingface.co/deepseek-ai/models": {
+    "sha256": "0f1a39298f3225b810d0fda2237928327d50f59cf51ed29de28791a7510d3f59",
+    "title": "deepseek-ai (DeepSeek) – Models",
+    "sections": [
+      "AI & ML interests",
+      "Recent Activity",
+      "Papers",
+      "Team members 38"
+    ],
+    "versions": []
+  },
+  "https://huggingface.co/openai": {
+    "sha256": "04da20e2b90bc984b4a09a364010b655a69ef57b1d4435e3fee0d63af24adab3",
+    "title": "openai (OpenAI)",
+    "sections": [
+      "AI & ML interests",
+      "Recent Activity",
+      "Papers",
+      "Team members 76"
+    ],
+    "versions": []
+  },
+  "https://inference.readthedocs.io/": {
+    "sha256": "dc7216f158ff8d460de04ea525638c658944366801b7b512ef9c3f376fb83b63",
+    "title": "Welcome to Xinference! — Xinference",
+    "sections": [
+      "Welcome to Xinference! #",
+      "Developing Real-world AI Applications with Xinference #",
+      "Getting Started #",
+      "Explore the API #"
+    ],
+    "versions": []
+  },
+  "https://jair.org/index.php/jair/article/view/10217": {
+    "sha256": "d3fd519376025467fa677fe5b1b4ef2e4d190d31092e5a196c19751f911823d3",
+    "title": "AntNet: Distributed Stigmergetic Control for Communications Networks | Journal of Artificial Intelligence Research",
+    "sections": [
+      "Article Sidebar",
+      "Main Article Content",
+      "Abstract",
+      "Article Details"
+    ],
+    "versions": []
+  },
+  "https://kiro.dev/": {
+    "sha256": "6244f72a491a2526214fe877f11a875617071be9ab4c8f20bf0e8c3649b84e39",
+    "title": "Kiro: Ship quality software",
+    "sections": [
+      "Orchestrate agent swarms that run for hours",
+      "Hand off work and come back to progress",
+      "Works how you do",
+      "Quality enforced at every step"
+    ],
+    "versions": []
+  },
+  "https://kiro.dev/blog/general-availability/": {
+    "sha256": "b465297f51dbe4f47174d05308e9a02f2df4f7df27d2d8543abf3d31bc37e5ca",
+    "title": "Kiro is generally available: Build with your team in the IDE and terminal - Kiro",
+    "sections": [
+      "Kiro IDE",
+      "Measuring “spec correctness” with property-based tests",
+      "Rewind changes with checkpointing",
+      "Multi-root workspace support"
+    ],
+    "versions": []
+  },
+  "https://kiro.dev/docs/hooks/": {
+    "sha256": "425a41746838daf2b98108a3c0b1f434e9c5f3c4dc4d341fa4928cd7ee158866",
+    "title": "Hooks - Features - Docs - Kiro",
+    "sections": [
+      "Hooks",
+      "What you can do with hooks",
+      "Quick example",
+      "How hooks work"
+    ],
+    "versions": []
+  },
+  "https://kiro.dev/docs/models/": {
+    "sha256": "e6732f7ba8de0590bac3b56a2d0e3fc05585a51a8c3530300a86f6b2f2fe89ad",
+    "title": "Models - Docs - Kiro",
+    "sections": [
+      "Models",
+      "Quick comparison",
+      "Enterprise availability",
+      "AWS GovCloud (US)"
+    ],
+    "versions": [
+      "3.10.3"
+    ]
+  },
+  "https://kiro.dev/docs/specs/": {
+    "sha256": "2c04152a17e571c2cb7df0448a4099b271cfaace64f707740454657d37d950b0",
+    "title": "Specs - Features - Docs - Kiro",
+    "sections": [
+      "Specs",
+      "What are specs?",
+      "Core Structure",
+      "Three-Phase Workflow"
+    ],
+    "versions": []
+  },
+  "https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview": {
+    "sha256": "16ba71a17488d33df955affebcec5b429809eb3e432c7ef4a52747ee2e56b300",
+    "title": "Understanding LLMInferenceService | KServe",
+    "sections": [
+      "What is LLMInferenceService? ​",
+      "Why a Separate CRD? ​",
+      "Evolution: Dual-Track Strategy ​",
+      "Key Features ​"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs": {
+    "sha256": "955257bc21b912df2019364ca9063706bd6cd9cf6198a72ac13b88be24cdcbcc",
+    "title": "ChatGPT | ChatGPT Learn",
+    "sections": [
+      "Overview",
+      "What should we build?",
+      "What’s new",
+      "Use your dot on Apple Watch"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/agent-approvals-security": {
+    "sha256": "41d1d2682d017c1ea0d6ab012b8f2bd76be5337f6faef084f749be732ce32883",
+    "title": "Agent approvals & security | ChatGPT Learn",
+    "sections": [
+      "Migrate from the retired untrusted approval policy",
+      "Sandbox and approvals",
+      "Safety monitoring and paused tasks",
+      "Network access Elevated Risk"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/agent-configuration/agents-md": {
+    "sha256": "144346772528fd59bea517d4787de32e5d3186c413aa1d0ee2d632337da2f428",
+    "title": "Custom instructions with AGENTS.md | ChatGPT Learn",
+    "sections": [
+      "How Codex discovers guidance",
+      "Create global guidance",
+      "Layer project instructions",
+      "Add code review rules"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/agent-configuration/subagents": {
+    "sha256": "49c1962733d9860513d00207a41392666ab362e7e50097b33478e45ba816190c",
+    "title": "Subagents | ChatGPT Learn",
+    "sections": [
+      "Availability",
+      "Why subagent workflows help",
+      "Core terms",
+      "Triggering subagent workflows"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/automations": {
+    "sha256": "9825019301a9040bf69d319787c1d41e31a8aacb204880a3e7cd1be970f9e8ec",
+    "title": "Scheduled tasks | ChatGPT Learn",
+    "sections": [
+      "Manage scheduled tasks on the web",
+      "Trigger tasks from app events",
+      "Manage scheduled tasks",
+      "Ask ChatGPT to create or update scheduled tasks"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/browser": {
+    "sha256": "d99dd93bbc84533e5ed7fa17779778eaf68a7e40dfc822c15ead40ea169f28c0",
+    "title": "Browser | ChatGPT Learn",
+    "sections": [
+      "Inspect a web app in Codex Cloud",
+      "Use the cloud browser or computer",
+      "Run Playwright tests",
+      "Use the desktop browser"
+    ],
+    "versions": [
+      "127.0.0"
+    ]
+  },
+  "https://learn.chatgpt.com/docs/build-skills": {
+    "sha256": "91f3b368d72fa24a49f1cc96d49d127a2681195f06d016497af6d11171c19b1d",
+    "title": "Build skills | ChatGPT Learn",
+    "sections": [
+      "How ChatGPT and Codex use skills",
+      "Skill descriptions in Codex CLI",
+      "Context budget for the initial skill list",
+      "Create a skill"
+    ],
+    "versions": [
+      "0.176.0",
+      "0.175.0"
+    ]
+  },
+  "https://learn.chatgpt.com/docs/cloud": {
+    "sha256": "99656afa330ce80d4e04e40513b22fdf28ab164baff22dd56960a3014f0e099f",
+    "title": "Codex Cloud | ChatGPT Learn",
+    "sections": [
+      "Run coding tasks in the cloud",
+      "Start with or without a repository",
+      "Keep work moving",
+      "Review the work"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/codex/cli": {
+    "sha256": "c4be03c03a64d33e659b682d91f677807a40960205aea4fc602704f4d744a506",
+    "title": "Codex CLI | ChatGPT Learn",
+    "sections": [
+      "Inspect, edit, and run code from your terminal",
+      "Work against your local repository",
+      "Stay in control",
+      "Compose with scripts and CI"
+    ],
+    "versions": [
+      "v0.143.0"
+    ]
+  },
+  "https://learn.chatgpt.com/docs/codex/ide": {
+    "sha256": "d07a3224a9f8d8e05e19d8727c1d70eb1375668f9649a06bfe62ebda88d41746",
+    "title": "Codex IDE extension | ChatGPT Learn",
+    "sections": [
+      "Build with the context already in your editor",
+      "Use the context already open",
+      "Review changes beside your code",
+      "Delegate when the task grows"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/computer-use": {
+    "sha256": "d185db189aa0a48b497cc1a53519a0fc85ea31b610f0da20ef1765a464d2c472",
+    "title": "Computer Use | ChatGPT Learn",
+    "sections": [
+      "Set up Computer Use",
+      "When to use Computer Use",
+      "Windows foreground use",
+      "Start a Computer Use task"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/config-file/config-basic": {
+    "sha256": "6457448793e9c0a72fc3b0e4f273bec2c649a6fec2b3269139139ce86e0ffdd3",
+    "title": "Config basics | ChatGPT Learn",
+    "sections": [
+      "Codex configuration file",
+      "Configuration precedence",
+      "Common configuration options",
+      "Feature flags"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/customization/memories": {
+    "sha256": "9f5263d581cf7bc10e5744e3e8797e3c3ada93973c5c33f8b306035e9f4ede48",
+    "title": "Memories | ChatGPT Learn",
+    "sections": [
+      "How local Codex memories work",
+      "Local memory storage",
+      "Control local memories per chat",
+      "Review local memories"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/enterprise/compliance-api": {
+    "sha256": "b362a8b63ad62154d92820c5fa403b860f7e27545f634a0a8f1c7f60b16d38b6",
+    "title": "Compliance API and audit events | ChatGPT Learn",
+    "sections": [
+      "When to use the Compliance API",
+      "Get started",
+      "Download logs",
+      "Verify your first agent trace"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/enterprise/governance": {
+    "sha256": "aad9fc28fc08b1691332061f39d4e92cdb6100fb098f36b7d5828b1103e8fe48",
+    "title": "Governance | ChatGPT Learn",
+    "sections": [
+      "Open the administration surfaces",
+      "Analytics dashboard",
+      "Related ChatGPT usage controls",
+      "Analytics API"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/enterprise/groups-and-provisioning": {
+    "sha256": "919fd226cba22cdf42b100c3681afcf4bdf0b6feba20d24fe1810a5316d0317a",
+    "title": "Groups and provisioning | ChatGPT Learn",
+    "sections": [
+      "Compare membership sources",
+      "Create a group for a shared access need",
+      "Understand the access boundary",
+      "Connect a group to the right permissions"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/environments/git-worktrees": {
+    "sha256": "e137f5b3700a1cb35961f5f9bc809b6cd33192bbe54ace8d7ae624d724a6446a",
+    "title": "Worktrees | ChatGPT Learn",
+    "sections": [
+      "What’s a worktree",
+      "Terminology",
+      "Why use a worktree",
+      "Getting started"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/features/voice": {
+    "sha256": "65300ebaeace6b36a1fcb2d7a3bcb55cf7088945d4a3066de997f6eebff0908a",
+    "title": "ChatGPT Voice | ChatGPT Learn",
+    "sections": [
+      "Start talking",
+      "Have a conversation",
+      "Delegate and coordinate work",
+      "Show ChatGPT what you see"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/hooks": {
+    "sha256": "eb0a351d9a9416212a126ccefdadb1b8bcc112d0c3ec72fee61f1a5e50a9f384",
+    "title": "Hooks | ChatGPT Learn",
+    "sections": [
+      "Where Codex looks for hooks",
+      "Review and trust hooks",
+      "Config shape",
+      "MCP tool hooks"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/import": {
+    "sha256": "8b1e15c6a41fd0314e5d09f417ea838bdf84f6f01d3666c3eacb9dcffc2687fe",
+    "title": "Import from another agent | ChatGPT Learn",
+    "sections": [
+      "Import work from other AI apps",
+      "Start an import",
+      "Import in the desktop app",
+      "Keep imported work in sync"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/long-running-work": {
+    "sha256": "0bc4a93dc25c23ed3e3cebf2dd02aa37d096a19f588287ce2cb2d25a6bdcd9f2",
+    "title": "Long-running work | ChatGPT Learn",
+    "sections": [
+      "Use Persistent mode",
+      "Get started",
+      "Long-running tasks",
+      "Wait for new input"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/plugins": {
+    "sha256": "ca788c8be666b5ce6a275f071d44ff192c0cee0d85d619e32a88d5c1f4aa82f1",
+    "title": "Plugins | ChatGPT Learn",
+    "sections": [
+      "Overview",
+      "Use plugins from a supported surface",
+      "Check a plugin in an existing Codex Cloud chat",
+      "Use and install plugins"
+    ],
+    "versions": []
+  },
+  "https://learn.chatgpt.com/docs/security": {
+    "sha256": "798687e83f2910a6dc9972b9d5a500feaabd495a5a7c0aab0122661523c57582",
+    "title": "Codex Security | ChatGPT Learn",
+    "sections": [
+      "Choose where to start",
+      "Choose the next task"
+    ],
+    "versions": []
+  },
+  "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree": {
+    "sha256": "bece19cdbb25492787285a72aa42ed0a7d7d9a64f1c693ebcc3f3f87e110aacc",
+    "title": "Choose an Azure Compute Service - Azure Architecture Center | Microsoft Learn",
+    "sections": [
+      "Choose an Azure compute service",
+      "Architecture",
+      "Understand the basic features",
+      "Understand the hosting models"
+    ],
+    "versions": [
+      "2026-02-19"
+    ]
+  },
+  "https://llm-d.ai/": {
+    "sha256": "8db78f7bf66ff6b4ff8f6d86e1694f3ccba38d80039d8dfd11375d6594ecf152",
+    "title": "llm-d",
+    "sections": [],
+    "versions": [
+      "v0.8.1"
+    ]
+  },
+  "https://llm.mlc.ai/": {
+    "sha256": "e18363e468d249145ea868bd11bc47d7f06354cdda5f168ea47ea29b99478f42",
+    "title": "MLC LLM | Home",
+    "sections": [
+      "MLC LLM: Universal LLM Deployment Engine With ML Compilation",
+      "Overview",
+      "Get Started",
+      "Links"
+    ],
+    "versions": []
+  },
+  "https://llm.mlc.ai/docs/deploy/webllm.html": {
+    "sha256": "533703718358d7a864b0d8d0f0e302004f7356f983383427850650a013c2d9e4",
+    "title": "WebLLM Javascript SDK — mlc-llm 0.1.0 documentation",
+    "sections": [
+      "WebLLM Javascript SDK ¶",
+      "Getting Started ¶",
+      "Model Records in WebLLM ¶",
+      "Verify Installation for Adding Models ¶"
+    ],
+    "versions": [
+      "0.1.0"
+    ]
+  },
+  "https://lmdeploy.readthedocs.io/": {
+    "sha256": "ef4338f15039f844ced8372839dce4cd0fbbd02c1cf7abff1e01d896b98b59b7",
+    "title": "Welcome to LMDeploy’s tutorials! — lmdeploy",
+    "sections": [
+      "Welcome to LMDeploy’s tutorials!",
+      "Contents",
+      "Welcome to LMDeploy’s tutorials! #",
+      "Documentation #"
+    ],
+    "versions": []
+  },
+  "https://lmstudio.ai/blog/how-auto-review-works": {
+    "sha256": "da59469e0ecd816cc49fec3e1a4fbe595c5f3519e20e7999bb9897e73dc5cc12",
+    "title": "How Auto Review works in Bionic | LM Studio Blog | LM Studio",
+    "sections": [
+      "Auto Review Pipeline",
+      "I. Shell Judge",
+      "Safe or Unsafe?",
+      "Shell Judge, Step 1: AST Parsing"
+    ],
+    "versions": []
+  },
+  "https://lmstudio.ai/blog/introducing-lm-studio-bionic": {
+    "sha256": "bf38bf6ec709eb0f14d9c11037cce4b0d822ffb9eb383fd9d769f5e7c7edcb4c",
+    "title": "Introducing LM Studio Bionic: the AI agent for open models | LM Studio Blog | LM Studio",
+    "sections": [
+      "Offline voice transcription",
+      "Bionic for Coding",
+      "Bionic for working with docs, slides, and sheets",
+      "Natively Local"
+    ],
+    "versions": []
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.1": {
+    "sha256": "349fc811e10c58898d1bb93a461fdce3a4c08ec94356d6fa7f33cefae16aa3a8",
+    "title": "Bionic Changelog • 1.1.1 | LM Studio",
+    "sections": [
+      "1.1.1 - Release Notes"
+    ],
+    "versions": [
+      "1.1.1",
+      "2.31.2"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.4": {
+    "sha256": "924718c6ebb5faf9ae7923632d288a2303b8ab01263558d248fa3414e82bf55a",
+    "title": "Bionic Changelog • 1.1.4 | LM Studio",
+    "sections": [
+      "1.1.4 - Release Notes"
+    ],
+    "versions": [
+      "1.1.4",
+      "2.41.0"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.5": {
+    "sha256": "f80552dc1c032d6e5ed42ae140b021ce8453ae3f82d0b047a489eb4dadf02a78",
+    "title": "Bionic Changelog • 1.1.5 | LM Studio",
+    "sections": [
+      "1.1.5 - Release Notes"
+    ],
+    "versions": [
+      "1.1.5"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.6": {
+    "sha256": "926f52f75f83ff28cc8b3e526b4ea0fecf1998078dbf08a64e613c10ffc321dc",
+    "title": "Bionic Changelog • 1.1.6 | LM Studio",
+    "sections": [
+      "1.1.6 - Release Notes"
+    ],
+    "versions": [
+      "1.1.6",
+      "2.43.0"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.7": {
+    "sha256": "029c3558270c429e6bcca44b03dae9a4c57c466d146ff014724188c186e3fa8b",
+    "title": "Bionic Changelog • 1.1.7 | LM Studio",
+    "sections": [
+      "1.1.7 - Release Notes"
+    ],
+    "versions": [
+      "1.1.7",
+      "2.48.0"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.8": {
+    "sha256": "d8e91dfae8771306191afc9a93e2b65f80cbc4c5c537377f041ae15f49cecfb6",
+    "title": "Bionic Changelog • 1.1.8 | LM Studio",
+    "sections": [
+      "1.1.8 - Release Notes"
+    ],
+    "versions": [
+      "1.1.8",
+      "0.4.26",
+      "2.53.0",
+      "2.52.0",
+      "2.51.0"
+    ]
+  },
+  "https://lmstudio.ai/changelog/bionic-v1.1.9": {
+    "sha256": "ba043b473c83a5ba22de1744162dfe27eb634cfa7d619614e0233234ae73df3c",
+    "title": "Bionic Changelog • 1.1.9 | LM Studio",
+    "sections": [
+      "1.1.9 - Release Notes"
+    ],
+    "versions": [
+      "1.1.9",
+      "2.62.0",
+      "2.61.0"
+    ]
+  },
+  "https://lmstudio.ai/docs/app/offline": {
+    "sha256": "8d8e8acbbf4a99d5fcb1106f93f4a1431d1102dd8e0b75bc85a62d475c4c9131",
+    "title": "Offline Operation – LM Studio app | LM Studio",
+    "sections": [
+      "Offline Operation",
+      "Ask Bionic to read this page",
+      "Operations that do NOT require connectivity",
+      "Operations that require connectivity"
+    ],
+    "versions": [
+      "0.3.0"
+    ]
+  },
+  "https://lmstudio.ai/docs/bionic": {
+    "sha256": "753a036b1eccef4958506103f988b1f61202fc91d3bee18d843b563290f39927",
+    "title": "Welcome to LM Studio Bionic | LM Studio",
+    "sections": [
+      "Welcome to LM Studio Bionic",
+      "Ask Bionic to read this page",
+      "What you can do",
+      "Choose where a model runs"
+    ],
+    "versions": []
+  },
+  "https://lmstudio.ai/docs/bionic/agent/code-project": {
+    "sha256": "811043018da3af61ccf35e7d765b45643d91dfe1aeb6ecd512eb41b60672c74c",
+    "title": "Coding – Bionic | LM Studio",
+    "sections": [
+      "Coding",
+      "Ask Bionic to read this page",
+      "Open a codebase",
+      "What to ask Bionic to do"
+    ],
+    "versions": []
+  },
+  "https://lmstudio.ai/docs/bionic/projects-and-sessions": {
+    "sha256": "14d242ed57831abbce3bcf2c5f1c35ac5192f450dd5bc5d4d906e33364bbe4f3",
+    "title": "Projects and Sessions – Bionic | LM Studio",
+    "sections": [
+      "Projects and Sessions",
+      "Ask Bionic to read this page",
+      "Projects",
+      "Sessions"
+    ],
+    "versions": []
+  },
+  "https://manus.im/blog/introducing-wide-research": {
+    "sha256": "5aac17498e50dba2036d3d46762e67354e7fb042a48660640d52d6fd602f9998",
+    "title": "Introducing Wide Research",
+    "sections": [
+      "Introducing Wide Research",
+      "Download desktop & mobile app",
+      "Less structure, more intelligence.",
+      "Product"
+    ],
+    "versions": []
+  },
+  "https://manus.im/blog/manus-sandbox": {
+    "sha256": "bccf6d8b96966d43fdf04a4004f7ec7d8fb5820b7ae776e24668935dafbe874e",
+    "title": "Understanding Manus sandbox - your cloud computer",
+    "sections": [
+      "Understanding Manus sandbox - your cloud computer",
+      "What is Manus Sandbox?",
+      "Manus Sandbox Features",
+      "What's in Your Sandbox"
+    ],
+    "versions": []
+  },
+  "https://manus.im/en/blog/manus-browser-operator": {
+    "sha256": "7aa22f5c14655fdc82048d482fef2749d26944692d4b604bb2d13b8c86318964",
+    "title": "Introducing Manus Browser Operator",
+    "sections": [
+      "Introducing Manus Browser Operator",
+      "Two Browsers, One Unified Experience",
+      "The Local Advantage: Trusted Connection, Reliable Access",
+      "Full Automation for Your Most Valuable Workflows"
+    ],
+    "versions": []
+  },
+  "https://marketplace.nvidia.com/de-de/enterprise/personal-ai-supercomputers/dgx-spark/": {
+    "sha256": "002bc8d8066aca0e43697dc187cd46e4af1fe344e80acb60fdd4426594d5a8fb",
+    "title": "KI-Supercomputer mit Grace Blackwell auf Ihrem Schreibtisch| NVIDIA DGX Spark",
+    "sections": [
+      "NVIDIA DGX Spark",
+      "Ein Grace Blackwell KI-Supercomputer auf Ihrem Schreibtisch.",
+      "NVIDIA GB10 Superchip Powered Systems"
+    ],
+    "versions": []
+  },
+  "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/": {
+    "sha256": "f953674d96722ba7d4546850e266ffa7013ec39395a694a8b145898d047c913a",
+    "title": "NVIDIA DGX Spark US - A Grace Blackwell AI supercomputer on your desk",
+    "sections": [
+      "NVIDIA DGX Spark",
+      "A Grace Blackwell AI Supercomputer on your desk.",
+      "NVIDIA GB10 Superchip Powered Systems"
+    ],
+    "versions": []
+  },
+  "https://microsoft.github.io/graphrag/": {
+    "sha256": "4f9b3335b3a1e38215efc0845abea83ae57b54e33df75fa07bab714469005088",
+    "title": "Welcome - GraphRAG",
+    "sections": [
+      "Welcome to GraphRAG",
+      "Get Started with GraphRAG 🚀",
+      "GraphRAG vs Baseline RAG 🔍",
+      "The GraphRAG Process 🤖"
+    ],
+    "versions": []
+  },
+  "https://mlir.llvm.org/docs/DialectConversion/": {
+    "sha256": "033f4e8093131e876d6ff4ab785277535bb945a613e0c867abab63763e7c9614",
+    "title": "Dialect Conversion - MLIR",
+    "sections": [
+      "Dialect Conversion",
+      "Modes of Conversion ¶",
+      "Conversion Target ¶",
+      "Recursive Legality ¶"
+    ],
+    "versions": []
+  },
+  "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization": {
+    "sha256": "e40fd1f99f46cd3f1fdafb0551894452b1070b549da55f0f2d94a60a3c9346aa",
+    "title": "Authorization - Model Context Protocol",
+    "sections": [
+      "Introduction",
+      "Purpose and Scope",
+      "Protocol Requirements",
+      "Standards Compliance"
+    ],
+    "versions": [
+      "6.2.1",
+      "6.2.2",
+      "6.2.3",
+      "5.1.1",
+      "2026-07-28",
+      "1.0.0"
+    ]
+  },
+  "https://modelica.org/news/2025-01-08-ssp-20-released/": {
+    "sha256": "4b5506abe56e7dd308278d80edaa103e463a36f876e6fd9d07c1f1ef053a9287",
+    "title": "SSP 2.0 released - Modelica",
+    "sections": [
+      "SSP 2.0 â taking the next step in the standardized exchang",
+      "About the Modelica Association",
+      "Contact information",
+      "Modelica Association"
+    ],
+    "versions": [
+      "2024-12-20"
+    ]
+  },
+  "https://modelica.org/news/release-modelica-specification-3.7/": {
+    "sha256": "0616e0740ccea45fad1b6d23d80093f09800381419eb540b3fc2c299aea117bc",
+    "title": "Modelica Specification 3.7 - Modelica",
+    "sections": [
+      "Release of Modelica Specification 3.7",
+      "Key Highlights of Modelica Specification 3.7",
+      "About the Modelica Association",
+      "Modelica Association Project Modelica Language"
+    ],
+    "versions": []
+  },
+  "https://nvidia.github.io/TensorRT-LLM/legacy/tensorrt-backend-removal.html": {
+    "sha256": "6d4323b81b1be325cd9eca19f8998006f5ff05e72bfed38c94e7ba99af42b184",
+    "title": "Migration Guide: TensorRT Backend Removed — TensorRT LLM",
+    "sections": [
+      "Migration Guide: TensorRT Backend Removed #",
+      "What changed #",
+      "How to migrate #",
+      "Examples #"
+    ],
+    "versions": []
+  },
+  "https://nvidianews.nvidia.com/file/nvidia-gtc-taipei-at-computex-keynote-slides?action=": {
+    "sha256": "8cc5e58d38d888856a7832a856c2f2cd543e6d9f92bd37a7a234ef8210188168",
+    "title": "Document | NVIDIA GTC Taipei at COMPUTEX 2026 Keynote Deck | NVIDIA Newsroom",
+    "sections": [
+      "NVIDIA GTC Taipei at COMPUTEX 2026 Keynote Deck",
+      "Media Contacts",
+      "Stay Informed"
+    ],
+    "versions": []
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark": {
+    "sha256": "9f804166cf3766dac60f7d43c807fb5d32cdfc01f1d7976b4ffaa5b74e6f53ab",
+    "title": "NVIDIA and Microsoft Reinvent Windows PCs for the Age of Personal AI | NVIDIA Newsroom",
+    "sections": [
+      "NVIDIA and Microsoft Reinvent Windows PCs for the Age of Per",
+      "Media Contacts",
+      "Stay Informed"
+    ],
+    "versions": []
+  },
+  "https://oasis-model.github.io/": {
+    "sha256": "11566604f6afebd5523dc90bdc83c04530993252f52fde4f81008e95f767cdca",
+    "title": "Oasis",
+    "sections": [
+      "October 31, 2024",
+      "Oasis: A Universe in a Transformer",
+      "Decart , Etched",
+      "Results"
+    ],
+    "versions": []
+  },
+  "https://odyssey.systems/introducing-odyssey-3": {
+    "sha256": "79f70a94239408813e7dc3433df1fd1bbae6a53e7ce6b809ccef735ae2f1710a",
+    "title": "Introducing Odyssey-3: A General-Purpose Physical Intelligence",
+    "sections": [
+      "Physical Agents That Speak the Language of the World",
+      "Odyssey-3 Can Power Robot Arms",
+      "Odyssey-3 Is the Foundation for Flexionâs Humanoid Autonom",
+      "âWhat excites us about Odyssey-3 is the opportunity to bui"
+    ],
+    "versions": []
+  },
+  "https://onnxruntime.ai/docs/genai/": {
+    "sha256": "cfa7faf13bdbd1412214346fafb2197baac69eea4271c75c5e6423a217266844",
+    "title": "Generate API (Preview) | onnxruntime",
+    "sections": [
+      "ONNX Runtime generate() API",
+      "Table of contents"
+    ],
+    "versions": []
+  },
+  "https://openai.com/enterprise-privacy/": {
+    "sha256": "a183cded62cfad30422e4b37e8dc5ec17feafea407cfa574087790ca567d89f1",
+    "title": "Enterprise privacy at OpenAI | OpenAI",
+    "sections": [
+      "Enterprise privacy at OpenAI",
+      "Our commitments"
+    ],
+    "versions": []
+  },
+  "https://openai.com/index/harness-engineering/": {
+    "sha256": "b97b57c9135d43e00b79a36a3d3ca37a8812a83e6f373404fea1dbb7e6b9b884",
+    "title": "Harness engineering: leveraging Codex in an agent-first world | OpenAI",
+    "sections": [
+      "Harness engineering: leveraging Codex in an agent-first worl",
+      "We started with an empty git repository",
+      "Redefining the role of the engineer",
+      "Increasing application legibility"
+    ],
+    "versions": []
+  },
+  "https://openai.com/index/open-source-codex-orchestration-symphony/": {
+    "sha256": "73dc2deee695ca87149d98a7f15fa5731203cef98c9896c6feb3f67480f6a2b9",
+    "title": "An open-source spec for Codex orchestration: Symphony. | OpenAI",
+    "sections": [
+      "An open-source spec for Codex orchestration: Symphony",
+      "The ceiling of interactive coding agents",
+      "A shift in perspective",
+      "Turning our issue tracker into an agent orchestrator"
+    ],
+    "versions": [
+      "4.1.1",
+      "4.1.2",
+      "4.1.3",
+      "4.1.4",
+      "4.1.5",
+      "4.1.6"
+    ]
+  },
+  "https://openai.com/open-models/": {
+    "sha256": "b06092b462c8f11a70a88ccfd54846595ecb0a60b2ae7051b58ffe0a1609b0ec",
+    "title": "Open models by OpenAI | OpenAI",
+    "sections": [
+      "Open models by OpenAI",
+      "gpt-oss",
+      "gpt-oss-safeguard",
+      "Interactive demo"
+    ],
+    "versions": []
+  },
+  "https://openai.github.io/openai-agents-python/human_in_the_loop/": {
+    "sha256": "f0e4e902977c857b84a81f994d8a83ca1e2a1fe4c690e16829cbd5e1d89f37ff",
+    "title": "Human-in-the-loop - OpenAI Agents SDK",
+    "sections": [
+      "Human-in-the-loop",
+      "Marking tools that need approval",
+      "How the approval flow works",
+      "Custom rejection messages"
+    ],
+    "versions": [
+      "0.29.0",
+      "0.26.2",
+      "0.26.1"
+    ]
+  },
+  "https://opencode.ai/docs/agents/": {
+    "sha256": "2c536148497eabcf3273ff3f5433924afedb23f6b2170d7c64932e9f42672f41",
+    "title": "Agents | OpenCode",
+    "sections": [
+      "Agents",
+      "Locations",
+      "Formats",
+      "Markdown"
+    ],
+    "versions": []
+  },
+  "https://platform.claude.com/docs/en/about-claude/model-deprecations": {
+    "sha256": "558d1867565cc603df166e59ab3df5d0c37bf51f1a46fd1dfcb2c1f9298b73db",
+    "title": "Model deprecations - Claude Platform Docs",
+    "sections": [
+      "Overview",
+      "Migrating to replacements",
+      "Notifications",
+      "Auditing model usage"
+    ],
+    "versions": [
+      "2026-11-23",
+      "2026-09-30",
+      "2026-06-05",
+      "2026-04-14",
+      "2026-02-19",
+      "2025-12-19"
+    ]
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector": {
+    "sha256": "93d26ff19ecf1cc8374aaece177d700c6073f5a7dda266584b5980b0dcdcbc25",
+    "title": "MCP connector - Claude Platform Docs",
+    "sections": [
+      "Key features",
+      "When Claude uses MCP tools",
+      "Limitations",
+      "Using the MCP connector in the Messages API"
+    ],
+    "versions": [
+      "2026-10-21",
+      "2025-11-20",
+      "2026-11-21",
+      "2026-09-15",
+      "3.27.0",
+      "1.0.0"
+    ]
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool": {
+    "sha256": "6ca6fc2dffbe6f482f05c85544df9b318723c23abab3f38ce66b1a80f2e043be",
+    "title": "Computer use tool - Claude Platform Docs",
+    "sections": [
+      "Security considerations",
+      "Quick start",
+      "How computer use works",
+      "Provide Claude with the computer use tool and a user prompt"
+    ],
+    "versions": [
+      "2026-10-21",
+      "2026-08-01",
+      "2025-11-24",
+      "2025-01-24",
+      "2025-05-14"
+    ]
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works": {
+    "sha256": "8b43bc503a0efed29849b0c657dd349095c3fbb12db8548e00e7384f6ca6a88f",
+    "title": "How tool use works - Claude Platform Docs",
+    "sections": [
+      "The tool-use contract",
+      "Where tools run",
+      "User-defined tools (client-executed)",
+      "Anthropic-schema tools (client-executed)"
+    ],
+    "versions": []
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools": {
+    "sha256": "61a4b36c67194465484eb3ee837f5687ca8448eafc0903760532940a3b070070",
+    "title": "Server tools - Claude Platform Docs",
+    "sections": [
+      "The server_tool_use block",
+      "The server-side loop and pause_turn",
+      "Mixing server tools and client tools in one turn",
+      "ZDR and allowed_callers"
+    ],
+    "versions": [
+      "2026-10-21",
+      "6.8.0"
+    ]
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference": {
+    "sha256": "658816ce1d4b32a3c8ebbf0d2129ce9c5d43021cb0f0797160106154876073c4",
+    "title": "Tool reference - Claude Platform Docs",
+    "sections": [
+      "Anthropic-provided tools",
+      "Tool versioning",
+      "Client toolsets",
+      "Tool definition properties"
+    ],
+    "versions": [
+      "2026-03-01",
+      "2026-11-21",
+      "2026-09-15",
+      "2025-11-20",
+      "2025-11-24",
+      "2025-01-24"
+    ]
+  },
+  "https://platform.claude.com/docs/en/managed-agents/tools": {
+    "sha256": "d083b481a68c4a63abdb5abff34a81483cc557177e1cbae15fdfc0321073daa7",
+    "title": "Tools - Claude Platform Docs",
+    "sections": [
+      "Available tools",
+      "Configuring the toolset",
+      "Disabling specific tools",
+      "Enabling only specific tools"
+    ],
+    "versions": [
+      "2026-04-01"
+    ]
+  },
+  "https://platform.claude.com/docs/en/models/overview": {
+    "sha256": "961e85b0bd58c0d4a75dfd681c51f9ce4c2b88eb6f1a34a5f7d2a8eeb7837dfb",
+    "title": "Models overview - Claude Platform Docs",
+    "sections": [
+      "Latest models",
+      "All models",
+      "Using the Models API",
+      "Prompt and output performance"
+    ],
+    "versions": []
+  },
+  "https://platform.claude.com/docs/en/release-notes/overview": {
+    "sha256": "23c5ee2ca345dc524e44464684fc8375f680c2bda2a18b6e478dc38d333913e8",
+    "title": "Claude Platform release notes - Claude Platform Docs",
+    "sections": [
+      "December 22, 2026",
+      "December 21, 2026",
+      "December 18, 2026",
+      "December 17, 2026"
+    ],
+    "versions": [
+      "2026-10-21",
+      "2026-10-08",
+      "2026-12-01",
+      "2026-11-21",
+      "2026-08-11",
+      "2026-09-01"
+    ]
+  },
+  "https://platform.minimax.io/docs/faq/models": {
+    "sha256": "03f5b3ea54e5ee33ac5e2bb5b56ec969c3bd6fd9cd86bb4909cee7fa4923d635",
+    "title": "Model List - MiniMax API Docs",
+    "sections": [
+      "Available Models",
+      "LLM",
+      "Video Models",
+      "Image Models"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/image-generation": {
+    "sha256": "37df1150fe84f7020ee505e2cdd3f015ac3cf7f838611447dfa680025723aeb9",
+    "title": "Image Generation Guide - MiniMax API Docs",
+    "sections": [
+      "Model Specifications",
+      "Output Size",
+      "Text-to-Image",
+      "Image Edit"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/mcp-guide": {
+    "sha256": "b469f716befc9ef2830de4f7f6f3083d2288819ab4af2f199b3a4fa3266addc6",
+    "title": "Introduction to the Model Context Protocol (MCP) - MiniMax API Docs",
+    "sections": [
+      "MiniMax MCP Tools and Parameters",
+      "text_to_image",
+      "text_to_audio",
+      "list_voices"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/models-intro": {
+    "sha256": "56f84cdba02840653b4b891e1b0169b0129d91063545b4e90eea5a3cd5707495",
+    "title": "Models - MiniMax API Docs",
+    "sections": [
+      "LLM",
+      "Video",
+      "Image",
+      "Audio"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/pricing-token-plan": {
+    "sha256": "f3587457ce154bcce4527da889b05d647e00363eea5c18a1644f55a8d6c5216b",
+    "title": "Introduction - MiniMax API Docs",
+    "sections": [
+      "Available models",
+      "Usage limits",
+      "Supported products",
+      "MiniMax Code · Recommended"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/pricing-token-plan-team": {
+    "sha256": "09ed4c60f295e10c84f4472f4f0ab4f4b11e214da2ea73560d8f3a1d88f94478",
+    "title": "FAQ - MiniMax API Docs",
+    "sections": [
+      "Which M Plan tiers are available?",
+      "Which models does M Plan include? How do I switch models?",
+      "Do I need a separate subscription or M Plan API key to use M",
+      "Can I use my subscription in multiple tools at the same time"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/server-tools": {
+    "sha256": "a0d17e5078fade59b823a3f9dc28e8293c9ecf739116647f7f386c94d594c9db",
+    "title": "Server Tools - MiniMax API Docs",
+    "sections": [
+      "What are Server Tools",
+      "Client-side tools (Function Call)",
+      "Server Tools",
+      "Availability"
+    ],
+    "versions": [
+      "2023-06-01",
+      "2.1.226",
+      "2026-10-17",
+      "2026-10-12"
+    ]
+  },
+  "https://platform.minimax.io/docs/guides/text-generation": {
+    "sha256": "d9cacb001916dd44253c95853a35fb14c22671f3845a95598b3f53fd6f95ebeb",
+    "title": "Model Invocation - MiniMax API Docs",
+    "sections": [
+      "Model Overview",
+      "Supported Models",
+      "URL Configuration",
+      "Calling Example"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/guides/text-m3-function-call": {
+    "sha256": "d9cacb001916dd44253c95853a35fb14c22671f3845a95598b3f53fd6f95ebeb",
+    "title": "Model Invocation - MiniMax API Docs",
+    "sections": [
+      "Model Overview",
+      "Supported Models",
+      "URL Configuration",
+      "Calling Example"
+    ],
+    "versions": []
+  },
+  "https://platform.minimax.io/docs/release-notes/models": {
+    "sha256": "1414e00cc9c4999aa7e7420bd8f79a5ac00de09d9c4a7f84d2374710dd88bb22",
+    "title": "Models - MiniMax API Docs",
+    "sections": [
+      "MiniMax M4",
+      "MiniMax H3 Image",
+      "MiniMax M3.1 Flash",
+      "MiniMax H3"
+    ],
+    "versions": []
+  },
+  "https://playwright.dev/docs/actionability": {
+    "sha256": "0bbd84506f4741def185a3fcb952496f6e90ef91b57006024c42f90a87cd8251",
+    "title": "Auto-waiting | Playwright",
+    "sections": [
+      "Introduction ​",
+      "Forcing actions ​",
+      "Assertions ​",
+      "Visible ​"
+    ],
+    "versions": []
+  },
+  "https://playwright.dev/docs/locators": {
+    "sha256": "9d7d18dc970c47dbe490e1b5d01e4b71d884b52d89c35e56f81408a9b1657014",
+    "title": "Locators | Playwright",
+    "sections": [
+      "Introduction ​",
+      "Quick Guide ​",
+      "Locating elements ​",
+      "Locate by role ​"
+    ],
+    "versions": []
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC145445/": {
+    "sha256": "d93c6e6e8ad0db2898274eca06601c642cb26a7fce65ccdf36f267940cbeb034",
+    "title": "Vibrio harveyi quorum sensing: a coincidence detector for two autoinducers controls gene expression - PMC",
+    "sections": [
+      "Vibrio harveyi quorum sensing: a coincidence detector for tw",
+      "Kenny C Mok",
+      "Ned S Wingreen",
+      "Bonnie L Bassler"
+    ],
+    "versions": []
+  },
+  "https://proceedings.mlr.press/v139/radford21a.html": {
+    "sha256": "d119cdff16d5793b7faa70c32bd1cc3f2db2767c40985058dd29e32fc8d994c5",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "sections": [
+      "Learning Transferable Visual Models From Natural Language Su"
+    ],
+    "versions": []
+  },
+  "https://proceedings.mlr.press/v235/huh24a.html": {
+    "sha256": "fa188999a456464f2cc6570982c7baaa818d1184c63e860e9ba7feb5b61af917",
+    "title": "Position: The Platonic Representation Hypothesis",
+    "sections": [
+      "Position: The Platonic Representation Hypothesis"
+    ],
+    "versions": []
+  },
+  "https://proceedings.mlr.press/v97/kornblith19a.html": {
+    "sha256": "ee762a6bcf339dfc7b4d5a851e3c8874b1a02a3ffa3a3a02093113a6760e185c",
+    "title": "Similarity of Neural Network Representations Revisited",
+    "sections": [
+      "Similarity of Neural Network Representations Revisited"
+    ],
+    "versions": []
+  },
+  "https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/": {
+    "sha256": "f1c7b5afeea3e4154c845724f09a9ed89af926cbe7673051918fd11837f094a9",
+    "title": "Durable Execution | Pydantic AI Docs",
+    "sections": [
+      "Durable Execution",
+      "Enqueueing and emitting from a durable unit",
+      "Running a tool outside the durable unit",
+      "Credentials"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/developers/sdk-typescript/": {
+    "sha256": "a8efd393a0833d77cd94fb2d3a23e7f3c106e69ce9c787bc6265de22be2d45fa",
+    "title": "Typescript SDK | Qwen Code Docs",
+    "sections": [
+      "Typescript SDK",
+      "@qwen-code/sdk",
+      "Installation",
+      "Requirements"
+    ],
+    "versions": [
+      "22.0.0",
+      "0.4.0",
+      "127.0.0",
+      "1.0.0"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/": {
+    "sha256": "9b2f3a1a3deadfcd0c7a5403199675857e1d4d431367ccb0518f6e43daf0fc54",
+    "title": "Qwen Code Configuration | Qwen Code Docs",
+    "sections": [
+      "Qwen Code Configuration",
+      "Tool execution sandbox",
+      "Configuration layers",
+      "Settings files"
+    ],
+    "versions": [
+      "v0.21.2",
+      "v0.3.0",
+      "0.14.1",
+      "0.23.0",
+      "v0.23.0",
+      "0.23.1"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/extension/introduction/": {
+    "sha256": "232c14c56392078da4cd1821daaffed701e9502d03734ead6e172ee172881b92",
+    "title": "Qwen Code Extensions | Qwen Code Docs",
+    "sections": [
+      "Qwen Code Extensions",
+      "Extension management",
+      "Runtime Extension Management (Slash Commands)",
+      "CLI Extension Management"
+    ],
+    "versions": [
+      "1.1.0",
+      "1.2.0",
+      "1.0.0"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/": {
+    "sha256": "c97bfe6ce4e3bc32642dc615e265934d11680fd67737fbceecd15bc734e11858",
+    "title": "Approval Mode | Qwen Code Docs",
+    "sections": [
+      "Approval Mode",
+      "Permission Modes Comparison",
+      "Quick Reference Guide",
+      "1. Use Plan Mode for safe code analysis"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/auto-mode/": {
+    "sha256": "37c2539355bb5d62921c65454fffe8751344a50281b09f35b3c2bfbe4c1cc9a5",
+    "title": "Auto Mode | Qwen Code Docs",
+    "sections": [
+      "Auto Mode",
+      "How it works",
+      "Hard rules still win",
+      "Over-broad allow rules are stripped while in Auto Mode"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/computer-use/": {
+    "sha256": "1e5df9433506e6d813bf8cefe62434a742f72707a32e53d3ce8f151976ce9f1c",
+    "title": "Computer Use | Qwen Code Docs",
+    "sections": [
+      "Computer Use",
+      "Setup",
+      "Application tasks",
+      "Desktop and browser tasks"
+    ],
+    "versions": [
+      "0.27.0",
+      "v0.27.0",
+      "127.0.0"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/": {
+    "sha256": "e531aa6cfed45290c142105d035b181af730e2ea1c95da5f4de1999ea3d3274c",
+    "title": "Headless Mode | Qwen Code Docs",
+    "sections": [
+      "Headless Mode",
+      "Overview",
+      "Basic Usage",
+      "Direct Prompts"
+    ],
+    "versions": [
+      "v1.0.0"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/": {
+    "sha256": "45f7d70e4584626e81f92d42098370678ab2bdae96e5180645b0435cfb393806",
+    "title": "Qwen Code Hooks | Qwen Code Docs",
+    "sections": [
+      "Qwen Code Hooks",
+      "Overview",
+      "Disabling individual hooks",
+      "What are Hooks?"
+    ],
+    "versions": [
+      "127.0.0",
+      "172.16.0",
+      "169.254.169",
+      "100.100.100"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/": {
+    "sha256": "1153807718ca78eda462bfcc9debfd703770c6e031265d756c7b3305b682cfd2",
+    "title": "Connect Qwen Code to tools via MCP | Qwen Code Docs",
+    "sections": [
+      "Connect Qwen Code to tools via MCP",
+      "What you can do with MCP",
+      "Quick start",
+      "Add your first server"
+    ],
+    "versions": [
+      "127.0.0"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/memory/": {
+    "sha256": "223928221ee925e7124cdaeb7644330ce15f42bba40d37222e0cee48a1265724",
+    "title": "Memory | Qwen Code Docs",
+    "sections": [
+      "Memory",
+      "QWEN.md: your instructions to Qwen",
+      "What to put in QWEN.md",
+      "Where to create QWEN.md"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/multi-agent-coordination/": {
+    "sha256": "47bfad0ab45c972c8ffd1b06c731f61cddec51aad8f0304f6ea43851e5a68c1c",
+    "title": "Multi-Agent Coordination | Qwen Code Docs",
+    "sections": [
+      "Multi-Agent Coordination",
+      "Enable Agent Team",
+      "Run a coordinated task",
+      "Choosing the right multi-agent mode"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/": {
+    "sha256": "ae0581cc894ce7bef48c93c1d938bb9bfd104454e202b88e2b58f8737bfd2a64",
+    "title": "Sandbox | Qwen Code Docs",
+    "sections": [
+      "Sandbox",
+      "Linux tool execution sandbox",
+      "Migrating from whole-CLI bwrap",
+      "Prerequisites"
+    ],
+    "versions": [
+      "127.0.0",
+      "0.14.1"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/scheduled-tasks/": {
+    "sha256": "8ffefe6a11361bc73b2f1a5f4b0991118e1d44265074ef7fcbc89bec24dd81ae",
+    "title": "Run Prompts on a Schedule | Qwen Code Docs",
+    "sections": [
+      "Run Prompts on a Schedule",
+      "Workspace in Web Shell",
+      "Deliver Web Shell task results to a Channel",
+      "Schedule a recurring prompt with /loop"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/": {
+    "sha256": "e8bf2d344eb5ff05c7354ccf00bf5f728ff5c0079a58e5f52160bc84eb9cadd1",
+    "title": "Agent Skills | Qwen Code Docs",
+    "sections": [
+      "Agent Skills",
+      "Prerequisites",
+      "What are Agent Skills?",
+      "How Skills are invoked"
+    ],
+    "versions": []
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/sub-agents/": {
+    "sha256": "ad4abbe0934bdbb096e22be80fda9d28398589fa5c9ff1389f8a67f0666f8f00",
+    "title": "Subagents | Qwen Code Docs",
+    "sections": [
+      "Subagents",
+      "What are Subagents?",
+      "Claude Code and Codex subagents",
+      "Fork Subagent"
+    ],
+    "versions": [
+      "2.1.168"
+    ]
+  },
+  "https://qwenlm.github.io/qwen-code-docs/en/users/features/worktree/": {
+    "sha256": "40117a421f15c665518f1f0c4d2cf8abc99a6f1d4dce8bb674b2ab17f4bc977f",
+    "title": "Worktrees | Qwen Code Docs",
+    "sections": [
+      "Worktrees",
+      "Quick Start",
+      "Start the session inside a worktree ( --worktree flag)",
+      "Or ask mid-session"
+    ],
+    "versions": []
+  },
+  "https://redis.io/docs/latest/develop/use-cases/semantic-cache/": {
+    "sha256": "296084b8d9abb388a7df7f1f3ddd618598c27c5be745607524de66712ce71682",
+    "title": "Redis semantic cache | Docs",
+    "sections": [
+      "Redis semantic cache",
+      "When to use Redis as a semantic cache",
+      "Why the problem is hard",
+      "What you can expect from a Redis solution"
+    ],
+    "versions": []
+  },
+  "https://research.nvidia.com/publication/2025-01_cosmos-world-foundation-model-platform-physical-ai": {
+    "sha256": "415e55555b3cf5f50bc94e614e14d3c7877c982502d4dd0e8fe351f48eb800b7",
+    "title": "Cosmos World Foundation Model Platform for Physical AI | Research",
+    "sections": [
+      "Cosmos World Foundation Model Platform for Physical AI",
+      "Authors",
+      "Publication Date",
+      "Research Area"
+    ],
+    "versions": []
+  },
+  "https://rocm.docs.amd.com/en/latest/about/release-notes.html": {
+    "sha256": "851251bfb91df9a7d249886c69c5562fe88728b33a0dfa25c0bffc5a5e958d17",
+    "title": "ROCm Core SDK 10.2.0 release notes — AMD ROCm 10.2.0",
+    "sections": [
+      "ROCm Core SDK 10.2.0 release notes",
+      "Contents",
+      "ROCm Core SDK 10.2.0 release notes #",
+      "Release highlights #"
+    ],
+    "versions": [
+      "10.2.0",
+      "2026-11-18",
+      "9.4.0",
+      "2.15.0",
+      "0.11.2",
+      "0.32.0"
+    ]
+  },
+  "https://rocm.docs.amd.com/en/latest/reference/hip-programming.html": {
+    "sha256": "0df503488b192f59c814b99b181a9673d87200096bca847ffff4ab798405178c",
+    "title": "AMD GPU programming on ROCm — AMD ROCm 10.2.0",
+    "sections": [
+      "AMD GPU programming on ROCm",
+      "AMD GPU programming on ROCm #"
+    ],
+    "versions": []
+  },
+  "https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_runtime_api/hipgraph.html": {
+    "sha256": "7d68e0ca20aedf22c21e11b6119611aae43136b99b7b5ade42566ad737bf90e7",
+    "title": "HIP graphs — HIP 7.17.0 Documentation",
+    "sections": [
+      "HIP graphs",
+      "Contents",
+      "HIP graphs #",
+      "Using HIP graphs #"
+    ],
+    "versions": []
+  },
+  "https://runway.com/research/introducing-gwm-worlds-2": {
+    "sha256": "45dc2a804ca0c6b99d602163de8b2bf72aac2037becb6a5513b3739a6631a30e",
+    "title": "Runway Research | Introducing GWM Worlds 2",
+    "sections": [
+      "Introducing GWM Worlds 2",
+      "WorldPrompt",
+      "Example",
+      "Finetuning the Model on WorldPrompt"
+    ],
+    "versions": []
+  },
+  "https://runway.com/research/introducing-runway-gwm-1": {
+    "sha256": "749618809cedd76077161f65037cc5a4410f9c73fc4b79e49a3d309ac7885af0",
+    "title": "Runway Research | Introducing Runway GWM-1",
+    "sections": [
+      "Introducing GWM-1"
+    ],
+    "versions": []
+  },
+  "https://sre.google/sre-book/handling-overload/": {
+    "sha256": "12b062066557a2c35876dd3c726126b6cd7e0862496194ac62a9ebec7597f9e4",
+    "title": "Google SRE: Load Balancing with Client Side Throttling",
+    "sections": [
+      "Chapter 21 - Handling Overload",
+      "Handling Overload",
+      "The Pitfalls of \"Queries per Second\"",
+      "Per-Customer Limits"
+    ],
+    "versions": []
+  },
+  "https://store.minisforum.com/products/minisforum-ms-s1-max-mini-pc": {
+    "sha256": "3a787ccd74262ec2da3717127c7bc4029d4d440e9ddfb69dedfdb8358af86c26",
+    "title": "MINISFORUM MS-S1 MAX AI Workstation | Ryzen AI Max+ 395 & 126 TOPS",
+    "sections": [
+      "MINISFORUM MS-S1 MAX 395 - 128GB Max AI Compute Edition",
+      "Payment Methods:",
+      "Trusted Delivery:",
+      "Compare Specs"
+    ],
+    "versions": []
+  },
+  "https://support.apple.com/en-us/121555": {
+    "sha256": "a60dedc4d10b8379152848f4e1dc13708f437eb554607c3e93024c61a0443e39",
+    "title": "Mac mini (2024) - Tech Specs - Apple Support",
+    "sections": [
+      "Mac mini (2024) - Tech Specs",
+      "Finish",
+      "Chip",
+      "Apple Intelligence 1"
+    ],
+    "versions": []
+  },
+  "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork": {
+    "sha256": "87badfd28005ca0f68254fd4bb7097943bcb299c62505d07097ee2a3d4c4a2cc",
+    "title": "Schedule recurring tasks in Claude Cowork | Claude Help Center",
+    "sections": [
+      "Availability",
+      "What scheduled tasks can do",
+      "How scheduled tasks work",
+      "Create a scheduled task"
+    ],
+    "versions": []
+  },
+  "https://triton-lang.org/main/getting-started/tutorials/10-block-scaled-matmul.html": {
+    "sha256": "d369bd5ad9f1b1c15c9d0a2aaf65606dd4776d358c66b6706fb5a4f3aac90400",
+    "title": "Block Scaled Matrix Multiplication — Triton documentation",
+    "sections": [
+      "Block Scaled Matrix Multiplication ",
+      "Background "
+    ],
+    "versions": []
+  },
+  "https://triton-lang.org/main/getting-started/tutorials/gluon/intro.html": {
+    "sha256": "cbc56336bf35e358f70b579c1a1b1cc0952ba33fcaaab7ac710c0fc7c9fe2e22",
+    "title": "Introduction to Gluon — Triton documentation",
+    "sections": [
+      "Introduction to Gluon "
+    ],
+    "versions": []
+  },
+  "https://triton-lang.org/main/getting-started/tutorials/index.html": {
+    "sha256": "652878930359c7ee3c852e80ce20dae8ee2404c27a3b38af68c1672c6b5ac4dd",
+    "title": "Tutorials — Triton documentation",
+    "sections": [
+      "Tutorials "
+    ],
+    "versions": []
+  },
+  "https://underactuated.csail.mit.edu/humanoids.html": {
+    "sha256": "afe39fa5c5d0d2daec299a149066c6a2ea1811c99cb470f333a092b78b64a32f",
+    "title": "Ch. 5 - Highly-articulated Legged Robots",
+    "sections": [
+      "Highly-articulated Legged Robots",
+      "A thought experiment",
+      "A spacecraft model",
+      "Robots with (massless) legs"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/basics/chat-templates": {
+    "sha256": "f5482c1edf9fc0c685c06c6388bfebdea51a87fba691a02f0e4ab696a1eeb6d3",
+    "title": "Chat Templates | Unsloth Documentation",
+    "sections": [
+      "Training and generation with Gemma 4",
+      "Adding new tokens",
+      "Multi turn conversations",
+      "Customizable Chat Templates"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/basics/troubleshooting-and-faqs": {
+    "sha256": "6e6929d85c03a0cacef5a7ec8ca8bdc0024f1ecf810f2d5e1d5de5912e4d0840",
+    "title": "Troubleshooting & FAQs | Unsloth Documentation",
+    "sections": [
+      "Fine-tuning a new model not supported by Unsloth?",
+      "Running in Unsloth works well, but after exporting & running",
+      "Saving to GGUF / vLLM 16bit crashes",
+      "How do I manually save to GGUF?"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements": {
+    "sha256": "2f89e7c49b77ce36e715139c4832140a38f0e6e307fcfd11583b5e8dfffc5185",
+    "title": "Unsloth Requirements | Unsloth Documentation",
+    "sections": [
+      "Unsloth Requirements",
+      "Windows",
+      "MacOS",
+      "Linux & WSL"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/lora-hyperparameters-guide": {
+    "sha256": "cf9cf3d72cb91cff58a646bfb9206049260d4e4957758a2d3ed1477b1985895d",
+    "title": "LoRA fine-tuning Hyperparameters Guide | Unsloth Documentation",
+    "sections": [
+      "🔢 Key Fine-tuning Hyperparameters",
+      "Learning Rate",
+      "Epochs",
+      "LoRA or QLoRA"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/what-model-should-i-use": {
+    "sha256": "ae38991d0ca5e2ee26e315c2a343a3439dca1509815bce6795866b576c87657c",
+    "title": "What Model Should I Use for Fine-tuning? | Unsloth Documentation",
+    "sections": [
+      "Instruct or Base Model",
+      "Choose a starting checkpoint",
+      "Fine-tuning models with Unsloth"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/models/qwen3.5/fine-tune": {
+    "sha256": "84737e3842f17e55190bd771a46737abd741303060d4c2e1a7d428b0cdc6248e",
+    "title": "Qwen3.5 Fine-tuning Guide | Unsloth Documentation",
+    "sections": [
+      "MoE fine-tuning (35B, 122B)",
+      "Quickstart",
+      "Vision fine-tuning",
+      "Reinforcement Learning (RL)"
+    ],
+    "versions": [
+      "0.16.0"
+    ]
+  },
+  "https://unsloth.ai/docs/models/tutorials/qwen3-how-to-run-and-fine-tune": {
+    "sha256": "71d6cc2ff036ba361aa8e40b5934a8ab913515700750b0135cc0b59babfefeed",
+    "title": "Qwen3 - How to Run & Fine-tune | Unsloth Documentation",
+    "sections": [
+      "🖥️ Running Qwen3",
+      "⚙️ Official Recommended Settings",
+      "Switching Between Thinking and Non-Thinking Mode",
+      "🦙 Ollama: Run Qwen3 Tutorial"
+    ],
+    "versions": []
+  },
+  "https://unsloth.ai/docs/new/studio/install": {
+    "sha256": "e1272760b690fbf352d0de1ad208ba7320146b0ba45cc5d1d18dfb5c60c1f32f",
+    "title": "Unsloth Studio Installation | Unsloth Documentation",
+    "sections": [
+      "Install with Unsloth Desktop",
+      "Manual Unsloth Studio installation",
+      "Quickstart",
+      "System Requirements"
+    ],
+    "versions": [
+      "0.0.0",
+      "127.0.0"
+    ]
+  },
+  "https://unsloth.ai/docs/new/studio/start": {
+    "sha256": "6fbee3fbaaf70bfb4ba85b4c0eb1976f75b036e3f2fde844b537da67fd26fa21",
+    "title": "Get started with Unsloth | Unsloth Documentation",
+    "sections": [
+      "Chat - Quickstart",
+      "Unsloth - Quickstart",
+      "Data Recipes - Quickstart",
+      "Export - Quickstart"
+    ],
+    "versions": [
+      "127.0.0"
+    ]
+  },
+  "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/": {
+    "sha256": "7398e3308a460b5b6034fd622dbea2246202dba67c2f8a8cf5ddd5857a2b9b32",
+    "title": "The Waymo World Model: A New Frontier For Autonomous Driving Simulation",
+    "sections": [
+      "🌎 Emergent Multimodal World Knowledge",
+      "🕹️ Strong Simulation Controllability",
+      "🎞️ Converting Dashcam Videos",
+      "⚙️ Scalable Inference"
+    ],
+    "versions": []
+  },
+  "https://wayve.ai/thinking/gaia-3/": {
+    "sha256": "a92af57297d1d69b6df269bfe03b306c8fe0d1b2cdf1ba8b058b75b8628a3f59",
+    "title": "GAIA-3: Scaling World Models to Power Safety and Evaluation - Wayve",
+    "sections": [
+      "GAIA-3: Scaling World Models to Power Safety and Evaluation",
+      "Safety and Evaluation with GAIA-3",
+      "Safety-critical scenarios",
+      "Offline Evaluation Suites"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/building-effective-agents": {
+    "sha256": "843acd9a24df3c454a5a948eb51a652e1d0ea20b567da6e20296048b38cec002",
+    "title": "Building effective AI agents \\ Anthropic",
+    "sections": [
+      "01 What are agents?",
+      "What are agents?",
+      "When (and when not) to use agents",
+      "When and how to use frameworks"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/claude-think-tool": {
+    "sha256": "ed5b2298e8403525ef955393e20737a538a11de08b971347f1a33c805e8ce676",
+    "title": "The \"think\" tool for complex tool use \\ Anthropic",
+    "sections": [
+      "01 What is the \"think\" tool?",
+      "Extended thinking update",
+      "What is the \"think\" tool?",
+      "Performance on τ-Bench"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/contextual-retrieval": {
+    "sha256": "ecd80aa6c43da49ebb8c9d8653b5e810382dfc5602371315a3b557e4e98d9ba4",
+    "title": "Contextual retrieval in AI systems \\ Anthropic",
+    "sections": [
+      "01 A primer on RAG: scaling to larger knowledge bases",
+      "A note on simply using a longer prompt",
+      "A primer on RAG: scaling to larger knowledge bases",
+      "The context conundrum in traditional RAG"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents": {
+    "sha256": "bb40563f05f942e0665485eda7349fea2412fca2d08b65a1f34f710367554819",
+    "title": "Demystifying evals for AI agents \\ Anthropic",
+    "sections": [
+      "01 Introduction",
+      "Introduction",
+      "The structure of an evaluation",
+      "Why build evaluations?"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents": {
+    "sha256": "7d82c6d6ccfb899a4e3e517a47075493c8d9ada89170f4ad710413fc4ba57b77",
+    "title": "Effective context engineering for AI agents \\ Anthropic",
+    "sections": [
+      "01 Context engineering vs. prompt engineering",
+      "Context engineering vs. prompt engineering",
+      "Why context engineering is important to building capable age",
+      "The anatomy of effective context"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents": {
+    "sha256": "29b0256b82439a4cc344f58e7c8f647fb10103638388b2e9e5c3494e8f379a55",
+    "title": "Effective harnesses for long-running agents \\ Anthropic",
+    "sections": [
+      "01 The long-running agent problem",
+      "The long-running agent problem",
+      "Environment management",
+      "Feature list"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/harness-design-long-running-apps": {
+    "sha256": "40534611f1b2276b831210e8890829315144186218d00a2643c976e4e28413c9",
+    "title": "Harness design for long-running apps \\ Anthropic",
+    "sections": [
+      "01 Why naive implementations fall short",
+      "Why naive implementations fall short",
+      "Frontend design: making subjective quality gradable",
+      "Scaling to full-stack coding"
+    ],
+    "versions": []
+  },
+  "https://www.anthropic.com/engineering/managed-agents": {
+    "sha256": "90e5611bb5654e137134adccdce35841bd9fd99f1c79fd672c871c490afb79a0",
+    "title": "Scaling Managed Agents with stable interfaces \\ Anthropic",
+    "sections": [
+      "01 Don’t adopt a pet",
+      "Don’t adopt a pet",
+      "Decouple the brain from the hands",
+      "The session is not Claude’s context window"
+    ],
+    "versions": []
+  },
+  "https://www.apple.com/mac-studio/specs/": {
+    "sha256": "2b9e2caec3d301968ff8b10e8a4bca67031404696d8bb261f84a2478734433e3",
+    "title": "Mac Studio - Technical Specifications - Apple",
+    "sections": [
+      "Mac Studio - Technical Specifications",
+      "Mac Studio and the Environment",
+      "Progress toward Apple 2030",
+      "Materials"
+    ],
+    "versions": []
+  },
+  "https://www.deepseek.com/en/news/deepseek-app/": {
+    "sha256": "014e7f9fdbc2b614821431345bf5c88aeb1ed5b9da98faf09cb4acde5d328274",
+    "title": "DeepSeek | Introducing DeepSeek App",
+    "sections": [
+      "Key Features of DeepSeek App:",
+      "Important Notice:"
+    ],
+    "versions": []
+  },
+  "https://www.finops.org/assets/terminology/": {
+    "sha256": "efe7657fc6ac6db6ec0e2870831bc35935ac9f3830700b8beaefe2626d8a8f52",
+    "title": "FinOps Terminology",
+    "sections": [
+      "FinOps Terminology",
+      "Anomaly Management",
+      "Cloud Cost Anomalies",
+      "Unpredicted variation"
+    ],
+    "versions": []
+  },
+  "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/neuro.06.004.2008/full": {
+    "sha256": "3b95a0bf3350d98a08cfb572338bced96b21933c3d8ffaf180c25b376e6e3812",
+    "title": "Frontiers | Representational similarity analysis - connecting the branches of systems neuroscience",
+    "sections": [
+      "Representational similarity analysis – connecting the branch",
+      "Introduction",
+      "Relating Representations in Brains and Models",
+      "The Representational Dissimilarity Matrix"
+    ],
+    "versions": []
+  },
+  "https://www.jstage.jst.go.jp/article/jsmemsd/2019/0/2019_613/_article/-char/ja": {
+    "sha256": "0ad982088b6578d4e0912daabe0f1ae52841eaaf508b0c33d9cc0e90fc91cb62",
+    "title": "次世代生産システムに向けた「ディジタル・トリプレット」の提案",
+    "sections": [
+      "J-STAGEへの登録はこちら（無料）"
+    ],
+    "versions": []
+  },
+  "https://www.maxongroup.com/en-us/drives-and-systems/gears": {
+    "sha256": "b4db8bf6240a00cc5cade5fa446c3e04a1cb954b6a6064e5ed60fbc00f0bd8ea",
+    "title": "Gearheads for electric motors | maxon group",
+    "sections": [
+      "Electric motor gearhead",
+      "Power and Speed with Precision.",
+      "From Plug-and-Play to Customer-specific Solutions.",
+      "maxon Gearheads: Key information at a glance."
+    ],
+    "versions": []
+  },
+  "https://www.minimax.io/blog/minimax-m3": {
+    "sha256": "313f3c2534906cacb02d33938e4f3eddebe56a8d79848892156cb141a0ea2c2d",
+    "title": "MiniMax M3: Frontier Coding, 1M Context, Native Multimodality — All in One Model - MiniMax Research | MiniMax",
+    "sections": [
+      "MSA: Architectural Innovation Enables Context Scaling",
+      "Frontier Coding and Agentic Capabilities",
+      "Multimodality: Interleaved Training, Continued Scaling",
+      "Real-World Tasks"
+    ],
+    "versions": []
+  },
+  "https://www.nature.com/articles/nature03236": {
+    "sha256": "af56d7057439f9d0ba29faea7498e5b3cc164069a211382ac52cac93cf7db417",
+    "title": "Effective leadership and decision-making in animal groups on the move | Nature",
+    "sections": [
+      "Abstract",
+      "Explore related subjects",
+      "Main",
+      "Methods"
+    ],
+    "versions": []
+  },
+  "https://www.nature.com/articles/s41586-025-08744-2": {
+    "sha256": "784b1881a20a55859665b898ddb593dbbe253a5745d2d4b0d9eedd616d94d673",
+    "title": "Mastering diverse control tasks through world models | Nature",
+    "sections": [
+      "Abstract",
+      "Explore related subjects",
+      "Main",
+      "Learning algorithm"
+    ],
+    "versions": [
+      "v0.4.4",
+      "1.11.2"
+    ]
+  },
+  "https://www.nist.gov/ai-measurement-and-evaluation": {
+    "sha256": "732add0e472e06a080c1d86a46f2ed76b973d92e376d40c67cca152ab5e412c6",
+    "title": "SI measurement and evaluation | NIST",
+    "sections": [
+      "SI measurement and evaluation",
+      "Summary",
+      "Description",
+      "Current/Future Work"
+    ],
+    "versions": []
+  },
+  "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative": {
+    "sha256": "d07cf8958d06e3087914aa1795af21b4b9a81886b55b1f12e60f26da386a0093",
+    "title": "SI Agent Standards Initiative | NIST",
+    "sections": [
+      "Super intelligence",
+      "SI Agent Standards Initiative",
+      "Ensuring a Trusted, Interoperable, and Secure Agentic Fronti",
+      "Strategic Pillars"
+    ],
+    "versions": []
+  },
+  "https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems": {
+    "sha256": "e682477d0d77c6c3c00d6d73c291e323e4743fd702c07af438ff287b3b5971f4",
+    "title": "The TEVV-Athlon Framework for Evaluating AI Systems | NIST",
+    "sections": [
+      "Super intelligence",
+      "The TEVV-Athlon Framework for Evaluating AI Systems",
+      "Input Sought on Initial Public Draft of NIST AI 200-2 throug",
+      "Request for Input"
+    ],
+    "versions": []
+  },
+  "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation": {
+    "sha256": "d9140effd083fb5e926df16be1caac9ca2926196c81feb8c8b02c1f2a4e21ecc",
+    "title": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation | NIST",
+    "sections": [],
+    "versions": []
+  },
+  "https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing": {
+    "sha256": "0cdaa282b1187ca2c464db6bde9948cfce042e0744bb01055d47092bb85f4c9d",
+    "title": "Digital Twins for Advanced Manufacturing | NIST",
+    "sections": [
+      "Digital Twins for Advanced Manufacturing",
+      "Summary",
+      "Description"
+    ],
+    "versions": []
+  },
+  "https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing": {
+    "sha256": "9d874e7156167d8bac6c4cd77761127a3636203d53f477e19d40127e9faeaa05",
+    "title": "CREDIBILITY CONSIDERATION FOR DIGITAL TWINS IN MANUFACTURING | NIST",
+    "sections": [],
+    "versions": []
+  },
+  "https://www.nist.gov/publications/expanding-ai-evaluation-toolbox-statistical-models": {
+    "sha256": "0db0a772f05d7a26c9d0026ec57c8df93e07a770a0c076833809ebff1e719475",
+    "title": "Expanding the AI Evaluation Toolbox with Statistical Models | NIST",
+    "sections": [],
+    "versions": []
+  },
+  "https://www.nist.gov/publications/summary-analysis-responses-request-information-regarding-security-considerations-ai": {
+    "sha256": "f31f1482a8cd047eb4fd65b5a7f2dcc1697ca5ba18d50fc85a7e5a940448e5b4",
+    "title": "Summary Analysis of Responses to the Request for Information Regarding Security Considerations for AI Agents | NIST",
+    "sections": [],
+    "versions": []
+  },
+  "https://www.nvidia.com/en-eu/products/workstations/dgx-spark/": {
+    "sha256": "fbc4062119f734cc0743bee72123ea958f3b28a0dbbc880b733bfe5d52330fd3",
+    "title": "Personal AI Supercomputer Powered by Blackwell | NVIDIA DGX Spark",
+    "sections": [
+      "NVIDIA DGX Spark",
+      "Where to Buy",
+      "Overview",
+      "Your Desktop Agent Computer"
+    ],
+    "versions": []
+  },
+  "https://www.nvidia.com/en-us/ai/dynamo-triton/": {
+    "sha256": "0338dce3237d2a552dadd9b5c26f577dfece3ec448130a3ca3b7f7cbbcdc9c55",
+    "title": "Triton Inference Server for Every AI Workload | NVIDIA",
+    "sections": [
+      "NVIDIA Triton Inference Server",
+      "Inference for Every AI Workload",
+      "Deploying, Optimizing, and Benchmarking LLMs",
+      "The Benefits of Triton Inference Server"
+    ],
+    "versions": []
+  },
+  "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/": {
+    "sha256": "cda250b572282b6014ed2c1153701e40e7855995b71d300f93573bf6d07fe6ea",
+    "title": "GeForce RTX 5090 Graphics Cards | NVIDIA",
+    "sections": [
+      "GeForce RTX 5090",
+      ".",
+      "The Ultimate Platform for Gamers and Creators",
+      "Fifth-Gen Tensor Cores"
+    ],
+    "versions": []
+  },
+  "https://www.nvidia.com/en-us/products/rtx-spark/": {
+    "sha256": "e315711481bc0860ca05f68290a5b9a8d51aef7d04be017830f56756551202cd",
+    "title": "Slim Laptops & Small Desktops | NVIDIA RTX Spark",
+    "sections": [
+      "NVIDIA RTX Spark",
+      "A New Beginning for Windows PCs",
+      "RTX Spark Global Launch Events Join us in celebrating the la",
+      "A Look Back. A Leap Forward."
+    ],
+    "versions": []
+  },
+  "https://www.prnewswire.com/news-releases/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agentsmd-302636897.html": {
+    "sha256": "a737c10e51728880cac5beb5309b397f5d807a66bbcb54fd984461e24cadceb6",
+    "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF), Anchored by New Project Contributions Including Model Con",
+    "sections": [
+      "Modal title",
+      "Also from this source",
+      "Linux Foundation Announces Intent to Launch the SHARE Allian",
+      "Open Secure AI Alliance Reaches 300+ Members to Advance Open"
+    ],
+    "versions": []
+  },
+  "https://www.qwencloud.com/models": {
+    "sha256": "d3a0f649fab66b2439e3925c232e43aceae7d2d63eafedecbdc04079ef632ba6",
+    "title": "Model Marketplace- Text, Image, Video & Audio - Qwen Cloud",
+    "sections": [
+      "Model Marketplace",
+      "Qwen4-Max",
+      "Qwen3.8-Flash",
+      "Qwen-Image-3.0-Pro"
+    ],
+    "versions": []
+  },
+  "https://www.qwencloud.com/models/qwen3.8-flash": {
+    "sha256": "affdae570dd2bc3d47d20f550d5a72a6ba8827595511c6d94833d65242cf5932",
+    "title": "Qwen3.8-Flash - QwenCloud",
+    "sections": [
+      "Qwen3.8-Flash",
+      "Overview",
+      "Features",
+      "Pricing"
+    ],
+    "versions": []
+  },
+  "https://www.qwencloud.com/models/qwen3.8-max": {
+    "sha256": "584ee4568b2c9371a786f5954bb481dcdfd0dca961b23cfca3312aeb6ade0bff",
+    "title": "Qwen3.8-Max - QwenCloud",
+    "sections": [
+      "Qwen3.8-Max",
+      "Overview",
+      "Features",
+      "Pricing"
+    ],
+    "versions": []
+  },
+  "https://www.robots.ox.ac.uk/~vgg/hzbook/": {
+    "sha256": "c5d4788be5e6697b048e4f46ecc14ada41c4cc1efd140fa75c031bb5be7a7c11",
+    "title": "Multiple View Geometry in Computer Vision<BR>Second Edition",
+    "sections": [
+      "Multiple View Geometry in Computer Vision Second Edition",
+      "Richard Hartley and Andrew Zisserman, Cambridge University P",
+      "Sample chapters",
+      "Figures"
+    ],
+    "versions": []
+  },
+  "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html": {
+    "sha256": "baba69f75b9b2d11e536b22c9c9876e3a766ab7f1ca3c863a8513d7142954b88",
+    "title": "Retrieve & Re-Rank — Sentence Transformers documentation",
+    "sections": [
+      "Retrieve & Re-Rank ",
+      "Retrieve & Re-Rank Pipeline ",
+      "Retrieval: Bi-Encoder ",
+      "Re-Ranker: Cross-Encoder "
+    ],
+    "versions": []
+  },
+  "https://www.usenix.org/conference/osdi22/presentation/yu": {
+    "sha256": "a9221d420b414dae623ebb5191dcaf1d665c5e86bed9f09983d4ad56567cfb42",
+    "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models | USENIX",
+    "sections": [
+      "Orca: A Distributed Serving System for Transformer-Based Gen",
+      "Open Access Media",
+      "Presentation Video"
+    ],
+    "versions": []
+  },
+  "https://zcode.z.ai/en": {
+    "sha256": "6032bcb964ea0b1e3fbef3a7f121d366671f60c77ac3b6c912beba71718c4106",
+    "title": "ZCode | Z.ai's Official Agent Harness for GLM-5.4",
+    "sections": [],
+    "versions": [
+      "2026-04-19"
+    ]
+  },
+  "https://zcode.z.ai/en/docs/automations": {
+    "sha256": "a67533aeefc804398b7fd16459cf5e797a7cbfa4be3516b37a8dfa891b38f9f6",
+    "title": "Scheduled Tasks | ZCode Docs",
+    "sections": [
+      "Scheduled Tasks",
+      "Create a Scheduled Task",
+      "From the Form",
+      "From a Chat Session"
+    ],
+    "versions": []
+  },
+  "https://zcode.z.ai/en/docs/hooks": {
+    "sha256": "cb7982d6ff4186104b026d69f059a22f15e08abed8ceb1612ebb9ebda38f1488",
+    "title": "Hooks | ZCode Docs",
+    "sections": [
+      "Hooks",
+      "How Hooks Work",
+      "Manage Hooks",
+      "Create a Hook"
+    ],
+    "versions": [
+      "0.1.0"
+    ]
+  },
+  "https://zcode.z.ai/en/docs/memory": {
+    "sha256": "1678033f8b2aa0a609576bc26e7342551e70f240358b11892c757e3af7facb5b",
+    "title": "Memory | ZCode Docs",
+    "sections": [
+      "Memory",
+      "Enable Memory",
+      "What Gets Remembered",
+      "How It Works"
+    ],
+    "versions": []
+  },
+  "https://zcode.z.ai/en/docs/plugin": {
+    "sha256": "cf0e6ecf4cbdca87fd627c0e454cca0dede0a04e9407812013a3c05cde102e00",
+    "title": "Plugin | ZCode Docs",
+    "sections": [
+      "Plugin",
+      "What A Plugin Contains",
+      "Plugin Marketplace",
+      "Community Plugins and Safety"
+    ],
+    "versions": [
+      "0.1.0",
+      "0.0.0",
+      "1.2.0"
+    ]
+  },
+  "https://zcode.z.ai/en/docs/skill": {
+    "sha256": "ac9380c09db238fd79385babf36767448f3e1bec0e73f9cbd3fe81b59dc17691",
+    "title": "Skill | ZCode Docs",
+    "sections": [
+      "Skill",
+      "How Skills Work",
+      "Manage Skills",
+      "Create A Skill"
+    ],
+    "versions": []
+  },
+  "https://zcode.z.ai/en/docs/subagents": {
+    "sha256": "7ed756676996b56b21740f987dbb1f03e00891f18d54561765ad9da423bcd45e",
+    "title": "Subagents | ZCode Docs",
+    "sections": [
+      "Subagents",
+      "Built-in Subagents",
+      "Subagents Inside a Session",
+      "Managing Subagents"
+    ],
+    "versions": []
+  },
+  "https://zcode.z.ai/en/docs/welcome": {
+    "sha256": "8bd0c25a57e533af51ce0745015ea0204889e475f9559b61f77e194da5195396",
+    "title": "ZCode Docs | GLM-5.4 Agentic Coding Guide",
+    "sections": [
+      "Welcome to ZCode for GLM-5.4",
+      "About GLM-5.4",
+      "Core Capabilities",
+      "Recent Highlights"
+    ],
+    "versions": []
+  }
+}

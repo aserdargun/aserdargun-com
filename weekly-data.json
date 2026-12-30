@@ -1,0 +1,2286 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "tr": "Ayrı kaynak gözlemleri. Ürün uyumluluğunu, uygunluğu veya tüm dersin güncelliğini doğrulamaz.",
+    "en": "Independent source observations. Compatibility, eligibility and course content require separate review."
+  },
+  "observations": {
+    "https://api-docs.deepseek.com/quick_start/pricing/": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "document",
+      "value": {
+        "unit": "USD / 1M tokens",
+        "table": "deepseek",
+        "models": {
+          "deepseek-v4-1-flash": {
+            "inputPerMillionUsd": 0.15,
+            "cachedInputPerMillionUsd": 0.003,
+            "outputPerMillionUsd": 0.6,
+            "peak": [
+              0.3,
+              0.006,
+              1.2
+            ]
+          },
+          "deepseek-v4-pro": {
+            "inputPerMillionUsd": 0.66,
+            "cachedInputPerMillionUsd": 0.022,
+            "outputPerMillionUsd": 1.98,
+            "peak": [
+              1.32,
+              0.044,
+              3.96
+            ]
+          }
+        }
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1016/0004-3702(81)90024-2": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1016/0004-3702(81)90024-2",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1098/rspb.1980.0020": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1098/rspb.1980.0020",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/34.888718": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/34.888718",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/5.726791": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/5.726791",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/CVPR.2016.90": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/cvpr.2016.90",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/ICCV.1998.710815": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/iccv.1998.710815",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/TPAMI.1986.4767851": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/tpami.1986.4767851",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/TPAMI.2002.1017623": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/tpami.2002.1017623",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/TSMC.1979.4310076": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/tsmc.1979.4310076",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1109/TSP.2012.6256388": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1109/tsp.2012.6256388",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1117/3.858360.ap2": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1117/3.858360.ap2",
+        "updates": [],
+        "relations": [
+          "is-part-of"
+        ]
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.crossref.org/works/10.1145/3065386": {
+      "apps": [
+        "vis"
+      ],
+      "kind": "doi",
+      "value": {
+        "doi": "10.1145/3065386",
+        "updates": [],
+        "relations": []
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/Aider-AI/aider/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.86.0",
+        "published": "2025-08-09"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/InternLM/lmdeploy/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.18.0",
+        "published": "2026-09-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/NVIDIA/TensorRT-LLM/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.3.0",
+        "published": "2026-11-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/NousResearch/hermes-agent/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.1.2",
+        "published": "2026-12-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/SWE-agent/mini-swe-agent/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v3.1.0",
+        "published": "2026-12-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/ai-dynamo/dynamo/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.8.0",
+        "published": "2026-12-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/anomalyco/opencode/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v2.7.0",
+        "published": "2026-12-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/cline/cline/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v4.1.30",
+        "published": "2026-12-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/containers/ramalama/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.26.0",
+        "published": "2026-11-04"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.2.0",
+        "published": "2026-12-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/huggingface/peft/releases/latest": {
+      "apps": [
+        "adp"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.22.0",
+        "published": "2026-11-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/huggingface/text-generation-inference/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v3.3.7",
+        "published": "2025-12-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/huggingface/transformers/releases/latest": {
+      "apps": [
+        "tfl"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v5.27.1",
+        "published": "2026-12-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/kserve/kserve/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.21.0",
+        "published": "2026-09-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/llm-d/llm-d/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.1.0",
+        "published": "2026-12-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/microsoft/playwright/releases/latest": {
+      "apps": [
+        "cul"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.66.1",
+        "published": "2026-12-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/ml-explore/mlx-lm/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.32.2",
+        "published": "2026-10-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/ollama/ollama/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.40.26",
+        "published": "2026-12-24"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/openai/codex/releases/latest": {
+      "apps": [
+        "hns"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "rust-v0.180.0",
+        "published": "2026-12-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/openai/openai-agents-python/releases/latest": {
+      "apps": [
+        "arl"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.30.0",
+        "published": "2026-12-24"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/openvinotoolkit/openvino.genai/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "2026.5.1.0",
+        "published": "2026-12-10"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/pytorch/executorch/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.7.0",
+        "published": "2026-12-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/pytorch/pytorch/releases/latest": {
+      "apps": [
+        "gpu"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v2.16.0",
+        "published": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/sgl-project/sglang/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.0.1",
+        "published": "2026-12-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/triton-inference-server/server/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v2.76.0",
+        "published": "2026-12-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/turboderp-org/exllamav3/releases/latest": {
+      "apps": [
+        "llm"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v1.7.6",
+        "published": "2026-12-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/unslothai/unsloth/releases/latest": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.1.943-beta",
+        "published": "2026-12-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://api.github.com/repos/vllm-project/vllm/releases/latest": {
+      "apps": [
+        "dcl",
+        "gpu",
+        "llm",
+        "tfl"
+      ],
+      "kind": "release",
+      "value": {
+        "tag": "v0.36.0",
+        "published": "2026-12-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/1506.02629": {
+      "apps": [
+        "rsi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2015-09-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/1703.06907": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2017-03-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/1706.03762": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 7,
+        "revised": "2023-08-02"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/1803.10122": {
+      "apps": [
+        "wfm",
+        "wml"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 4,
+        "revised": "2018-05-09"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/1805.12114": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2018-11-02"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2005.11401": {
+      "apps": [
+        "ctx"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 4,
+        "revised": "2021-04-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2005.14165": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 4,
+        "revised": "2020-07-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2103.00020": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2021-02-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2104.09864": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 5,
+        "revised": "2023-11-08"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2106.09685": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2021-10-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2205.14135": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2022-06-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2301.04104": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2024-04-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2301.08243": {
+      "apps": [
+        "prh"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2023-04-13"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2305.13245": {
+      "apps": [
+        "dcl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2023-12-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2305.14314": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2023-05-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2305.14627": {
+      "apps": [
+        "ctx"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2023-10-31"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2307.03172": {
+      "apps": [
+        "ctx"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2023-11-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2308.08747": {
+      "apps": [
+        "usl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 5,
+        "revised": "2025-01-05"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2309.06180": {
+      "apps": [
+        "dcl"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2023-09-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2309.17080": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2023-09-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2310.01798": {
+      "apps": [
+        "rsi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2024-03-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2310.02304": {
+      "apps": [
+        "rsi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2024-08-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2310.08560": {
+      "apps": [
+        "ctx"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 2,
+        "revised": "2024-02-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2404.08471": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2024-02-15"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2505.22954": {
+      "apps": [
+        "rsi"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-03-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2604.18572": {
+      "apps": [
+        "prh"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 3,
+        "revised": "2026-10-01"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2606.02800": {
+      "apps": [
+        "wfm"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 4,
+        "revised": "2026-06-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://arxiv.org/abs/2610.39302": {
+      "apps": [
+        "prh"
+      ],
+      "kind": "paper",
+      "value": {
+        "version": 1,
+        "revised": "2026-10-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://developers.openai.com/api/docs/pricing": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "document",
+      "value": {
+        "unit": "USD / 1M tokens",
+        "table": "gpt",
+        "models": {
+          "gpt-6-3-astra": {
+            "inputPerMillionUsd": 8.0,
+            "cachedInputPerMillionUsd": 0.4,
+            "outputPerMillionUsd": 40.0
+          },
+          "gpt-6-2-sol": {
+            "inputPerMillionUsd": 2.0,
+            "cachedInputPerMillionUsd": 0.1,
+            "outputPerMillionUsd": 10.0
+          },
+          "gpt-6-1-terra": {
+            "inputPerMillionUsd": 1.0,
+            "cachedInputPerMillionUsd": 0.05,
+            "outputPerMillionUsd": 5.0
+          },
+          "gpt-6-luna": {
+            "inputPerMillionUsd": 0.1,
+            "cachedInputPerMillionUsd": 0.01,
+            "outputPerMillionUsd": 0.5
+          }
+        }
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://docs.z.ai/guides/overview/pricing": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "document",
+      "value": {
+        "unit": "USD / 1M tokens",
+        "table": "glm",
+        "models": {
+          "glm-5-4": {
+            "inputPerMillionUsd": 1.4,
+            "cachedInputPerMillionUsd": 0.26,
+            "outputPerMillionUsd": 4.4
+          },
+          "glm-5-3": {
+            "inputPerMillionUsd": 1.4,
+            "cachedInputPerMillionUsd": 0.26,
+            "outputPerMillionUsd": 4.4
+          },
+          "glm-5-3-flash": {
+            "inputPerMillionUsd": 0.15,
+            "cachedInputPerMillionUsd": 0.03,
+            "outputPerMillionUsd": 0.5
+          },
+          "glm-5-3-flashx": {
+            "inputPerMillionUsd": 0.37,
+            "cachedInputPerMillionUsd": 0.075,
+            "outputPerMillionUsd": 1.25
+          }
+        }
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/AutonLab/MOMENT-1-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "ca58581bc7bea2ebed4e80dc0a3e4b8b609c6ecc",
+        "gated": false,
+        "modified": "2025-03-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/ByteDance-Seed/UI-TARS-1.5-7B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+        "gated": false,
+        "modified": "2025-04-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Cloudflare/clef": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "171287b2571042abec9e7b99752aee58216b0ed0",
+        "gated": false,
+        "modified": "2026-11-10"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Cloudflare/clef-2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0fe0dd34811ce7402715d7f37ea48ae3147394df",
+        "gated": false,
+        "modified": "2026-12-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/IDEA-Research/grounding-dino-base": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+        "gated": false,
+        "modified": "2024-05-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/MCG-NJU/videomae-large-finetuned-kinetics": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0f6adcd5f6902900aa0281f9daacfe52bb3c4ad4",
+        "gated": false,
+        "modified": "2024-03-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/MIT/ast-finetuned-audioset-10-10-0.4593": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "f826b80d28226b62986cc218e5cec390b1096902",
+        "gated": false,
+        "modified": "2023-09-06"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/PaddlePaddle/PaddleOCR-VL-1.6": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/PaddlePaddle/PaddleOCR-VL-1.8": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Plachta/FAcodec": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "a8e5a0a769c9f2da1d283e30ec3be9a21bad0b93",
+        "gated": false,
+        "modified": "2024-06-30"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Plachta/Seed-VC": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "257283f9f41585055e8f858fba4fd044e5caed6e",
+        "gated": false,
+        "modified": "2025-04-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Prior-Labs/tabpfn_3_5": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+        "gated": false,
+        "modified": "2026-09-09"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen-Image": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+        "gated": false,
+        "modified": "2025-08-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen-Image-2512": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+        "gated": false,
+        "modified": "2025-12-31"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen-Image-Edit-2511": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+        "gated": false,
+        "modified": "2025-12-23"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-4B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "gated": false,
+        "modified": "2025-07-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+        "gated": false,
+        "modified": "2026-01-30"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B-hf": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "bcd2b5b7f32b480ab5790554cfa8347f246a14f3",
+        "gated": false,
+        "modified": "2026-07-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-Coder-Next": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+        "gated": false,
+        "modified": "2026-02-03"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-Embedding-8B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+        "gated": false,
+        "modified": "2025-07-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-Reranker-8B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "77d193c791ed757ca307ee72715aa132723da912",
+        "gated": false,
+        "modified": "2026-04-16"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+        "gated": false,
+        "modified": "2026-01-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Qwen/Qwen3.8-27B": {
+      "apps": [
+        "aia",
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "gated": false,
+        "modified": "2026-11-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Salesforce/codet5-base": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "02cd2d31bb7c6d0e4d91156167b2de044989c733",
+        "gated": false,
+        "modified": "2025-01-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Salesforce/codet5p-770m": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "3f7cc6e80aee6612f41253b5ee28f09f86faa35f",
+        "gated": false,
+        "modified": "2025-01-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/StrandsAgents/strands-decider-2B-hobson-v21": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "5c9d44fdeb3bc2de8f0d0340f79b7b801671315b",
+        "gated": false,
+        "modified": "2026-11-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Wan-AI/Wan-Dancer-14B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "85ce88dd8d025459dcf0fe93982d6da8b9002957",
+        "gated": false,
+        "modified": "2026-07-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Wan-AI/Wan2.2-T2V-A14B": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "c8c270b13ee05bfa474194ac9fb07a5868a97cea",
+        "gated": false,
+        "modified": "2025-08-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/Wan-AI/Wan2.2-TI2V-5B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+        "gated": false,
+        "modified": "2025-08-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/allenai/OLMo-2-1124-7B-DPO": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "e34ea60adff2e575f4fe7569eaffd1b28509b6fd",
+        "gated": false,
+        "modified": "2025-01-06"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/ALoDLM-8B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "2c4623d93e285bea86a940c2801eac4509862edd",
+        "gated": false,
+        "modified": "2026-10-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/chronos-2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "915ec4364a8c2ad819c5cbfaf17fb092943969b0",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/chronos-bolt-mini": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "45d786f01ea3f5a3aa89da750b4ffc276122e111",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/chronos-bolt-small": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "a910a04544e1ca518777f0ebc30f0ca2a0ea08bb",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/chronos-bolt-tiny": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "b2a474ce261ca45f27a2113e01fc731cf34f9095",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/amazon/chronos-t5-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "8959a67124eaa6219911b50c06d832c64c541836",
+        "gated": false,
+        "modified": "2026-12-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/biu-nlp/f-coref": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+        "gated": false,
+        "modified": "2022-11-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/black-forest-labs/FLUX.1-Fill-dev": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "7326a96224b2513681b5d97281c83af967926bb6",
+        "gated": "auto",
+        "modified": "2026-11-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/black-forest-labs/flung-8b": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "38e2406e4850e04e78f2032a7ad4c07e57ce81fe",
+        "gated": false,
+        "modified": "2026-12-04"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "3b767ff9b5261d71645e2ec49d87d298d955238d",
+        "gated": "auto",
+        "modified": "2026-11-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/boltz-community/boltz-2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "6fdef46d763fee7fbb83ca5501ccceff43b85607",
+        "gated": false,
+        "modified": "2025-06-06"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "bab4bc7178836f731dcfd18c06ca9def0a137712",
+        "gated": false,
+        "modified": "2025-04-15"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/deepseek-ai/DeepSeek-Prover-V2-671B": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "a51f899d0599838aa934b21b45b4c1ae7fbce2d3",
+        "gated": false,
+        "modified": "2025-04-30"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1-0528": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "4236a6af538feda4548eca9ab308586007567f52",
+        "gated": false,
+        "modified": "2025-05-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Flash": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+        "gated": false,
+        "modified": "2026-06-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+        "gated": false,
+        "modified": "2026-11-10"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/defog/sqlcoder-70b-alpha": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "8095a5ded3d3ed70fe27e9ed46b91f3e29a1b51a",
+        "gated": false,
+        "modified": "2024-01-31"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/depth-anything/DA3-GIANT-1.1": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+        "gated": false,
+        "modified": "2025-12-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/depth-anything/DA3-LARGE": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "c54c26b16ec04d218e8d584ecf4bce082a9fcc20",
+        "gated": false,
+        "modified": "2025-11-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/DeFormer": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "5e8783ca563f997dc697bc10c0241a1e42d63ee7",
+        "gated": false,
+        "modified": "2026-12-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/audiogen-medium": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "1277dd7dfd8fa57a205a70acc5de0ee90804502f",
+        "gated": false,
+        "modified": "2024-03-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/bart-large-cnn": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "37f520fa929c961707657b28798b30c003dd100b",
+        "gated": false,
+        "modified": "2024-02-13"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/boxer": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "bbe46a3b8546526410827f01b4e6b2e73820a6b2",
+        "gated": false,
+        "modified": "2026-11-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/fasttext-language-identification": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "3af127d4124fc58b75666f3594bb5143b9757e78",
+        "gated": false,
+        "modified": "2023-06-09"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/mask2former-swin-large-ade-semantic": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "aa25c92404a40599614215e76514c79b427c7527",
+        "gated": false,
+        "modified": "2023-09-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/musicgen-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "15ccdc92099879e47b6da12c350cdb71d4eab3ca",
+        "gated": false,
+        "modified": "2023-11-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/nllb-200-distilled-600M": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "gated": false,
+        "modified": "2024-02-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/sam3": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+        "gated": "manual",
+        "modified": "2025-11-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/seamless-m4t-v2-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+        "gated": false,
+        "modified": "2024-01-04"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/facebook/surround": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "f1d7eb0e6b90a7bbf0671b603b105d767b89537b",
+        "gated": "manual",
+        "modified": "2026-12-24"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/fastino/Fastino-Nemotron-3.5-Lightning-Finance": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "2dfd98e09acbb21e89575ba8c35c16f3ba120823",
+        "gated": false,
+        "modified": "2026-12-08"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/fastino/gliner2-large-v1": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "d7aa8a2850d175a9227ff80358ea380723d03ad2",
+        "gated": false,
+        "modified": "2026-09-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/embeddinggemma-2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+        "gated": false,
+        "modified": "2026-10-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/gemma-4-31B": {
+      "apps": [
+        "aia",
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89",
+        "gated": false,
+        "modified": "2026-07-15"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/magenta-realtime-3": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+        "gated": false,
+        "modified": "2026-12-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/siglip2-so400m-patch14-384": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+        "gated": false,
+        "modified": "2025-02-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/tabfm-1.1.0-pytorch": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "d7cfd3b8d184d7c8fed4210aeba9e1c967d45f2a",
+        "gated": false,
+        "modified": "2026-08-01"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/timesfm-3.0-pytorch": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "297aa8f81ab7e152fa70c00de64e2da596d50572",
+        "gated": false,
+        "modified": "2026-11-27"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/tipsv1-g14": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "79a0b1548c1d6da931ba4c9ef5fd9251744ca4b9",
+        "gated": false,
+        "modified": "2026-08-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/tipsv1-so400m14": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "9bf0d1426d430e0ce9b19fc84692d9b3d74b3355",
+        "gated": false,
+        "modified": "2026-08-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/google/tipsv2-so400m14-dpt": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "545c26eaa6a4ce74a54d9ba287eee015635b94d4",
+        "gated": false,
+        "modified": "2026-08-17"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/grammarly/coedit-large": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "5637bcdf9d8d4419f97c8cfea36f7d35c79232b6",
+        "gated": false,
+        "modified": "2024-04-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/makitanikaze/P5_beauty_small": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "8d67aef9aea18955cfb038bbbf48f764104ca09a",
+        "gated": false,
+        "modified": "2022-12-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/meta-llama/Llama-3.1-8B-Instruct": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "gated": "manual",
+        "modified": "2024-09-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/openai/gpt-oss-120b": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "gated": false,
+        "modified": "2025-08-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/openai/gpt-oss-20b": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "gated": false,
+        "modified": "2025-08-26"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/openai/shap-e": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "7bd337afdea1c17842e1c3cc45c4e268356dba40",
+        "gated": false,
+        "modified": "2023-12-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/perplexity-ai/PII-Tracer": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "d25c16f2e57e321f6d2527715c01df9112f956f5",
+        "gated": false,
+        "modified": "2026-09-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/perplexity-ai/pplx-decider-flash-v1.2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "281b36bf3a1107754a1c9ad5ae30851ac83579c3",
+        "gated": false,
+        "modified": "2026-11-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/perplexity-ai/pplx-decider-v1.2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "9ae201ab9bf1314b805c19ac4e8d58edcae41a0a",
+        "gated": false,
+        "modified": "2026-11-25"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/perplexity-ai/pplx-embed-v2-late-0.6b": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "7bba8e7cf2075dec747fa8557f41eb90e70361ed",
+        "gated": false,
+        "modified": "2026-10-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/perplexity-ai/pplx-embed-v2-late-9b": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "e6f9fd05b69356dec68b9b15443d3e963f3d2c09",
+        "gated": false,
+        "modified": "2026-10-22"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+        "gated": "auto",
+        "modified": "2025-09-29"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/pyannote/wespeaker-voxceleb-resnet34-LM": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "837717ddb9ff5507820346191109dc79c958d614",
+        "gated": false,
+        "modified": "2024-05-10"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/sapientinc/HRM-checkpoint-sudoku-extreme": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "fbb4eb883766c31c8e863426460ebaa0ceb1a5f2",
+        "gated": false,
+        "modified": "2025-07-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/speechbrain/metricgan-plus-voicebank": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "a196ce26b3bdace6fa1d819017584bdbcce462a8",
+        "gated": false,
+        "modified": "2024-02-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/speechbrain/sepformer-whamr": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "9950fd8055b38679d2af5bef2366b5dba600ec66",
+        "gated": false,
+        "modified": "2024-02-19"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/speechbrain/spkrec-ecapa-voxceleb": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+        "gated": false,
+        "modified": "2025-02-18"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/stanfordnlp/glove": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "1db2080b2d94def6e5b0386a523102f9d8849e9d",
+        "gated": false,
+        "modified": "2021-08-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/stanfordnlp/stanza-en": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "4efd1848df108b938c3406bb1715652bd5f3a976",
+        "gated": false,
+        "modified": "2026-12-30"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/state-spaces/mamba2-2.7b": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "99b226cc377d131cccc610ed4346db564f381f1e",
+        "gated": false,
+        "modified": "2024-05-28"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/superb/hubert-large-superb-er": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "ef1a2ebfd7cfc424dc7f0fbcdc406e8b794d63bb",
+        "gated": false,
+        "modified": "2021-11-04"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/superb/wav2vec2-base-superb-ks": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "372e0486cd83e6f0c05c20a27262e9ca09450d24",
+        "gated": false,
+        "modified": "2021-11-04"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/timm/mixer_b16_224.goog_in21k_ft_in1k": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "0006300d604941f96f16cb7d229137363e1b2ac6",
+        "gated": false,
+        "modified": "2025-01-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/timm/resnet50.fb_ssl_yfcc100m_ft_in1k": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "2bfbb0e194aa59bf9f8c88d3fd3719ed3b7420a5",
+        "gated": false,
+        "modified": "2025-01-21"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/usyd-community/vitpose-plus-huge": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "9f36d7aec1800d23e97f10c2e74393aee92aa53f",
+        "gated": false,
+        "modified": "2025-01-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/GLM-5.3": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+        "gated": false,
+        "modified": "2026-10-14"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/GLM-ASR-Nano-2512": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "61ba4e0b3309b6656edea3e93e419f7bd5c61957",
+        "gated": false,
+        "modified": "2026-04-07"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/GLM-Image": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "2c433cc0cbc293bde2ac8ca9624f279b5d23fcf4",
+        "gated": false,
+        "modified": "2026-01-15"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/GLM-OCR": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "2e85a62840ccac27daa451df36c736c4636b8628",
+        "gated": false,
+        "modified": "2026-09-11"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/GLM-TTS": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "b3feb691fa4cf590eec4418f6275f95220e58844",
+        "gated": false,
+        "modified": "2026-01-12"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://huggingface.co/api/models/zai-org/SCAIL-2": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "model",
+      "value": {
+        "revision": "c572a39c7213ee28737d1f380795304e19d9843e",
+        "gated": false,
+        "modified": "2026-12-20"
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://openrouter.ai/api/v1/models": {
+      "apps": [
+        "agr"
+      ],
+      "kind": "openrouter",
+      "value": {
+        "zeroListedTokenPrices": [
+          "google/gemma-4-26b-a4b-it:free",
+          "google/gemma-4-31b-it:free",
+          "liquid/lfm-3-1.7b:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "particle-ai/particle-1:free",
+          "prime-intellect/intellect-4:free",
+          "recursive/flint-v1.1:free",
+          "scaledown/toolcall:free",
+          "z-ai/glm-5.3:free",
+          "~recursive/flint-latest:free",
+          "~z-ai/glm-latest:free"
+        ]
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://platform.claude.com/docs/en/about-claude/pricing": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "document",
+      "value": {
+        "unit": "USD / 1M tokens",
+        "table": "claude",
+        "models": {
+          "claude-fable-5-2": {
+            "inputPerMillionUsd": 8.0,
+            "cachedInputPerMillionUsd": 0.2,
+            "outputPerMillionUsd": 40.0
+          },
+          "claude-opus-5-6": {
+            "inputPerMillionUsd": 4.0,
+            "cachedInputPerMillionUsd": 0.2,
+            "outputPerMillionUsd": 20.0
+          },
+          "claude-sonnet-5-6": {
+            "inputPerMillionUsd": 2.0,
+            "cachedInputPerMillionUsd": 0.1,
+            "outputPerMillionUsd": 10.0
+          },
+          "claude-fable-5-1": {
+            "inputPerMillionUsd": 10.0,
+            "cachedInputPerMillionUsd": 0.25,
+            "outputPerMillionUsd": 50.0
+          },
+          "claude-fable-5": {
+            "inputPerMillionUsd": 10.0,
+            "cachedInputPerMillionUsd": 1.0,
+            "outputPerMillionUsd": 50.0
+          },
+          "claude-opus-5-5": {
+            "inputPerMillionUsd": 4.0,
+            "cachedInputPerMillionUsd": 0.2,
+            "outputPerMillionUsd": 20.0
+          },
+          "claude-opus-5": {
+            "inputPerMillionUsd": 5.0,
+            "cachedInputPerMillionUsd": 0.5,
+            "outputPerMillionUsd": 25.0
+          },
+          "claude-opus-4-8": {
+            "inputPerMillionUsd": 5.0,
+            "cachedInputPerMillionUsd": 0.5,
+            "outputPerMillionUsd": 25.0
+          },
+          "claude-opus-4-7": {
+            "inputPerMillionUsd": 5.0,
+            "cachedInputPerMillionUsd": 0.5,
+            "outputPerMillionUsd": 25.0
+          },
+          "claude-opus-4-6": {
+            "inputPerMillionUsd": 5.0,
+            "cachedInputPerMillionUsd": 0.5,
+            "outputPerMillionUsd": 25.0
+          },
+          "claude-opus-4-5": {
+            "inputPerMillionUsd": 5.0,
+            "cachedInputPerMillionUsd": 0.5,
+            "outputPerMillionUsd": 25.0
+          },
+          "claude-sonnet-5-5": {
+            "inputPerMillionUsd": 2.0,
+            "cachedInputPerMillionUsd": 0.1,
+            "outputPerMillionUsd": 10.0
+          },
+          "claude-sonnet-5": {
+            "inputPerMillionUsd": 2.0,
+            "cachedInputPerMillionUsd": 0.2,
+            "outputPerMillionUsd": 10.0
+          },
+          "claude-sonnet-4-6": {
+            "inputPerMillionUsd": 3.0,
+            "cachedInputPerMillionUsd": 0.3,
+            "outputPerMillionUsd": 15.0
+          },
+          "claude-haiku-4-5": {
+            "inputPerMillionUsd": 1.0,
+            "cachedInputPerMillionUsd": 0.1,
+            "outputPerMillionUsd": 5.0
+          }
+        }
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://platform.minimax.io/docs/guides/pricing-paygo": {
+      "apps": [
+        "aia"
+      ],
+      "kind": "document",
+      "value": {
+        "unit": "USD / 1M tokens",
+        "table": "minimax",
+        "models": {
+          "minimax-m4": {
+            "inputPerMillionUsd": 0.8,
+            "cachedInputPerMillionUsd": 0.05,
+            "outputPerMillionUsd": 3.1
+          },
+          "minimax-m4-highspeed": {
+            "inputPerMillionUsd": 1.6,
+            "cachedInputPerMillionUsd": 0.1,
+            "outputPerMillionUsd": 6.2
+          },
+          "minimax-m3-1-flash": {
+            "inputPerMillionUsd": 0.15,
+            "cachedInputPerMillionUsd": 0.015,
+            "outputPerMillionUsd": 0.6
+          }
+        }
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://www.apple.com/de/shop/buy-mac/mac-studio": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "apple",
+      "value": {
+        "sku": "m5max-18-32",
+        "configuration": "36GB unified memory + 512GB SSD",
+        "market": "DE",
+        "taxBasis": "vat-included",
+        "currency": "EUR",
+        "amount": 2999
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://www.apple.com/shop/buy-mac/mac-studio": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "apple",
+      "value": {
+        "sku": "m5max-18-32",
+        "configuration": "36GB unified memory + 512GB SSD",
+        "market": "US",
+        "taxBasis": "sales-tax-excluded",
+        "currency": "USD",
+        "amount": 2499
+      },
+      "checkedAt": "2026-12-30"
+    },
+    "https://www.apple.com/tr/shop/buy-mac/mac-studio": {
+      "apps": [
+        "lcl"
+      ],
+      "kind": "apple",
+      "value": {
+        "sku": "m5max-18-32",
+        "configuration": "36GB unified memory + 512GB SSD",
+        "market": "TR",
+        "taxBasis": "vat-included",
+        "currency": "TRY",
+        "amount": 174999
+      },
+      "checkedAt": "2026-12-30"
+    }
+  }
+}
