@@ -1637,9 +1637,9 @@
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/agr",
       "address": "https://aserdargun.com/agr/",
       "updatedAt": "2026-12-29",
-      "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "9ae0f23a01845ab1f831097988bace80483d2735",
+      "lastVerified": "2026-12-30",
+      "lastReleased": "2026-12-30",
+      "releaseSha": "d0c2a2d5a7f072c184c6496fb2db3679bf9c7822",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "live-api-observed-in-the-visitor-browser",
@@ -1814,7 +1814,7 @@
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/wml",
       "address": "https://aserdargun.com/wml/",
       "updatedAt": "2026-11-02",
-      "lastVerified": "2026-12-29",
+      "lastVerified": "2026-12-30",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
@@ -1836,8 +1836,8 @@
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
       ],
-      "releaseSha": "831f51121673a02b5e4e518ce3e8d56e8f0b1a64",
-      "lastReleased": "2026-12-29"
+      "releaseSha": "7864366468ccf12e411130cc95b8db5e0d240449",
+      "lastReleased": "2026-12-30"
     },
     {
       "code": "jpa",

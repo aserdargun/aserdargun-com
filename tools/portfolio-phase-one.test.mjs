@@ -222,12 +222,12 @@ test("companion learning apps connect to their research parents across both loca
     assert.equal(app.portfolioLayer, layer);
     assert.equal(app.systemRole, "lab");
     assert.equal(app.researchCutoff, undefined, "educational applications do not imply a research cutoff");
-    // Confirmed deployments: each SHA below is the head commit of a successful
-    // deploy workflow run for that repository. A build timestamp alone still
-    // does not establish a release date.
+    // Each date comes from a confirmed deployment. For the shared portal use
+    // the application's source SHA in the live manifest, which can differ
+    // from the workflow head. WML was verified in Azure run 52715566026.
     const confirmedDeployments = {
       gex: ["2026-12-29", "dc9b3d49eb52eded94c06238aab9659b600f2e5b"],
-      wml: ["2026-12-29", "831f51121673a02b5e4e518ce3e8d56e8f0b1a64"],
+      wml: ["2026-12-30", "7864366468ccf12e411130cc95b8db5e0d240449"],
       hex: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
       pdt: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
     };
