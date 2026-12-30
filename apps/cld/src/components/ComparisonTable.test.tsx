@@ -472,7 +472,7 @@ describe('ComparisonTable', () => {
 
     const undersized = screen.getByRole('row', { name: /Standard B2ls v2/ })
     const complete = screen.getByRole('row', { name: /Standard D8as v5/ })
-    expect(within(undersized).getAllByRole('cell')[4]).toHaveTextContent('$0.048/saat')
+    expect(within(undersized).getAllByRole('cell')[4]).toHaveTextContent('$' + selectedOffers.find(o => o.id === 'azure-b2ls-v2-westeurope')!.prices[0]!.price + '/saat')
     expect(within(undersized).getAllByRole('cell')[3]).toHaveTextContent('Kapasite yetersiz')
     expect(within(undersized).getAllByRole('cell')[3]).toHaveTextContent('Eksik: vCPU, RAM')
     expect(within(undersized).getAllByRole('cell')[3]).not.toHaveTextContent(/\$\d/)
@@ -897,8 +897,8 @@ describe('ComparisonTable', () => {
 
     const row = screen.getByRole('row', { name: /Hetzner Cloud CPX22/ })
     const cells = within(row).getAllByRole('cell')
-    expect(cells[4]).toHaveTextContent('€0.0272/saat · Doğrulanamadı')
-    expect(cells[4]).toHaveTextContent('aylık üst sınır €16.99')
+    expect(cells[4]).toHaveTextContent('€' + hetzner.prices[0]!.price + '/saat · Doğrulanamadı')
+    expect(cells[4]).toHaveTextContent('aylık üst sınır €' + hetzner.prices[0]!.monthlyCap!.toFixed(2))
     expect(cells[4]).not.toHaveTextContent('$')
     expect(cells[4]).not.toHaveTextContent('Kur:')
     expect(cells[3]).toHaveTextContent('Kapasite yetersiz')

@@ -224,9 +224,9 @@ describe('presentation models', () => {
       providerCount: 8,
       offerCount: 41,
       sourceCount: 70,
-      latestVerificationDate: '2026-12-30',
+      latestVerificationDate: catalogSnapshotDate,
     })
-    expect(catalogSnapshotDate).toBe('2026-12-30')
+    expect(catalogSnapshotDate).toBe(catalog.offers.map(o => o.verifiedAt).sort().at(-1))
   })
 
   it('keeps only evidence-eligible estimates in the top three', () => {

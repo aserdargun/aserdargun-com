@@ -360,7 +360,7 @@ test('advanced input remains usable and stale catalog never produces a current w
   await expect(input).toBeVisible()
   await expect(input).toHaveValue('125')
   await page.getByRole('button', { name: 'Varsayılan değerlere sıfırla' }).click()
-  await page.clock.setFixedTime(new Date('2027-01-31T12:00:00Z'))
+  await page.clock.setFixedTime(new Date(Date.parse(catalogSnapshotDate) + 32 * 86_400_000))
   await page.reload()
   await expect(page.locator('.catalog-notice').filter({ hasText: '30 günden eski' })).toBeVisible()
   await expect(page.getByRole('listitem', { name: /doğrulanmış tahmin/i })).toHaveCount(0)

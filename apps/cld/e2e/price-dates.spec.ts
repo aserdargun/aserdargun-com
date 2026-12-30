@@ -1,3 +1,6 @@
+import { catalogSnapshotDate } from '../src/data/snapshot'
+import reference from '../src/data/reference-rate.json' with { type: 'json' }
+import offers from '../src/data/offers.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 
 for (const language of ['tr', 'en']) {
@@ -5,14 +8,14 @@ for (const language of ['tr', 'en']) {
     language + ' · observe the quote, rate and build separately, then compare verified prices',
     async ({ page }) => {
       const tr = language === 'tr'
-      await page.clock.setFixedTime(new Date('2026-12-30T12:00:00Z'))
+      await page.clock.setFixedTime(new Date(catalogSnapshotDate + 'T12:00:00Z'))
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/?lang=' + language)
       await expect(page.locator('html')).toHaveAttribute('lang', language)
       await expect(page.locator('.hero__trust time')).toHaveCount(4)
       await expect(page.locator('.hero__status')).toContainText('41')
-      await expect(page.locator('.hero__trust a')).toContainText(tr ? '1,0662 USD' : '1.0662 USD')
-      await expect(page.locator('.hero__trust a')).toHaveAttribute('href', /startPeriod=2026-12-29/)
+      await expect(page.locator('.hero__trust a')).toContainText(reference.rate.rate.toLocaleString(tr ? 'tr-TR' : 'en-US', { minimumFractionDigits: 4, maximumFractionDigits: 6 }) + ' USD')
+      await expect(page.locator('.hero__trust a')).toHaveAttribute('href', reference.source.url)
       await page.locator('a.button[href="#kur-deneyi"]').click()
       await page.locator('[data-fx="2026-10-27"]').click()
       const feedback = page.locator('.lesson-feedback')
@@ -46,13 +49,13 @@ for (const language of ['tr', 'en']) {
       await expect(page.locator('.decision-summary__featured').first()).toBeVisible()
       await expect(page.locator('[data-offer] [data-status=stale]')).toHaveCount(0)
       await expect(page.locator('[data-offer="aws-lightsail-linux-4gb-frankfurt"]')).toContainText(
-        '$24.00',
+        '$' + offers.find(o => o.id === 'aws-lightsail-linux-4gb-frankfurt')!.prices[0]!.price.toFixed(2),
       )
       const cpx = page.locator('[data-offer="hetzner-cpx22-nuremberg"]')
       await cpx.locator('summary').click()
-      await expect(cpx).toContainText('2026-12-30')
-      await expect(cpx).toContainText('€16.99')
-      await expect(cpx).toContainText('2026-12-29')
+      await expect(cpx).toContainText(catalogSnapshotDate)
+      await expect(cpx).toContainText('€' + offers.find(o => o.id === 'hetzner-cpx22-nuremberg')!.prices[0]!.monthlyCap!.toFixed(2))
+      await expect(cpx).toContainText(reference.rate.date)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     },
   )

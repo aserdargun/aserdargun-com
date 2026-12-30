@@ -1,3 +1,4 @@
+import { catalogSnapshotDate } from './snapshot'
 import { describe, expect, it } from 'vitest'
 import { catalogOn, getCatalogHealth, loadCatalog } from './catalog'
 import { pricingDates, lessonEvidence, lessonCatalog } from './pricingDates'
@@ -6,12 +7,16 @@ import { validateCatalogFreshness } from './validation'
 import reference from './reference-rate.json'
 
 const utc = (day: string) => new Date(day + 'T12:00:00Z')
+function afterRate(offset: number) {
+  return new Date(Date.parse(reference.rate.date) + offset * 86_400_000).toISOString().slice(0, 10)
+}
+
 const priceDay = '2026-10-13'
 
 describe('dated evidence and a separate teaching clock', () => {
   it('checks every live price and free-tier record without the October lesson data', () => {
     const catalog = loadCatalog()
-    const now = utc('2026-12-30')
+    const now = utc(catalogSnapshotDate)
     expect(validateCatalogFreshness(catalog, now)).toEqual([])
     expect(catalog.exchangeRates).toEqual([reference.rate])
     expect(pricingDates(catalog, getCatalogHealth(catalog, now), now)).toMatchObject({
@@ -20,7 +25,7 @@ describe('dated evidence and a separate teaching clock', () => {
       eligible: 41,
       eur: 2,
       eurWithRate: 2,
-      days: ['2026-12-30'],
+      days: [catalogSnapshotDate],
       counts: [41],
       latestStatus: 'current',
       latest: reference.rate,
@@ -31,18 +36,18 @@ describe('dated evidence and a separate teaching clock', () => {
   it('never backfills a later observation or keeps a rate after 30 UTC days', () => {
     const catalog = loadCatalog()
     expect(
-      getCatalogHealth(catalog, utc('2026-12-28')).statusByExchangeRateId[reference.rate.id],
+      getCatalogHealth(catalog, utc(afterRate(-1))).statusByExchangeRateId[reference.rate.id],
     ).toBe('invalid')
     expect(
-      getCatalogHealth(catalog, utc('2027-01-28')).statusByExchangeRateId[reference.rate.id],
+      getCatalogHealth(catalog, utc(afterRate(30))).statusByExchangeRateId[reference.rate.id],
     ).toBe('current')
     expect(
-      getCatalogHealth(catalog, utc('2027-01-29')).statusByExchangeRateId[reference.rate.id],
+      getCatalogHealth(catalog, utc(afterRate(31))).statusByExchangeRateId[reference.rate.id],
     ).toBe('stale')
     const future = pricingDates(
       catalog,
-      getCatalogHealth(catalog, utc('2027-01-29')),
-      utc('2027-01-29'),
+      getCatalogHealth(catalog, utc(afterRate(31))),
+      utc(afterRate(31)),
     )
     expect(future.hasRate).toBe(false)
   })
@@ -60,9 +65,21 @@ describe('dated evidence and a separate teaching clock', () => {
 })
 
 describe('source-backed December tariff checks', () => {
+  function price(id: string) {
+    return loadCatalog().offers.find(o => o.id === id)!.prices[0]!
+  }
   function monthly(id: string, day: string, eligibleFreeTierIds: string[] = []) {
     const date = utc(day)
-    const catalog = catalogOn(loadCatalog(), date)
+    const live = loadCatalog()
+    // Exercise the announced transition independently after the price book rolls.
+    if (id === 'cloudflare-r2-standard-global') {
+      const item = live.offers.find(o => o.id === id)!
+      item.verifiedAt = '2026-12-30'
+      item.prices[0]!.price = 0.015
+      item.prices[0]!.change = { effectiveOn: '2027-01-01', price: 0.0185 }
+      for (const source of live.sources) source.accessedAt = '2026-12-30'
+    }
+    const catalog = catalogOn(live, date)
     const offer = catalog.offers.find((item) => item.id === id)!
     const { statusByExchangeRateId, statusByOfferId, statusByFreeTierId } = getCatalogHealth(
       catalog,
@@ -79,11 +96,11 @@ describe('source-backed December tariff checks', () => {
   }
 
   it('uses European Front Door rates and the capped EUR amount for an available CPX22', () => {
-    const now = '2026-12-30'
-    expect(monthly('azure-front-door-standard-zone6', now).totalUsd).toBeCloseTo(100 * 0.0825)
-    expect(monthly('hetzner-cpx22-nuremberg', now).totalUsd).toBeCloseTo(16.99 * 1.0662)
-    expect(monthly('hetzner-cpx22-nuremberg', '2027-01-29').totalUsd).toBeNull()
-    expect(monthly('azure-front-door-standard-zone6', '2027-01-29').status).toBe('current')
+    const now = catalogSnapshotDate
+    expect(monthly('azure-front-door-standard-zone6', now).totalUsd).toBeCloseTo(100 * price('azure-front-door-standard-zone6').price)
+    expect(monthly('hetzner-cpx22-nuremberg', now).totalUsd).toBeCloseTo(price('hetzner-cpx22-nuremberg').monthlyCap! * reference.rate.rate)
+    expect(monthly('hetzner-cpx22-nuremberg', afterRate(31)).totalUsd).toBeNull()
+    expect(monthly('azure-front-door-standard-zone6', afterRate(30)).status).toBe('current')
   })
 
   it('applies the dated R2 rate to new subscriptions without renewing the quote', () => {
@@ -98,10 +115,10 @@ describe('source-backed December tariff checks', () => {
   })
 
   it('does not stack an Always Free only entitlement on paid OCI storage', () => {
-    const oracle = monthly('oracle-object-standard-frankfurt', '2026-12-30', [
+    const oracle = monthly('oracle-object-standard-frankfurt', catalogSnapshotDate, [
       'oracle-object-storage-20gb',
     ])
     expect(oracle.freeTierSavingsUsd).toBe(0)
-    expect(oracle.totalUsd).toBeCloseTo((50 - 10) * 0.0255)
+    expect(oracle.totalUsd).toBeCloseTo((50 - 10) * price('oracle-object-standard-frankfurt').price)
   })
 })

@@ -67,7 +67,7 @@ describe('ProviderDetails', () => {
       expect(row).toHaveTextContent('Sınırlamalar')
       expect(row).toHaveTextContent(provider.limitations[0]!)
       expect(row).toHaveTextContent(provider.regions[0]!.name)
-      expect(within(row).getByText('30 Aralık 2026')).toHaveAttribute(
+      expect(within(row).getByText(new Date(provider.verifiedAt + 'T12:00:00Z').toLocaleDateString('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }))).toHaveAttribute(
         'datetime',
         provider.verifiedAt,
       )

@@ -1,9 +1,15 @@
+import reference from './reference-rate.json'
+import terms from './free-tiers.json'
 import { describe, expect, it } from 'vitest'
 import { providerIds, serviceCategories } from '../domain/catalog'
 import { estimateProvider, rankProviderEstimates } from '../domain/ranking'
 import { getCatalogHealth, getUsableExchangeRates, loadCatalog } from './catalog'
 import { catalogSnapshotDate } from './snapshot'
 import { catalogSchema, freeTierSchema, offerSchema, priceComponentSchema, providerSchema } from './schemas'
+
+function afterRate(offset: number) {
+  return new Date(Date.parse(reference.rate.date) + offset * 86_400_000).toISOString().slice(0, 10)
+}
 
 function daysBeforeSnapshot(days: number): string {
   const date = new Date(`${catalogSnapshotDate}T00:00:00.000Z`)
@@ -27,9 +33,9 @@ const sourceBackedOffer = {
 
 describe('catalog schemas', () => {
   it.each([
-    ['2027-01-28', 'current'],
-    ['2027-01-29', 'stale'],
-    ['2026-10-17', 'invalid'],
+    [afterRate(30), 'current'],
+    [afterRate(31), 'stale'],
+    [afterRate(-1), 'invalid'],
   ] as const)('checks ECB rate age at the UTC day boundary on %s', (date, status) => {
     const catalog = loadCatalog()
     const health = getCatalogHealth(catalog, new Date(`${date}T23:59:59Z`))
@@ -44,17 +50,17 @@ describe('catalog schemas', () => {
 
   it('rejects a future ECB source access date even when the rate date is valid', () => {
     const catalog = loadCatalog()
-    catalog.sources.find((source) => source.owner === 'ecb')!.accessedAt = '2026-12-31'
-    const health = getCatalogHealth(catalog, new Date('2026-12-30T00:00:00Z'))
+    catalog.sources.find((source) => source.owner === 'ecb')!.accessedAt = daysBeforeSnapshot(-1)
+    const health = getCatalogHealth(catalog, new Date(catalogSnapshotDate + 'T00:00:00Z'))
     expect(getUsableExchangeRates(catalog, health)).toEqual([])
   })
 
   it('keeps a newly verified EUR offer out of ranking when only an expired ECB rate exists', () => {
     const catalog = loadCatalog()
-    // 2027-01-29 is the first day on which every bundled ECB rate is older than the
+    // Use the first day on which every bundled ECB rate is older than the
     // 30-day verification window, so no EUR estimate may be ranked from it.
-    catalog.offers.forEach((offer) => { offer.verifiedAt = '2027-01-29' })
-    const health = getCatalogHealth(catalog, new Date('2027-01-29T00:00:00Z'))
+    catalog.offers.forEach((offer) => { offer.verifiedAt = afterRate(31) })
+    const health = getCatalogHealth(catalog, new Date(afterRate(31) + 'T00:00:00Z'))
     const scenario = {
       ...catalog.scenarios[0]!,
       requiredCategories: ['compute' as const],
@@ -605,7 +611,7 @@ describe('official catalog policy', () => {
       compatiblePriceKinds: ['requests-million'],
     })
     expect(executionTime).toMatchObject({
-      quota: { amount: 100000, unit: 'GB-s', period: 'month' },
+      quota: { amount: terms.find(t => t.id === 'azure-functions-flex-execution-time')!.quota.amount, unit: 'GB-s', period: 'month' },
       compatibleOfferIds: [],
       compatiblePriceKinds: [],
     })

@@ -216,7 +216,7 @@
     ],
     "verifiedAt": "2026-12-30",
     "notes": [
-      "API'nin 10 yürütme başına 0.000004 USD sayacı milyon yürütmeye çevrildi; yürütme belleği/süresi, ağ, depolama ve vergi hariçtir."
+      "API’de 10 yürütme başına verilen ücreti 100.000 ile çarparak milyon başına ücreti buluruz. Bellek, süre, ağ, depolama ve vergi hariçtir."
     ]
   },
   {
@@ -424,7 +424,7 @@
     ],
     "verifiedAt": "2026-12-30",
     "notes": [
-      "Belgium Enterprise fiyatından 1 vCPU × 0.0413 + 3.75 GiB × 0.007 = 0.06755 USD/saat hesaplandı; HA, depolama, IOPS, yedekleme, ağ ve vergi hariçtir."
+      "Belçika Enterprise tarifesinde 1 vCPU ve 3,75 GiB belleğin saatlik ücretlerini topluyoruz. HA, depolama, IOPS, yedek, ağ ve vergi hariçtir."
     ]
   },
   {
@@ -840,7 +840,7 @@
     ],
     "verifiedAt": "2026-12-30",
     "notes": [
-      "Kota sonrası liste fiyatı, 2 OCPU × 0,01 USD ve 6 GB × 0,0015 USD toplamıdır. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
+      "Kota sonrası 2 OCPU ve 6 GB belleğin saatlik ücretlerini topluyoruz. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
     ]
   },
   {
@@ -869,7 +869,7 @@
     ],
     "verifiedAt": "2026-12-30",
     "notes": [
-      "Kota sonrası liste fiyatı, 2 OCPU × 0,01 USD ve 12 GB × 0,0015 USD toplamıdır. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
+      "Kota sonrası 2 OCPU ve 12 GB belleğin saatlik ücretlerini topluyoruz. Always Free hakkı otomatik düşülmez. Önyükleme diski, IP, trafik ve vergi hariçtir."
     ]
   },
   {
@@ -924,7 +924,7 @@
     ],
     "verifiedAt": "2026-12-30",
     "notes": [
-      "Paid plan hesabı aylık 5 USD'den başlar ve 10 milyon istek içerir; CPU süresi aşımı, Durable Objects/diğer ürünler ve vergi hariçtir."
+      "Paid plan hesap başına aylık ücrete 10 milyon istek dâhil eder. CPU süresi aşımı, Durable Objects, diğer ürünler ve vergi hariçtir."
     ]
   },
   {

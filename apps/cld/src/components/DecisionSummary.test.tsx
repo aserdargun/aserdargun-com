@@ -1,3 +1,4 @@
+import reference from '../data/reference-rate.json'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -337,13 +338,13 @@ describe('DecisionSummary', () => {
 
     const result = screen.getByRole('listitem', { name: 'Hetzner doğrulanmış tahmin' })
     const priceBasis = within(result).getByText('Fiyat tabanı').closest('div')
-    const rateDate = within(priceBasis!).getByText('29 Aralık 2026')
+    const rateDate = within(priceBasis!).getByText(new Date(reference.rate.date + 'T12:00:00Z').toLocaleDateString('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }))
 
     expect(priceBasis).toHaveTextContent('Vergiler hariç genel liste fiyatı')
     expect(priceBasis).toHaveTextContent('Özgün para birimi: EUR')
-    expect(priceBasis).toHaveTextContent('ECB dönüşümü: 1 EUR = 1,0662 USD')
-    expect(rateDate).toHaveAttribute('datetime', '2026-12-29')
-    expect(priceBasis).toHaveTextContent('ECB · EUR/USD · 2026-12-29')
+    expect(priceBasis).toHaveTextContent('ECB dönüşümü: 1 EUR = ' + reference.rate.rate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + ' USD')
+    expect(rateDate).toHaveAttribute('datetime', reference.rate.date)
+    expect(priceBasis).toHaveTextContent(reference.source.title)
   })
 
   it('deduplicates and maps every region actually used by a multi-region estimate', () => {
