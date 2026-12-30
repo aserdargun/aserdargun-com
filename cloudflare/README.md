@@ -6,8 +6,10 @@ a workers.dev address. Its configuration contains no custom domains or DNS rules
 
 ## Automatic deployment
 
-The portal workflow runs a separate Cloudflare job after its production Azure
-upload succeeds on `main`. Pull requests can test the adapter without publishing.
+Every push to `main` starts the portal workflow, including documentation-only
+changes. The shared deployment queue keeps the Azure build, Worker upload and
+browser verification together. The Cloudflare job starts only after the
+production Azure upload succeeds. Pull requests run validation without publishing.
 The job reuses the same six build artifacts, verifies their hashes and rebuilds
 the release manifest with the exact Git commit and GitHub run ID. A dry run
 and live checks on aserdargun.com must pass before Wrangler can publish.
@@ -30,6 +32,26 @@ If Cloudflare fails after Azure is live, fix the cause and rerun the failed
 job while that Azure release is still current and its artifacts are available.
 Otherwise run the portal workflow on the current main branch. A fresh
 deployment replaces both copies. The local procedure below is a fallback.
+
+## Browser verification
+
+After both releases match, two independent Playwright jobs exercise the Azure
+and Cloudflare entry points. Neither job has deployment credentials. Every
+published application must respond to a specific action in Chromium at 1440 ×
+1000 and 390 × 844 for both Turkish and English entry links. English-only apps
+stay in English. The catalog drives the test list and each new code needs an
+action in `tools/live-apps/interactions.mjs`.
+
+The workflow fails for an incorrect release, missing scenario or failed check.
+Each job reports its results and retries in the Actions summary and keeps the
+JSON results and any failure screenshots for seven days. A failed browser test
+does not roll back the two live deployments.
+
+To reproduce a run, set `LIVE_TARGET` to `azure` or `cloudflare`, `LIVE_COMMIT`
+to the full deployed SHA, and `AZURE_RUN_ID` to its Actions run ID from
+[`portfolio-release.json`](https://aserdargun.com/portfolio-release.json).
+From `tools/live-apps` run `npm ci --ignore-scripts`, `npm run browser` and
+`npm test`. Run `LIVE_REPORT=test-results node summary.mjs` to check coverage.
 
 ## Manual recovery
 

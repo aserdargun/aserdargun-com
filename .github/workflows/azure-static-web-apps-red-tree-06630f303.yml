@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-    paths-ignore: ['apps/ctm/**', 'cloudflare/README.md', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   pull_request:
     branches: [main]
     paths-ignore: ['apps/ctm/**', 'cloudflare/README.md', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
@@ -16,6 +15,7 @@ permissions:
 concurrency:
   group: deploy-swa-aserdargun-com
   cancel-in-progress: false
+  queue: max
 
 jobs:
   build_apps:
@@ -144,3 +144,46 @@ jobs:
         run: |
           node cloudflare/verify-release.mjs cloudflare
           echo "Azure and [Cloudflare](https://aserdargun-com.aserdargun.workers.dev/) verified for $GITHUB_SHA (run $GITHUB_RUN_ID). Checked all application entries, both homepages, weekly data, CPU layout and a read-only archive request." >> "$GITHUB_STEP_SUMMARY"
+
+  verify_live_apps:
+    name: Browser checks (${{ matrix.target }})
+    needs: deploy_cloudflare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [azure, cloudflare]
+    defaults:
+      run:
+        working-directory: tools/live-apps
+    env:
+      LIVE_TARGET: ${{ matrix.target }}
+      LIVE_COMMIT: ${{ github.sha }}
+      AZURE_RUN_ID: ${{ github.run_id }}
+      LIVE_REPORT: test-results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: '.nvmrc'
+      - name: Install locked Playwright and Chromium
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run browser
+      - name: Exercise every published app on desktop and mobile
+        id: live
+        run: npm test
+      - name: Check coverage and summarize results
+        if: "!cancelled() && steps.live.outcome != 'skipped'"
+        run: node summary.mjs
+      - name: Save browser results and failure screenshots
+        if: "!cancelled() && steps.live.outcome != 'skipped'"
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: live-apps-${{ matrix.target }}-${{ github.run_attempt }}
+          path: tools/live-apps/test-results/
+          if-no-files-found: error
+          retention-days: 7

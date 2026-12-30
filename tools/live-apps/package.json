@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-browser-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "browser": "playwright install --with-deps --only-shell chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

@@ -1,0 +1,117 @@
+import { expect } from "@playwright/test";
+
+// Each action has a specific observable result. A changing clock, URL or
+// animation on its own must not make a broken control pass.
+const name = (tr, en) => lang => lang === "tr" ? tr : en;
+const button = label => page => page.getByRole("button", {
+  name: label, exact: typeof label === "string",
+}).first();
+
+function activate(tr, en, attribute = "aria-pressed", selected = "true") {
+  return async (page, lang) => {
+    const control = button(name(tr, en)(lang))(page);
+    await expect(control).toBeVisible();
+    await expect(control).not.toHaveAttribute(attribute, selected);
+    await control.click();
+    await expect(control).toHaveAttribute(attribute, selected);
+  };
+}
+
+const section = (tr, en) => activate(tr, en, "aria-current", "page");
+const compare = section("Karşılaştırma", "Comparison");
+const reveal = toggle("Yanıtı göster", "Reveal answer", "Yanıtı gizle", "Hide answer");
+
+function toggle(tr, en, nextTr, nextEn) {
+  return async (page, lang) => {
+    await button(name(tr, en)(lang))(page).click();
+    await expect(button(name(nextTr, nextEn)(lang))(page)).toBeVisible();
+  };
+}
+
+function lesson(tr, en, title) {
+  return async (page, lang) => {
+    await button(name(tr, en)(lang))(page).click();
+    await expect(page.getByRole("heading", { name: title }).first()).toBeVisible();
+  };
+}
+
+function route(path) {
+  return async (page, lang) => {
+    const href = path.replace(":lang", lang);
+    await page.locator('a[href="' + href + '"]:visible').first().click();
+    await expect(page).toHaveURL(url => url.pathname.replace(/\/$/, "") === href.replace(/\/$/, ""));
+    await expect(page.getByRole("heading").first()).toBeVisible();
+  };
+}
+
+function anchor(id) {
+  return async page => {
+    await page.locator('a[href="#' + id + '"]:visible').first().click();
+    await expect(page).toHaveURL(url => url.hash === "#" + id);
+    await expect(page.locator("#" + id)).toBeInViewport();
+  };
+}
+
+export const actions = {
+  adp: section("Bellek", "Memory"),
+  agr: async page => {
+    const roster = page.getByRole("tab", { name: /^(Kadro|Roster)\b/ });
+    await roster.click();
+    await expect(roster).toHaveAttribute("aria-selected", "true");
+  },
+  aia: activate("Bağlam penceresi", "Context window"),
+  ant: anchor("learning"),
+  aos: route("/aos/:lang/architecture/"),
+  arl: lesson("Öğren", "Learn", /Ajan Çalışma Zamanı 101|Agent Runtime 101/i),
+  bee: lesson("Deneyler", "Experiments", /Deneyler|Experiments/i),
+  cld: anchor("kur-deneyi"),
+  cpu: lesson("Derslerle öğren", "Learn with lessons", /Bitlerden sayılara|From bits to numbers/i),
+  ctx: anchor("method-comparison"),
+  cul: compare,
+  cvl: activate("02 Süzme", "02 Filtering"),
+  dcl: activate("1 yıl", "1 year"),
+  dpl: compare,
+  dtr: section("Deney karşılaştırması", "Experiment comparison"),
+  eng: anchor("curriculum"),
+  evl: anchor("patterns"),
+  gex: async (page, lang) => {
+    // The diagram adds controls while loading. Resolve by name at click time.
+    await button(name("SM’nin içine gir", "Explore inside an SM")(lang))(page).click();
+    await expect(page).toHaveURL(url => url.pathname === "/gex/sm");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  },
+  gpu: async page => {
+    await page.getByTestId("atlas-start").click();
+    await expect(page.getByRole("heading", { name: /CPU (ile|vs) GPU/i }).first()).toBeVisible();
+  },
+  hex: activate("02 Yapı", "02 Structure"),
+  hns: async (page, lang) => {
+    if (page.viewportSize().width < 500) await button(name("Menü", "Menu")(lang))(page).click();
+    await route("/hns/:lang/radar")(page, lang);
+  },
+  ilm: lesson("Ayarlar", "Settings", /Ayarlar|Settings/i),
+  itl: route("/itl/architecture/"),
+  jpa: toggle("Maskeyi kaldır", "Remove mask", "Maskeyi geri koy", "Restore mask"),
+  lcl: route("/lcl/:lang/models"),
+  llm: route("/llm/:lang/learn"),
+  mem: compare,
+  pdt: activate("Kesit", "Cutaway"),
+  pol: async page => {
+    await page.locator('a[href="#/tasks"]:visible').first().click();
+    await expect(page.getByRole("heading", { name: "Tasks", exact: true })).toBeVisible();
+  },
+  prh: reveal,
+  rsi: reveal,
+  rtx: lesson("02 Grace CPU", "02 Grace CPU", /Yirmi çekirdek|Twenty cores/i),
+  sec: route("/sec/:lang/threats"),
+  swi: route("/swi/:lang/atlas/"),
+  tfl: activate("Bellek", "Memory"),
+  usl: route("/usl/:lang/labs/"),
+  vis: activate("Tekrar", "Review"),
+  wfm: activate("Görsel-dil modeli", "Vision-Language Model"),
+  wml: async (page, lang) => {
+    await button(name("Dünya Modeli 101", "World Model 101")(lang))(page).click();
+    await expect(page.locator(".guided-progress")).toHaveText("01/10");
+    await expect(page.locator(".guided-copy p")).not.toBeEmpty();
+  },
+};

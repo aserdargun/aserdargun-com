@@ -10,7 +10,7 @@
     "stop": "node tools/stop.mjs",
     "check:js": "node --check scripts.js",
     "test:deployment": "node --test tools/deployment.test.mjs tools/public-files.test.mjs tools/verify-action-pins.test.mjs",
-    "test:portfolio": "node --test tools/portfolio-build.test.mjs tools/lab-release.test.mjs cloudflare/*.test.mjs",
+    "test:portfolio": "node --test tools/portfolio-build.test.mjs tools/lab-release.test.mjs cloudflare/*.test.mjs tools/live-apps/*.test.mjs",
     "test:environment": "node --test tools/environment.test.mjs",
     "test:portrait": "node --test tools/validate-portrait-canvas.mjs",
     "test:data": "node --test tools/verify-applications.test.mjs tools/living-system-data.test.mjs tools/portfolio-phase-one.test.mjs tools/application-hierarchy.test.mjs tools/pol-integration.test.mjs tools/pol-companion.test.mjs",
