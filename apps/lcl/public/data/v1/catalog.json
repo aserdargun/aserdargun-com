@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "snapshotId": "lcl-2026-10-28-04812274ca4b",
-  "generatedAt": "2026-10-28T06:55:00.000Z",
+  "snapshotId": "lcl-2026-12-30-a1541a1279d4",
+  "generatedAt": "2026-12-30T09:44:39.366Z",
   "sources": [
     {
       "id": "nvidia-dgx",
@@ -1026,12 +1026,12 @@
       "market": "TR",
       "configuration": "36GB unified memory + 512GB SSD",
       "currency": "TRY",
-      "amount": 167999,
+      "amount": 174999,
       "taxBasis": "vat-included",
       "shipping": "included",
-      "stock": "preorder",
-      "observedAt": "2026-10-28",
-      "sourceUrl": "https://www.apple.com/tr/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+      "stock": "unknown",
+      "observedAt": "2026-12-30",
+      "sourceUrl": "https://www.apple.com/tr/shop/buy-mac/mac-studio",
       "status": "verified"
     },
     {
@@ -1071,9 +1071,9 @@
       "amount": 2499,
       "taxBasis": "sales-tax-excluded",
       "shipping": "included",
-      "stock": "preorder",
-      "observedAt": "2026-10-28",
-      "sourceUrl": "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+      "stock": "unknown",
+      "observedAt": "2026-12-30",
+      "sourceUrl": "https://www.apple.com/shop/buy-mac/mac-studio",
       "status": "verified"
     },
     {
@@ -1113,9 +1113,9 @@
       "amount": 2999,
       "taxBasis": "vat-included",
       "shipping": "included",
-      "stock": "preorder",
-      "observedAt": "2026-10-28",
-      "sourceUrl": "https://www.apple.com/de/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+      "stock": "unknown",
+      "observedAt": "2026-12-30",
+      "sourceUrl": "https://www.apple.com/de/shop/buy-mac/mac-studio",
       "status": "verified"
     }
   ],

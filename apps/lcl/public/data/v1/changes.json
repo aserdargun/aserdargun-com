@@ -1,7 +1,27 @@
 {
   "schemaVersion": "1.0.0",
-  "snapshotId": "lcl-2026-10-28-04812274ca4b",
+  "snapshotId": "lcl-2026-12-30-a1541a1279d4",
   "changes": [
+    {
+      "id": "change-2026-12-30-apple-094439",
+      "date": "2026-12-30",
+      "type": "price",
+      "severity": "info",
+      "title": {
+        "tr": "Mac Studio başlangıç fiyatları",
+        "en": "Mac Studio base prices"
+      },
+      "summary": {
+        "tr": "Apple mağazası, M5 Max 36 GB / 512 GB. Stok doğrulanmadı. TR 167999 → 174999 TRY, US 2499 → 2499 USD, DE 2999 → 2999 EUR",
+        "en": "Apple Store, M5 Max 36 GB / 512 GB. Stock unconfirmed. TR 167999 → 174999 TRY, US 2499 → 2499 USD, DE 2999 → 2999 EUR"
+      },
+      "entityIds": [
+        "apple-mac-studio-m5-max-36"
+      ],
+      "sourceIds": [
+        "apple-studio"
+      ]
+    },
     {
       "id": "change-2026-10-28-daily-price-recheck",
       "date": "2026-10-28",

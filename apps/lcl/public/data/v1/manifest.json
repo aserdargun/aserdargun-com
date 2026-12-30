@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "snapshotId": "lcl-2026-10-28-04812274ca4b",
-  "generatedAt": "2026-10-28T06:55:00.000Z",
-  "sha256": "04812274ca4bfbf2fc9dad443d76a7b39c4bf72b2171511f7a657163e225456b",
-  "bytes": 36896,
+  "snapshotId": "lcl-2026-12-30-a1541a1279d4",
+  "generatedAt": "2026-12-30T09:44:39.366Z",
+  "sha256": "a1541a1279d410138cb99566c24b2da14f3312970257a31d712a270389999f57",
+  "bytes": 36740,
   "catalogPath": "/data/v1/catalog.json",
   "changesPath": "/data/v1/changes.json",
   "appVersion": "0.1.0",

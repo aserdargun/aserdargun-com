@@ -1,6 +1,7 @@
 import type { ChangeEntry } from './schema'
 
 export const changeLog: ChangeEntry[] = [
+  {"id": "change-2026-12-30-apple-094439", "date": "2026-12-30", "type": "price", "severity": "info", "title": {"tr": "Mac Studio başlangıç fiyatları", "en": "Mac Studio base prices"}, "summary": {"tr": "Apple mağazası, M5 Max 36 GB / 512 GB. Stok doğrulanmadı. TR 167999 → 174999 TRY, US 2499 → 2499 USD, DE 2999 → 2999 EUR", "en": "Apple Store, M5 Max 36 GB / 512 GB. Stock unconfirmed. TR 167999 → 174999 TRY, US 2499 → 2499 USD, DE 2999 → 2999 EUR"}, "entityIds": ["apple-mac-studio-m5-max-36"], "sourceIds": ["apple-studio"]},
   {
     id: 'change-2026-10-28-daily-price-recheck', date: '2026-10-28', type: 'price', severity: 'review',
     title: { tr: 'Günlük fiyat yeniden gözleminde iki kayıt hareket etti', en: 'Two records moved in the daily price re-observation' },
