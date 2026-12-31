@@ -67,12 +67,29 @@ function initializeMobileNav() {
   const backdrop = document.querySelector("[data-nav-backdrop]");
   if (!toggle || !panel) return;
 
+  const tools = panel.querySelector(".tools-menu");
+  if (tools) {
+    const closeOutside = (event) => {
+      if (tools.open && !tools.contains(event.target)) tools.open = false;
+    };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    tools.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !tools.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      tools.open = false;
+      tools.querySelector("summary").focus();
+    });
+  }
+
   const openLabel = toggle.getAttribute("data-open-label") || toggle.getAttribute("aria-label") || "Open menu";
   const closeLabel = toggle.getAttribute("data-close-label") || "Close menu";
   const background = [...document.body.children].filter((element) =>
     !element.contains(toggle) && element !== backdrop && !["SCRIPT", "STYLE"].includes(element.tagName));
   const previousInert = new Map();
   const applyOpen = (open) => {
+    if (!open && tools) tools.open = false;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? closeLabel : openLabel);
     panel.classList.toggle("is-open", open);
@@ -114,7 +131,7 @@ function initializeMobileNav() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && state.isOpen()) state.onEscape();
     if (event.key !== "Tab" || !state.isOpen()) return;
-    const focusable = [toggle, ...panel.querySelectorAll('a[href], button, input, select, [tabindex="0"]')]
+    const focusable = [toggle, ...panel.querySelectorAll('a[href], button, summary, input, select, [tabindex="0"]')]
       .filter((element) => element.getClientRects().length && !element.disabled);
     const index = focusable.indexOf(document.activeElement);
     if (index < 0 || (event.shiftKey && index === 0) || (!event.shiftKey && index === focusable.length - 1)) {
@@ -217,98 +234,80 @@ function initializeRelativeFreshness(today = new Date()) {
   });
 }
 
-function initializeTimeline() {
-  const timeline = document.querySelector("[data-timeline]");
-  const steps = Array.from(document.querySelectorAll("[data-timeline-step]"));
-  const stageSummary = document.querySelector("[data-stage-summary]");
-  const stageCount = stageSummary?.querySelector("[data-stage-count]");
-  const stageWorldLabel = stageSummary?.querySelector("[data-stage-world-label]");
-  const stageRole = stageSummary?.querySelector("[data-stage-role]");
-  const stageBridge = stageSummary?.querySelector("[data-stage-bridge]");
-  const stageFocus = stageSummary?.querySelector("[data-stage-focus]");
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+function initializeFieldStory() {
+  const story = document.querySelector("[data-field-story]");
+  if (!story) return;
+  const scenes = [...story.querySelectorAll("[data-scene]")];
+  const notes = [...story.querySelectorAll("[data-scene-text]")];
+  const controls = story.querySelector(".scene-controls");
+  if (!controls || scenes.length < 2 || notes.length !== scenes.length) return;
 
-  if (!timeline || steps.length === 0) return;
-
-  const portraitTransition = initializeAsciiPortraits();
-
-  const setActiveStep = (index) => {
-    const boundedIndex = Math.max(0, Math.min(steps.length - 1, index));
-    const activeStep = steps[boundedIndex];
-    if (activeStep.classList.contains("is-active")) return;
-
-    steps.forEach((step, stepIndex) => {
-      step.classList.toggle("is-active", stepIndex === boundedIndex);
-    });
-
-    const progress = steps.length > 1 ? boundedIndex / (steps.length - 1) : 1;
-    timeline.style.setProperty("--timeline-progress", String(progress));
-
-    const stageData = readStageData(activeStep);
-    const stageNumber = stageData.number || String(boundedIndex + 1).padStart(2, "0");
-    if (stageCount) stageCount.textContent = `${stageNumber} / ${String(steps.length).padStart(2, "0")}`;
-    const portraitWorld = activeStep.dataset.stagePortraitMode === "pixel-analog" ? "physical" : "digital";
-    if (stageSummary) stageSummary.dataset.portraitWorld = portraitWorld;
-    if (stageWorldLabel) {
-      const marker = portraitWorld === "physical" ? "■" : ">_";
-      stageWorldLabel.textContent = `${marker} ${stageData.worldLabel}`;
-    }
-    if (stageRole) stageRole.textContent = stageData.role;
-    if (stageBridge) stageBridge.textContent = stageData.bridge;
-    if (stageFocus) stageFocus.textContent = activeStep.dataset.stageFocus || "";
-    portraitTransition?.setStage(boundedIndex);
-
-    if (!reduceMotion && typeof stageSummary?.animate === "function") {
-      stageSummary.animate(
-        [
-          { opacity: 0.45, transform: "translateY(8px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      );
-    }
-  };
-
-  steps.forEach((step, index) => {
-    if (index === 0) step.classList.add("is-visible");
+  let current = 0;
+  controls.hidden = false;
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-scene-step]");
+    if (!button) return;
+    const next = (current + Number(button.dataset.sceneStep) + scenes.length) % scenes.length;
+    scenes[current].hidden = notes[current].hidden = true;
+    scenes[next].hidden = notes[next].hidden = false;
+    current = next;
   });
+}
 
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -12%", threshold: 0.08 },
-    );
+// With no script, each link still jumps to its full chapter in the ordered list.
+function initializeTimeline() {
+  const story = document.querySelector("#journey");
+  if (!story) return;
+  const steps = [...story.querySelectorAll("[data-timeline-step]")];
+  const links = [...story.querySelectorAll(".journey-evidence-card__stage a")];
+  const index = new Map(steps.map((step, i) => [`#${step.id}`, i]));
+  if (!steps.length || links.length !== steps.length || !links.every(link => index.has(link.hash))) return;
 
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => Math.abs(a.boundingClientRect.top - window.innerHeight * 0.4) - Math.abs(b.boundingClientRect.top - window.innerHeight * 0.4));
+  for (const link of links) {
+    const step = steps[index.get(link.hash)];
+    const { number, webp, png } = readStageData(step);
+    const thumbnail = new Image(64, 70);
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    thumbnail.src = webp || png;
+    link.replaceChildren(number, thumbnail, step.dataset.stageLabel);
+  }
+  story.classList.add("has-index");
+  const portrait = initializeAsciiPortraits({ indexed: true });
+  const details = story.querySelector("[data-timeline]");
+  details.setAttribute("aria-live", "polite");
+  details.setAttribute("aria-atomic", "true");
 
-        if (visibleEntries.length > 0) {
-          setActiveStep(steps.indexOf(visibleEntries[0].target));
-        }
-      },
-      { rootMargin: "-34% 0px -48%", threshold: 0 },
-    );
-
-    steps.forEach((step) => {
-      revealObserver.observe(step);
-      activeObserver.observe(step);
-    });
-  } else {
-    steps.forEach((step) => step.classList.add("is-visible"));
+  function select(hash) {
+    const selected = index.get(hash) ?? 0;
+    steps.forEach((step, i) => step.classList.toggle("is-active", i === selected));
+    for (const link of links) {
+      if (index.get(link.hash) === selected) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    }
+    const stage = steps[selected];
+    const data = readStageData(stage);
+    story.querySelector("[data-stage-count]").textContent = `${data.number} / ${String(steps.length).padStart(2, "0")}`;
+    story.querySelector("[data-stage-role]").textContent = data.role;
+    story.querySelector("[data-stage-bridge]").textContent = data.bridge;
+    story.querySelector("[data-stage-focus]").textContent = stage.dataset.stageFocus;
+    story.querySelector("[data-stage-world-label]").textContent = data.worldLabel;
+    portrait?.setStage(selected);
   }
 
-  steps[0].classList.add("is-active");
-  timeline.style.setProperty("--timeline-progress", "0");
+  for (const link of links) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
+      event.preventDefault();
+      if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
+      select(link.hash);
+      // Keep the selector in view so adjacent chapters are easy to compare.
+      if (details.getBoundingClientRect().bottom > window.innerHeight) story.scrollIntoView({ block: "start" });
+    });
+  }
+  window.addEventListener("hashchange", () => select(window.location.hash));
+  select(window.location.hash);
+  if (index.has(window.location.hash)) story.scrollIntoView({ behavior: "instant" });
 }
 
 function readPortraitScale(element, attribute = "data-portrait-scale") {
@@ -826,9 +825,9 @@ function createCareerPortraitRenderer({ wrap, image, presentation }) {
   return { canvas, destroy, drawStatic: draw, setImage, snapshot };
 }
 
-function initializeAsciiPortraits() {
+function initializeAsciiPortraits({ indexed = false } = {}) {
   const mobile = window.matchMedia?.("(max-width: 900px)").matches;
-  if (mobile) {
+  if (mobile && !indexed) {
     const renderers = Array.from(document.querySelectorAll(".timeline-step-portrait"))
       .map((wrap) => {
         const step = wrap.closest("[data-timeline-step]");
@@ -1066,7 +1065,12 @@ function initializeCareerPortraitTransition() {
 
   function setStage(index, options = {}) {
     const boundedIndex = Math.max(0, Math.min(steps.length - 1, index));
-    if (boundedIndex === currentIndex && !options.immediate) return;
+    if (boundedIndex === currentIndex && !options.immediate) {
+      // A quick return to the current chapter cancels a pending image load.
+      transitionToken += 1;
+      clearTransition();
+      return;
+    }
 
     const nextStep = steps[boundedIndex];
     const stageData = readStageData(nextStep);
@@ -1298,6 +1302,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeMobileNav();
   initializeRelativeFreshness();
   initializeApplicationDiscovery();
+  initializeFieldStory();
   initializeTimeline();
   initializeHiddenFilm();
 });

@@ -1,10 +1,10 @@
 # AI Learning System — Serdar Gündoğdu
 
-> A public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 39 applications, including a learning game below the last lane.
+> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 39 applications, including a learning game below the last lane.
 
 ## Start here
-- [System overview](https://aserdargun.com/): The nine-stage learning map, its families and their learning relationships.
-- [About Serdar](https://aserdargun.com/about/): Professional identity, career journey, working principles, and public contact links.
+- [System overview](https://aserdargun.com/): Selected engineering projects and the nine-stage learning map.
+- [About Serdar](https://aserdargun.com/about/): From steel pipe production to power generation and local AI. The interactive bearing-temperature example uses synthetic data and is not a plant result.
 - [Journey](https://aserdargun.com/journey/): Learning path, six detailed stages, and the physical AI horizon with colony, world-model, pump-twin, digital-triplet, and humanoid learning laboratories.
 - [Application Map](https://aserdargun.com/applications/): Search 39 applications by topic and layer; inspect research, verification and release evidence.
 - [Now](https://aserdargun.com/now/): Dated work and planned direction. Read its date before describing an item as current.

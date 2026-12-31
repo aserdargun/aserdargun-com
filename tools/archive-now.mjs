@@ -15,7 +15,7 @@ import {
 
 const WEEK_PATTERN = /^\d{4}-W\d{2}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const ASSET_VERSION = "20261229-map-focus";
+const ASSET_VERSION = "20261231-fde";
 const USAGE = "Usage: node tools/archive-now.mjs --week YYYY-Www";
 const SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
@@ -79,7 +79,7 @@ export function renderNowArchive({ locale, data, navigationHtml }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121310">
+  <meta name="theme-color" content="#090a09">
   <title>${escapeHtml(title)} · Serdar Gündoğdu</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="Serdar Gündoğdu">
@@ -127,7 +127,7 @@ ${renderNowCards({ locale, data })}
     </section>
   </main>
 
-  <footer><div class="footer-inner"><p>© 2026 Serdar Gündoğdu</p><p>${localeText(locale, "AI engineer · Industrial intelligence", "AI mühendisi · Endüstriyel zekâ")}</p><a href="${locale === "tr" ? "/tr/" : "/"}">${localeText(locale, "Back to home ↑", "Ana sayfaya dön ↑")}</a></div></footer>
+  <footer><div class="footer-inner"><p>© 2026 Serdar Gündoğdu</p><p lang="en">Forward-deployed AI Engineer (FDE)</p><a href="${locale === "tr" ? "/tr/" : "/"}">${localeText(locale, "Back to home ↑", "Ana sayfaya dön ↑")}</a></div></footer>
 </body>
 </html>
 `;

@@ -616,7 +616,8 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
 
   test(`${document.route} routes every diagram arrow through box-free orthogonal corridors`, async () => {
     const html = await readFile(path.join(rootDir, document.file), "utf8");
-    const [svg] = scopedElements(html, "svg");
+    const svg = scopedElements(html, "svg").find((scope) => /^<svg\b[^>]*\bclass="ld-svg"/.test(scope));
+    assert.ok(svg, "the home page must include the application diagram");
     const nodeRects = new Map(
       anchors(svg).map(({ openingTag, content }) => {
         const code = attribute(openingTag, "data-learning-app");
@@ -896,27 +897,12 @@ test('interactive SVG maps expose links as a labelled group instead of an atomic
   }
 });
 
-test("the system-focus inner padding stays bounded on wide viewports", async () => {
+test("the profile and shared header stay centered and bounded on wide viewports", async () => {
   const css = await readFile(path.join(rootDir, "styles.css"), "utf8");
-  const rulePattern = /\.system-focus-inner\s*\{[^}]*padding-inline:\s*([^;}]+);[^}]*\}/gs;
-
-  const matches = Array.from(css.matchAll(rulePattern));
-  assert.ok(matches.length >= 2, "expected at least one desktop .system-focus-inner rule exposing padding-inline");
-
-  const paddingRules = matches.map((match) => match[1].trim());
-  const desktopPadding = paddingRules.find((value) => /clamp\s*\(|max\s*\(/.test(value) && !/20px\s*\}/.test(value));
-  assert.ok(desktopPadding, "expected a non-mobile padding-inline rule that uses clamp() or max()");
-
-  assert.doesNotMatch(
-    desktopPadding,
-    /\bmax\s*\(\s*20px\s*,\s*calc\s*\(\s*\(100%\s*-\s*1200px\s*\)\s*\/\s*2\s*\)\s*\)/,
-    "desktop padding-inline must not use an unbounded max() that keeps growing after the container clamps",
-  );
-  assert.match(
-    desktopPadding,
-    /clamp\s*\(\s*20px\s*,\s*calc\s*\(\s*\(100%\s*-\s*1200px\s*\)\s*\/\s*2\s*\)\s*,\s*120px\s*\)/,
-    "desktop padding-inline must bound the calc() expression with a 120px ceiling via clamp()",
-  );
+  assert.match(css, /--frame:\s*min\(92%, 1440px\);/);
+  assert.match(css, /\.profile-width, \.story-content\s*{[^}]*width:\s*var\(--frame\);[^}]*margin-inline:\s*auto;/);
+  assert.match(css, /\.site-header\s*{[^}]*width:\s*var\(--frame\);[^}]*margin:\s*0 auto;/);
+  assert.match(css, /\.profile-hero h1\s*{[^}]*font-size:\s*min\([^,]+,\s*[\d.]+rem\)/);
 });
 
 test("mobile map keeps links still for taps and enlarges small keyboard targets", async () => {

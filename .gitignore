@@ -11,3 +11,6 @@ pnpm-lock.yaml
 
 .portfolio-build/
 .wrangler/
+
+# Local design references. The site only ships optimized artwork.
+/generated_images/exec-*.png

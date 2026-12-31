@@ -80,7 +80,7 @@ const expectedTurkishBridges = [
   "Madde ve mekanik",
 ];
 const expectedAnchors = ["top", "learning"];
-const expectedAssetVersion = "20261229-map-focus";
+const expectedAssetVersion = "20261231-fde";
 const expectedStylesheetHref = `/styles.css?v=${expectedAssetVersion}`;
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => ({
@@ -1126,8 +1126,13 @@ const enExternalLinks = matches(pages.en, externalAnchorPattern).map(normalizeDe
 const trExternalLinks = matches(pages.tr, externalAnchorPattern).map(normalizeDestination).sort();
 check(JSON.stringify(enExternalLinks) === JSON.stringify(trExternalLinks), "TR/EN external links differ");
 
-check(pages.en.includes("https://aserdargun.com/images/og-ascii.jpg"), "English Open Graph image is incorrect");
-check(pages.tr.includes("https://aserdargun.com/images/og-ascii-tr.jpg"), "Turkish Open Graph image is incorrect");
+for (const locale of ["en", "tr"]) {
+  for (const page of ["home", "about"]) {
+    const html = routePages[locale][page];
+    check(html.includes('<meta property="og:image" content="https://aserdargun.com/images/profile/serdar-fde.jpg">'), `${locale}/${page}: incorrect Open Graph image`);
+    check(html.includes('"jobTitle": "Forward-deployed AI Engineer (FDE)"'), `${locale}/${page}: current role missing in Person schema`);
+  }
+}
 check(pages.en.includes('<meta property="og:image:type" content="image/jpeg">'), "English Open Graph image MIME type is missing");
 check(pages.tr.includes('<meta property="og:image:type" content="image/jpeg">'), "Turkish Open Graph image MIME type is missing");
 check(routePages.en.about.includes("AI Engineer"), "English AI Engineer status is missing");
@@ -1146,7 +1151,7 @@ check(styles.includes(".living-system-grid {\n    grid-template-columns: repeat(
 check(styles.includes(".living-system-grid {\n    grid-template-columns: minmax(0, 1fr);\n  }"), "Living-system grid must collapse to one column");
 check(/\.living-system-card\s*\{[^}]*min-width:\s*0;[^}]*overflow-wrap:\s*anywhere;/.test(styles), "Living-system cards must prevent horizontal overflow");
 check(/\.has-js \.timeline-step\s*\{[^}]*opacity:\s*1;/.test(styles), "Inactive timeline steps must not reduce descendant contrast with parent opacity");
-check(/\.section-kicker\s*\{[^}]*color:\s*rgba\(18, 19, 16, 0\.65\);/.test(styles), "Section kicker contrast is below the required token");
+check(styles.includes("--muted: #c4c5c2;") && styles.includes("--ink: #090a09;"), "Check the profile text contrast against the dark surface");
 const cssRules = scanCssRules(styles);
 check(
   !cssRules.some((rule) => rule.selectors.some(isRetiredRowSelector)),
@@ -1171,7 +1176,7 @@ check(
 check(styles.includes(".app-map tbody td:nth-of-type(1) span"), "Application descriptions are not styled");
 for (const selector of ["credentials-heading", "credentials small"]) {
   const selectorPattern = selector.replace(" ", "\\s+");
-  check(new RegExp(`\\.${selectorPattern}\\s*\\{[^}]*color:\\s*rgba\\(18, 19, 16, 0\\.7\\);`).test(styles), `${selector} contrast is below the required token`);
+  check(new RegExp(`\\.${selectorPattern}\\s*\\{[^}]*color:\\s*var\\(--muted\\);`).test(styles), `${selector} contrast is below the required token`);
 }
 
 const rootPage = await readFile(path.join(root, "index.html"), "utf8");
@@ -1208,13 +1213,19 @@ check(!/\b(?:05 live|Five live applications)\b/i.test(rootAppMapIntro), "Root st
 check(!rootAbout.includes("Stackfolio"), "Root Stackfolio product content remains");
 check(!rootAbout.includes("stk-aserdargun-com"), "Root Stackfolio repository name remains");
 check(!rootAbout.includes("https://github.com/aserdargun/stk-aserdargun-com"), "Root Stackfolio repository URL remains");
-check(rootAbout.includes("<h3>AI Engineer</h3>") && !rootAbout.includes("<h3>GPU Kernel Engineer"), "Root AI Engineer career content is incorrect");
+check(rootAbout.includes('<h3 lang="en">Forward-deployed AI Engineer (FDE)</h3>') && !rootAbout.includes("<h3>GPU Kernel Engineer"), "Root AI Engineer career content is incorrect");
 check(!rootAbout.includes("current-stage-link"), "Root current-stage Explore buttons must be removed");
 
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
 check(sitemap.includes("<loc>https://aserdargun.com/</loc>"), "Sitemap is missing root URL");
 check(!sitemap.includes("https://aserdargun.com/en/"), "Sitemap must not list the redirected /en/ URL");
 check(sitemap.includes("<loc>https://aserdargun.com/tr/</loc>"), "Sitemap is missing /tr/");
+// Editorial changes can postdate the latest catalog or Now update.
+const homeModified = [
+  ...Object.values(pages).map((html) => html.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)?.[1]),
+  livingSystem.now.updatedAt,
+  ...livingSystem.applications.map((app) => app.updatedAt),
+].filter(Boolean).sort().at(-1);
 for (const url of [
   "https://aserdargun.com/",
   "https://aserdargun.com/tr/",
@@ -1222,7 +1233,7 @@ for (const url of [
   "https://aserdargun.com/tr/now/",
 ]) {
   const entry = sitemap.match(new RegExp(`<url>\\s*<loc>${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\\/loc>[\\s\\S]*?<\\/url>`))?.[0] ?? "";
-  const expectedModified = ["https://aserdargun.com/", "https://aserdargun.com/tr/"].includes(url) ? [livingSystem.now.updatedAt, ...livingSystem.applications.map((app) => app.updatedAt)].sort().at(-1) : livingSystem.now.updatedAt;
+  const expectedModified = url.endsWith("/now/") ? livingSystem.now.updatedAt : homeModified;
   check(entry.includes(`<lastmod>${expectedModified}</lastmod>`), `Sitemap current-content lastmod differs: ${url}`);
 }
 const publicMemoryUrls = {
@@ -1269,14 +1280,12 @@ for (const asset of [
   }
 }
 
-const trOgBuffer = await readFile(path.join(root, "images/og-ascii-tr.jpg"));
-const trOgDimensions = readJpegDimensions(trOgBuffer);
-check(trOgDimensions?.width === 1200 && trOgDimensions?.height === 630, "Turkish Open Graph image must be 1200×630 JPEG");
-check(trOgBuffer.length <= 400_000, "Turkish Open Graph image exceeds 400 KB");
-
-const enOgBuffer = await readFile(path.join(root, "images/og-ascii.jpg"));
-check(readJpegDimensions(enOgBuffer)?.width === 1200 && readJpegDimensions(enOgBuffer)?.height === 630, "English Open Graph image must be 1200×630 JPEG");
-check(enOgBuffer.length <= 400_000, "English Open Graph image exceeds 400 KB");
+for (const file of ["og-ascii.jpg", "og-ascii-tr.jpg", "profile/serdar-fde.jpg"]) {
+  const buffer = await readFile(path.join(root, "images", file));
+  const dimensions = readJpegDimensions(buffer);
+  check(dimensions?.width === 1200 && dimensions?.height === 630, `${file} must be a 1200×630 JPEG`);
+  check(buffer.length <= 400_000, `${file} exceeds 400 KB`);
+}
 
 for (const assetName of expectedStageImages) {
   const pngPath = path.join(root, `images/career/${assetName}.png`);

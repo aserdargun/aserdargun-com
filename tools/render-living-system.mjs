@@ -12,6 +12,7 @@ import { buildPortfolioRegistry } from "./portfolio-registry.mjs";
 import { applicationHierarchy, applicationParents, applicationOwnership } from "./application-hierarchy.mjs";
 import { renderLearningDiagram } from "./learning-diagram.mjs";
 import { systemFocusApplications } from "./system-focus.mjs";
+import { arrow, renderSystemFocus, renderSelectedWork, renderFieldStory } from "./profile.mjs";
 import { renderHomeDiscovery } from "./home-discovery.mjs";
 import { escapeHtml, label } from "./site-markup.mjs";
 import { assertJourneyStages, readArchiveLinks, validatePublicMemoryDocument } from "./document-checks.mjs";
@@ -25,6 +26,8 @@ const GENERATED_BLOCKS = new Set([
   "primary-navigation",
   "application-map",
   "system-focus",
+  "selected-work",
+  "field-story",
   "learning-diagram",
   "swarm-labs",
   "practice-labs",
@@ -186,10 +189,12 @@ export function renderPrimaryNavigation({ locale, page }) {
     '  <div class="nav-links__primary">',
     ...concepts.map((concept) => `    <a class="nav-links__primary-link" href="${concept.href}"${concept.key === page ? ' aria-current="page"' : ""}>${concept.label}</a>`),
     "  </div>",
+    `  <details class="tools-menu"><summary>${label(locale, "Tools", "Araçlar")} ${arrow("chevron")}</summary>`,
     `  <div class="nav-links__group" data-nav-group="personal" role="group" aria-label="${label(locale, "Personal tools", "Kişisel araçlar")}">`,
     `    <span class="nav-links__section">${label(locale, "Personal tools", "Kişisel araçlar")}</span>`,
     ...["inf", "nxt", "stk"].map((code) => `    <a class="nav-links__external" href="https://${code}.aserdargun.com/" target="_blank" rel="noreferrer">${code.toUpperCase()} <span aria-hidden="true">↗</span> <span class="sr-only">${label(locale, "opens in a new tab", "yeni sekmede açılır")}</span></a>`),
     "  </div>",
+    "  </details>",
     "  </nav>",
   ].join("\n");
 }
@@ -230,7 +235,7 @@ export function renderSiteHeader({ locale, page, archiveWeek }) {
     '          <span aria-hidden="true">/</span>',
     `          <a href="${englishHref}" lang="en" data-language-link="en" aria-label="EN — ${locale === "en" ? "Current language" : "İngilizce sürüme geç"}"${locale === "en" ? ' aria-current="page"' : ""}>EN</a>`,
     "        </nav>",
-    `        <a class="nav-cta nav-cta--panel" href="mailto:aserdargun@gmail.com">${label(locale, "Let&apos;s talk", "Konuşalım")} <span aria-hidden="true">↗</span></a>`,
+    `        <a class="nav-cta nav-cta--panel" href="mailto:aserdargun@gmail.com">${label(locale, "Let&apos;s talk", "Konuşalım")} ${arrow("upRight")}</a>`,
     "      </div>",
     "    </div>",
     "  </header>",
@@ -438,19 +443,7 @@ export function renderApplicationMap({ locale, data, today, page }) {
   ].join("\n");
 }
 
-export function renderSystemFocus({ locale }) {
-  return [
-    `    <section class="system-focus" id="top" aria-labelledby="system-focus-title-${locale}">`,
-    '      <div class="system-focus-inner">',
-    '        <div class="system-focus__intro">',
-    '          <p class="system-focus__kicker">AI Learning System</p>',
-    `          <h1 id="system-focus-title-${locale}">${label(locale, "Learn AI. Put it to work.", "Yapay zekâyı öğren. Uygulamaya geçir.")}</h1>`,
-    `          <p id="learning-description">${label(locale, "Explore a learning map from AI foundations and agents to digital twins and humanoid robots. Open an application, follow the connections, and put ideas into practice through experiments.", "Yapay zekânın temellerinden ajanlara, dijital ikizlerden insansı robotlara uzanan öğrenme haritasını keşfet. Uygulamalara gir, bağlantıları takip et ve öğrendiklerini deneylerle pekiştir.")}</p>`,
-    "        </div>",
-    "      </div>",
-    "    </section>",
-  ].join("\n");
-}
+export { renderSystemFocus };
 
 function practiceApplications(data) {
   return data.applications.filter((app) => applicationParents(app).length && app.parentApp !== "swi");
@@ -746,8 +739,7 @@ export function renderJourneyEvidence({ locale, data, documentHtml }) {
   return [
     `    <section class="journey-evidence" aria-labelledby="journey-evidence-title-${locale}">`,
     '      <div class="journey-evidence-inner">',
-    `        <p class="journey-evidence-kicker">${label(locale, "Verified journey evidence", "Doğrulanmış yolculuk kanıtı")}</p>`,
-    `        <h2 id="journey-evidence-title-${locale}">${label(locale, "Decisions connected to the journey.", "Yolculuğa bağlı kararlar.")}</h2>`,
+    `        <h2 id="journey-evidence-title-${locale}">${label(locale, "Career story", "Kariyerim")}</h2>`,
     '        <ol class="journey-evidence-list">',
     ...cards,
     "        </ol>",
@@ -767,7 +759,9 @@ export function renderDocument({ html, page, locale, data, today, archiveLinks =
     "primary-navigation": () => renderPrimaryNavigation({ locale, page }),
     "living-system": () => renderLivingSystem({ locale, data, today }),
     "application-map": () => renderApplicationMap({ locale, data, today, page }),
-    "system-focus": () => renderSystemFocus({ locale, data }),
+    "system-focus": () => renderSystemFocus({ locale }),
+    "selected-work": () => renderSelectedWork({ locale, data }),
+    "field-story": () => renderFieldStory({ locale }),
     "swarm-labs": () => renderSwarmLabs({ locale, data }),
     "practice-labs": () => renderPracticeLabs({ locale, data }),
     "home-discovery": () => renderHomeDiscovery({ locale, data }),
