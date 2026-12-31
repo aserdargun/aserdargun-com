@@ -21,7 +21,7 @@ There is no compilation step. `npm run build:site` stages the public-only `.site
 ## Architecture
 
 ### Root Level
-- `index.html` - English homepage served at `/` (self-canonical): hero, `#learning` diagram, and `#explore` discovery block
+- `index.html` - English homepage served at `/` (self-canonical): profile, selected projects and `#learning` mind map
 - `tr/index.html` - Turkish homepage with matching anchors and the same generated blocks
 - `styles.css` - Global design system with CSS custom properties; self-hosted Inter variable font (`/fonts/`)
 - `scripts.js` - Language preference, navigation, relative freshness, mobile-map pinch/zoom on the diagram, career portrait animation, hidden film, and timeline wiring
@@ -37,8 +37,8 @@ There is no compilation step. `npm run build:site` stages the public-only `.site
 - `tools/validate-site.mjs` - Dependency-free parity and metadata validation for both locales (also encodes retired project URLs that must not return to the site)
 
 ### Pages and sections (both locales, keep in parity)
-- `/` homepage: hero introduction leads straight into the nine-stage `#learning` diagram, followed by the `#explore` discovery block (three routes, six featured experiments, next step). The duplicate application table was removed and the five-layer card overview was retired
-- `/` `#learning` learning system - an orthogonal SVG relationship map. The architect lane (AIA) sits above eight topical lanes and sends out three arrows, each leaving on a midpoint: the left midpoint drops into the serving frame's top centre, the bottom midpoint runs straight down into the kernel frame's top centre, and the right midpoint enters the vision frame's top centre
+- `/` homepage: the profile and selected projects lead into the `#learning` mind map. The site footer immediately follows the selected view on desktop and mobile
+- `/` `#learning` alternative Learning flow view uses an orthogonal SVG relationship map. The architect lane (AIA) sits above eight topical lanes and sends out three arrows, each leaving on a midpoint: the left midpoint drops into the serving frame's top centre, the bottom midpoint runs straight down into the kernel frame's top centre, and the right midpoint enters the vision frame's top centre
 - `#learning` foundation lane: LLM (with TFL), GPU (with POL and GEX) and VIS stand side by side. Frames are centred on the content they own, and every arrow between framed applications meets a frame midpoint on both ends. GPU hands its own lane to VIS with one straight horizontal, and VIS reaches the runtime lane from its own frame's bottom midpoint
 - `#learning` runtime lane: USL with ADP, fed from three directions - the serving frame's bottom centre on the left, GPU straight down the top centre, the vision frame on the right. HNS and everything below it share one vertical column with ADP, so the adaptation-to-harness arrow runs straight down from the adaptation frame's bottom centre to the harness frame's top centre; CTX with MEM exchanges reciprocal feedback with SEC and EVL, followed by the parallel LCL/CLD deployment choice with their shared DCL
 - WFM and SWI form parallel research bridges into ITL and the long-term ENG horizon; ANT and BEE branch from SWI as independent colony experiment labs

@@ -1126,14 +1126,15 @@ for (const destination of localDestinations) {
 }
 
 const externalAnchorPattern = /<a[^>]+href="(https:\/\/[^"#]+)"/g;
-const normalizeDestination = (href) => {
+const normalizeDestination = (href, locale) => {
+  if (href === `https://watt2work.com/${locale}/`) return "https://watt2work.com/";
   const url = new URL(href);
   const code = url.pathname.split("/")[1];
   return url.origin === "https://aserdargun.com" && Object.hasOwn(applicationLocaleRoutes, code)
     ? url.origin + "/" + code + "/" : href;
 };
-const enExternalLinks = matches(pages.en, externalAnchorPattern).map(normalizeDestination).sort();
-const trExternalLinks = matches(pages.tr, externalAnchorPattern).map(normalizeDestination).sort();
+const enExternalLinks = matches(pages.en, externalAnchorPattern).map(href => normalizeDestination(href, "en")).sort();
+const trExternalLinks = matches(pages.tr, externalAnchorPattern).map(href => normalizeDestination(href, "tr")).sort();
 check(JSON.stringify(enExternalLinks) === JSON.stringify(trExternalLinks), "TR/EN external links differ");
 
 for (const locale of ["en", "tr"]) {

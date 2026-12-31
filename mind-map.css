@@ -7,14 +7,6 @@
   margin-bottom: clamp(24px, 2.8vw, 42px);
 }
 #learning .map-heading p { max-width: none; }
-#learning .map-heading a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-inline-start: .7em;
-  white-space: nowrap;
-}
-.map-heading .arrow { width: 1em; height: 1em; }
 .map-switch {
   grid-area: 1 / 2 / 3;
   border-radius: 12px;
@@ -55,7 +47,6 @@
 @media (max-width: 900px) {
   #learning .map-heading { display: block; text-align: center; padding-bottom: 0; border-bottom: none; }
   #learning .map-heading p { border-bottom: var(--rule); padding-bottom: 16px; margin: 8px 0 16px; font-size: .95rem; }
-  #learning .map-heading a { margin-inline-start: .25em; }
   .map-switch { width: min(100%, 370px); margin-inline: auto; }
   .map-switch label { padding-inline: 5px; font-size: clamp(.79rem, 3.55vw, .96rem); gap: .4em; }
 }

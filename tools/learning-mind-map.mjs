@@ -165,7 +165,7 @@ export function renderMindMap({ locale, nodes, attributes }) {
   }
   return `        <div class="map-heading">
           <h2 id="system-focus-title-${locale}">AI Learning System</h2>
-          <p id="learning-description"><span class="map-intro"><span class="map-guidance">${say("Pick a branch for a guided path, or open an app directly.", "Bir dal seçip rotayı izle ya da doğrudan bir uygulama aç.")}</span><span class="map-static">${say("Open an app by choosing its name.", "Uygulamayı açmak için adına dokun.")}</span></span><span class="flow-intro">${say("Follow the arrows through nine stages, from AI models to robotics.", "Modellerden robotiğe uzanan dokuz aşamayı oklar boyunca izle.")}</span> <a href="#explore">${say("Skip to experiments", "Deneylere geç")} ${arrow("down")}</a></p>
+          <p id="learning-description"><span class="map-intro"><span class="map-guidance">${say("Pick a branch for a guided path, or open an app directly.", "Bir dal seçip rotayı izle ya da doğrudan bir uygulama aç.")}</span><span class="map-static">${say("Open an app by choosing its name.", "Uygulamayı açmak için adına dokun.")}</span></span><span class="flow-intro">${say("Follow the arrows through nine stages, from AI models to robotics.", "Modellerden robotiğe uzanan dokuz aşamayı oklar boyunca izle.")}</span></p>
           <div class="map-switch" role="radiogroup" aria-label="${say("Learning view", "Öğrenme görünümü")}">
             <label><input type="radio" name="learning-view" value="map" aria-controls="mind-map" checked>${icon(views.map)}${say("Mind map", "Zihin haritası")}</label>
             <label><input type="radio" name="learning-view" value="flow" aria-controls="learning-flow">${icon(views.flow)}${say("Learning flow", "Öğrenme akışı")}</label>

@@ -3,14 +3,14 @@
 A bilingual public learning system by Serdar Gündoğdu. English starts at `/`
 and Turkish at `/tr/`; the retired `/en/` duplicate permanently redirects to `/`.
 
-The homepage introduces Serdar and three selected projects. At `#learning`,
+The homepage introduces Serdar and three selected projects. The profile links
+to the Watt2Work community in the selected language. At `#learning`,
 the mind map groups the applications into eight illustrated topics around
 AIA, with ILM as a separate invitation to play. Choose a topic for a guided
 path or open an application directly. The **Learning flow** view retains the
 nine stages, family frames and arrows. Both views and their links work
 without JavaScript. On phones the mind map reads vertically and the flow
-supports pinch zoom. Three starting routes and six illustrated experiments
-follow the map.
+supports pinch zoom. The site footer follows the selected view directly.
 
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,

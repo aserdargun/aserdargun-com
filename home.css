@@ -1,0 +1,15 @@
+/* Keep the community link with the other public profiles. */
+.profile-social .community-link svg { color: var(--lime); }
+@media (max-width: 1140px) {
+  .profile-social {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: clamp(16px, 5vw, 40px);
+    row-gap: 0;
+  }
+  .profile-social > span { border: 0; padding: 0; }
+}
+
+.system-home .learning-system { border-top: 0; background: var(--ink); }
+.system-home .learning-system-inner { padding-block: 0 clamp(28px, 4vw, 60px); }
+.system-home .learning-diagram-wrap { margin-block: 0; }

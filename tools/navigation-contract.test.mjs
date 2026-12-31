@@ -549,6 +549,26 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
 }
 
 for (const document of routes.filter(({ route }) => route === "/" || route === "/tr/")) {
+  test(`${document.route} links to the matching Watt2Work community homepage`, async () => {
+    const html = await readFile(path.join(rootDir, document.file), "utf8");
+    const locale = document.route === "/tr/" ? "tr" : "en";
+    const social = html.split('<div class="profile-social">')[1].split("</div>")[0];
+    const community = anchors(social).filter(({ openingTag }) => attribute(openingTag, "class") === "community-link");
+    assert.equal(community.length, 1);
+    const { openingTag } = community[0];
+    assert.equal(attribute(openingTag, "href"), `https://watt2work.com/${locale}/`);
+    assert.equal(attribute(openingTag, "target"), "_blank");
+    assert.equal(attribute(openingTag, "rel"), "noreferrer");
+    assert.ok(social.includes(locale === "tr" ? "Watt2Work topluluğu" : "Watt2Work community"));
+  });
+
+  test(`${document.route} ends the homepage at the learning views with the footer immediately below`, async () => {
+    const html = await readFile(path.join(rootDir, document.file), "utf8");
+    assert.doesNotMatch(html, /home-discovery|href="#(?:explore|experiment-)|id="explore"|data-featured-experiment/);
+    assert.doesNotMatch(html, /What would you like to explore\?|Neyi keşfetmek istiyorsun\?|Skip to experiments|Deneylere geç/);
+    assert.match(html, /<!-- GENERATED:learning-diagram:end -->\s*<\/div>\s*<\/section>\s*<\/main>\s*<footer>/);
+  });
+
   test(`${document.route} opens on a complete mind map with the same destinations and ownership as the flow`, async () => {
     const html = await readFile(path.join(rootDir, document.file), "utf8");
     const section = html.split("<!-- GENERATED:learning-diagram:start -->")[1].split("<!-- GENERATED:learning-diagram:end -->")[0];

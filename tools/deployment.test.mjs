@@ -36,7 +36,7 @@ test("Azure deployment root contains every public route and shared asset", async
     "index.html",
     "tr/index.html",
     "styles.css",
-    "home-discovery.css",
+    "home.css",
     "mind-map.css",
     "mind-map.js",
     "images/profile/learning-mind.webp",

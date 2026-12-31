@@ -15,6 +15,7 @@ export function arrow(direction) {
 
 const github = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.18c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.41.97.11-.75.41-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.15 11.15 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>';
 const linkedin = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm3.2 3.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7ZM4.6 9.5v10h3.2v-10Zm5.25 0v10h3.12v-5c0-1.46.3-2.62 1.94-2.62 1.61 0 1.65 1.46 1.65 2.72v4.9h3.12v-5.55c0-2.7-.58-4.71-3.69-4.71a3.26 3.26 0 0 0-3 1.65h-.04V9.5Z"/></svg>';
+const community = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><circle cx="4" cy="9" r="2.6"/><circle cx="20" cy="9" r="2.6"/><path d="M5.6 20v-1.6a6.4 6.4 0 0 1 12.8 0V20zM.4 18v-1.4a4 4 0 0 1 5.8-3.5A7.8 7.8 0 0 0 4 18zM23.6 18v-1.4a4 4 0 0 0-5.8-3.5A7.8 7.8 0 0 1 20 18z"/></svg>';
 const pin = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 23C9 19 4 13.2 4 9a8 8 0 0 1 16 0c0 4.2-5 10-8 14Zm0-11a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Z"/></svg>';
 
 export function renderSystemFocus({ locale }) {
@@ -32,6 +33,7 @@ AI Engineer.</h1>
           <div class="profile-social">
             <a href="https://github.com/aserdargun" target="_blank" rel="noreferrer">${github} GitHub</a>
             <a href="https://www.linkedin.com/in/serdargundogdu/" target="_blank" rel="noreferrer">${linkedin} LinkedIn</a>
+            <a class="community-link" href="https://watt2work.com/${locale}/" target="_blank" rel="noreferrer">${community} ${say("Watt2Work community", "Watt2Work topluluğu")}</a>
             <span>${pin} ${say("Istanbul", "İstanbul")}, TR</span>
           </div>
         </div>

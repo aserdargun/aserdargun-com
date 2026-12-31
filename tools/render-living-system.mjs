@@ -13,7 +13,6 @@ import { applicationHierarchy, applicationParents, applicationOwnership } from "
 import { renderLearningDiagram } from "./learning-diagram.mjs";
 import { systemFocusApplications } from "./system-focus.mjs";
 import { arrow, renderSystemFocus, renderSelectedWork, renderFieldStory } from "./profile.mjs";
-import { renderHomeDiscovery } from "./home-discovery.mjs";
 import { escapeHtml, label } from "./site-markup.mjs";
 import { assertJourneyStages, readArchiveLinks, validatePublicMemoryDocument } from "./document-checks.mjs";
 
@@ -31,7 +30,6 @@ const GENERATED_BLOCKS = new Set([
   "learning-diagram",
   "swarm-labs",
   "practice-labs",
-  "home-discovery",
   "gpu-practice",
   "usl-practice",
   "llm-practice",
@@ -764,7 +762,6 @@ export function renderDocument({ html, page, locale, data, today, archiveLinks =
     "field-story": () => renderFieldStory({ locale }),
     "swarm-labs": () => renderSwarmLabs({ locale, data }),
     "practice-labs": () => renderPracticeLabs({ locale, data }),
-    "home-discovery": () => renderHomeDiscovery({ locale, data }),
     ...Object.fromEntries(["gpu", "usl", "llm", "hns"].map((parentCode) => [`${parentCode}-practice`, () => renderCompanionLinks({ locale, data, parentCode })])),
     "deployment-lab": () => renderDeploymentLab({ locale, data }),
     "learning-diagram": () => renderLearningDiagram({ locale, data }),
