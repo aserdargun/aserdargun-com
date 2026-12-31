@@ -1,0 +1,460 @@
+/* Native view controls keep both the mind map and the detailed flow usable
+   before the optional path-highlighting script runs. */
+#learning .map-heading {
+  border-bottom: var(--rule);
+  gap: 10px 24px;
+  padding-block: clamp(24px, 3vw, 44px) 20px;
+  margin-bottom: clamp(24px, 2.8vw, 42px);
+}
+#learning .map-heading p { max-width: none; }
+#learning .map-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: .7em;
+  white-space: nowrap;
+}
+.map-heading .arrow { width: 1em; height: 1em; }
+.map-switch {
+  grid-area: 1 / 2 / 3;
+  border-radius: 12px;
+  background: #1c1d1b;
+  box-shadow: inset 0 0 0 1px #60615e;
+}
+.map-switch label {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  cursor: pointer;
+  min-height: 46px;
+  padding: .8em 1.25em;
+  border-radius: inherit;
+  color: #dfdfdd;
+  font-size: clamp(.88rem, 1.1vw, 1.05rem);
+  font-weight: 630;
+  letter-spacing: -.018em;
+}
+.map-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.map-switch svg { width: 1.4em; height: 1.4em; }
+.map-switch label:hover { background: #30312d; }
+.map-switch label:has(:checked) { background: var(--lime); color: var(--ink); }
+.map-switch label:has(:focus-visible) { outline: 2px solid var(--white); outline-offset: 4px; }
+.map-switch, .flow-intro, .map-guidance { display: none; }
+.learning-system-inner:has(.mind-topic:enabled) .map-static { display: none; }
+.learning-system-inner:has(.mind-topic:enabled) .map-guidance { display: inline; }
+@supports selector(:has(*)) {
+  .map-switch { display: flex; }
+  .map-heading:has([value="flow"]:checked) + .mind-map,
+  .map-heading:has([value="flow"]:checked) .map-intro,
+  .map-heading:has([value="map"]:checked) ~ #learning-flow { display: none; }
+  .map-heading:has([value="flow"]:checked) .flow-intro { display: inline; }
+}
+@media (max-width: 900px) {
+  #learning .map-heading { display: block; text-align: center; padding-bottom: 0; border-bottom: none; }
+  #learning .map-heading p { border-bottom: var(--rule); padding-bottom: 16px; margin: 8px 0 16px; font-size: .95rem; }
+  #learning .map-heading a { margin-inline-start: .25em; }
+  .map-switch { width: min(100%, 370px); margin-inline: auto; }
+  .map-switch label { padding-inline: 5px; font-size: clamp(.79rem, 3.55vw, .96rem); gap: .4em; }
+}
+
+/* The two halves share four rows. The central engraving masks the ends of
+   the eight tapered strokes. All labels, including the leaves, are HTML. */
+.mind-map {
+  container-type: inline-size;
+  --tone: var(--lime);
+  --line: #bcf446;
+  --code-font: ui-monospace, Menlo, var(--font-geist-mono);
+}
+[data-topic="compute"] { --tone: #47e6ef; }
+[data-topic="vision"] { --tone: #e28aff; }
+[data-topic="language"] { --tone: #8ca6ff; }
+[data-topic="swarm"] { --tone: #ffcf39; }
+[data-topic="twins"] { --tone: #47e4cd; }
+[data-topic="agents"] { --tone: #ff8b77; }
+[data-topic="trust"] { --tone: #ff7fcc; }
+[data-topic="deploy"] { --tone: #a6ef58; }
+.mind-tree {
+  --pitch: max(30px, 2.3cqw);
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--units) * var(--pitch));
+  display: grid;
+  grid-template-columns: 34% 32% 34%;
+  grid-template-rows: var(--lanes);
+  row-gap: var(--pitch);
+}
+.mind-tree::before {
+  content: "";
+  position: absolute;
+  inset: -1% 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #72796b .75px, transparent .95px) center / 20px 20px;
+  mask-image: linear-gradient(90deg, transparent 12%, black 28% 72%, transparent 88%);
+  opacity: .46;
+  z-index: -1;
+}
+.mind-branch {
+  display: grid;
+  min-height: 0;
+  grid-row: var(--lane);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 41% 15% 44%;
+  grid-template-areas: "leaves fan title";
+  color: var(--tone);
+}
+.mind-left { grid-column: 1; }
+.mind-right {
+  grid-column: 3;
+  grid-template-columns: 44% 15% 41%;
+  grid-template-areas: "title fan leaves";
+}
+.mind-stem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  pointer-events: none;
+  z-index: -1;
+}
+.mind-right .mind-stem, .mind-left .mind-fan { transform: scaleX(-1); }
+.mind-root-line { display: none; }
+.mind-branch h3 { grid-area: title; align-self: center; }
+.mind-topic {
+  scroll-margin-block: 98px 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42em;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  padding: 6px .36em;
+  min-height: 44px;
+  letter-spacing: -.04em;
+  text-align: left;
+  line-height: 1.08;
+  font-weight: 710;
+  font-size: clamp(1.03rem, 1.67cqw, 1.55rem);
+  text-wrap: balance;
+}
+.mind-topic:disabled { cursor: default; opacity: 1; }
+.mind-topic svg { flex: none; width: 2.55em; height: 2.55em; }
+.mind-topic:enabled:hover span, .mind-topic[aria-expanded="true"] span {
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .16em;
+}
+.mind-fan {
+  grid-area: fan;
+  width: 100%;
+  /* Stretch to the labels without contributing the SVG's aspect ratio. */
+  height: 0;
+  min-height: 100%;
+  fill: none;
+  pointer-events: none;
+  overflow: visible;
+}
+.mind-fan path { stroke: currentColor; stroke-width: 1.35px; vector-effect: non-scaling-stroke; }
+.mind-leaves { grid-area: leaves; display: grid; grid-auto-rows: 1fr; }
+.mind-link {
+  display: flex;
+  position: relative;
+  align-items: center;
+  color: var(--tone);
+  border-radius: 5px;
+  scroll-margin-top: 105px;
+}
+.mind-link .mind-caption {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-size: clamp(.81rem, 1.12cqw, 1.04rem);
+  line-height: 1.1;
+  letter-spacing: -.019em;
+  color: #eaeae7;
+  font-weight: 470;
+}
+.mind-caption b {
+  font: 700 1.23em/1 var(--code-font);
+  letter-spacing: .005em;
+  color: var(--tone);
+}
+.mind-leaf { padding-inline: 1em .12em; min-width: 0; }
+.mind-left .mind-leaf { padding-inline: .12em 1em; }
+.mind-leaf::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.mind-left .mind-leaf::before { left: auto; right: -4px; }
+[data-topic="compute"] .mind-leaf::before { transform: none; border-radius: 1px; }
+[data-topic="agents"] .mind-leaf::before, [data-topic="vision"] .mind-leaf::before { border-radius: 50%; }
+[data-topic="swarm"] .mind-leaf::before, [data-topic="twins"] .mind-leaf::before {
+  transform: none;
+  clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  height: 10px;
+}
+[data-topic="deploy"] .mind-leaf::before { border-radius: 100% 100% 0; }
+.mind-origin {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 23.6%;
+  justify-content: center;
+}
+.mind-origin img { width: 100%; height: auto; }
+.mind-origin .mind-caption {
+  position: absolute;
+  top: max(calc(100% + .4em), calc(50% + 5 * var(--pitch)));
+  white-space: nowrap;
+  font-size: max(.95rem, 1.38cqw);
+  font-weight: 625;
+  gap: .52em;
+  min-height: 44px;
+}
+.mind-link .arrow { width: 1em; height: 1em; }
+.mind-game {
+  width: fit-content;
+  margin: clamp(20px, 3.8cqw, 58px) auto 0;
+  gap: 1em;
+  min-height: 48px;
+}
+.mind-game > svg { width: 2.7em; height: 2.7em; }
+.mind-game .mind-caption { font-size: clamp(.98rem, 1.3cqw, 1.22rem); gap: .54em; }
+.mind-link:is(:hover, :focus-visible) .mind-caption span {
+  color: var(--tone);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* A selected topic opens a three-step reading path. The image keeps its
+   footprint so choosing or closing a path doesn't move the links. */
+.mind-trail {
+  scroll-margin-block: 98px 20px;
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  padding: 1em .6em;
+  z-index: 2;
+  font-size: clamp(.93rem, 1.18cqw, 1.1rem);
+  text-align: center;
+}
+.mind-trail p {
+  font-size: 1.36em;
+  line-height: 1.22;
+  font-weight: 670;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.mind-trail ol {
+  margin: .8em auto 0;
+  width: fit-content;
+  list-style: none;
+  padding: 0;
+}
+.mind-trail li { counter-increment: step; }
+.mind-trail a {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  color: var(--white);
+  min-height: 44px;
+  text-align: left;
+  letter-spacing: -.018em;
+  font-size: .94em;
+}
+.mind-trail a::before { content: counter(step, decimal-leading-zero); font: .8em var(--code-font); color: #c9c9c5; }
+.mind-trail b { font-family: var(--code-font); font-size: 1.12em; color: var(--tone); }
+.mind-trail a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.mind-trail button {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 50%;
+  border: 1px solid #6a6a64;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  margin: 1em auto 0;
+}
+.mind-trail button:hover { color: var(--tone); border-color: currentColor; }
+.mind-map .is-connected .mind-caption span { color: var(--tone); }
+.mind-map .is-connected .mind-caption b { background: var(--tone); color: var(--ink); box-shadow: 0 0 0 2px var(--tone); border-radius: 2px; }
+.mind-map .is-connected::before { outline: 1px solid currentColor; outline-offset: 2px; }
+.mind-fan .is-connected { stroke-width: 2.6px; }
+.mind-map:has(.mind-trail:not([hidden])) .mind-branch:not(:has(.is-connected,:focus-within,:hover,[aria-expanded="true"])) :is(.mind-fan, .mind-stem) { opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .mind-stem, .mind-fan, .mind-origin img { transition: opacity .24s; }
+  .mind-topic svg { transition: transform .2s; }
+  .mind-topic:is(:hover,:focus-visible) svg { transform: scale(1.08); }
+  .mind-branch:has(.mind-topic:is(:hover,:focus-visible)) .mind-fan path,
+  .mind-fan .is-connected {
+    stroke-dasharray: 240;
+    animation: mind-trace .5s ease-out;
+  }
+  @keyframes mind-trace { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+}
+@container (min-width: 981px) {
+  .mind-tree:has(.mind-trail:not([hidden])) .mind-origin img { opacity: .08; }
+  .mind-tree:has(.mind-trail:not([hidden])) .mind-origin { pointer-events: none; }
+  .mind-tree:has(.mind-trail:not([hidden])) .mind-trail { text-shadow: 0 1px 4px var(--ink); }
+  .mind-origin .mind-caption { pointer-events: auto; }
+  .mind-tree:has(.mind-trail:not([hidden])) .mind-stem { mask-image: linear-gradient(to right, #000 34%, transparent 40%); }
+}
+@container (min-width: 981px) and (max-width: 1160px) {
+  .mind-topic { font-size: 1.51cqw; gap: .38em; }
+  .mind-topic svg { width: 2.25em; height: 2.25em; }
+  .mind-leaf .mind-caption { gap: .4em; font-size: .8rem; }
+  .mind-leaf { padding-inline: 11px 0; }
+  .mind-left .mind-leaf { padding-inline: 0 11px; }
+  .mind-trail { width: 25.5%; }
+}
+@media (pointer: coarse) {
+  .mind-tree { --pitch: max(44px, 2.3cqw); }
+}
+
+/* Narrow screens read from the brain down the spine. Pair branches on
+   tablets, then put every fan to the right of a single trunk on phones. */
+@container (max-width: 980px) {
+  .mind-tree {
+    --brain: clamp(112px, 29cqw, 155px);
+    --joint: 8px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 0;
+  }
+  .mind-tree::before { height: calc(var(--brain) * 1.4); inset: 0; }
+  .mind-origin {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: var(--brain);
+    margin: 0 auto 50px;
+  }
+  .mind-origin .mind-caption { font-size: 1rem; top: 100%; }
+  .mind-root-line {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    left: var(--joint);
+    top: var(--brain);
+    width: calc(50% - var(--joint));
+    height: calc(var(--brain) / 3 + 51px);
+    overflow: visible;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+  .mind-root-line path { vector-effect: non-scaling-stroke; }
+  .mind-branch {
+    position: relative;
+    padding-block: 12px;
+    margin-left: var(--joint);
+    grid-template-columns: 35% 15% 50%;
+    grid-template-areas: "title fan leaves" "trail trail trail";
+    grid-template-rows: 1fr auto;
+  }
+  .mind-stem { display: none; }
+  .mind-branch::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    inset-block: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  .mind-branch:last-child::before { grid-row: 1; top: -12px; bottom: 50%; }
+  .mind-branch h3 { position: relative; }
+  .mind-branch h3::before, .mind-branch h3::after {
+    content: "";
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+    height: 2px;
+    width: calc(50% - 1.45em);
+    pointer-events: none;
+    background: currentColor;
+  }
+  .mind-branch h3::before { left: 0; }
+  .mind-branch h3::after {
+    left: -5px;
+    height: 6px;
+    width: 6px;
+    border-radius: 100%;
+    background: var(--ink);
+    border: 2px solid var(--line);
+  }
+  .mind-topic { position: relative; font-size: clamp(.89rem, 4.5cqw, 1.08rem); }
+  .mind-topic svg { width: 2.78em; height: 2.78em; }
+  .mind-topic::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    height: 1.5px;
+    width: calc(50% - 1.65em);
+    background: currentColor;
+  }
+  .mind-topic span { position: absolute; top: 100%; max-width: 94%; text-align: center; }
+  .mind-left .mind-fan { transform: none; }
+  .mind-branch .mind-leaf { min-height: 44px; padding-inline: clamp(10px, 4cqw, 16px) 0; }
+  .mind-branch .mind-leaf::before { left: -4px; right: auto; }
+  .mind-leaf .mind-caption { font-size: clamp(.83rem, 3.98cqw, .96rem); gap: .5em; line-height: 1.18; }
+  .mind-trail {
+    position: relative;
+    grid-area: trail;
+    inset: auto;
+    transform: none;
+    text-align: left;
+    width: auto;
+    padding: 12px 42px 6px 20px;
+  }
+  .mind-trail p { font-size: 1.14em; }
+  .mind-trail button { position: absolute; right: 0; top: 0; margin: 0; }
+  .mind-trail ol { margin: .45em 0 0; }
+}
+@container (min-width: 680px) and (max-width: 980px) {
+  .mind-tree { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: none; }
+  .mind-origin { grid-column: 1 / 3; }
+  .mind-branch { grid-row: calc(var(--lane) + 1); margin: 0; grid-template-rows: calc(var(--slots) * 44px) auto; }
+  .mind-root-line { display: none; }
+  .mind-left {
+    grid-column: 1;
+    grid-template-columns: 50% 15% 35%;
+    grid-template-areas: "leaves fan title" "trail trail trail";
+  }
+  .mind-right { grid-column: 2; }
+  .mind-left::before { display: none; }
+  .mind-left .mind-fan { transform: scaleX(-1); }
+  .mind-left h3::before { left: auto; right: 0; }
+  .mind-left .mind-topic::after { left: 0; right: auto; }
+  .mind-left h3::after { display: none; }
+  .mind-left .mind-leaf { padding-inline: 0 16px; }
+  .mind-left .mind-leaf::before { left: auto; right: -4px; }
+  .mind-left .mind-trail { margin-right: 16px; }
+}
+@media print {
+  .map-switch, .mind-trail, .mind-stem, .mind-fan, .mind-root-line { display: none !important; }
+  .mind-map, .mind-map * { color: black !important; }
+  .mind-tree { height: auto; display: block; columns: 2; }
+  .mind-branch { display: block; break-inside: avoid; }
+  .mind-origin { position: static; transform: none; width: auto; }
+  .mind-origin img { display: none; }
+  .mind-origin .mind-caption { position: static; }
+  .mind-topic { justify-content: start; }
+  .mind-topic span { position: static; }
+}

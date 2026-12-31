@@ -1,3 +1,4 @@
+import { renderMindMap } from "./learning-mind-map.mjs";
 import { escapeHtml as escape, label as localized } from "./site-markup.mjs";
 import { applicationUrl } from "./application-links.mjs";
 import { applicationParents, applicationOwnership } from "./application-hierarchy.mjs";
@@ -152,6 +153,10 @@ const LABELS = {
   ilm: ["Learning game", "Öğrenme oyunu"],
 };
 
+function learningAttributes({ app, role }, view = "learning") {
+  return `data-${view}-app="${app.code}" data-learning-role="${role}"${role === "deployment" ? ' data-learning-plane="deployment"' : ""}${app.sharedParentApps ? ` data-learning-parents="${app.sharedParentApps.join(" ")}"` : ""}${app.parentApp ? ` data-learning-parent="${app.parentApp}"` : ""}`;
+}
+
 export function renderLearningDiagram({ locale, data }) {
   const { nodes, families, edges, connectors, junctions } = learningDiagramLayout(data.applications);
   const description = localized(locale,
@@ -169,13 +174,15 @@ export function renderLearningDiagram({ locale, data }) {
     const codeSize = isChild ? 16 : 20;
     const contentHeight = codeSize + 19 + (lines.length - 1) * lineHeight + 3 + (subtitle ? 15 : 0);
     const codeY = y + (height - contentHeight) / 2 + codeSize;
-    return `            <${tag}${link} class="ld-node ${isChild ? "ld-node-child" : "ld-node-parent"}${app.code === "aia" ? " ld-node-aia" : ""}" data-learning-app="${app.code}" data-learning-role="${role}"${role === "deployment" ? ' data-learning-plane="deployment"' : ""}${app.sharedParentApps ? ` data-learning-parents="${app.sharedParentApps.join(" ")}"` : ""}${app.parentApp ? ` data-learning-parent="${app.parentApp}"` : ""} aria-label="${escape(`${app.code.toUpperCase()} ${app.title[locale]}. ${parentLabel}${app.summary?.[locale] ?? label}${subtitle ? `. ${subtitle}` : ""}`)}">
+    return `            <${tag}${link} class="ld-node ${isChild ? "ld-node-child" : "ld-node-parent"}${app.code === "aia" ? " ld-node-aia" : ""}" ${learningAttributes({ app, role }, "flow")} aria-label="${escape(`${app.code.toUpperCase()} ${app.title[locale]}. ${parentLabel}${app.summary?.[locale] ?? label}${subtitle ? `. ${subtitle}` : ""}`)}">
               <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="7"/>
               <text x="${cx}" y="${codeY}" class="ld-code">${app.code.toUpperCase()}</text>
               <text x="${cx}" y="${codeY + 19}" class="ld-label">${lines.map((line, i) => `<tspan x="${cx}" dy="${i ? lineHeight : 0}">${escape(line)}</tspan>`).join("")}</text>${subtitle ? `\n              <text x="${cx}" y="${codeY + 19 + lines.length * lineHeight}" class="ld-subtitle">${escape(subtitle)}</text>` : ""}
             </${tag}>`;
   };
   return [
+    renderMindMap({ locale, nodes, attributes: learningAttributes }),
+    '      <div id="learning-flow">',
     '      <figure class="learning-diagram-wrap">',
     `        <p class="mobile-map-hint" id="diagram-scroll-hint">${localized(locale, "Pinch with two fingers to zoom. Drag to explore the enlarged map.", "İki parmağınla açıp kapatarak boyutu ayarla. Büyüttüğün haritada parmağınla gezin.")}</p>`,
     `        <div class="learning-diagram-viewport" tabindex="0" role="region" aria-label="${localized(locale, "Application connection map", "Uygulama bağlantı haritası")}">`,
@@ -210,6 +217,6 @@ export function renderLearningDiagram({ locale, data }) {
     '          <text x="1192" y="1588" class="ld-brand">ASERDARGUN.COM</text>',
     '          <text x="1192" y="1606" class="ld-brand-subtitle">AI Learning System</text>',
     '        </svg>', '        </div>',
-    '      </figure>',
+    '      </figure>', '      </div>',
   ].join("\n");
 }

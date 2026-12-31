@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a09">
   <title>Serdar Gündoğdu · Forward-deployed AI Engineer (FDE)</title>
-  <meta name="description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, dokuz aşamalı bir harita ve etkileşimli deneylerle keşfet.">
+  <meta name="description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, etkileşimli bir zihin haritası ve deneylerle keşfet.">
   <meta name="keywords" content="Serdar Gündoğdu, Forward-deployed AI Engineer, FDE, endüstriyel yapay zekâ, AI engineer, AI mühendisi, makine öğrenmesi, üretim, veri bilimi">
   <meta name="author" content="Serdar Gündoğdu">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="AI Learning System reading guide">
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://aserdargun.com/tr/">
   <meta property="og:title" content="Serdar Gündoğdu · Forward-deployed AI Engineer (FDE)">
-  <meta property="og:description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, dokuz aşamalı bir harita ve etkileşimli deneylerle keşfet.">
+  <meta property="og:description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, etkileşimli bir zihin haritası ve deneylerle keşfet.">
   <meta property="og:image" content="https://aserdargun.com/images/profile/serdar-fde.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -30,11 +30,13 @@
   <meta property="og:image:alt" content="Serdar Gündoğdu’nun çizim portresi · Forward-deployed AI Engineer (FDE)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Serdar Gündoğdu · Forward-deployed AI Engineer (FDE)">
-  <meta name="twitter:description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, dokuz aşamalı bir harita ve etkileşimli deneylerle keşfet.">
+  <meta name="twitter:description" content="Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, etkileşimli bir zihin haritası ve deneylerle keşfet.">
   <meta name="twitter:image" content="https://aserdargun.com/images/profile/serdar-fde.jpg">
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=20261231-fde">
   <link rel="stylesheet" href="/home-discovery.css?v=20261231-fde">
+  <link rel="stylesheet" href="/mind-map.css?v=20261231">
+  <script src="/mind-map.js?v=20261231" defer></script>
   <script src="/scripts.js?v=20261231-fde" defer></script>
   <script type="application/ld+json">
 {
@@ -44,7 +46,7 @@
   "@id": "https://aserdargun.com/tr/#home",
   "name": "AI Learning System · Serdar Gündoğdu",
   "url": "https://aserdargun.com/tr/",
-  "description": "Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, dokuz aşamalı bir harita ve etkileşimli deneylerle keşfet.",
+  "description": "Serdar Gündoğdu, Forward-deployed AI Engineer (FDE). Sanayide yapay zekâyı 39 uygulama, etkileşimli bir zihin haritası ve deneylerle keşfet.",
   "inLanguage": "tr",
   "creator": {
     "@type": "Person",
@@ -184,12 +186,164 @@ AI Engineer.</h1>
 
     <section class="learning-system" id="learning" aria-labelledby="system-focus-title-tr" aria-describedby="learning-description">
       <div class="learning-system-inner">
+<!-- GENERATED:learning-diagram:start -->
         <div class="map-heading">
           <h2 id="system-focus-title-tr">AI Learning System</h2>
-          <p id="learning-description">Haritada GPU’dan modele, ajana veya dijital ikize uzanan bağlantıları izle. Denemek istediğin uygulamayı doğrudan haritadan aç.</p>
-          <a href="#explore">Deneylere geç <span aria-hidden="true">↓</span></a>
+          <p id="learning-description"><span class="map-intro"><span class="map-guidance">Bir dal seçip rotayı izle ya da doğrudan bir uygulama aç.</span><span class="map-static">Uygulamayı açmak için adına dokun.</span></span><span class="flow-intro">Modellerden robotiğe uzanan dokuz aşamayı oklar boyunca izle.</span> <a href="#explore">Deneylere geç <svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></p>
+          <div class="map-switch" role="radiogroup" aria-label="Öğrenme görünümü">
+            <label><input type="radio" name="learning-view" value="map" aria-controls="mind-map" checked><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m6 15 6-7 6 7"/></svg>Zihin haritası</label>
+            <label><input type="radio" name="learning-view" value="flow" aria-controls="learning-flow"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v4M5 16v-5h14v5"/></svg>Öğrenme akışı</label>
+          </div>
         </div>
-<!-- GENERATED:learning-diagram:start -->
+        <div class="mind-map" id="mind-map">
+          <div class="mind-tree" style="--lanes: 5fr 7fr 4fr 3fr; --units: 22">
+            <a href="https://aserdargun.com/aia/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-origin" data-learning-app="aia" data-learning-role="architect" data-related="cpu gpu llm usl vis ilm" title="AI Ecosystem Atlas"><img src="/images/profile/learning-mind.webp" width="672" height="896" loading="lazy" decoding="async" alt=""><span class="mind-caption"><b>AIA</b> <span>Yapay zekâ atlası</span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span><span class="sr-only mind-name"> · AI Ecosystem Atlas</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            <svg class="mind-root-line" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none"><path d="M100 0C100 68 0 8 0 86V100"/></svg>
+          <div class="mind-branch mind-left" data-topic="compute" style="--lane: 1; --slots: 5">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 57 C403 56 376 165 450 165
+    V171 C370 171 397 58 342 57Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-compute"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="3"/><path d="M15 4v6m6-6v6m6-6v6m6-6v6M15 38v6m6-6v6m6-6v6m6-6v6M4 15h6m-6 6h6m-6 6h6m-6 6h6m28-18h6m-6 6h6m-6 6h6m-6 6h6"/></svg><span>Hesaplama</span></button></h3>
+            <div class="mind-trail" id="trail-compute" data-trail="gpu gex tfl" hidden>
+              <p>GPU’da yürütme token akışını nasıl etkiler?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 500" preserveAspectRatio="none"><path data-tip="cpu" d="M0 250 C48 250 50 50 100 50"/><path data-tip="gpu" d="M0 250 C48 250 50 150 100 150"/><path data-tip="rtx" d="M0 250 C48 250 50 250 100 250"/><path data-tip="pol" d="M0 250 C48 250 50 350 100 350"/><path data-tip="gex" d="M0 250 C48 250 50 450 100 450"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/cpu/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="cpu" data-learning-role="foundation" data-related="aia llm" title="CPU Atlas — RISC-V İşlemci Mimarisi"><span class="mind-caption"><b>CPU</b> <span>İşlemci</span></span><span class="sr-only mind-name"> · CPU Atlas — RISC-V İşlemci Mimarisi</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/gpu/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="gpu" data-learning-role="foundation" data-related="aia gex llm pol usl vis ilm" title="GPU Kernel Engineering — Kernel Atlas"><span class="mind-caption"><b>GPU</b> <span>Çekirdekler</span></span><span class="sr-only mind-name"> · GPU Kernel Engineering — Kernel Atlas</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/rtx/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="rtx" data-learning-role="foundation" data-related="" title="RTX Spark Atlas — N1X 128 GB"><span class="mind-caption"><b>RTX</b> <span>N1X 128 GB</span></span><span class="sr-only mind-name"> · RTX Spark Atlas — N1X 128 GB</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/pol/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="pol" data-learning-role="learning-tool" data-learning-parent="gpu" data-related="gpu ilm" title="POL — Programlama Dilleri · GPU alt uygulaması"><span class="mind-caption"><b>POL</b> <span>Programlama</span></span><span class="sr-only mind-name"> · POL — Programlama Dilleri · GPU alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/gex/anatomy?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="gex" data-learning-role="practice-lab" data-learning-parent="gpu" data-related="gpu tfl ilm" title="GPU Yürütme Gezgini · GPU alt uygulaması"><span class="mind-caption"><b>GEX</b> <span>GPU yürütme</span></span><span class="sr-only mind-name"> · GPU Yürütme Gezgini · GPU alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-left" data-topic="vision" style="--lane: 2; --slots: 7">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 216 C378 215 363 241 403 241
+    V247 C357 247 372 217 342 216Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-vision"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24Q24 -2 46 24Q24 50 2 24Z"/><circle cx="24" cy="24" r="7.5"/></svg><span>Görü ve dünya modelleri</span></button></h3>
+            <div class="mind-trail" id="trail-vision" data-trail="vis wfm jpa" hidden>
+              <p>Model, görüntünün eksik kısmını tahmin edebilir mi?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 600" preserveAspectRatio="none"><path data-tip="vis" d="M0 300 C48 300 50 50 100 50"/><path data-tip="cvl" d="M0 300 C48 300 50 150 100 150"/><path data-tip="wfm" d="M0 300 C48 300 50 250 100 250"/><path data-tip="wml" d="M0 300 C48 300 50 350 100 350"/><path data-tip="jpa" d="M0 300 C48 300 50 450 100 450"/><path data-tip="prh" d="M0 300 C48 300 50 550 100 550"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/vis/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="vis" data-learning-role="atlas" data-related="aia gpu ctx cvl eng hex hns itl usl wfm ilm" title="Bilgisayarlı Görü Bilgi Bankası"><span class="mind-caption"><b>VIS</b> <span>Görü</span></span><span class="sr-only mind-name"> · Bilgisayarlı Görü Bilgi Bankası</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/cvl/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="cvl" data-learning-role="practice-lab" data-learning-parent="vis" data-related="vis ilm" title="CVL — Bilgisayarlı Görü Laboratuvarı · VIS alt uygulaması"><span class="mind-caption"><b>CVL</b> <span>Görü labı</span></span><span class="sr-only mind-name"> · CVL — Bilgisayarlı Görü Laboratuvarı · VIS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/wfm/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="wfm" data-learning-role="world" data-related="cld lcl vis itl wml jpa prh ilm" title="World Models Atlas"><span class="mind-caption"><b>WFM</b> <span>Dünya modeli</span></span><span class="sr-only mind-name"> · World Models Atlas</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/wml/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="wml" data-learning-role="practice-lab" data-learning-parent="wfm" data-related="wfm ilm" title="Dünya Modeli Laboratuvarı · WFM alt uygulaması"><span class="mind-caption"><b>WML</b> <span>Tahmin</span></span><span class="sr-only mind-name"> · Dünya Modeli Laboratuvarı · WFM alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/jpa/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="jpa" data-learning-role="practice-lab" data-learning-parent="wfm" data-related="wfm" title="JEPA Lab · WFM alt uygulaması"><span class="mind-caption"><b>JPA</b> <span>JEPA labı</span></span><span class="sr-only mind-name"> · JEPA Lab · WFM alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/prh/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="prh" data-learning-role="practice-lab" data-learning-parent="wfm" data-related="wfm" title="Platonik Temsil Teoremi · WFM alt uygulaması"><span class="mind-caption"><b>PRH</b> <span>Temsil</span></span><span class="sr-only mind-name"> · Platonik Temsil Teoremi · WFM alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-left" data-topic="language" style="--lane: 3; --slots: 4">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 364 C382 363 362 279 421 279
+    V285 C368 285 388 365 342 364Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-language"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m24 4 21 10-21 10L3 14Z M4 24l20 10 20-10M4 34l20 10 20-10"/></svg><span>Dil modelleri</span></button></h3>
+            <div class="mind-trail" id="trail-language" data-trail="llm usl adp" hidden>
+              <p>İnce ayar için ne kadar bellek gerekir?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 400" preserveAspectRatio="none"><path data-tip="llm" d="M0 200 C48 200 50 50 100 50"/><path data-tip="tfl" d="M0 200 C48 200 50 150 100 150"/><path data-tip="usl" d="M0 200 C48 200 50 250 100 250"/><path data-tip="adp" d="M0 200 C48 200 50 350 100 350"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/llm/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="llm" data-learning-role="hub" data-related="aia gpu ctx cpu tfl usl hns ilm" title="LLM Runtime &amp; Serving Atlas"><span class="mind-caption"><b>LLM</b> <span>Model sunumu</span></span><span class="sr-only mind-name"> · LLM Runtime &amp; Serving Atlas</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/tfl/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="tfl" data-learning-role="practice-lab" data-learning-parent="llm" data-related="llm gex ilm" title="TFL — Token Akışı Laboratuvarı · LLM alt uygulaması"><span class="mind-caption"><b>TFL</b> <span>Token akışı</span></span><span class="sr-only mind-name"> · TFL — Token Akışı Laboratuvarı · LLM alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/usl/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="usl" data-learning-role="adapt" data-related="aia gpu llm adp hns ilm" title="Unsloth Studio Learning Atlas"><span class="mind-caption"><b>USL</b> <span>İnce ayar</span></span><span class="sr-only mind-name"> · Unsloth Studio Learning Atlas</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/adp/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="adp" data-learning-role="practice-lab" data-learning-parent="usl" data-related="usl ilm" title="ADP — Model Uyarlama Laboratuvarı · USL alt uygulaması"><span class="mind-caption"><b>ADP</b> <span>Uyarlama</span></span><span class="sr-only mind-name"> · ADP — Model Uyarlama Laboratuvarı · USL alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-left" data-topic="swarm" style="--lane: 4; --slots: 3">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 466 C386 465 351 292 451 292
+    V298 C357 298 392 467 342 466Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-swarm"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m24 2 9.5 5.5v11L24 24l-9.5-5.5v-11Zm0 22v11l-9.5 5.5L5 35V24l9.5-5.5m19 0L43 24v11l-9.5 5.5L24 35"/></svg><span>Sürü zekâsı</span></button></h3>
+            <div class="mind-trail" id="trail-swarm" data-trail="swi ant bee" hidden>
+              <p>Karıncalar ve arılar buldukları kaynağı nasıl haber verir?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 300" preserveAspectRatio="none"><path data-tip="swi" d="M0 150 C48 150 50 50 100 50"/><path data-tip="ant" d="M0 150 C48 150 50 150 100 150"/><path data-tip="bee" d="M0 150 C48 150 50 250 100 250"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/swi/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="swi" data-learning-role="collective" data-related="lcl cld ant bee itl ilm" title="SWI — Sürü Zekâsı"><span class="mind-caption"><b>SWI</b> <span>Sürüler</span></span><span class="sr-only mind-name"> · SWI — Sürü Zekâsı</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/ant/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="ant" data-learning-role="colony-lab" data-learning-parent="swi" data-related="swi ilm" title="ANT — Karınca Kolonisi Zekâ Laboratuvarı · SWI alt uygulaması"><span class="mind-caption"><b>ANT</b> <span>Karıncalar</span></span><span class="sr-only mind-name"> · ANT — Karınca Kolonisi Zekâ Laboratuvarı · SWI alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/bee/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="bee" data-learning-role="colony-lab" data-learning-parent="swi" data-related="swi ilm" title="BEE — Bal Arısı Kolektif Zekâ Laboratuvarı · SWI alt uygulaması"><span class="mind-caption"><b>BEE</b> <span>Bal arıları</span></span><span class="sr-only mind-name"> · BEE — Bal Arısı Kolektif Zekâ Laboratuvarı · SWI alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-right" data-topic="twins" style="--lane: 1; --slots: 5">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 57 C403 56 376 165 450 165
+    V171 C370 171 397 58 342 57Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-twins"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 14-8 14 8v17l-14 8-14-8Zm0 0 14 8 14-8M17 26v17m0-33 14-8 14 8v17l-14 8m0-17 14-8"/></svg><span>İkizler ve robotik</span></button></h3>
+            <div class="mind-trail" id="trail-twins" data-trail="itl pdt dtr" hidden>
+              <p>Pompanın devri düşünce ne değişir?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 500" preserveAspectRatio="none"><path data-tip="itl" d="M0 250 C48 250 50 50 100 50"/><path data-tip="pdt" d="M0 250 C48 250 50 150 100 150"/><path data-tip="dtr" d="M0 250 C48 250 50 250 100 250"/><path data-tip="eng" d="M0 250 C48 250 50 350 100 350"/><path data-tip="hex" d="M0 250 C48 250 50 450 100 450"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/itl/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="itl" data-learning-role="twin" data-related="swi vis wfm eng pdt dtr ilm" title="Industrial Twin Lab"><span class="mind-caption"><b>ITL</b> <span>Dijital ikiz</span></span><span class="sr-only mind-name"> · Industrial Twin Lab</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/pdt/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="pdt" data-learning-role="practice-lab" data-learning-parent="itl" data-related="itl ilm" title="P-101 Etkileşimli Dijital İkiz · ITL alt uygulaması"><span class="mind-caption"><b>PDT</b> <span>P-101 pompa</span></span><span class="sr-only mind-name"> · P-101 Etkileşimli Dijital İkiz · ITL alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/dtr/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="dtr" data-learning-role="practice-lab" data-learning-parent="itl" data-related="itl ilm" title="DTR — Dijital Üçüz Laboratuvarı · ITL alt uygulaması"><span class="mind-caption"><b>DTR</b> <span>Dijital üçüz</span></span><span class="sr-only mind-name"> · DTR — Dijital Üçüz Laboratuvarı · ITL alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/eng/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="eng" data-learning-role="horizon" data-related="itl vis hex ilm" title="Open Humanoid Engineering"><span class="mind-caption"><b>ENG</b> <span>İnsansı robot</span></span><span class="sr-only mind-name"> · Open Humanoid Engineering</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/hex/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="hex" data-learning-role="practice-lab" data-learning-parent="eng" data-related="eng vis ilm" title="İnsansı Robot Mühendisliği Gezgini · ENG alt uygulaması"><span class="mind-caption"><b>HEX</b> <span>3B keşif</span></span><span class="sr-only mind-name"> · İnsansı Robot Mühendisliği Gezgini · ENG alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-right" data-topic="agents" style="--lane: 2; --slots: 7">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 216 C378 215 363 241 403 241
+    V247 C357 247 372 217 342 216Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-agents"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="6.5"/><path d="M24 16v19M7 35v-6l17-10 17 10v6"/><circle cx="7" cy="39" r="4.5"/><circle cx="24" cy="39" r="4.5"/><circle cx="41" cy="39" r="4.5"/></svg><span>Ajan sistemleri</span></button></h3>
+            <div class="mind-trail" id="trail-agents" data-trail="hns arl dpl" hidden>
+              <p>Ajan ne zaman durup onay istemeli?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 700" preserveAspectRatio="none"><path data-tip="hns" d="M0 350 C48 350 50 50 100 50"/><path data-tip="arl" d="M0 350 C48 350 50 150 100 150"/><path data-tip="dpl" d="M0 350 C48 350 50 250 100 250"/><path data-tip="cul" d="M0 350 C48 350 50 350 100 350"/><path data-tip="agr" d="M0 350 C48 350 50 450 100 450"/><path data-tip="aos" d="M0 350 C48 350 50 550 100 550"/><path data-tip="rsi" d="M0 350 C48 350 50 650 100 650"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/hns/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="hns" data-learning-role="harness" data-related="llm vis usl ctx sec evl arl dpl cul aos agr rsi ilm" title="Harness Engineering Observatory"><span class="mind-caption"><b>HNS</b> <span>Ajan altyapısı</span></span><span class="sr-only mind-name"> · Harness Engineering Observatory</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/arl/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="arl" data-learning-role="practice-lab" data-learning-parent="hns" data-related="hns ilm" title="ARL — Ajan Çalışma Zamanı Laboratuvarı · HNS alt uygulaması"><span class="mind-caption"><b>ARL</b> <span>Ajan yürütme</span></span><span class="sr-only mind-name"> · ARL — Ajan Çalışma Zamanı Laboratuvarı · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/dpl/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="dpl" data-learning-role="practice-lab" data-learning-parent="hns" data-related="hns ilm" title="DPL — Karar Düzlemi Laboratuvarı · HNS alt uygulaması"><span class="mind-caption"><b>DPL</b> <span>Karar düzlemi</span></span><span class="sr-only mind-name"> · DPL — Karar Düzlemi Laboratuvarı · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/cul/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="cul" data-learning-role="practice-lab" data-learning-parent="hns" data-related="hns ilm" title="CUL — Bilgisayar Kullanımı Laboratuvarı · HNS alt uygulaması"><span class="mind-caption"><b>CUL</b> <span>Ekran kullanımı</span></span><span class="sr-only mind-name"> · CUL — Bilgisayar Kullanımı Laboratuvarı · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/agr/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="agr" data-learning-role="decision-lab" data-learning-parent="hns" data-related="hns ilm" title="Agora · HNS alt uygulaması"><span class="mind-caption"><b>AGR</b> <span>Agora</span></span><span class="sr-only mind-name"> · Agora · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/aos/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="aos" data-learning-role="practice-lab" data-learning-parent="hns" data-related="hns ilm" title="Ajan İşletim Sistemi · HNS alt uygulaması"><span class="mind-caption"><b>AOS</b> <span>İşletim sistemi</span></span><span class="sr-only mind-name"> · Ajan İşletim Sistemi · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/rsi/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="rsi" data-learning-role="practice-lab" data-learning-parent="hns" data-related="hns" title="Özyinelemeli Kendini Geliştirme · HNS alt uygulaması"><span class="mind-caption"><b>RSI</b> <span>Öz iyileştirme</span></span><span class="sr-only mind-name"> · Özyinelemeli Kendini Geliştirme · HNS alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-right" data-topic="trust" style="--lane: 3; --slots: 4">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 364 C382 363 362 279 421 279
+    V285 C368 285 388 365 342 364Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-trust"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3Q15 9 6 10v11q0 14 18 24 18-10 18-24V10Q33 9 24 3ZM15 23l6 6 12-12"/></svg><span>Bağlam ve güven</span></button></h3>
+            <div class="mind-trail" id="trail-trust" data-trail="ctx mem evl" hidden>
+              <p>Ajan eski bir kayda hâlâ güvenebilir mi?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 400" preserveAspectRatio="none"><path data-tip="ctx" d="M0 200 C48 200 50 50 100 50"/><path data-tip="mem" d="M0 200 C48 200 50 150 100 150"/><path data-tip="sec" d="M0 200 C48 200 50 250 100 250"/><path data-tip="evl" d="M0 200 C48 200 50 350 100 350"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/ctx/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="ctx" data-learning-role="context" data-related="hns vis llm lcl mem ilm" title="Bağlam ve Bilgi Mühendisliği"><span class="mind-caption"><b>CTX</b> <span>Bağlam</span></span><span class="sr-only mind-name"> · Bağlam ve Bilgi Mühendisliği</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/mem/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="mem" data-learning-role="practice-lab" data-learning-parent="ctx" data-related="ctx ilm" title="MEM — Ajan Belleği Laboratuvarı · CTX alt uygulaması"><span class="mind-caption"><b>MEM</b> <span>Bellek</span></span><span class="sr-only mind-name"> · MEM — Ajan Belleği Laboratuvarı · CTX alt uygulaması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/sec/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="sec" data-learning-role="security" data-related="hns lcl cld ilm" title="AI Sistemleri Güvenlik Gözlemevi"><span class="mind-caption"><b>SEC</b> <span>Güvenlik</span></span><span class="sr-only mind-name"> · AI Sistemleri Güvenlik Gözlemevi</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/evl/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="evl" data-learning-role="evaluation" data-related="hns cld ilm" title="AI Değerlendirme ve Güvenilirlik Laboratuvarı"><span class="mind-caption"><b>EVL</b> <span>Değerlendirme</span></span><span class="sr-only mind-name"> · AI Değerlendirme ve Güvenilirlik Laboratuvarı</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          <div class="mind-branch mind-right" data-topic="deploy" style="--lane: 4; --slots: 3">
+            <svg class="mind-stem" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M342 466 C386 465 351 292 451 292
+    V298 C357 298 392 467 342 466Z"/></svg>
+            <h3><button type="button" class="mind-topic" disabled aria-expanded="false" aria-controls="trail-deploy"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 38a10.5 10.5 0 0 1-1.5-20.9A13 13 0 0 1 36.7 19a9.5 9.5 0 0 1-.2 19Z"/></svg><span>Dağıtım</span></button></h3>
+            <div class="mind-trail" id="trail-deploy" data-trail="lcl cld dcl" hidden>
+              <p>Model tesiste mi çalışmalı, bulutta mı?</p>
+              <ol></ol>
+              <button type="button" aria-label="Rotayı kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <svg class="mind-fan" aria-hidden="true" viewBox="0 0 100 300" preserveAspectRatio="none"><path data-tip="lcl" d="M0 150 C48 150 50 50 100 50"/><path data-tip="cld" d="M0 150 C48 150 50 150 100 150"/><path data-tip="dcl" d="M0 150 C48 150 50 250 100 250"/></svg>
+            <div class="mind-leaves">
+              <a href="https://aserdargun.com/lcl/tr/" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="lcl" data-learning-role="deployment" data-learning-plane="deployment" data-related="ctx sec wfm swi dcl ilm" title="Local Compute Lab"><span class="mind-caption"><b>LCL</b> <span>Yerel donanım</span></span><span class="sr-only mind-name"> · Local Compute Lab</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/cld/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="cld" data-learning-role="deployment" data-learning-plane="deployment" data-related="sec evl wfm swi dcl ilm" title="Bulut Sağlayıcı Maliyet Karşılaştırması"><span class="mind-caption"><b>CLD</b> <span>Bulut maliyeti</span></span><span class="sr-only mind-name"> · Bulut Sağlayıcı Maliyet Karşılaştırması</span> <span class="sr-only">yeni sekmede açılır</span></a>
+              <a href="https://aserdargun.com/dcl/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-leaf" data-learning-app="dcl" data-learning-role="decision-lab" data-learning-parents="cld lcl" data-related="lcl cld ilm" title="Dağıtım Karar Laboratuvarı · CLD + LCL ortak laboratuvarı"><span class="mind-caption"><b>DCL</b> <span>Ortak lab</span></span><span class="sr-only mind-name"> · Dağıtım Karar Laboratuvarı · CLD + LCL ortak laboratuvarı</span> <span class="sr-only">yeni sekmede açılır</span></a>
+            </div>
+          </div>
+          </div>
+          <a href="https://aserdargun.com/ilm/?lang=tr" target="_blank" rel="noreferrer" class="mind-link mind-game" data-learning-app="ilm" data-learning-role="game" data-related="adp agr aia ant aos arl bee cld ctx cul cvl dcl dpl dtr eng evl gex gpu hex hns itl lcl llm mem pdt pol sec swi tfl usl vis wfm wml" title="ILMEK — Yeniden Örülen Dünya"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8c3 0 5 4 6 11 .4 3-1.7 4-3.6 2.3L16 16H8l-2.4 2.3C3.7 20 1.6 19 2 16 3 9 5 5 8 5ZM6 10.5h4M8 8.5v4M15 11.6h.1M18 9.4h.1"/></svg><span class="mind-caption"><b>ILM</b> <span>İlmek · Öğrenme oyunu</span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span><span class="sr-only mind-name"> · ILMEK — Yeniden Örülen Dünya</span> <span class="sr-only">yeni sekmede açılır</span></a>
+        </div>
+      <div id="learning-flow">
       <figure class="learning-diagram-wrap">
         <p class="mobile-map-hint" id="diagram-scroll-hint">İki parmağınla açıp kapatarak boyutu ayarla. Büyüttüğün haritada parmağınla gezin.</p>
         <div class="learning-diagram-viewport" tabindex="0" role="region" aria-label="Uygulama bağlantı haritası">
@@ -266,235 +420,235 @@ AI Engineer.</h1>
             <path data-learning-edge="itl-to-eng" class="ld-edge-horizon" d="M 739 1341 V 1385" marker-end="url(#ld-arrow)"/>
           </g>
           <g class="ld-nodes">
-            <a href="https://aserdargun.com/aia/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent ld-node-aia" data-learning-app="aia" data-learning-role="architect" aria-label="AIA AI Ecosystem Atlas. Yapay zekâ ürünlerini ve geliştirici ekosistemlerini kanıtlarıyla karşılaştıran araştırma konsolu." aria-describedby="ld-new-tab-aia-tr">
+            <a href="https://aserdargun.com/aia/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent ld-node-aia" data-flow-app="aia" data-learning-role="architect" aria-label="AIA AI Ecosystem Atlas. Yapay zekâ ürünlerini ve geliştirici ekosistemlerini kanıtlarıyla karşılaştıran araştırma konsolu." aria-describedby="ld-new-tab-aia-tr">
               <title id="ld-new-tab-aia-tr">Yeni sekmede açılır</title>
               <rect x="557" y="44" width="364" height="62" rx="7"/>
               <text x="739" y="74" class="ld-code">AIA</text>
               <text x="739" y="93" class="ld-label"><tspan x="739" dy="0">Mimar</tspan></text>
             </a>
-            <a href="https://aserdargun.com/llm/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="llm" data-learning-role="hub" aria-label="LLM LLM Runtime &amp; Serving Atlas. LLM çalıştırma ortamlarını ve sunma motorlarını yedi mimari katmanda sınıflandıran, etkileşimli öğrenme katmanına sahip kaynaklı alan rehberi." aria-describedby="ld-new-tab-llm-tr">
+            <a href="https://aserdargun.com/llm/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="llm" data-learning-role="hub" aria-label="LLM LLM Runtime &amp; Serving Atlas. LLM çalıştırma ortamlarını ve sunma motorlarını yedi mimari katmanda sınıflandıran, etkileşimli öğrenme katmanına sahip kaynaklı alan rehberi." aria-describedby="ld-new-tab-llm-tr">
               <title id="ld-new-tab-llm-tr">Yeni sekmede açılır</title>
               <rect x="310" y="160" width="258" height="54" rx="7"/>
               <text x="439" y="186" class="ld-code">LLM</text>
               <text x="439" y="205" class="ld-label"><tspan x="439" dy="0">Sunum · motorlar</tspan></text>
             </a>
-            <a href="https://aserdargun.com/tfl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="tfl" data-learning-role="practice-lab" data-learning-parent="llm" aria-label="TFL TFL — Token Akışı Laboratuvarı. LLM alt uygulaması. Dokuz deterministik sunum deneyi ve on rehberli kontrol noktasıyla kuyruk, ön doldurma, KV rezervasyonları, çözümleme ve token iletimini keşfet. Zamanlama, gecikme ve verimi karşılaştır; token metni hazırlanmıştır, süreler sentetiktir. Gerçek model veya donanım kıyaslaması çalışmaz." aria-describedby="ld-new-tab-tfl-tr">
+            <a href="https://aserdargun.com/tfl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="tfl" data-learning-role="practice-lab" data-learning-parent="llm" aria-label="TFL TFL — Token Akışı Laboratuvarı. LLM alt uygulaması. Dokuz deterministik sunum deneyi ve on rehberli kontrol noktasıyla kuyruk, ön doldurma, KV rezervasyonları, çözümleme ve token iletimini keşfet. Zamanlama, gecikme ve verimi karşılaştır; token metni hazırlanmıştır, süreler sentetiktir. Gerçek model veya donanım kıyaslaması çalışmaz." aria-describedby="ld-new-tab-tfl-tr">
               <title id="ld-new-tab-tfl-tr">Yeni sekmede açılır</title>
               <rect x="312" y="222" width="254" height="49" rx="7"/>
               <text x="439" y="243.5" class="ld-code">TFL</text>
               <text x="439" y="262.5" class="ld-label"><tspan x="439" dy="0">Token sunumu</tspan></text>
             </a>
-            <a href="https://aserdargun.com/cpu/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="cpu" data-learning-role="foundation" aria-label="CPU CPU Atlas — RISC-V İşlemci Mimarisi. İşlemcilerin nasıl çalıştığını anlatan görsel bilgi ve öğrenme rehberi. 12 ders, RISC-V komutlarını, yazmaçları, veri yolunu, pipeline ve önbelleği mantık kapılarına, transistörlere ve fiziksel yerleşime bağlar. Etkileşimli RTL/WASM örnekleriyle kavramları adım adım inceleyebilirsin." aria-describedby="ld-new-tab-cpu-tr">
+            <a href="https://aserdargun.com/cpu/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="cpu" data-learning-role="foundation" aria-label="CPU CPU Atlas — RISC-V İşlemci Mimarisi. İşlemcilerin nasıl çalıştığını anlatan görsel bilgi ve öğrenme rehberi. 12 ders, RISC-V komutlarını, yazmaçları, veri yolunu, pipeline ve önbelleği mantık kapılarına, transistörlere ve fiziksel yerleşime bağlar. Etkileşimli RTL/WASM örnekleriyle kavramları adım adım inceleyebilirsin." aria-describedby="ld-new-tab-cpu-tr">
               <title id="ld-new-tab-cpu-tr">Yeni sekmede açılır</title>
               <rect x="610" y="160" width="80" height="54" rx="7"/>
               <text x="650" y="186" class="ld-code">CPU</text>
               <text x="650" y="205" class="ld-label"><tspan x="650" dy="0">İşlemci</tspan></text>
             </a>
-            <a href="https://aserdargun.com/gpu/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="gpu" data-learning-role="foundation" aria-label="GPU GPU Kernel Engineering — Kernel Atlas. CUDA, Triton, GPU belleği, LLM işleçleri, doğruluk, profil çıkarma, çıkarım ve çoklu GPU sistemleri için iki dilli, etkileşimli 12 haftalık atlas." aria-describedby="ld-new-tab-gpu-tr">
+            <a href="https://aserdargun.com/gpu/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="gpu" data-learning-role="foundation" aria-label="GPU GPU Kernel Engineering — Kernel Atlas. CUDA, Triton, GPU belleği, LLM işleçleri, doğruluk, profil çıkarma, çıkarım ve çoklu GPU sistemleri için iki dilli, etkileşimli 12 haftalık atlas." aria-describedby="ld-new-tab-gpu-tr">
               <title id="ld-new-tab-gpu-tr">Yeni sekmede açılır</title>
               <rect x="699" y="160" width="80" height="54" rx="7"/>
               <text x="739" y="186" class="ld-code">GPU</text>
               <text x="739" y="205" class="ld-label"><tspan x="739" dy="0">Çekirdek</tspan></text>
             </a>
-            <a href="https://aserdargun.com/rtx/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="rtx" data-learning-role="foundation" aria-label="RTX RTX Spark Atlas — N1X 128 GB. Arm CPU, Blackwell GPU, NVLink-C2C ve 128 GB birleşik belleği iki dilli Blender ve Three.js atlasında keşfet. Bileşenleri seç, katmanları ayır ve veri akışlarını canlandır. NVIDIA belgelerine dayalı temsili eğitim modelidir; ölçülü fiziksel blueprint değildir." aria-describedby="ld-new-tab-rtx-tr">
+            <a href="https://aserdargun.com/rtx/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="rtx" data-learning-role="foundation" aria-label="RTX RTX Spark Atlas — N1X 128 GB. Arm CPU, Blackwell GPU, NVLink-C2C ve 128 GB birleşik belleği iki dilli Blender ve Three.js atlasında keşfet. Bileşenleri seç, katmanları ayır ve veri akışlarını canlandır. NVIDIA belgelerine dayalı temsili eğitim modelidir; ölçülü fiziksel blueprint değildir." aria-describedby="ld-new-tab-rtx-tr">
               <title id="ld-new-tab-rtx-tr">Yeni sekmede açılır</title>
               <rect x="788" y="160" width="80" height="54" rx="7"/>
               <text x="828" y="186" class="ld-code">RTX</text>
               <text x="828" y="205" class="ld-label"><tspan x="828" dy="0">N1X 128GB</tspan></text>
             </a>
-            <a href="https://aserdargun.com/pol/" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="pol" data-learning-role="learning-tool" data-learning-parent="gpu" aria-label="POL POL — Programlama Dilleri. GPU alt uygulaması. İngilizce arayüzle aynı görevleri programlama dilleri arasında karşılaştır: tipler, bellek, paradigmalar ve eşzamanlılık. GPU öğrenimini destekleyen programlama temelleri; kapsamı GPU ile sınırlı değil. Çalıştırılan örnekler ile elle incelenen örnekler ayrı tutulur." aria-describedby="ld-new-tab-pol-tr">
+            <a href="https://aserdargun.com/pol/" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="pol" data-learning-role="learning-tool" data-learning-parent="gpu" aria-label="POL POL — Programlama Dilleri. GPU alt uygulaması. İngilizce arayüzle aynı görevleri programlama dilleri arasında karşılaştır: tipler, bellek, paradigmalar ve eşzamanlılık. GPU öğrenimini destekleyen programlama temelleri; kapsamı GPU ile sınırlı değil. Çalıştırılan örnekler ile elle incelenen örnekler ayrı tutulur." aria-describedby="ld-new-tab-pol-tr">
               <title id="ld-new-tab-pol-tr">Yeni sekmede açılır</title>
               <rect x="610" y="222" width="78" height="49" rx="7"/>
               <text x="649" y="243.5" class="ld-code">POL</text>
               <text x="649" y="262.5" class="ld-label"><tspan x="649" dy="0">Kod</tspan></text>
             </a>
-            <a href="https://aserdargun.com/gex/anatomy?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="gex" data-learning-role="practice-lab" data-learning-parent="gpu" aria-label="GEX GPU Yürütme Gezgini. GPU alt uygulaması. Altı etkileşimli dersle GPU anatomisini, kernel başlatmayı, warp maskelerini, bellek erişimini ve matris bloklarını izle. Sonuçlar profil ölçümünden değil, eğitim amaçlı yürütme modelinden gelir." aria-describedby="ld-new-tab-gex-tr">
+            <a href="https://aserdargun.com/gex/anatomy?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="gex" data-learning-role="practice-lab" data-learning-parent="gpu" aria-label="GEX GPU Yürütme Gezgini. GPU alt uygulaması. Altı etkileşimli dersle GPU anatomisini, kernel başlatmayı, warp maskelerini, bellek erişimini ve matris bloklarını izle. Sonuçlar profil ölçümünden değil, eğitim amaçlı yürütme modelinden gelir." aria-describedby="ld-new-tab-gex-tr">
               <title id="ld-new-tab-gex-tr">Yeni sekmede açılır</title>
               <rect x="699" y="222" width="78" height="49" rx="7"/>
               <text x="738" y="243.5" class="ld-code">GEX</text>
               <text x="738" y="262.5" class="ld-label"><tspan x="738" dy="0">GPU lab</tspan></text>
             </a>
-            <a href="https://aserdargun.com/vis/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="vis" data-learning-role="atlas" aria-label="VIS Bilgisayarlı Görü Bilgi Bankası. Yedi algı katmanında birincil kaynaklara bağlı bilgisayarlı görü alan rehberi; her katman ne için olmadığını da söyler ve yanında aynı fikirleri piksel başına cevap anahtarına karşı ölçen deterministik bir laboratuvar bulunur. Bilgi bankası açıklar ve kaynak gösterir; laboratuvar ölçer. Klasik operatörler, çalışma anında eğitilen bir CNN, monoküler derinlik ipuçları ve optik akış varsayılan CPU yolunda, mevcutsa dürüstçe yoklanan WebGPU yolunda çalışır." aria-describedby="ld-new-tab-vis-tr">
+            <a href="https://aserdargun.com/vis/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="vis" data-learning-role="atlas" aria-label="VIS Bilgisayarlı Görü Bilgi Bankası. Yedi algı katmanında birincil kaynaklara bağlı bilgisayarlı görü alan rehberi; her katman ne için olmadığını da söyler ve yanında aynı fikirleri piksel başına cevap anahtarına karşı ölçen deterministik bir laboratuvar bulunur. Bilgi bankası açıklar ve kaynak gösterir; laboratuvar ölçer. Klasik operatörler, çalışma anında eğitilen bir CNN, monoküler derinlik ipuçları ve optik akış varsayılan CPU yolunda, mevcutsa dürüstçe yoklanan WebGPU yolunda çalışır." aria-describedby="ld-new-tab-vis-tr">
               <title id="ld-new-tab-vis-tr">Yeni sekmede açılır</title>
               <rect x="919" y="160" width="240" height="54" rx="7"/>
               <text x="1039" y="186" class="ld-code">VIS</text>
               <text x="1039" y="205" class="ld-label"><tspan x="1039" dy="0">Görü bilgi bankası</tspan></text>
             </a>
-            <a href="https://aserdargun.com/cvl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="cvl" data-learning-role="practice-lab" data-learning-parent="vis" aria-label="CVL CVL — Bilgisayarlı Görü Laboratuvarı. VIS alt uygulaması. Sekiz bilgisayarlı görü katmanını, sentetik sahnenin aynı geçişinde çizilen piksel cevap anahtarına karşı ölçen deterministik laboratuvar. Klasik operatörler, çalışma anında eğitilen konvolüsyonlu ağ, monoküler derinlik ipuçları ve seyreltik optik akış varsayılan olarak f64 CPU yolunda, adapter varsa dürüstçe yoklanan WebGPU yolunda çalışır. VIS bilgi bankası açıklar; CVL ölçer." aria-describedby="ld-new-tab-cvl-tr">
+            <a href="https://aserdargun.com/cvl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="cvl" data-learning-role="practice-lab" data-learning-parent="vis" aria-label="CVL CVL — Bilgisayarlı Görü Laboratuvarı. VIS alt uygulaması. Sekiz bilgisayarlı görü katmanını, sentetik sahnenin aynı geçişinde çizilen piksel cevap anahtarına karşı ölçen deterministik laboratuvar. Klasik operatörler, çalışma anında eğitilen konvolüsyonlu ağ, monoküler derinlik ipuçları ve seyreltik optik akış varsayılan olarak f64 CPU yolunda, adapter varsa dürüstçe yoklanan WebGPU yolunda çalışır. VIS bilgi bankası açıklar; CVL ölçer." aria-describedby="ld-new-tab-cvl-tr">
               <title id="ld-new-tab-cvl-tr">Yeni sekmede açılır</title>
               <rect x="929" y="222" width="220" height="49" rx="7"/>
               <text x="1039" y="243.5" class="ld-code">CVL</text>
               <text x="1039" y="262.5" class="ld-label"><tspan x="1039" dy="0">Görü laboratuvarı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/usl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="usl" data-learning-role="adapt" aria-label="USL Unsloth Studio Learning Atlas. LoRA/QLoRA, veri setleri, değerlendirme ve yerel dağıtım için sekiz ders, 12 haftalık yol, öğretici laboratuvarlar ve geçmiş deney kanıtları sunan iki dilli atlas. Canlı GPU veya eğitim yoktur; ADP, uyarlama pratiğini sentetik deneylerle genişletir." aria-describedby="ld-new-tab-usl-tr">
+            <a href="https://aserdargun.com/usl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="usl" data-learning-role="adapt" aria-label="USL Unsloth Studio Learning Atlas. LoRA/QLoRA, veri setleri, değerlendirme ve yerel dağıtım için sekiz ders, 12 haftalık yol, öğretici laboratuvarlar ve geçmiş deney kanıtları sunan iki dilli atlas. Canlı GPU veya eğitim yoktur; ADP, uyarlama pratiğini sentetik deneylerle genişletir." aria-describedby="ld-new-tab-usl-tr">
               <title id="ld-new-tab-usl-tr">Yeni sekmede açılır</title>
               <rect x="610" y="334" width="258" height="54" rx="7"/>
               <text x="739" y="360" class="ld-code">USL</text>
               <text x="739" y="379" class="ld-label"><tspan x="739" dy="0">Model uyarlaması</tspan></text>
             </a>
-            <a href="https://aserdargun.com/adp/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="adp" data-learning-role="practice-lab" data-learning-parent="usl" aria-label="ADP ADP — Model Uyarlama Laboratuvarı. USL alt uygulaması. Full FT, LoRA ve QLoRA yöntemlerini parametre sayıları, bellek tahminleri, veri hazırlığı ve sentetik eğitim/değerlendirme deneyleriyle keşfet. USL uyarlamanın temelini sunar; isteğe bağlı DCL aktarımı eğitim amaçlı iş yükü bilgilerini dağıtım planlamasına taşır. Gerçek model eğitilmez veya yayına alınmaz." aria-describedby="ld-new-tab-adp-tr">
+            <a href="https://aserdargun.com/adp/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="adp" data-learning-role="practice-lab" data-learning-parent="usl" aria-label="ADP ADP — Model Uyarlama Laboratuvarı. USL alt uygulaması. Full FT, LoRA ve QLoRA yöntemlerini parametre sayıları, bellek tahminleri, veri hazırlığı ve sentetik eğitim/değerlendirme deneyleriyle keşfet. USL uyarlamanın temelini sunar; isteğe bağlı DCL aktarımı eğitim amaçlı iş yükü bilgilerini dağıtım planlamasına taşır. Gerçek model eğitilmez veya yayına alınmaz." aria-describedby="ld-new-tab-adp-tr">
               <title id="ld-new-tab-adp-tr">Yeni sekmede açılır</title>
               <rect x="612" y="396" width="254" height="49" rx="7"/>
               <text x="739" y="417.5" class="ld-code">ADP</text>
               <text x="739" y="436.5" class="ld-label"><tspan x="739" dy="0">Model uyarlama</tspan></text>
             </a>
-            <a href="https://aserdargun.com/hns/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="hns" data-learning-role="harness" aria-label="HNS Harness Engineering Observatory. Çalıştırma, araçlar, bağlam, yaşam döngüsü, gözlemlenebilirlik, doğrulama ve yönetişimden oluşan yedi ajan sistemi katmanını karşılaştıran iki dilli, kaynaklı gözlemevi. Kanıt ve editoryal yorum ayrıdır; evrensel sıralama üretmez." aria-describedby="ld-new-tab-hns-tr">
+            <a href="https://aserdargun.com/hns/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="hns" data-learning-role="harness" aria-label="HNS Harness Engineering Observatory. Çalıştırma, araçlar, bağlam, yaşam döngüsü, gözlemlenebilirlik, doğrulama ve yönetişimden oluşan yedi ajan sistemi katmanını karşılaştıran iki dilli, kaynaklı gözlemevi. Kanıt ve editoryal yorum ayrıdır; evrensel sıralama üretmez." aria-describedby="ld-new-tab-hns-tr">
               <title id="ld-new-tab-hns-tr">Yeni sekmede açılır</title>
               <rect x="310" y="508" width="858" height="53" rx="7"/>
               <text x="739" y="533.5" class="ld-code">HNS</text>
               <text x="739" y="552.5" class="ld-label"><tspan x="739" dy="0">Harness mühendisliği</tspan></text>
             </a>
-            <a href="https://aserdargun.com/arl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="arl" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="ARL ARL — Ajan Çalışma Zamanı Laboratuvarı. HNS alt uygulaması. Deterministik bir ajan yürütmesini harness, bağlam, güvenlik ve değerlendirme açısından incele. Araç kullanımını, kanıtları ve tek kullanımlık onayı keşfet; tüm eylemler simülasyon içinde kalır." aria-describedby="ld-new-tab-arl-tr">
+            <a href="https://aserdargun.com/arl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="arl" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="ARL ARL — Ajan Çalışma Zamanı Laboratuvarı. HNS alt uygulaması. Deterministik bir ajan yürütmesini harness, bağlam, güvenlik ve değerlendirme açısından incele. Araç kullanımını, kanıtları ve tek kullanımlık onayı keşfet; tüm eylemler simülasyon içinde kalır." aria-describedby="ld-new-tab-arl-tr">
               <title id="ld-new-tab-arl-tr">Yeni sekmede açılır</title>
               <rect x="310" y="572" width="132" height="68" rx="7"/>
               <text x="376" y="603" class="ld-code">ARL</text>
               <text x="376" y="622" class="ld-label"><tspan x="376" dy="0">Ajan çalışma zamanı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/dpl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="dpl" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="DPL DPL — Karar Düzlemi Laboratuvarı. HNS alt uygulaması. Karar düzlemi için bağımsız, deterministik simülasyon: kısa yolu seç, ek değerlendirme yap, kanıt iste, onay bekle, çekimser kal veya eylemi engelle." aria-describedby="ld-new-tab-dpl-tr">
+            <a href="https://aserdargun.com/dpl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="dpl" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="DPL DPL — Karar Düzlemi Laboratuvarı. HNS alt uygulaması. Karar düzlemi için bağımsız, deterministik simülasyon: kısa yolu seç, ek değerlendirme yap, kanıt iste, onay bekle, çekimser kal veya eylemi engelle." aria-describedby="ld-new-tab-dpl-tr">
               <title id="ld-new-tab-dpl-tr">Yeni sekmede açılır</title>
               <rect x="450" y="572" width="132" height="68" rx="7"/>
               <text x="516" y="603" class="ld-code">DPL</text>
               <text x="516" y="622" class="ld-label"><tspan x="516" dy="0">Karar düzlemi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/cul/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="cul" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="CUL CUL — Bilgisayar Kullanımı Laboratuvarı. HNS alt uygulaması. Gözlemle, eyleme geç, doğrula: hedefleme, onay ve sonuç denetimini tek bir kontrollü tarayıcı ortamında tutan sentetik bilgisayar kullanımı senaryoları." aria-describedby="ld-new-tab-cul-tr">
+            <a href="https://aserdargun.com/cul/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="cul" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="CUL CUL — Bilgisayar Kullanımı Laboratuvarı. HNS alt uygulaması. Gözlemle, eyleme geç, doğrula: hedefleme, onay ve sonuç denetimini tek bir kontrollü tarayıcı ortamında tutan sentetik bilgisayar kullanımı senaryoları." aria-describedby="ld-new-tab-cul-tr">
               <title id="ld-new-tab-cul-tr">Yeni sekmede açılır</title>
               <rect x="590" y="572" width="132" height="68" rx="7"/>
               <text x="656" y="595.5" class="ld-code">CUL</text>
               <text x="656" y="614.5" class="ld-label"><tspan x="656" dy="0">Bilgisayar</tspan><tspan x="656" dy="15">kullanımı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/agr/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="agr" data-learning-role="decision-lab" data-learning-parent="hns" aria-label="AGR Agora. HNS alt uygulaması. OpenRouter’ın ücretsiz modellerinden oluşan bir müzakere paneli. Her üye öneriyi önce tek başına yanıtlıyor, sonra diğer koltuklara isimleriyle cevap veriyor, karşı çıkanlar bir kez daha çağrılıyor. Agora sayımı kendisi yapıyor ve panelin uzlaşıp uzlaşmadığını önceden ilan ettiği bir eşikle bildiriyor. Uzlaşı, uzlaşı olarak raporlanır; asla doğruluk olarak değil." aria-describedby="ld-new-tab-agr-tr">
+            <a href="https://aserdargun.com/agr/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="agr" data-learning-role="decision-lab" data-learning-parent="hns" aria-label="AGR Agora. HNS alt uygulaması. OpenRouter’ın ücretsiz modellerinden oluşan bir müzakere paneli. Her üye öneriyi önce tek başına yanıtlıyor, sonra diğer koltuklara isimleriyle cevap veriyor, karşı çıkanlar bir kez daha çağrılıyor. Agora sayımı kendisi yapıyor ve panelin uzlaşıp uzlaşmadığını önceden ilan ettiği bir eşikle bildiriyor. Uzlaşı, uzlaşı olarak raporlanır; asla doğruluk olarak değil." aria-describedby="ld-new-tab-agr-tr">
               <title id="ld-new-tab-agr-tr">Yeni sekmede açılır</title>
               <rect x="730" y="572" width="132" height="68" rx="7"/>
               <text x="796" y="595.5" class="ld-code">AGR</text>
               <text x="796" y="614.5" class="ld-label"><tspan x="796" dy="0">Ücretsiz model</tspan><tspan x="796" dy="15">paneli</tspan></text>
             </a>
-            <a href="https://aserdargun.com/aos/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="aos" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="AOS Ajan İşletim Sistemi. HNS alt uygulaması. Hedef ajan işletim sistemi mimarisini anlatan kamusal rehber: yerel modeller, izole bir bilgisayar, açık durum ve insan kontrolü." aria-describedby="ld-new-tab-aos-tr">
+            <a href="https://aserdargun.com/aos/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="aos" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="AOS Ajan İşletim Sistemi. HNS alt uygulaması. Hedef ajan işletim sistemi mimarisini anlatan kamusal rehber: yerel modeller, izole bir bilgisayar, açık durum ve insan kontrolü." aria-describedby="ld-new-tab-aos-tr">
               <title id="ld-new-tab-aos-tr">Yeni sekmede açılır</title>
               <rect x="870" y="572" width="132" height="68" rx="7"/>
               <text x="936" y="595.5" class="ld-code">AOS</text>
               <text x="936" y="614.5" class="ld-label"><tspan x="936" dy="0">Ajan işletim</tspan><tspan x="936" dy="15">sistemi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/rsi/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="rsi" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="RSI Özyinelemeli Kendini Geliştirme. HNS alt uygulaması. Bilyeleri ayır, ardından yeni ayarları öneren yöntemi değiştir. Eşit deneme hakkıyla iki aramayı karşılaştır ve seçtiğin ayarı yeni örneklerle sına." aria-describedby="ld-new-tab-rsi-tr">
+            <a href="https://aserdargun.com/rsi/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="rsi" data-learning-role="practice-lab" data-learning-parent="hns" aria-label="RSI Özyinelemeli Kendini Geliştirme. HNS alt uygulaması. Bilyeleri ayır, ardından yeni ayarları öneren yöntemi değiştir. Eşit deneme hakkıyla iki aramayı karşılaştır ve seçtiğin ayarı yeni örneklerle sına." aria-describedby="ld-new-tab-rsi-tr">
               <title id="ld-new-tab-rsi-tr">Yeni sekmede açılır</title>
               <rect x="1010" y="572" width="158" height="68" rx="7"/>
               <text x="1089" y="595.5" class="ld-code">RSI</text>
               <text x="1089" y="614.5" class="ld-label"><tspan x="1089" dy="0">Özyinelemeli Kendini</tspan><tspan x="1089" dy="15">Geliştirme</tspan></text>
             </a>
-            <a href="https://aserdargun.com/ctx/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="ctx" data-learning-role="context" aria-label="CTX Bağlam ve Bilgi Mühendisliği. Model yanıtından önce çalışan bilgi sistemini alım ve erişimden alıntılama, önbellekleme ve belleğe kadar tasarlamaya yarayan iki dilli, kaynaklı alan rehberi." aria-describedby="ld-new-tab-ctx-tr">
+            <a href="https://aserdargun.com/ctx/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="ctx" data-learning-role="context" aria-label="CTX Bağlam ve Bilgi Mühendisliği. Model yanıtından önce çalışan bilgi sistemini alım ve erişimden alıntılama, önbellekleme ve belleğe kadar tasarlamaya yarayan iki dilli, kaynaklı alan rehberi." aria-describedby="ld-new-tab-ctx-tr">
               <title id="ld-new-tab-ctx-tr">Yeni sekmede açılır</title>
               <rect x="636" y="706" width="206" height="46" rx="7"/>
               <text x="739" y="728" class="ld-code">CTX</text>
               <text x="739" y="747" class="ld-label"><tspan x="739" dy="0">Bağlam · bilgi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/mem/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="mem" data-learning-role="practice-lab" data-learning-parent="ctx" aria-label="MEM MEM — Ajan Belleği Laboratuvarı. CTX alt uygulaması. Ajan belleğini altı sentetik senaryo ve üç bellek politikasında keşfet: geri çağırma, kaynak ve sürüm bağları, düzeltme, süre sonu, silme ve JSON dışa aktarımı." aria-describedby="ld-new-tab-mem-tr">
+            <a href="https://aserdargun.com/mem/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="mem" data-learning-role="practice-lab" data-learning-parent="ctx" aria-label="MEM MEM — Ajan Belleği Laboratuvarı. CTX alt uygulaması. Ajan belleğini altı sentetik senaryo ve üç bellek politikasında keşfet: geri çağırma, kaynak ve sürüm bağları, düzeltme, süre sonu, silme ve JSON dışa aktarımı." aria-describedby="ld-new-tab-mem-tr">
               <title id="ld-new-tab-mem-tr">Yeni sekmede açılır</title>
               <rect x="638" y="762" width="202" height="49" rx="7"/>
               <text x="739" y="783.5" class="ld-code">MEM</text>
               <text x="739" y="802.5" class="ld-label"><tspan x="739" dy="0">Ajan belleği</tspan></text>
             </a>
-            <a href="https://aserdargun.com/sec/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="sec" data-learning-role="security" aria-label="SEC AI Sistemleri Güvenlik Gözlemevi. Model niyetinden kimliğe, yetkilendirmeye, kısıtlı eyleme, denetime ve olay sonrası toparlanmaya kadar AI ajanlarına duyulan güveni izleyen iki dilli, kanıt duyarlı gözlemevi." aria-describedby="ld-new-tab-sec-tr">
+            <a href="https://aserdargun.com/sec/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="sec" data-learning-role="security" aria-label="SEC AI Sistemleri Güvenlik Gözlemevi. Model niyetinden kimliğe, yetkilendirmeye, kısıtlı eyleme, denetime ve olay sonrası toparlanmaya kadar AI ajanlarına duyulan güveni izleyen iki dilli, kanıt duyarlı gözlemevi." aria-describedby="ld-new-tab-sec-tr">
               <title id="ld-new-tab-sec-tr">Yeni sekmede açılır</title>
               <rect x="383" y="727.5" width="180" height="60" rx="7"/>
               <text x="473" y="756.5" class="ld-code">SEC</text>
               <text x="473" y="775.5" class="ld-label"><tspan x="473" dy="0">Güven · güvenlik</tspan></text>
             </a>
-            <a href="https://aserdargun.com/evl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="evl" data-learning-role="evaluation" aria-label="EVL AI Değerlendirme ve Güvenilirlik Laboratuvarı. Çıktı, izlenen yol, sonuç, sağlamlık, güvenlik ve operasyon katmanlarında değerlendirme sözleşmeleriyle belirlenebilir AI sürüm kararları üretmeye yarayan iki dilli, kanıt duyarlı çalışma alanı." aria-describedby="ld-new-tab-evl-tr">
+            <a href="https://aserdargun.com/evl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="evl" data-learning-role="evaluation" aria-label="EVL AI Değerlendirme ve Güvenilirlik Laboratuvarı. Çıktı, izlenen yol, sonuç, sağlamlık, güvenlik ve operasyon katmanlarında değerlendirme sözleşmeleriyle belirlenebilir AI sürüm kararları üretmeye yarayan iki dilli, kanıt duyarlı çalışma alanı." aria-describedby="ld-new-tab-evl-tr">
               <title id="ld-new-tab-evl-tr">Yeni sekmede açılır</title>
               <rect x="908" y="727.5" width="194" height="60" rx="7"/>
               <text x="1005" y="756.5" class="ld-code">EVL</text>
               <text x="1005" y="775.5" class="ld-label"><tspan x="1005" dy="0">Değerlendirme</tspan></text>
             </a>
-            <a href="https://aserdargun.com/lcl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="lcl" data-learning-role="deployment" data-learning-plane="deployment" aria-label="LCL Local Compute Lab. Açık ağırlıklı model gereksinimlerini NVIDIA, AMD ve Apple cihazlarıyla eşleştiren iki dilli, kaynaklı çalışma alanı. Tarihli fiyat gözlemlerini, bellek varsayımlarını, uyumluluk kanıtlarını ve kavram kartlarını incele; ortak DCL laboratuvarında yerel ve bulut dağıtım varsayımlarını karşılaştır." aria-describedby="ld-new-tab-lcl-tr">
+            <a href="https://aserdargun.com/lcl/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="lcl" data-learning-role="deployment" data-learning-plane="deployment" aria-label="LCL Local Compute Lab. Açık ağırlıklı model gereksinimlerini NVIDIA, AMD ve Apple cihazlarıyla eşleştiren iki dilli, kaynaklı çalışma alanı. Tarihli fiyat gözlemlerini, bellek varsayımlarını, uyumluluk kanıtlarını ve kavram kartlarını incele; ortak DCL laboratuvarında yerel ve bulut dağıtım varsayımlarını karşılaştır." aria-describedby="ld-new-tab-lcl-tr">
               <title id="ld-new-tab-lcl-tr">Yeni sekmede açılır</title>
               <rect x="511" y="873" width="222" height="54" rx="7"/>
               <text x="622" y="899" class="ld-code">LCL</text>
               <text x="622" y="918" class="ld-label"><tspan x="622" dy="0">Yerel hesaplama</tspan></text>
             </a>
-            <a href="https://aserdargun.com/dcl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="dcl" data-learning-role="decision-lab" data-learning-parents="cld lcl" aria-label="DCL Dağıtım Karar Laboratuvarı. CLD + LCL ortak laboratuvarı. CLD ve LCL’nin ortak laboratuvarı. Yerel donanım, bulut GPU, yönetilen çıkarım ve token API seçeneklerini iş yükü, bellek, gizlilik ve maliyet varsayımlarıyla karşılaştır. Kesin kısıtlar ve eğitim amaçlı tahminler koşullu kararları açıklar; canlı fiyat veya evrensel kazanan iddiası yoktur." aria-describedby="ld-new-tab-dcl-tr">
+            <a href="https://aserdargun.com/dcl/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="dcl" data-learning-role="decision-lab" data-learning-parents="cld lcl" aria-label="DCL Dağıtım Karar Laboratuvarı. CLD + LCL ortak laboratuvarı. CLD ve LCL’nin ortak laboratuvarı. Yerel donanım, bulut GPU, yönetilen çıkarım ve token API seçeneklerini iş yükü, bellek, gizlilik ve maliyet varsayımlarıyla karşılaştır. Kesin kısıtlar ve eğitim amaçlı tahminler koşullu kararları açıklar; canlı fiyat veya evrensel kazanan iddiası yoktur." aria-describedby="ld-new-tab-dcl-tr">
               <title id="ld-new-tab-dcl-tr">Yeni sekmede açılır</title>
               <rect x="633" y="935" width="212" height="49" rx="7"/>
               <text x="739" y="956.5" class="ld-code">DCL</text>
               <text x="739" y="975.5" class="ld-label"><tspan x="739" dy="0">Ortak laboratuvar</tspan></text>
             </a>
-            <a href="https://aserdargun.com/cld/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="cld" data-learning-role="deployment" data-learning-plane="deployment" aria-label="CLD Bulut Sağlayıcı Maliyet Karşılaştırması. Sekiz sağlayıcının 41 teklifini altı senaryoda karşılaştır. Aylık maliyeti hesapla, 23 ücretsiz kullanım koşulunu incele ve kur seçimini dene." aria-describedby="ld-new-tab-cld-tr">
+            <a href="https://aserdargun.com/cld/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="cld" data-learning-role="deployment" data-learning-plane="deployment" aria-label="CLD Bulut Sağlayıcı Maliyet Karşılaştırması. Sekiz sağlayıcının 41 teklifini altı senaryoda karşılaştır. Aylık maliyeti hesapla, 23 ücretsiz kullanım koşulunu incele ve kur seçimini dene." aria-describedby="ld-new-tab-cld-tr">
               <title id="ld-new-tab-cld-tr">Yeni sekmede açılır</title>
               <rect x="745" y="873" width="222" height="54" rx="7"/>
               <text x="856" y="899" class="ld-code">CLD</text>
               <text x="856" y="918" class="ld-label"><tspan x="856" dy="0">Bulut dağıtımı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/wfm/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="wfm" data-learning-role="world" aria-label="WFM World Models Atlas. Dünya modellerinin algı, tahmin, planlama ve eylem arasındaki rolünü birincil kaynaklar üzerinden izleyen yaşayan bir araştırma atlası." aria-describedby="ld-new-tab-wfm-tr">
+            <a href="https://aserdargun.com/wfm/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="wfm" data-learning-role="world" aria-label="WFM World Models Atlas. Dünya modellerinin algı, tahmin, planlama ve eylem arasındaki rolünü birincil kaynaklar üzerinden izleyen yaşayan bir araştırma atlası." aria-describedby="ld-new-tab-wfm-tr">
               <title id="ld-new-tab-wfm-tr">Yeni sekmede açılır</title>
               <rect x="312" y="1044" width="354" height="46" rx="7"/>
               <text x="489" y="1066" class="ld-code">WFM</text>
               <text x="489" y="1085" class="ld-label"><tspan x="489" dy="0">Dünya modelleri</tspan></text>
             </a>
-            <a href="https://aserdargun.com/wml/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="wml" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="WML Dünya Modeli Laboratuvarı. WFM alt uygulaması. WFM’nin deney laboratuvarında gözlemi, inancı, tahmini, planlamayı ve alternatif eylem dallarını keşfet. Elle tanımlanmış üç tahmin modelini simüle edilen dünyayla karşılaştır; bunlar eğitilmiş temel modeller değildir." aria-describedby="ld-new-tab-wml-tr">
+            <a href="https://aserdargun.com/wml/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="wml" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="WML Dünya Modeli Laboratuvarı. WFM alt uygulaması. WFM’nin deney laboratuvarında gözlemi, inancı, tahmini, planlamayı ve alternatif eylem dallarını keşfet. Elle tanımlanmış üç tahmin modelini simüle edilen dünyayla karşılaştır; bunlar eğitilmiş temel modeller değildir." aria-describedby="ld-new-tab-wml-tr">
               <title id="ld-new-tab-wml-tr">Yeni sekmede açılır</title>
               <rect x="312" y="1095" width="89" height="57" rx="7"/>
               <text x="356.5" y="1113" class="ld-code">WML</text>
               <text x="356.5" y="1132" class="ld-label"><tspan x="356.5" dy="0">Model</tspan><tspan x="356.5" dy="15">atölyesi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/jpa/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="jpa" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="JPA JEPA Lab. WFM alt uygulaması. Bir görüntünün gizli bölümünü tahmin et, küçük bir modeli hareket örnekleriyle eğit ve bir simülasyonda eylemleri karşılaştır. JEPA’yı üç seviyede, makaleler, öncüler ve sözlükle keşfet. Deneyler tarayıcıda çalışır ve önceden eğitilmiş ağırlık kullanmaz." aria-describedby="ld-new-tab-jpa-tr">
+            <a href="https://aserdargun.com/jpa/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="jpa" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="JPA JEPA Lab. WFM alt uygulaması. Bir görüntünün gizli bölümünü tahmin et, küçük bir modeli hareket örnekleriyle eğit ve bir simülasyonda eylemleri karşılaştır. JEPA’yı üç seviyede, makaleler, öncüler ve sözlükle keşfet. Deneyler tarayıcıda çalışır ve önceden eğitilmiş ağırlık kullanmaz." aria-describedby="ld-new-tab-jpa-tr">
               <title id="ld-new-tab-jpa-tr">Yeni sekmede açılır</title>
               <rect x="409" y="1095" width="77" height="57" rx="7"/>
               <text x="447.5" y="1120.5" class="ld-code">JPA</text>
               <text x="447.5" y="1139.5" class="ld-label"><tspan x="447.5" dy="0">JEPA Lab</tspan></text>
             </a>
-            <a href="https://aserdargun.com/prh/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="prh" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="PRH Platonik Temsil Teoremi. WFM alt uygulaması. Aynı dünyanın iki görünümünü JEPA ile karşılaştır. İki sahneyi hizalayıp kalan altısını sına. Çiftleri değiştir, yansımayı dene ve teoremin hangi koşullara dayandığını gör." aria-describedby="ld-new-tab-prh-tr">
+            <a href="https://aserdargun.com/prh/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="prh" data-learning-role="practice-lab" data-learning-parent="wfm" aria-label="PRH Platonik Temsil Teoremi. WFM alt uygulaması. Aynı dünyanın iki görünümünü JEPA ile karşılaştır. İki sahneyi hizalayıp kalan altısını sına. Çiftleri değiştir, yansımayı dene ve teoremin hangi koşullara dayandığını gör." aria-describedby="ld-new-tab-prh-tr">
               <title id="ld-new-tab-prh-tr">Yeni sekmede açılır</title>
               <rect x="494" y="1095" width="172" height="57" rx="7"/>
               <text x="580" y="1120.5" class="ld-code">PRH</text>
               <text x="580" y="1139.5" class="ld-label"><tspan x="580" dy="0">Platonik Temsil Teoremi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/swi/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="swi" data-learning-role="collective" aria-label="SWI SWI — Sürü Zekâsı. Sekiz biyoloji dosyası, seçilmiş 21 çalışma ve sekiz statik ajan deney şablonu sunan iki dilli sürü zekâsı atlası. SWI gözlemler ve açıklar; koloni simülasyonları ANT ve BEE’ye aittir. Reçeteler ajan çalıştırmadan Markdown/JSON üretir; gündem tarayıcıda kalır." aria-describedby="ld-new-tab-swi-tr">
+            <a href="https://aserdargun.com/swi/tr/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="swi" data-learning-role="collective" aria-label="SWI SWI — Sürü Zekâsı. Sekiz biyoloji dosyası, seçilmiş 21 çalışma ve sekiz statik ajan deney şablonu sunan iki dilli sürü zekâsı atlası. SWI gözlemler ve açıklar; koloni simülasyonları ANT ve BEE’ye aittir. Reçeteler ajan çalıştırmadan Markdown/JSON üretir; gündem tarayıcıda kalır." aria-describedby="ld-new-tab-swi-tr">
               <title id="ld-new-tab-swi-tr">Yeni sekmede açılır</title>
               <rect x="843" y="1045" width="293" height="47" rx="7"/>
               <text x="989.5" y="1067.5" class="ld-code">SWI</text>
               <text x="989.5" y="1086.5" class="ld-label"><tspan x="989.5" dy="0">Sürü zekâsı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/ant/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="ant" data-learning-role="colony-lab" data-learning-parent="swi" aria-label="ANT ANT — Karınca Kolonisi Zekâ Laboratuvarı. SWI alt uygulaması. SWI’ye eşlik eden karınca kolonisi laboratuvarı: bir tekrarlanabilir deney, üç rehberli çalışma ve deney kaydı tekrarı. Yerel kuralları, besin feromonu izlerini ve sönümü incele. Yuva kimyasalı gözlem içindir; dönen karıncalar idealize yol bütünlemesi kullanır. Türe kalibrasyon veya en kısa yol garantisi yoktur; eşzamanlı A/B ileriki aşamadır." aria-describedby="ld-new-tab-ant-tr">
+            <a href="https://aserdargun.com/ant/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="ant" data-learning-role="colony-lab" data-learning-parent="swi" aria-label="ANT ANT — Karınca Kolonisi Zekâ Laboratuvarı. SWI alt uygulaması. SWI’ye eşlik eden karınca kolonisi laboratuvarı: bir tekrarlanabilir deney, üç rehberli çalışma ve deney kaydı tekrarı. Yerel kuralları, besin feromonu izlerini ve sönümü incele. Yuva kimyasalı gözlem içindir; dönen karıncalar idealize yol bütünlemesi kullanır. Türe kalibrasyon veya en kısa yol garantisi yoktur; eşzamanlı A/B ileriki aşamadır." aria-describedby="ld-new-tab-ant-tr">
               <title id="ld-new-tab-ant-tr">Yeni sekmede açılır</title>
               <rect x="844" y="1100" width="144" height="50" rx="7"/>
               <text x="916" y="1122" class="ld-code">ANT</text>
               <text x="916" y="1141" class="ld-label"><tspan x="916" dy="0">Karınca kolonisi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/bee/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="bee" data-learning-role="colony-lab" data-learning-parent="swi" aria-label="BEE BEE — Bal Arısı Kolektif Zekâ Laboratuvarı. SWI alt uygulaması. SWI araştırma ailesinde dört deterministik, iki dilli deney: yerel keşfi, bireysel hafızayı, dansla katılımı ve kaynak dağılımını aynı seed ile dansı kapalı kontrol, rehberli dersler ve JSON yeniden oynatma ile incele. Apis mellifera esinli eğitim modelidir; sonuçlar model birimleridir, saha ölçümü veya biyolojik tahmin değildir." aria-describedby="ld-new-tab-bee-tr">
+            <a href="https://aserdargun.com/bee/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="bee" data-learning-role="colony-lab" data-learning-parent="swi" aria-label="BEE BEE — Bal Arısı Kolektif Zekâ Laboratuvarı. SWI alt uygulaması. SWI araştırma ailesinde dört deterministik, iki dilli deney: yerel keşfi, bireysel hafızayı, dansla katılımı ve kaynak dağılımını aynı seed ile dansı kapalı kontrol, rehberli dersler ve JSON yeniden oynatma ile incele. Apis mellifera esinli eğitim modelidir; sonuçlar model birimleridir, saha ölçümü veya biyolojik tahmin değildir." aria-describedby="ld-new-tab-bee-tr">
               <title id="ld-new-tab-bee-tr">Yeni sekmede açılır</title>
               <rect x="996" y="1100" width="140" height="50" rx="7"/>
               <text x="1066" y="1122" class="ld-code">BEE</text>
               <text x="1066" y="1141" class="ld-label"><tspan x="1066" dy="0">Bal arısı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/itl/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="itl" data-learning-role="twin" aria-label="ITL Industrial Twin Lab. Hazırlanmış deterministik P-101 kanıt örnekleri sunan İngilizce araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur." aria-describedby="ld-new-tab-itl-tr">
+            <a href="https://aserdargun.com/itl/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="itl" data-learning-role="twin" aria-label="ITL Industrial Twin Lab. Hazırlanmış deterministik P-101 kanıt örnekleri sunan İngilizce araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur." aria-describedby="ld-new-tab-itl-tr">
               <title id="ld-new-tab-itl-tr">Yeni sekmede açılır</title>
               <rect x="571.5" y="1213" width="335" height="47" rx="7"/>
               <text x="739" y="1235.5" class="ld-code">ITL</text>
               <text x="739" y="1254.5" class="ld-label"><tspan x="739" dy="0">Endüstriyel ikiz laboratuvarı</tspan></text>
             </a>
-            <a href="https://aserdargun.com/pdt/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="pdt" data-learning-role="practice-lab" data-learning-parent="itl" aria-label="PDT P-101 Etkileşimli Dijital İkiz. ITL alt uygulaması. P-101’i dört görünüm, dokuz bileşen, sekiz sensör konumu ve beş kurgulanmış pompa durumuyla keşfet. Nitel sentetik sinyalleri karşılaştır; bu ITL eğitim uygulaması canlı telemetri veya ortak deney durumu içermez." aria-describedby="ld-new-tab-pdt-tr">
+            <a href="https://aserdargun.com/pdt/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="pdt" data-learning-role="practice-lab" data-learning-parent="itl" aria-label="PDT P-101 Etkileşimli Dijital İkiz. ITL alt uygulaması. P-101’i dört görünüm, dokuz bileşen, sekiz sensör konumu ve beş kurgulanmış pompa durumuyla keşfet. Nitel sentetik sinyalleri karşılaştır; bu ITL eğitim uygulaması canlı telemetri veya ortak deney durumu içermez." aria-describedby="ld-new-tab-pdt-tr">
               <title id="ld-new-tab-pdt-tr">Yeni sekmede açılır</title>
               <rect x="571.5" y="1268" width="163" height="64" rx="7"/>
               <text x="653" y="1289.5" class="ld-code">PDT</text>
               <text x="653" y="1308.5" class="ld-label"><tspan x="653" dy="0">P-101 etkileşimli</tspan><tspan x="653" dy="15">dijital ikiz</tspan></text>
             </a>
-            <a href="https://aserdargun.com/dtr/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="dtr" data-learning-role="practice-lab" data-learning-parent="itl" aria-label="DTR DTR — Dijital Üçüz Laboratuvarı. ITL alt uygulaması. Altı sentetik pompalama senaryosunda bağımsız ikizi, 60 saniyelik üç alternatifi, açık insan onayını, tahmin–sonuç karşılaştırmasını ve JSON deney kaydını incele. Açıklanabilir kurallarla tamamen tarayıcıda çalışır; LLM, saha telemetrisi veya makine komutu yoktur." aria-describedby="ld-new-tab-dtr-tr">
+            <a href="https://aserdargun.com/dtr/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="dtr" data-learning-role="practice-lab" data-learning-parent="itl" aria-label="DTR DTR — Dijital Üçüz Laboratuvarı. ITL alt uygulaması. Altı sentetik pompalama senaryosunda bağımsız ikizi, 60 saniyelik üç alternatifi, açık insan onayını, tahmin–sonuç karşılaştırmasını ve JSON deney kaydını incele. Açıklanabilir kurallarla tamamen tarayıcıda çalışır; LLM, saha telemetrisi veya makine komutu yoktur." aria-describedby="ld-new-tab-dtr-tr">
               <title id="ld-new-tab-dtr-tr">Yeni sekmede açılır</title>
               <rect x="743.5" y="1268" width="163" height="64" rx="7"/>
               <text x="825" y="1297" class="ld-code">DTR</text>
               <text x="825" y="1316" class="ld-label"><tspan x="825" dy="0">Dijital üçüz</tspan></text>
             </a>
-            <a href="https://aserdargun.com/eng/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="eng" data-learning-role="horizon" aria-label="ENG Open Humanoid Engineering. Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği İngilizce manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur." aria-describedby="ld-new-tab-eng-tr">
+            <a href="https://aserdargun.com/eng/" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="eng" data-learning-role="horizon" aria-label="ENG Open Humanoid Engineering. Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği İngilizce manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur." aria-describedby="ld-new-tab-eng-tr">
               <title id="ld-new-tab-eng-tr">Yeni sekmede açılır</title>
               <rect x="610" y="1395" width="258" height="54" rx="7"/>
               <text x="739" y="1421" class="ld-code">ENG</text>
               <text x="739" y="1440" class="ld-label"><tspan x="739" dy="0">İnsansı robot mühendisliği</tspan></text>
             </a>
-            <a href="https://aserdargun.com/hex/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-learning-app="hex" data-learning-role="practice-lab" data-learning-parent="eng" aria-label="HEX İnsansı Robot Mühendisliği Gezgini. ENG alt uygulaması. ENG’nin etkileşimli 3B öğrenme uygulamasında insansı robot yapısını, eklemleri, eyleyicileri, sensörleri ve güç/veri yollarını keşfet. Hareketler kinematik öğretim örnekleridir; dinamik veya donanım performansı iddiası taşımaz." aria-describedby="ld-new-tab-hex-tr">
+            <a href="https://aserdargun.com/hex/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-child" data-flow-app="hex" data-learning-role="practice-lab" data-learning-parent="eng" aria-label="HEX İnsansı Robot Mühendisliği Gezgini. ENG alt uygulaması. ENG’nin etkileşimli 3B öğrenme uygulamasında insansı robot yapısını, eklemleri, eyleyicileri, sensörleri ve güç/veri yollarını keşfet. Hareketler kinematik öğretim örnekleridir; dinamik veya donanım performansı iddiası taşımaz." aria-describedby="ld-new-tab-hex-tr">
               <title id="ld-new-tab-hex-tr">Yeni sekmede açılır</title>
               <rect x="612" y="1457" width="254" height="49" rx="7"/>
               <text x="739" y="1478.5" class="ld-code">HEX</text>
               <text x="739" y="1497.5" class="ld-label"><tspan x="739" dy="0">İnsansı robot keşfi</tspan></text>
             </a>
-            <a href="https://aserdargun.com/ilm/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-learning-app="ilm" data-learning-role="game" aria-label="ILM ILMEK — Yeniden Örülen Dünya. Bu öğrenme sistemini oynanabilir bir zemine dönüştüren üçüncü şahıs keşif oyunu: kayıtlı her uygulama kendi bulmaca mekaniğine sahip bir bölgedir ve dünya, sistemlerin birbiriyle nasıl ilişkili olduğunu yeniden keşfedip onları yeniden bağlayarak onarılır. Geometri, doku ve ses çalışma anında yordamla üretilir. Hesap, API anahtarı, ücretli hizmet veya canlı model çağrısı yoktur; oyun içi bulmacalar öğretim modelleridir, uygulamaların kendi ölçümleri değildir." aria-describedby="ld-new-tab-ilm-tr">
+            <a href="https://aserdargun.com/ilm/?lang=tr" target="_blank" rel="noreferrer" class="ld-node ld-node-parent" data-flow-app="ilm" data-learning-role="game" aria-label="ILM ILMEK — Yeniden Örülen Dünya. Bu öğrenme sistemini oynanabilir bir zemine dönüştüren üçüncü şahıs keşif oyunu: kayıtlı her uygulama kendi bulmaca mekaniğine sahip bir bölgedir ve dünya, sistemlerin birbiriyle nasıl ilişkili olduğunu yeniden keşfedip onları yeniden bağlayarak onarılır. Geometri, doku ve ses çalışma anında yordamla üretilir. Hesap, API anahtarı, ücretli hizmet veya canlı model çağrısı yoktur; oyun içi bulmacalar öğretim modelleridir, uygulamaların kendi ölçümleri değildir." aria-describedby="ld-new-tab-ilm-tr">
               <title id="ld-new-tab-ilm-tr">Yeni sekmede açılır</title>
               <rect x="610" y="1562" width="258" height="54" rx="7"/>
               <text x="739" y="1588" class="ld-code">ILM</text>
@@ -506,6 +660,7 @@ AI Engineer.</h1>
         </svg>
         </div>
       </figure>
+      </div>
 <!-- GENERATED:learning-diagram:end -->
 <!-- GENERATED:home-discovery:start -->
       <div class="home-discovery" id="explore">

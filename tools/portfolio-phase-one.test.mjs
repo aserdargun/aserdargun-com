@@ -198,8 +198,10 @@ test("homepage and application map cover the registered catalog", async () => {
   assert.deepEqual(homepageCodes, [...homepageCodes].sort(), "the registered catalog is the single source of homepage codes");
   for (const file of ["index.html", "tr/index.html"]) {
     const html = await readFile(path.join(rootDir, file), "utf8");
+    const mindMap = [...html.matchAll(/data-learning-app="([a-z]{3})"/g)].map(match => match[1]).sort();
+    assert.deepEqual(mindMap, homepageCodes);
     const svg = html.match(/<g class="ld-nodes">([\s\S]*?)<\/svg>/)?.[1] ?? "";
-    const diagram = [...svg.matchAll(/data-learning-app="([a-z]{3})"/g)].map((match) => match[1]).sort();
+    const diagram = [...svg.matchAll(/data-flow-app="([a-z]{3})"/g)].map((match) => match[1]).sort();
     assert.deepEqual(diagram, homepageCodes);
     assert.doesNotMatch(html, /data-focus-app=|system-focus__grid|system-focus-board-track/);
     const applicationMap = await readFile(path.join(rootDir, file.replace("index.html", "applications/index.html")), "utf8");

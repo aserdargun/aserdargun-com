@@ -348,6 +348,16 @@ function validateLearningSystem(locale, html) {
   const description = html.match(/<p id="learning-description">([\s\S]*?)<\/p>/)?.[1] ?? "";
   check(description.trim().length > 0, `${locale}: short diagram description is missing`);
   check(!section.includes('class="learning-intro"'), `${locale}: duplicate diagram introduction must not return`);
+  const mindMap = section.split('id="mind-map">')[1]?.split('<div id="learning-flow">')[0] ?? "";
+  const mindLinks = Array.from(mindMap.matchAll(/<a\b([^>]*data-learning-app="[^"]+"[^>]*)>/g), ([, source]) => {
+    const attributes = tokenizeAttributes(source);
+    return [attribute(attributes, "data-learning-app"), attribute(attributes, "href")];
+  });
+  const destinations = systemFocusApplications(livingSystem.applications).map(app => [
+    app.code, applicationUrl(app, isTurkish ? "tr" : "en"),
+  ]);
+  check(isDeepStrictEqual(mindLinks.sort(), destinations.sort()), `${locale}: mind map must link every application once in the selected language`);
+  check(matches(mindMap, /data-topic="([^"]+)"/g).length === 8, `${locale}: missing mind map branch`);
   check(
     section.includes('<figure class="learning-diagram-wrap">')
       && section.includes('class="ld-svg"'),
@@ -368,7 +378,7 @@ function validateLearningSystem(locale, html) {
     `${locale}: LCL must be parallel to CLD in the learning diagram`,
   );
   const nodeRoles = Array.from(
-    diagram.matchAll(/<a href="https:\/\/[^"]+"[^>]*data-learning-app="([a-z]{3})"[^>]*data-learning-role="([^"]+)"[^>]*>/g),
+    diagram.matchAll(/<a href="https:\/\/[^"]+"[^>]*data-flow-app="([a-z]{3})"[^>]*data-learning-role="([^"]+)"[^>]*>/g),
     (match) => `${match[1]}:${match[2]}`,
   );
   check(
@@ -431,7 +441,7 @@ function validateLearningSystem(locale, html) {
     `${locale}: the deployment frame must connect independently to WFM and SWI`,
   );
   check(
-    matches(diagram, /data-learning-app="([a-z]{3})"/g).length === systemFocusApplications(livingSystem.applications).length,
+    matches(diagram, /data-flow-app="([a-z]{3})"/g).length === systemFocusApplications(livingSystem.applications).length,
     `${locale}: every approved application must appear in the diagram`,
   );
   check(matches(diagram, /data-learning-family="([a-z]+)"/g).join(" ") === "llm gpu vis usl hns ctx deployment wfm swi itl eng", `${locale}: diagram family frames differ`);

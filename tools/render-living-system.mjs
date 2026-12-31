@@ -263,7 +263,7 @@ function addNewTabAccessibilityText(html, locale) {
     if (namespace === "svg") {
       content = content.replace(/\s*<span\s+class=["']sr-only["']>[\s\S]*?<\/span>\s*/gi, "\n");
       const href = attributes.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
-      const code = attributes.match(/\bdata-learning-app="([a-z]{3})"/)?.[1] ?? href.match(/^https:\/\/([a-z]{3})\.aserdargun\.com\//i)?.[1]?.toLowerCase() ?? String(anchorIndex);
+      const code = attributes.match(/\bdata-flow-app="([a-z]{3})"/)?.[1] ?? href.match(/^https:\/\/([a-z]{3})\.aserdargun\.com\//i)?.[1]?.toLowerCase() ?? String(anchorIndex);
       const titleId = `ld-new-tab-${code}-${locale}`;
       const visibleName = Array.from(content.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi), (match) => match[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean).join(" ");
       if (!/\baria-(?:label|labelledby)\s*=/i.test(attributes) && visibleName) {

@@ -549,6 +549,45 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
 }
 
 for (const document of routes.filter(({ route }) => route === "/" || route === "/tr/")) {
+  test(`${document.route} opens on a complete mind map with the same destinations and ownership as the flow`, async () => {
+    const html = await readFile(path.join(rootDir, document.file), "utf8");
+    const section = html.split("<!-- GENERATED:learning-diagram:start -->")[1].split("<!-- GENERATED:learning-diagram:end -->")[0];
+    const [map, flow] = section.split('<div id="learning-flow">');
+    assert.match(map, /type="radio" name="learning-view" value="map" aria-controls="mind-map" checked/);
+    assert.match(map, /type="radio" name="learning-view" value="flow" aria-controls="learning-flow"/);
+    const branches = map.split(/<div class="mind-branch /).slice(1);
+    assert.equal(branches.length, 8);
+    assert.equal(new Set(openingTags(map, "data-topic").map(tag => attribute(tag, "data-topic"))).size, 8);
+    const apps = navigationData.applications;
+    const mapLinks = anchors(map);
+    const flowLinks = anchors(flow);
+    assert.equal(mapLinks.filter(({ openingTag }) => attribute(openingTag, "target") === "_blank").length, apps.length);
+    for (const { code, address, parentApp, sharedParentApps, upstreamApps, downstreamApps } of apps) {
+      const matches = mapLinks.filter(({ openingTag }) => attribute(openingTag, "data-learning-app") === code);
+      assert.equal(matches.length, 1, code);
+      const { openingTag: tag, content } = matches[0];
+      const twin = flowLinks.find(({ openingTag }) => attribute(openingTag, "data-flow-app") === code);
+      assert.ok(twin, `missing flow link for ${code}`);
+      assert.equal(attribute(tag, "href"), applicationUrl({ code, address }, document.locale));
+      for (const name of ["href", "target", "rel", "data-learning-role", "data-learning-plane"]) {
+        assert.equal(attribute(tag, name), attribute(twin.openingTag, name), `${code} ${name}`);
+      }
+      assert.equal(attribute(tag, "data-learning-parent"), parentApp ?? null);
+      assert.equal(attribute(tag, "data-learning-parents"), sharedParentApps?.join(" ") ?? null);
+      assert.deepEqual(attribute(tag, "data-related").split(" ").filter(Boolean).sort(), [...new Set([...upstreamApps, ...downstreamApps])].sort());
+      assert.ok(content.includes(`<b>${code.toUpperCase()}</b>`));
+    }
+    for (const branch of branches) {
+      const leaves = openingTags(branch, "data-learning-app").map(tag => attribute(tag, "data-learning-app")).filter(code => code !== "ilm");
+      const tips = openingTags(branch, "data-tip").map(tag => attribute(tag, "data-tip"));
+      assert.deepEqual(tips, leaves);
+      const trail = attribute(openingTags(branch, "data-trail")[0], "data-trail").split(" ");
+      assert.ok(leaves.includes(trail[0]));
+      assert.equal(new Set(trail).size, 3);
+      assert.ok(trail.every(code => apps.some(app => app.code === code)));
+    }
+  });
+
   test(`${document.route} keeps all learning-diagram links valid, named SVG children`, async () => {
     const html = await readFile(path.join(rootDir, document.file), "utf8");
     const [svg, ...extraSvgScopes] = scopedElements(html, "svg").filter((scope) => /^<svg\b[^>]*\bclass="ld-svg"/.test(scope));
@@ -603,7 +642,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
 
     assert.deepEqual(svgBlankAnchors.map((anchor) => attribute(anchor.openingTag, "href")).sort(), expectedNodes.map(([address, code]) => applicationUrl({code: code.toLowerCase(), address}, document.locale)).sort());
     for (const [index, anchor] of svgBlankAnchors.entries()) {
-      const code = attribute(anchor.openingTag, "data-learning-app");
+      const code = attribute(anchor.openingTag, "data-flow-app");
       const titleId = `ld-new-tab-${code}-${document.locale}`;
       const relTokens = (attribute(anchor.openingTag, "rel") ?? "").toLowerCase().split(/\s+/);
       assert.ok(relTokens.includes("noreferrer"));
@@ -620,7 +659,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
     assert.ok(svg, "the home page must include the application diagram");
     const nodeRects = new Map(
       anchors(svg).map(({ openingTag, content }) => {
-        const code = attribute(openingTag, "data-learning-app");
+        const code = attribute(openingTag, "data-flow-app");
         const rect = content.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/);
         return [code, rect && { x: Number(rect[1]), y: Number(rect[2]), width: Number(rect[3]), height: Number(rect[4]) }];
       }),
