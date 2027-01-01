@@ -123,8 +123,8 @@ const jsTitle = (js.match(/const TITLE = '([^']*)'/) || [])[1];
 if (jsTitle !== IDENTITY.title) {
   problems.push(`app.js TITLE is ${JSON.stringify(jsTitle)}, expected ${JSON.stringify(IDENTITY.title)}`);
 }
-if (!/document\.title = TITLE;/.test(js)) {
-  problems.push('app.js sets document.title from something other than TITLE');
+if (!/document\.title = labelFor\(TITLE, 'POL - Programlama Dilleri'\);/.test(js)) {
+  problems.push('app.js must choose the matching localized title');
 }
 
 console.log(`identity: title ${JSON.stringify(titleTag)}, icons ${IDENTITY.icons.map((i) => i.file).join(' + ')}`);
@@ -260,6 +260,21 @@ for (const nav of navRoutes) {
 }
 console.log(`navigation: ${navRoutes.length} route(s) in index.html, all covered by the browser check`);
 
+// Exercise all data-driven pages in both languages. Technical output and
+// comparison column identities are independent of the display language.
+for (const route of [...routes]) {
+  routes.push({
+    hash: '?lang=tr' + route.hash,
+    expect: ['<title>POL - Programlama Dilleri</title>', '<html lang="tr"', 'Görevler', 'Karşılaştır'],
+    minText: route.minText,
+    searchHits: route.searchHits,
+    snippetCards: route.snippetCards,
+    compareLangs: route.compareLangs,
+    axisColumns: route.axisColumns
+  });
+}
+routes.push({ hash: '?lang=tr#/search?q=bellek', expect: ['bellek', 'Bellek'] });
+
 if (!fs.existsSync(CHROME)) {
   console.log('chrome not found — skipped the browser check');
 } else {
@@ -344,7 +359,7 @@ if (!fs.existsSync(CHROME)) {
      * the route expects, and a query that matches nothing is expected to find
      * nothing. */
     if (route.searchHits !== undefined) {
-      const stated = (app.match(/<b>(\d+)<\/b>\s*matches for/) || [])[1];
+      const stated = (app.match(/<b>(\d+)<\/b>\s*(?:matches for|eşleşme)/) || [])[1];
       const cards = (app.match(/<a class="concept-card"/g) || []).length;
       if (stated === undefined) {
         problems.push(`${route.hash}: the search page does not state how many matches it found`);

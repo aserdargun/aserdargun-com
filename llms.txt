@@ -21,7 +21,7 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 ## Foundations
 - [AIA — AI Ecosystem Atlas](https://aserdargun.com/aia/): Evidence-backed console for comparing AI products and developer ecosystems.
 - [GPU — GPU Kernel Engineering](https://aserdargun.com/gpu/): Kernel atlas for execution, memory and profiling behaviour.
-- [POL — Programming Languages](https://aserdargun.com/pol/): English-only reference for programming-language fundamentals and their trade-offs.
+- [POL — Programming Languages](https://aserdargun.com/pol/): Bilingual reference for programming-language fundamentals and their trade-offs.
 - [USL — Unsloth Studio Learning Atlas](https://aserdargun.com/usl/): Adaptation, fine-tuning and dataset practice with memory estimates.
 - [GEX — GPU Execution Explorer](https://aserdargun.com/gex/): GPU Atlas companion for educational kernel, warp, memory, and matrix execution.
 - [ADP — Model Adaptation Laboratory](https://aserdargun.com/adp/): USL companion for Full FT, LoRA, QLoRA, memory estimates and synthetic training/evaluation; it does not train a real model.
@@ -63,7 +63,7 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 - [ITL — Industrial Twin Lab](https://aserdargun.com/itl/): Industrial digital-twin practice with synthetic condition signals.
 - [PDT — P-101 Interactive Digital Twin](https://aserdargun.com/pdt/): ITL companion with simplified pump geometry and synthetic condition signals.
 - [DTR — Digital Triplet Laboratory](https://aserdargun.com/dtr/): ITL companion with six synthetic pumping scenarios, independent twin experiments, human approval, prediction–outcome comparison and JSON records. Browser-only rules; no LLM, field telemetry or machine control.
-- [ENG — Open Humanoid Engineering](https://aserdargun.com/eng/): English manifesto for the long-term humanoid engineering direction.
+- [ENG — Open Humanoid Engineering](https://aserdargun.com/eng/): Bilingual manifesto for the long-term humanoid engineering direction.
 - [HEX — Humanoid Engineering Explorer](https://aserdargun.com/hex/): ENG companion for humanoid anatomy, joints, sensors, and illustrative kinematics.
 - [VIS — Computer Vision Knowledge Bank](https://aserdargun.com/vis/): the computer-vision knowledge bank in the foundation lane, beside GPU and LLM and derived by the AIA architect lane. Seven perception layers, each naming what it is not for and each bound to a primary source, beside a deterministic laboratory that measures the same ideas against a per-pixel answer key. The knowledge bank explains and cites; the laboratory measures. Classical operators, a CNN trained at runtime on a pool that excludes the evaluated scene, monocular depth cues and optical flow, on a CPU path by default and an honestly probed WebGPU path when available. Fully synthetic; no real camera, pretrained model, backend or account.
 

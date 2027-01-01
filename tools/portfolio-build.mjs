@@ -27,7 +27,8 @@ function build(appDirectory, plan, sha) {
   rmSync(target, { recursive: true, force: true });
   for (const file of [
     "index.html", "app.js", "favicon.svg", "icon.png", "apple-icon.png", "assets", "data",
-    "programming-languages.md", "cs-coverage-assessment.md", "staticwebapp.config.json",
+    "programming-languages.md", "programming-languages.tr.md",
+    "cs-coverage-assessment.md", "cs-coverage-assessment.tr.md", "staticwebapp.config.json",
   ]) {
     cpSync(path.join(appDirectory, file), path.join(target, file), { recursive: true });
   }

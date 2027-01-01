@@ -375,3 +375,28 @@ test("the demo has 44px controls, named internal scrolling, and deterministic mo
       .first(),
   ).toBeVisible();
 });
+
+test("all fifteen Turkish routes fit a phone and keep internal navigation in Turkish", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of PUBLIC_ROUTES) {
+    await page.goto("/tr" + route);
+    await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.locator("main h1")).not.toHaveText(
+      PUBLIC_ROUTE_H1S[route],
+    );
+    await expectNoDocumentOverflow(page);
+    const destinations = await page
+      .locator("a[href^='/']")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(destinations.filter((href) => !href?.startsWith("/tr/"))).toEqual(
+      [],
+    );
+  }
+  await page.locator(".section-disclosure__trigger").click();
+  await expect(page.locator(".section-disclosure__panel")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".section-disclosure__panel")).toBeHidden();
+});

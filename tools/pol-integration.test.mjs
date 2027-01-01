@@ -26,7 +26,7 @@ test("POL is one public canonical record parented under gpu with truthful metada
   assert.equal(pol.kind, "tool", "POL must remain a tool, not a private system");
   assert.equal(pol.systemRole, "core-learning", "POL must declare core-learning system role");
   assert.equal(pol.portfolioLayer, "foundation", "POL must belong to the foundation layer");
-  assert.deepEqual(pol.languages, ["en"], "POL must remain English-only");
+  assert.deepEqual(pol.languages, ["tr", "en"], "POL must provide both languages");
   assert.equal(pol.visibility, "public");
   assert.equal(pol.repository, "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol");
   assert.equal(pol.address, "https://aserdargun.com/pol/");
@@ -38,13 +38,13 @@ test("POL is one public canonical record parented under gpu with truthful metada
   assert.equal(pol.researchCutoff, undefined, "a deployment is not a research cutoff");
 });
 
-test("POL localized titles and summaries describe English-only scope honestly", async () => {
+test("POL localized titles and summaries describe the bilingual corpus", async () => {
   const data = await readData();
   const pol = data.applications.find((app) => app.code === "pol");
   assert.ok(pol.title.en.length > 0 && pol.title.tr.length > 0, "POL title must be localized");
   assert.ok(pol.summary.en.length > 0 && pol.summary.tr.length > 0, "POL summary must be localized");
   assert.match(pol.title.en, /POL/i, "POL English title must include the code");
-  assert.match(pol.summary.en, /English[- ]only|English only/i, "POL English summary must mention English-only scope");
+  assert.match(pol.summary.en, /English or Turkish/i, "POL English summary must mention both languages");
   assert.match(pol.summary.en, /not limited to GPU/i, "POL English summary must clarify it is not limited to GPU");
   assert.match(pol.summary.tr, /İngilizce/i, "POL Turkish summary must mention İngilizce");
   assert.match(pol.summary.tr, /GPU ile sınırlı değil/i, "POL Turkish summary must clarify 'GPU ile sınırlı değil'");

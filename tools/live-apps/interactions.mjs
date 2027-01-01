@@ -32,6 +32,11 @@ function lesson(tr, en, title) {
   return async (page, lang) => {
     await button(name(tr, en)(lang))(page).click();
     await expect(page.getByRole("heading", { name: title }).first()).toBeVisible();
+    const dialog = page.locator("dialog[open]");
+    if (await dialog.count()) {
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+    }
   };
 }
 
@@ -90,15 +95,23 @@ export const actions = {
     await route("/hns/:lang/radar")(page, lang);
   },
   ilm: lesson("Ayarlar", "Settings", /Ayarlar|Settings/i),
-  itl: route("/itl/architecture/"),
+  itl: (page, lang) => route(lang === "tr" ? "/itl/tr/architecture/" : "/itl/architecture/")(page, lang),
   jpa: toggle("Maskeyi kaldır", "Remove mask", "Maskeyi geri koy", "Restore mask"),
   lcl: route("/lcl/:lang/models"),
   llm: route("/llm/:lang/learn"),
   mem: compare,
   pdt: activate("Kesit", "Cutaway"),
-  pol: async page => {
+  pol: async (page, lang) => {
+    await page.locator('a[href="#/scope"]:visible').first().click();
+    for (const name of ["programming-languages", "cs-coverage-assessment"]) {
+      const file = name + (lang === "tr" ? ".tr.md" : ".md");
+      await expect(page.locator('main a[href="' + file + '"]')).toBeVisible();
+      const response = await page.request.get(new URL(file, page.url()).href);
+      expect(response.ok()).toBe(true);
+      expect((await response.text()).startsWith("# ")).toBe(true);
+    }
     await page.locator('a[href="#/tasks"]:visible').first().click();
-    await expect(page.getByRole("heading", { name: "Tasks", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: name("Görevler", "Tasks")(lang), exact: true })).toBeVisible();
   },
   prh: reveal,
   rsi: reveal,

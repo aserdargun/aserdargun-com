@@ -16,8 +16,8 @@ export function SiteFooter() {
           <p className="site-footer__title">Industrial Twin Lab / ITL</p>
           <ResearchDisclaimer label="Publication-wide research disclaimer" />
           <p>
-            Part of the aserdargun.com AI Learning System. Publication in
-            English.
+            Part of the aserdargun.com AI Learning System. Published in English
+            and Turkish.
           </p>
           <nav
             aria-label="Portfolio navigation"

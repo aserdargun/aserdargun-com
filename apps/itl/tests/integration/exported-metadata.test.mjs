@@ -89,3 +89,31 @@ test("prepared output keeps a document-only custom 404 and the SWA config", () =
     );
   }
 });
+
+test("the Turkish edition covers every article without hydrating English copy", () => {
+  for (const [route, file] of exportedPages) {
+    const html = readFileSync(file.replace("out/", "out/tr/"), "utf8");
+    const expected = ORIGIN + "/tr" + route;
+    assert.match(html, /<html[^>]* lang="tr"/);
+    assert.deepEqual(
+      metadataValues(html, /<link rel="canonical" href="([^"]+)"/g),
+      [expected],
+    );
+    assert.deepEqual(
+      metadataValues(html, /<meta property="og:url" content="([^"]+)"/g),
+      [expected],
+    );
+    assert.doesNotMatch(html, /self\.__next_f/);
+    assert.ok(html.includes("/tr/sections.js"));
+    assert.equal(
+      html.includes("/tr/experiment.js"),
+      route === "/experiment-fabric/demo/",
+    );
+    const english = readFileSync(file, "utf8");
+    for (const tag of ["h1", "h2", "p", "table", "figure", "li", "option"]) {
+      const count = (text) =>
+        (text.match(new RegExp("<" + tag + "[ >]", "g")) ?? []).length;
+      assert.equal(count(html), count(english), route + " " + tag);
+    }
+  }
+});

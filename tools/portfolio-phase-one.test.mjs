@@ -28,7 +28,7 @@ test("the public application contract keeps verification, research, and release 
     assert.ok(new Date(application.lastVerified) <= today, `${application.code} verification must not be in the future`);
     assert.match(application.lastReleased, /^\d{4}-\d{2}-\d{2}$/, `${application.code} release date`);
     assert.match(application.releaseSha, /^[a-f0-9]{40}$/, `${application.code} release SHA`);
-    assert.deepEqual(application.languages, ["eng", "itl"].includes(application.code) ? ["en"] : ["tr", "en"], `${application.code} language contract`);
+    assert.deepEqual(application.languages, ["tr", "en"], `${application.code} language contract`);
     assert.ok(Array.isArray(application.upstreamApps), `${application.code} upstream relationships`);
     assert.ok(Array.isArray(application.downstreamApps), `${application.code} downstream relationships`);
     assert.ok(Array.isArray(application.tracks), `${application.code} tracks`);
@@ -37,8 +37,8 @@ test("the public application contract keeps verification, research, and release 
 
   const eng = data.applications.find((application) => application.code === "eng");
   assert.equal(eng.status, "active");
-  assert.equal(eng.statusLabel.en, "Horizon · English manifesto");
-  assert.equal(eng.statusLabel.tr, "Ufuk · İngilizce manifesto");
+  assert.equal(eng.statusLabel.en, "Horizon · Bilingual manifesto");
+  assert.equal(eng.statusLabel.tr, "Ufuk · İki dilli manifesto");
 });
 
 test("the portfolio registry is a deterministic public projection of application manifests", async () => {
@@ -111,8 +111,8 @@ test("the application map exposes distinct research, verification, and release e
   assert.ok(aiaRow(english).includes('<dt>Verified</dt><dd>'+day(aia.lastVerified)+'</dd>'));
   assert.ok(aiaRow(english).includes('<dt>Released</dt><dd>'+day(aia.lastReleased)+'<code>'+aia.releaseSha.slice(0,8)+'</code></dd>'));
   // The horizon row keeps its own distinct release evidence.
-  assert.match(english, /<dt>Status<\/dt><dd>Horizon · English manifesto<\/dd>/);
-  assert.match(turkish, /<dt>Durum<\/dt><dd>Ufuk · İngilizce manifesto<\/dd>/);
+  assert.match(english, /<dt>Status<\/dt><dd>Horizon · Bilingual manifesto<\/dd>/);
+  assert.match(turkish, /<dt>Durum<\/dt><dd>Ufuk · İki dilli manifesto<\/dd>/);
 });
 
 test("the homepage introduction leaves the application overview to the diagram", async () => {

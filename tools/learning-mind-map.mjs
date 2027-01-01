@@ -131,7 +131,7 @@ export function renderMindMap({ locale, nodes, attributes }) {
     const related = [...new Set([...(app.upstreamApps ?? []), ...(app.downstreamApps ?? [])])].join(" ");
     const image = type === "origin" ? '<img src="/images/profile/learning-mind.webp" width="672" height="896" loading="lazy" decoding="async" alt="">' : "";
     const start = app.address ? `a href="${escapeHtml(applicationUrl(app, locale))}" target="_blank" rel="noreferrer"` : "span";
-    return `<${start} class="mind-link mind-${type}" ${attributes(node)} data-related="${related}" title="${escapeHtml(title)}">${image}${type === "game" ? icon(views.game) : ""}<span class="mind-caption"><b>${code.toUpperCase()}</b> <span>${escapeHtml(say(...names[code]))}</span>${type === "leaf" ? "" : arrow("upRight")}</span><span class="sr-only mind-name"> · ${escapeHtml(title)}</span></${app.address ? "a" : "span"}>`;
+    return `<${start} class="mind-link mind-${type}" ${attributes(node)} data-related="${related}" title="${escapeHtml(title)}">${image}<span class="mind-caption"><img class="mind-symbol" src="/icons/apps/${code}.svg" width="18" height="18" loading="lazy" alt=""><b>${code.toUpperCase()}</b> <span>${escapeHtml(say(...names[code]))}</span>${type === "leaf" ? "" : arrow("upRight")}</span><span class="sr-only mind-name"> · ${escapeHtml(title)}</span></${app.address ? "a" : "span"}>`;
   }
 
   const half = branches.length / 2;

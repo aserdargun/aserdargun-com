@@ -6,16 +6,24 @@ import { publicCodes, site } from "../portfolio/config.mjs";
 import { actions } from "./interactions.mjs";
 import { mirror } from "../../cloudflare/verify-release.mjs";
 
-const origins = new Map([["azure", site], ["cloudflare", mirror]]);
+const origins = new Map([["azure", site], ["cloudflare", mirror], ["preview", "http://127.0.0.1:4191"]]);
 const origin = origins.get(process.env.LIVE_TARGET);
-assert.ok(origin, "LIVE_TARGET must be azure or cloudflare");
+assert.ok(origin, "LIVE_TARGET must be azure, cloudflare or preview");
 const catalog = JSON.parse(readFileSync(new URL("../../data/living-system.json", import.meta.url)));
 assert.deepEqual(catalog.applications.map(app => app.code).sort(), publicCodes);
 assert.deepEqual(Object.keys(actions).sort(), publicCodes, "Every public app needs a live interaction");
 
 async function checkScreen(page, { code, languages }, locale) {
   await expect(page).toHaveURL(url => url.origin === origin && url.pathname.startsWith("/" + code + "/"));
-  await expect(page.locator("html")).toHaveAttribute("lang", languages.includes(locale) ? locale : "en");
+  expect(languages).toContain(locale);
+  await expect(page.locator("html")).toHaveAttribute("lang", locale);
+  const bar = page.locator("aserdargun-nav");
+  await expect(bar).toHaveAttribute("lang", locale);
+  await expect(bar.locator(".home")).toHaveAttribute("href", locale === "tr" ? "/tr/" : "/");
+  await expect(bar.locator("[hreflang=" + locale + "]")).toHaveAttribute("aria-current", "true");
+  await expect(bar.locator(".identity img")).toHaveAttribute("src", "/icons/apps/" + code + ".svg");
+  await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="icon"][href="/icons/apps/' + code + '.svg"]')).toHaveCount(1);
   await expect(page.locator("body")).toContainText(/\S.{60}/s, { useInnerText: true });
   await expect(page.locator("body")).not.toContainText(
     /Application error: a client-side exception|Unexpected Application Error!|Worker threw exception|This page could not be found/,
@@ -60,8 +68,19 @@ for (const app of catalog.applications) {
     const response = await page.goto(url.href, { waitUntil: "domcontentloaded" });
     expect(response.status()).toBe(200);
     await checkScreen(page, app, locale);
+    const bar = page.locator("aserdargun-nav");
+    await bar.locator("button").click();
+    await expect(bar.locator(".list a")).toHaveCount(publicCodes.length);
+    const query = bar.getByRole("searchbox");
+    await query.fill("gpu");
+    await expect(bar.locator('.list a[href^="/gpu/"]')).toBeVisible();
+    await query.press("Escape");
+    await expect(bar.locator(".list")).toBeHidden();
     await actions[app.code](page, locale);
     await checkScreen(page, app, locale);
+    const other = locale === "tr" ? "en" : "tr";
+    await bar.locator("[hreflang=" + other + "]").click();
+    await checkScreen(page, app, other);
     expect(errors).toEqual([]);
   });
 }

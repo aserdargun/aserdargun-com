@@ -85,6 +85,7 @@ const expectedStylesheetHref = `/styles.css?v=${expectedAssetVersion}`;
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => ({
   code,
+  symbol: `/icons/apps/${code}.svg`,
   repository: `apps/${code}`,
   repositoryUrl: `https://github.com/aserdargun/aserdargun-com/tree/main/apps/${code}`,
   repositoryTarget: "_blank",
@@ -224,7 +225,8 @@ function parseApplicationMapRows(html) {
       ? productPresentation.label
       : null;
     return {
-      code: row.match(/<th\s+scope="row">\s*(?:<span class="app-child-marker" aria-hidden="true">\|-<\/span>)?<code>([^<]+)<\/code>\s*<\/th>/)?.[1] ?? null,
+      symbol: row.match(/<img class="app-symbol" src="([^"]+)"/)?.[1] ?? null,
+      code: row.match(/<th\s+scope="row">\s*(?:<span class="app-child-marker" aria-hidden="true">\|-<\/span>)?<img class="app-symbol" [^>]+><code>([^<]+)<\/code>\s*<\/th>/)?.[1] ?? null,
       repository,
       repositoryUrl: repositoryAnchor?.href ?? null,
       repositoryTarget: repositoryAnchor?.target ?? null,

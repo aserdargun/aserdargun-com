@@ -3,7 +3,7 @@
 An app that shows the fundamentals of programming languages by doing the same thirteen
 tasks in fifteen languages — the similarities first, then the real differences.
 
-POL is the English-only programming foundations companion in the [aserdargun.com](https://aserdargun.com/) learning system, under [GPU](https://gpu.aserdargun.com/) alongside [GEX](https://gex.aserdargun.com/). These are learning relationships; POL displays examples and does not execute programs in the browser. The About & sources view links the portfolio, dialect boundaries and official references.
+POL is the bilingual programming foundations companion in the [aserdargun.com](https://aserdargun.com/) learning system, under [GPU](https://gpu.aserdargun.com/) alongside [GEX](https://gex.aserdargun.com/). These are learning relationships; POL displays examples and does not execute programs in the browser. The About & sources view links the portfolio, dialect boundaries and official references.
 
 **Assembly · C · C++ · Rust · Go · Java · C# · Python · JavaScript · Bash · SQL · Haskell · OCaml · Prolog · Datalog**
 
@@ -31,7 +31,7 @@ filesystem. The only external requirement is a browser.
 | | count | what it is |
 |---|---|---|
 | Languages | 15 | profiled on the same twelve axes, in the order C grew up: machine → systems → managed → dynamic → shell → relational → functional → logic |
-| Tasks | 13 | each one isolates a different fundamental, stated once in plain English |
+| Tasks | 13 | each one isolates a different fundamental and has a prompt in English and Turkish |
 | Code examples | 187 | implementations, including explicitly reduced examples |
 | Executed & output-checked | 88 | run on the machine this was built on, with stdout compared to the documented result |
 | Hand-reviewed | 99 | code without a recorded passing run from the configured verifier |
@@ -181,9 +181,9 @@ Prolog, Datalog. Two consequences worth knowing before you copy anything:
 
 This app is the practical companion to the two documents already in this repository:
 
-- [programming-languages.md](programming-languages.md) — which languages are still installable,
+- [programming-languages.md](programming-languages.md) · [Türkçe](programming-languages.tr.md) — which languages are still installable,
   how they are ranked, and what "still available" actually means
-- [cs-coverage-assessment.md](cs-coverage-assessment.md) — the assessment that identified the
+- [cs-coverage-assessment.md](cs-coverage-assessment.md) · [Türkçe](cs-coverage-assessment.tr.md) — the assessment that identified the
   blind spots this set was assembled to close: SQL for relational thinking, Haskell and OCaml for
   functional programming as a foundation, and Prolog and Datalog for logic and declarative search
 

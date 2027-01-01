@@ -12,5 +12,5 @@
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" }
     }
   ],
-  "mimeTypes": { ".json": "application/json", ".svg": "image/svg+xml" }
+  "mimeTypes": { ".json": "application/json", ".md": "text/plain; charset=utf-8", ".svg": "image/svg+xml" }
 }

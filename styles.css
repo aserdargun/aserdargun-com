@@ -3800,3 +3800,5 @@ body:has(main.memory-page) {
   .field-gallery { display: none; }
   .case-chart { break-inside: avoid; }
 }
+
+.app-map .app-symbol { display: block; margin: 0 0 7px; }

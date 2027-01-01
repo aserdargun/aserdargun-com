@@ -1,6 +1,6 @@
 # Industrial Twin Lab
 
-Industrial Twin Lab is an English, public research publication about how digital twins can support isolated, reproducible industrial machine-intelligence experiments. Its central thesis is: **Build machine intelligence in the twin before trusting it in the machine.**
+Industrial Twin Lab is a public research publication in English and Turkish about how digital twins can support isolated, reproducible industrial machine-intelligence experiments. Its central thesis is: **Build machine intelligence in the twin before trusting it in the machine.**
 
 ## Why this exists
 
@@ -39,11 +39,11 @@ Future runtime services must stay separate from the static publication. Any cont
 
 The 21 September 2026 content review connects ITL to the [aserdargun.com AI Learning System](https://aserdargun.com/) and distinguishes its companion applications:
 
-- ITL: English research publication and authored deterministic experiment fixtures; no real model execution.
+- ITL: bilingual research publication and authored deterministic experiment fixtures; no real model execution.
 - [PDT](https://pdt.aserdargun.com/): separate pump-anatomy teaching exhibit with simplified geometry and synthetic signals.
 - [DTR](https://dtr.aserdargun.com/): separate bilingual numerical simulation with independent process/observation/twin layers, candidate review, simulated approval/application, and prediction–outcome comparison; no runtime AI or field connection.
 
-These links describe learning relationships. Models, state, and exports remain application-specific; DTR exports cannot be imported as ITL replays. The bilingual portfolio metadata must list ITL's actual application language as English only.
+These links describe learning relationships. Models, state, and exports remain application-specific; DTR exports cannot be imported as ITL replays. The English and Turkish editions use identical experiment records. The build checks the Turkish edition in `lib/tr.json` against the English article sources and generates `out/tr/`.
 
 ## Local lifecycle
 

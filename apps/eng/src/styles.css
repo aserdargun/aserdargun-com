@@ -2091,3 +2091,16 @@ a {
   .figure-frame { min-height: 0; }
   .year-row, .specialization-item, .hex-explorer, .principle-list li { break-inside: avoid; }
 }
+
+/* Keep long translated headings inside the production section's grid. */
+:lang(tr) .production-gate-copy > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  :lang(tr) .production-heading h2 {
+    font-size: clamp(36px, 10vw, 56px);
+    line-height: 1;
+  }
+}

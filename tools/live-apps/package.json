@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:preview": "LIVE_TARGET=preview playwright test",
     "browser": "playwright install --with-deps --only-shell chromium"
   },
   "devDependencies": {

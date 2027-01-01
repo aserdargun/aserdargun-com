@@ -309,3 +309,50 @@ test('family accents work under the production style policy', () => {
   }
   assert.doesNotMatch(read('app.js'), /\sstyle=/i);
 });
+
+test('Turkish copy covers every lesson and keeps inline code intact', () => {
+  const { W } = loadData();
+  const sandbox = { window: {} };
+  vm.runInNewContext(read('assets/turkish.js'), sandbox);
+  const translations = sandbox.window.POL_TR;
+  const untouched = new Set(['id', 'name', 'family', 'code', 'file', 'run', 'expect',
+    'helloCmd', 'url', 'langs', 'creator', 'key', 'COVERED_LANGUAGES', 'color',
+    'LANGUAGE_ORDER', 'verified', 'related', 'references', 'href', 'VERIFICATION', 'LANGUAGE_BY_ID']);
+  const source = new Set();
+  const inlineCode = s => s.match(/`[^`]+`/g) || [];
+  function collect(data, field) {
+    if (untouched.has(field)) return;
+    if (typeof data === 'string' && !/^[ypnx]$|^https?:|^\d+$/.test(data)) source.add(data);
+    if (Array.isArray(data)) data.forEach(v => collect(v, field));
+    else if (data && typeof data === 'object') {
+      for (const [key, v] of Object.entries(data)) collect(v, key);
+    }
+  }
+  collect(W);
+  assert.deepEqual(new Set(Object.keys(translations)), source);
+  for (const text of source) {
+    assert.ok(translations[text]?.trim(), text);
+    assert.deepEqual(inlineCode(translations[text]), inlineCode(text), text);
+  }
+});
+
+test('both reading editions preserve sections, references, ranking data and technical examples', () => {
+  const catalog = read('programming-languages.md');
+  const turkish = read('programming-languages.tr.md');
+  const rankings = text => text.match(/^\| \d+ \| [^|]+ \| [\d.]+% \|/gm);
+  assert.equal(rankings(catalog).length, 50);
+  assert.deepEqual(rankings(turkish), rankings(catalog));
+  const tables = text => text.match(/^\| /gm).length;
+  const sections = text => text.match(/^#+ /gm);
+  const sources = text => text.match(/https?:\/\/[^\s)]+/g);
+  const examples = text => text.match(/\x60[^\x60]+\x60/g);
+  for (const doc of ['programming-languages', 'cs-coverage-assessment']) {
+    const en = read(doc + '.md');
+    const tr = read(doc + '.tr.md');
+    assert.deepEqual(sections(tr), sections(en), doc);
+    assert.equal(tables(tr), tables(en), doc);
+    assert.deepEqual(sources(tr), sources(en), doc);
+    assert.deepEqual(examples(tr), examples(en), doc);
+    assert.ok(read('app.js').includes(doc + '.tr.md'));
+  }
+});

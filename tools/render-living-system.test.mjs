@@ -499,7 +499,7 @@ test("renders the HNS and SEC product kinds as observatories in both locales", a
   const turkish = renderDocument({ html: homeDocument(), page: "home", locale: "tr", data, today });
 
   assert.match(english, /<strong>Harness Engineering Observatory<\/strong>[\s\S]*?<dt>Kind<\/dt><dd>Observatory<\/dd>/);
-  assert.match(turkish, /<strong>Harness Engineering Observatory<\/strong>[\s\S]*?<dt>Tür<\/dt><dd>Gözlemevi<\/dd>/);
+  assert.match(turkish, /<strong>Ajan Altyapısı Mühendisliği Gözlemevi<\/strong>[\s\S]*?<dt>Tür<\/dt><dd>Gözlemevi<\/dd>/);
   assert.match(english, /<strong>AI Systems Security Observatory<\/strong>[\s\S]*?<dt>Kind<\/dt><dd>Observatory<\/dd>/);
   assert.match(turkish, /<strong>AI Sistemleri Güvenlik Gözlemevi<\/strong>[\s\S]*?<dt>Tür<\/dt><dd>Gözlemevi<\/dd>/);
 });

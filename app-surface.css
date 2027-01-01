@@ -1,0 +1,118 @@
+@font-face {
+  font-family: PortfolioInter;
+  src: url("/fonts/inter-var-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: PortfolioInter;
+  src: url("/fonts/inter-var-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+:root {
+  --portfolio-height: calc(54px + env(safe-area-inset-top, 0px));
+  --portfolio-font: PortfolioInter, system-ui, sans-serif;
+  --portfolio-accent: #c8ff36;
+  --portfolio-ink: #090a09;
+  --portfolio-paper: #f4f2e9;
+}
+aserdargun-nav {
+  display: block;
+  height: var(--portfolio-height);
+  background: var(--portfolio-ink);
+  flex: none;
+}
+body, button, select, textarea, input:not([type=file]) { font-family: var(--portfolio-font); }
+body :is(button, a, select, input, summary, textarea):focus-visible {
+  outline: 2px solid var(--portfolio-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--portfolio-accent);
+}
+body ::selection { background: var(--portfolio-accent); color: var(--portfolio-ink); }
+body :where(h1, h2, h3) { text-wrap: balance; }
+body :where(button, input, select) { accent-color: #15745d; }
+html:has([data-application="pol"]):not([data-theme="light"]) {
+  --bg: #0a0c0e; --bg-soft: #15181b; --bg-card: #111416; --bg-code: #0d1012;
+  --fg: #f9f9f7; --fg-muted: #a3a9af; --line: #41474b; --accent: var(--portfolio-accent);
+}
+html:has([data-application="pol"]) .top .brand { display: none; }
+html:has([data-application="pol"]) .nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+html:has([data-application="ilm"]) #root { height: calc(100dvh - var(--portfolio-height)); }
+html:has([data-application="ilm"]) .app { padding-top: 0; }
+@media (min-width: 901px) {
+  html:has([data-application="hex"]) .app-shell { height: calc(100dvh - var(--portfolio-height)); }
+}
+@media print {
+  aserdargun-nav { display: none; }
+}
+
+/* Keep app-specific state handlers mounted. Only the common language control
+   is exposed when the portfolio navigation has successfully initialized. */
+body:has(> aserdargun-nav) :is(.lang-switch, .language-switch, .locale-switch,
+  .mobile-locale-switch, .ag-locale, .aia-language, .atlas-locale, .locale-switcher,
+  .header-actions > a[hreflang], .locale:has(>button), .locale-control, label.lang:has(select),
+  button.language, button.locale, .languages:has(>button), .language:has(>button, >a)) {
+  display: none !important;
+}
+
+html:has([data-application="pol"]):not([data-theme="light"]) .btn:not(.ghost) {
+  color: var(--portfolio-ink);
+  font-weight: 650;
+}
+html:has([data-application="pol"]) .lang-top { flex-wrap: wrap; }
+html:has([data-application="pol"]) .lang-top b { white-space: nowrap; }
+
+/* Turkish compound nouns need more than the English display's 7.2ch column. */
+html:lang(tr):has([data-application="itl"]) .home-hero h1 {
+  max-width: 100%;
+  font-size: clamp(2.55rem, 5.3vw, 5.75rem);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+@media (max-width: 900px) {
+  html:lang(tr):has([data-application="itl"]) .home-hero h1 {
+    font-size: clamp(2.4rem, 13vw, 4.5rem);
+    max-width: 12ch;
+  }
+}
+
+/* Use the same type and active-state treatment for local section navigation.
+   Keep each experiment's plot colours, state indicators and controls intact. */
+body:has(> aserdargun-nav) header :is(nav, .nav, .topnav) :is(a, button) {
+  font-family: var(--portfolio-font);
+  font-variant-numeric: tabular-nums;
+}
+body:has(> aserdargun-nav) header :is(nav, .nav, .topnav) :is(a, button):is([aria-current="page"], [aria-selected="true"]) {
+  font-weight: 700;
+  box-shadow: inset 0 -2px currentColor;
+}
+body:has(> aserdargun-nav) header :is(.brand-mark, .brand__mark, .brand-code, .atlas-brand-mark) {
+  font-family: var(--portfolio-font);
+  font-weight: 750;
+  letter-spacing: .01em;
+  border-radius: 6px;
+}
+body:has(> aserdargun-nav) header :is(.site-brand__mark, .brand-symbol, .brand > svg:first-child, .brand > img[alt=""]) {
+  display: none;
+}
+html:has(:is([data-application="aos"], [data-application="usl"], [data-application="ant"], [data-application="dtr"])) header .brand > .brand-mark {
+  display: none;
+}
+html:has([data-application="gpu"]) header .atlas-brand-mark {
+  color: var(--portfolio-accent);
+  background: var(--portfolio-ink);
+  border-color: #505550;
+}
+html:has([data-application="eng"]) .wordmark > img {
+  content: url("/icons/apps/eng.svg");
+}
+
+/* Keep the absolute mobile trigger anchored to WFM's own toolbar. */
+html:has([data-application="wfm"]) .research-console {
+  position: relative;
+  min-height: calc(100dvh - var(--portfolio-height));
+}

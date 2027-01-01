@@ -3,7 +3,7 @@ name: Validate ENG standalone export
 on:
   push:
     branches: [main]
-    paths: ['apps/eng/**']
+    paths: ['apps/eng/**', 'packages/publication/**']
   workflow_dispatch:
 
 permissions:

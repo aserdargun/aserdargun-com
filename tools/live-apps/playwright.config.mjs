@@ -19,7 +19,9 @@ for (const language of ["tr", "en"]) {
 
 export default defineConfig({
   testMatch: "applications.spec.mjs",
-  globalSetup: "./release.mjs",
+  ...(process.env.LIVE_TARGET === "preview"
+    ? { webServer: { command: "node ../portfolio/preview.mjs", url: "http://127.0.0.1:4191/", reuseExistingServer: false } }
+    : { globalSetup: "./release.mjs" }),
   projects,
   fullyParallel: true,
   workers: 2,

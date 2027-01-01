@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_DESCRIPTION =
-  "An English research publication examining isolated digital-twin experiments, evidence, uncertainty, and human-governed industrial machine intelligence.";
+  "A bilingual research publication examining isolated digital-twin experiments, evidence, uncertainty, and human-governed industrial machine intelligence.";
 
 export const SOCIAL_IMAGE = {
   url: "/opengraph.png",

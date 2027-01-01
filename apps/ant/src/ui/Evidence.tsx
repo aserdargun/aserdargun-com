@@ -110,8 +110,8 @@ export const Evidence = memo(function Evidence({
         <section aria-labelledby="sibling-title">
           <h3 id="sibling-title">{t.siblingTitle}</h3>
           <p>{t.siblingBody}</p>
-          <a href="https://bee.aserdargun.com/" target="_blank" rel="noreferrer">
-            BEE · Arı Kolonisi Zekâ Laboratuvarı
+          <a href={`https://bee.aserdargun.com/?lang=${language}`} target="_blank" rel="noreferrer">
+            BEE · {t.siblingLab}
             <ArrowUpRight aria-hidden="true" />
           </a>
         </section>

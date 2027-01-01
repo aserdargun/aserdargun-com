@@ -1,11 +1,14 @@
 export function setMenuState(open, { button, nav, documentElement, pageRegions = [] }) {
   button.setAttribute('aria-expanded', String(open));
-  button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  const tr = documentElement.lang === 'tr';
+  const labels = tr ? ['Menüyü aç', 'Menüyü kapat', 'Menü', 'Kapat']
+    : ['Open navigation', 'Close navigation', 'Menu', 'Close'];
+  button.setAttribute('aria-label', labels[open ? 1 : 0]);
   nav.dataset.open = String(open);
   documentElement.classList.toggle('menu-open', open);
 
   const label = button.querySelector?.('[data-menu-label]');
-  if (label) label.textContent = open ? 'Close' : 'Menu';
+  if (label) label.textContent = labels[open ? 3 : 2];
 
   pageRegions.forEach((region) => {
     region.inert = open;

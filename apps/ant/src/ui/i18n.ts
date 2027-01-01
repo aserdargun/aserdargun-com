@@ -158,6 +158,7 @@ const en = {
   scopeNextAblation: 'EXP-002–010: additional experiment slices on this foundation',
   scopeNextCompare: 'Synchronized A/B comparison of two configurations in one run',
   scopeNextSandbox: 'Sandbox editing of the world geometry',
+  siblingLab: 'Honey Bee Collective Intelligence Laboratory',
   siblingTitle: 'Sibling lab: BEE',
   siblingBody:
     'BEE reads the same two-paper family (Deneubourg 1990, Goss 1989) through a different communication mechanism. No comparative numbers are published here: each lab reports its own measured model output, and neither measured a real colony.',
@@ -329,6 +330,7 @@ const tr: typeof en = {
   scopeNextAblation: 'EXP-002–010: bu temel üzerinde ek deney dilimleri',
   scopeNextCompare: 'Tek koşu içinde iki yapılandırmanın eşzamanlı A/B karşılaştırması',
   scopeNextSandbox: 'Dünya geometrisini düzenleyen sandbox',
+  siblingLab: 'Bal Arısı Kolektif Zekâ Laboratuvarı',
   siblingTitle: 'Kardeş laboratuvar: BEE',
   siblingBody:
     'BEE, aynı iki makale ailesini (Deneubourg 1990, Goss 1989) farklı bir iletişim mekanizması üzerinden okur. Burada karşılaştırmalı sayı yayımlanmaz: her laboratuvar kendi ölçülmüş model çıktısını bildirir ve hiçbiri gerçek bir koloniyi ölçmemiştir.',

@@ -24,7 +24,7 @@
       ],
       "title": {
         "en": "AI Ecosystem Atlas",
-        "tr": "AI Ecosystem Atlas"
+        "tr": "Yapay Zekâ Ekosistemi Atlası"
       },
       "summary": {
         "en": "An evidence-backed research console for comparing AI products and developer ecosystems.",
@@ -196,7 +196,7 @@
       ],
       "title": {
         "en": "LLM Runtime & Serving Atlas",
-        "tr": "LLM Runtime & Serving Atlas"
+        "tr": "Büyük Dil Modellerini Çalıştırma ve Sunma Atlası"
       },
       "summary": {
         "en": "A source-backed field guide to LLM runtimes and serving engines across seven architectural layers, with an interactive learning layer.",
@@ -259,7 +259,7 @@
       ],
       "title": {
         "en": "Harness Engineering Observatory",
-        "tr": "Harness Engineering Observatory"
+        "tr": "Ajan Altyapısı Mühendisliği Gözlemevi"
       },
       "summary": {
         "en": "A bilingual, source-backed observatory comparing seven agent-system layers: execution, tools, context, lifecycle, observability, verification, and governance. Evidence and editorial interpretation remain separate; no universal ranking.",
@@ -758,7 +758,7 @@
       ],
       "title": {
         "en": "Unsloth Studio Learning Atlas",
-        "tr": "Unsloth Studio Learning Atlas"
+        "tr": "Unsloth Studio Öğrenme Atlası"
       },
       "summary": {
         "en": "A bilingual learning atlas with eight lessons, a 12-week roadmap, teaching labs and historical experiment evidence for LoRA/QLoRA, datasets, evaluation and local deployment. No live GPU or training; ADP extends adaptation practice with synthetic experiments.",
@@ -820,7 +820,7 @@
       ],
       "title": {
         "en": "GPU Kernel Engineering — Kernel Atlas",
-        "tr": "GPU Kernel Engineering — Kernel Atlas"
+        "tr": "GPU Çekirdek Mühendisliği — Çekirdek Atlası"
       },
       "summary": {
         "en": "A bilingual 12-week interactive atlas for CUDA, Triton, GPU memory, LLM operators, correctness, profiling, inference, and multi-GPU systems.",
@@ -874,10 +874,11 @@
       "visibility": "public",
       "status": "live",
       "statusLabel": {
-        "en": "Live · English only",
-        "tr": "Yayında · İngilizce"
+        "en": "Live",
+        "tr": "Yayında"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "title": {
@@ -885,8 +886,8 @@
         "tr": "POL — Programlama Dilleri"
       },
       "summary": {
-        "en": "English-only comparisons of the same tasks across programming languages: types, memory, paradigms and concurrency. Programming foundations that support GPU learning, but are not limited to GPU. Executed examples and hand-reviewed examples remain distinct.",
-        "tr": "İngilizce arayüzle aynı görevleri programlama dilleri arasında karşılaştır: tipler, bellek, paradigmalar ve eşzamanlılık. GPU öğrenimini destekleyen programlama temelleri; kapsamı GPU ile sınırlı değil. Çalıştırılan örnekler ile elle incelenen örnekler ayrı tutulur."
+        "en": "Compare the same 13 tasks in 15 programming languages in English or Turkish. Explore types, memory, paradigms and concurrency. These foundations support GPU learning but are not limited to GPU. See which examples passed output checks and which were reviewed by hand.",
+        "tr": "Aynı 13 görevi 15 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, belleği, programlama yaklaşımlarını ve eşzamanlılığı incele. Kapsam GPU ile sınırlı değil. Çıktısı sınanan örneklerle elle incelenenleri ayırt et."
       },
       "guidingQuestion": {
         "en": "How do languages express the same program differently?",
@@ -1003,7 +1004,7 @@
       ],
       "title": {
         "en": "Local Compute Lab",
-        "tr": "Local Compute Lab"
+        "tr": "Yerel İşlem Laboratuvarı"
       },
       "summary": {
         "en": "A bilingual, source-backed workbench matching open-weight model requirements to NVIDIA, AMD, and Apple devices. Explore dated market observations, memory assumptions, compatibility evidence, and concept cards; compare local and cloud deployment assumptions in the shared DCL lab.",
@@ -1065,7 +1066,7 @@
       ],
       "title": {
         "en": "World Models Atlas",
-        "tr": "World Models Atlas"
+        "tr": "Dünya Modelleri Atlası"
       },
       "summary": {
         "en": "A living research atlas tracing how world models connect perception, prediction, planning, and action through primary sources.",
@@ -1311,15 +1312,16 @@
         "tr": "Yayında"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "title": {
         "en": "Industrial Twin Lab",
-        "tr": "Industrial Twin Lab"
+        "tr": "Endüstriyel İkiz Laboratuvarı"
       },
       "summary": {
-        "en": "An English research publication with authored deterministic P-101 evidence fixtures. Explore pump anatomy in PDT and computed synthetic decision experiments in DTR; each application has separate models and state, with no field connection or control authority.",
-        "tr": "Hazırlanmış deterministik P-101 kanıt örnekleri sunan İngilizce araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur."
+        "en": "A bilingual research publication with authored deterministic P-101 evidence fixtures. Explore pump anatomy in PDT and computed synthetic decision experiments in DTR; each application has separate models and state, with no field connection or control authority.",
+        "tr": "Hazırlanmış deterministik P-101 kanıt örnekleri sunan iki dilli araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur."
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/itl",
       "address": "https://aserdargun.com/itl/",
@@ -1369,19 +1371,20 @@
       "visibility": "public",
       "status": "active",
       "statusLabel": {
-        "en": "Horizon · English manifesto",
-        "tr": "Ufuk · İngilizce manifesto"
+        "en": "Horizon · Bilingual manifesto",
+        "tr": "Ufuk · İki dilli manifesto"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "title": {
         "en": "Open Humanoid Engineering",
-        "tr": "Open Humanoid Engineering"
+        "tr": "Açık İnsansı Robot Mühendisliği"
       },
       "summary": {
-        "en": "The learning system’s humanoid engineering horizon: an English manifesto following ITL, with HEX as its exploration companion. The proposed four-year spine, AI lab pipeline, and dated 2026 frontier signals are primary sources of truth. Seven specializations lead to portfolios; no degree, running AI laboratory, or completed physical robot is claimed.",
-        "tr": "Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği İngilizce manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur."
+        "en": "The learning system’s humanoid engineering horizon: a bilingual manifesto following ITL, with HEX as its exploration companion. The proposed four-year spine, AI lab pipeline, and dated 2026 frontier signals are primary sources of truth. Seven specializations lead to portfolios; no degree, running AI laboratory, or completed physical robot is claimed.",
+        "tr": "Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği iki dilli manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur."
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/eng",
       "address": "https://aserdargun.com/eng/",
@@ -1860,7 +1863,7 @@
       ],
       "title": {
         "en": "JEPA Lab",
-        "tr": "JEPA Lab"
+        "tr": "JEPA Laboratuvarı"
       },
       "summary": {
         "en": "Predict a hidden image region, train a small model on motion and compare actions in a simulated world. Explore Joint Embedding Predictive Architectures at three levels, with papers, researchers and a glossary. The exercises run in your browser without pretrained weights.",

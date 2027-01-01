@@ -1,5 +1,6 @@
 "use client";
 
+import { original, type Translate } from "@/lib/display";
 import { useRef, useState } from "react";
 
 import { EvidencePackage } from "@/components/diagrams/evidence-package";
@@ -26,6 +27,7 @@ import {
 type SelectOption = Readonly<{ value: string; label: string }>;
 
 interface DemoSelectProps {
+  readonly t: Translate;
   readonly id: string;
   readonly label: string;
   readonly options: readonly SelectOption[];
@@ -33,10 +35,17 @@ interface DemoSelectProps {
   readonly onChange: (value: string) => void;
 }
 
-function DemoSelect({ id, label, onChange, options, value }: DemoSelectProps) {
+function DemoSelect({
+  t,
+  id,
+  label,
+  onChange,
+  options,
+  value,
+}: DemoSelectProps) {
   return (
     <div className="experiment-control">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{t(label)}</label>
       <select
         id={id}
         name={id}
@@ -45,7 +54,7 @@ function DemoSelect({ id, label, onChange, options, value }: DemoSelectProps) {
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {t(option.label)}
           </option>
         ))}
       </select>
@@ -56,7 +65,7 @@ function DemoSelect({ id, label, onChange, options, value }: DemoSelectProps) {
 const optionLabel = (options: readonly SelectOption[], value: string) =>
   options.find((option) => option.value === value)?.label ?? value;
 
-export function ExperimentDemo() {
+export function ExperimentDemo({ t = original }: { t?: Translate } = {}) {
   const [result, setResult] = useState<ExperimentResult>(() =>
     buildExperimentResult(DEFAULT_DEMO_CONFIG),
   );
@@ -133,20 +142,21 @@ export function ExperimentDemo() {
   );
 
   return (
-    <section className="experiment-demo" aria-label="Concept demonstrator">
+    <section className="experiment-demo" aria-label={t("Concept demonstrator")}>
       <div
-        aria-label="Experiment configuration"
+        aria-label={t("Experiment configuration")}
         className="experiment-demo__configuration"
         role="region"
       >
         <div className="experiment-demo__rail-heading">
-          <p>Configure an experiment</p>
-          <p>Deterministic local fixture</p>
+          <p>{t("Configure an experiment")}</p>
+          <p>{t("Deterministic local fixture")}</p>
         </div>
         <form onSubmit={(event) => event.preventDefault()}>
           <fieldset disabled={isImporting} className="experiment-controls">
-            <legend className="sr-only">Fixture selections</legend>
+            <legend className="sr-only">{t("Fixture selections")}</legend>
             <DemoSelect
+              t={t}
               id="experiment-machine"
               label="Machine"
               onChange={(value) =>
@@ -161,6 +171,7 @@ export function ExperimentDemo() {
               value={config.assetId}
             />
             <DemoSelect
+              t={t}
               id="experiment-problem"
               label="Problem"
               onChange={(value) =>
@@ -175,6 +186,7 @@ export function ExperimentDemo() {
               value={config.problem}
             />
             <DemoSelect
+              t={t}
               id="experiment-feature-set"
               label="Feature set"
               onChange={(value) =>
@@ -189,6 +201,7 @@ export function ExperimentDemo() {
               value={config.featureSet}
             />
             <DemoSelect
+              t={t}
               id="experiment-algorithm"
               label="Algorithm"
               onChange={(value) =>
@@ -203,6 +216,7 @@ export function ExperimentDemo() {
               value={config.algorithm}
             />
             <DemoSelect
+              t={t}
               id="experiment-validation"
               label="Validation"
               onChange={(value) =>
@@ -219,20 +233,23 @@ export function ExperimentDemo() {
           </fieldset>
         </form>
         <p className="experiment-demo__rail-note">
-          Selection updates the local evidence fixture immediately. No model is
-          trained or executed.
+          {t(
+            "Selection updates the local evidence fixture immediately. No model is trained or executed.",
+          )}
         </p>
         <div className="experiment-replay">
-          <h2>Save and replay evidence</h2>
+          <h2>{t("Save and replay evidence")}</h2>
           <p id="replay-help">
-            Export this record, then import it to restore the same selections
-            and evidence. JSON only, up to 100 KB. Files are checked locally
-            against the supported fixture; they are never uploaded.
+            {t(
+              "Export this record, then import it to restore the same selections and evidence. JSON only, up to 100 KB. Files are checked locally against the supported fixture; they are never uploaded.",
+            )}
           </p>
           <button type="button" disabled={isImporting} onClick={downloadReplay}>
-            Export replay JSON
+            {t("Export replay JSON")}
           </button>
-          <label htmlFor="experiment-replay-file">Import replay JSON</label>
+          <label htmlFor="experiment-replay-file">
+            {t("Import replay JSON")}
+          </label>
           <input
             ref={fileRef}
             id="experiment-replay-file"
@@ -255,20 +272,20 @@ export function ExperimentDemo() {
               setAnnouncement("Default fixture restored.");
             }}
           >
-            Reset to default
+            {t("Reset to default")}
           </button>
         </div>
       </div>
 
       <div
-        aria-label="Experiment evidence ledger"
+        aria-label={t("Experiment evidence ledger")}
         className="experiment-demo__evidence"
         role="region"
       >
         <header className="experiment-result__header">
           <div>
-            <p>Evidence Package / Synthetic fixture</p>
-            <h2>P-101 decision replay</h2>
+            <p>{t("Evidence Package / Synthetic fixture")}</p>
+            <h2>{t("P-101 decision replay")}</h2>
             <p
               className="experiment-result__record-id"
               data-testid="experiment-id"
@@ -277,66 +294,69 @@ export function ExperimentDemo() {
             </p>
           </div>
           <p className="experiment-result__status">
-            <span>Status</span>
-            Synthetic fixture
+            <span>{t("Status")}</span>
+            {t("Synthetic fixture")}
           </p>
         </header>
 
-        <p className="experiment-result__disclosure">{result.disclosure}</p>
+        <p className="experiment-result__disclosure">{t(result.disclosure)}</p>
         <p
           aria-atomic="true"
           aria-live="polite"
           className="experiment-result__announcement"
           role="status"
         >
-          {announcement}
+          {t(announcement)}
         </p>
 
         <dl className="experiment-result__audit-rail">
           <div>
-            <dt>Context snapshot</dt>
-            <dd>P-101 + operating envelope</dd>
+            <dt>{t("Context snapshot")}</dt>
+            <dd>{t("P-101 + operating envelope")}</dd>
           </div>
           <div>
-            <dt>Constraint check</dt>
-            <dd>No control path</dd>
+            <dt>{t("Constraint check")}</dt>
+            <dd>{t("No control path")}</dd>
           </div>
           <div>
-            <dt>Evidence</dt>
-            <dd>Deterministic fixture</dd>
+            <dt>{t("Evidence")}</dt>
+            <dd>{t("Deterministic fixture")}</dd>
           </div>
           <div>
-            <dt>Authority</dt>
-            <dd>Human review required</dd>
+            <dt>{t("Authority")}</dt>
+            <dd>{t("Human review required")}</dd>
           </div>
         </dl>
 
-        <MetricComparison metrics={result.metrics} />
+        <MetricComparison t={t} metrics={result.metrics} />
         <p className="experiment-metrics__note">
-          Authored teaching values, including the millisecond timings. These
-          scores do not measure model performance or establish a preferred
-          algorithm.
+          {t(
+            "Authored teaching values, including the millisecond timings. These scores do not measure model performance or establish a preferred algorithm.",
+          )}
         </p>
 
         <dl className="experiment-result__summary">
           <div>
-            <dt>Machine / failure mode</dt>
-            <dd>P-101 / Bearing degradation</dd>
+            <dt>{t("Machine / failure mode")}</dt>
+            <dd>{t("P-101 / Bearing degradation")}</dd>
           </div>
           <div>
-            <dt>Validation</dt>
-            <dd>{validationLabel}</dd>
+            <dt>{t("Validation")}</dt>
+            <dd>{t(validationLabel)}</dd>
           </div>
           <div>
-            <dt>Simulator version</dt>
+            <dt>{t("Simulator version")}</dt>
             <dd>{result.provenance.simulatorVersion}</dd>
           </div>
         </dl>
 
         <EvidencePackage
-          caption="A deterministic, fictional teaching record for inspecting the evidence contract; it is not plant evidence or a deployment certificate."
+          t={t}
+          caption={t(
+            "A deterministic, fictional teaching record for inspecting the evidence contract; it is not plant evidence or a deployment certificate.",
+          )}
           evidencePackage={result.evidence}
-          title="Complete experiment evidence"
+          title={t("Complete experiment evidence")}
         />
       </div>
     </section>

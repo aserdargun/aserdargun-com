@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 import { CONTRACT_VERSIONS } from '../src/contracts.js';
 
-const sourcePaths = ['index.html', 'src/main.js', 'src/styles.css', 'src/site-behavior.js', 'src/contracts.js', 'src/versions.json', 'public/humanoid-exploded.png', 'public/staticwebapp.config.json', 'package-lock.json', 'vite.config.js', 'scripts/artifact-contract.mjs'];
+const sourcePaths = ['index.html', 'src/main.js', 'src/tr.json', 'scripts/turkish.mjs', '../../packages/publication/translate.mjs', 'src/styles.css', 'src/site-behavior.js', 'src/contracts.js', 'src/versions.json', 'public/humanoid-exploded.png', 'public/staticwebapp.config.json', 'package-lock.json', 'vite.config.js', 'scripts/artifact-contract.mjs'];
 const digest = async (file) => createHash('sha256').update(await readFile(file)).digest('hex');
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 async function filesIn(directory, prefix = '') {

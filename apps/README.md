@@ -21,6 +21,45 @@ publishes all 39 live apps as one deployment, including AGR's archive API.
 CTM runs its checks without publication. JPA ships as a
 [pinned snapshot](../README.md#jepa-lab-under-jpa).
 
+## Shared portfolio navigation
+
+Each of the 39 public apps uses the same home link, searchable directory,
+language selector and icon in the composed export. The home link follows the
+current language. The apps retain their own models, diagrams and controls.
+[The export step](../tools/portfolio/interface.mjs) mounts these elements after
+rebasing URLs and before calculating release hashes. JPA's original snapshot
+is verified before the export copy is adapted. CTM keeps a local header and
+does not appear in the public directory.
+
+Edit [locale routes](../tools/application-links.mjs), the bilingual titles in
+[the catalog](../data/living-system.json) and [icon paths](../tools/application-ui.mjs)
+at their source. Run `npm run generate:site` at the repository root. After an
+icon edit, install ITL's locked dependencies and run
+`node tools/application-ui.mjs --png` to rebuild the 180 px touch icons.
+
+ENG and ITL have parallel English and Turkish documents. The [publication
+translator](../packages/publication/translate.mjs) stops the build when new
+copy lacks a translation. POL's Turkish edition uses the same programs,
+expected outputs and sources as the English edition. Its tests check both
+the interface and the linked reading material.
+
+To exercise the integrated site, run these commands from the repository root
+with Node.js 22 and the Playwright Chromium browser installed. The first
+command installs each application's dependencies and builds the 38 exports.
+After a single app changes, pass its code to `build` to reuse the other exports.
+
+```sh
+node tools/portfolio-build.mjs build
+node tools/portfolio-build.mjs compose
+npm ci --prefix tools/live-apps
+npm --prefix tools/live-apps run test:preview
+npm run preview:portfolio
+```
+
+Open [the preview](http://127.0.0.1:4191/tr/applications/) on the same computer.
+It serves only the composed files and an empty AGR archive for local checks.
+Run `compose` again after root deployment tests regenerate the portal output.
+
 ## New lessons
 
 | Source | Live lesson | Validation |

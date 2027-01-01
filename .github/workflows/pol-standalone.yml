@@ -64,4 +64,5 @@ jobs:
           npm run check
           mkdir -p dist
           cp -R index.html app.js favicon.svg icon.png apple-icon.png assets data \
-            programming-languages.md cs-coverage-assessment.md staticwebapp.config.json dist/
+            programming-languages.md programming-languages.tr.md \
+            cs-coverage-assessment.md cs-coverage-assessment.tr.md staticwebapp.config.json dist/

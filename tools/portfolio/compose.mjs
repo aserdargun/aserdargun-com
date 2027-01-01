@@ -1,9 +1,10 @@
-import { cpSync, statSync } from "node:fs";
+import { cpSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { publicFiles } from "../public-files.mjs";
 import { checkLinks } from "./check-links.mjs";
-import { verifyArtifact } from "./artifact.mjs";
+import { sha256, verifyArtifact } from "./artifact.mjs";
 import { buildCodes, repository } from "./config.mjs";
+import { mountNavigation } from "./interface.mjs";
 import { files, readJson, replaceDirectory, write } from "./files.mjs";
 import { entryRedirects, spaCodes } from "./routes.mjs";
 
@@ -14,7 +15,7 @@ export function addAppRoutes(config, code, settings) {
     headers[key] = key === "Content-Security-Policy" ? value.replaceAll("; ", ";") : value;
   }
   for (const [ext, type] of Object.entries(settings.mimeTypes)) {
-    config.mimeTypes[ext] ??= type.split(";")[0];
+    config.mimeTypes[ext] ??= ext === ".md" ? type : type.split(";")[0];
   }
 
   const base = "/" + code + "/";
@@ -34,6 +35,23 @@ export function checkBudget({ total, files, configBytes }) {
   }
 }
 
+// JPA ships from a pinned export. Check the source bytes before wrapping the
+// deployed copy. The upstream revision, scripts and checked-in files stay intact.
+export function prepareJpa(output) {
+  const page = path.join(output, "jpa/index.html");
+  const metadata = path.join(output, "jpa/release.json");
+  const marker = readJson(metadata);
+  const source = readFileSync(page);
+  const pin = marker.files["index.html"];
+  if (pin.bytes !== source.length || pin.sha256 !== sha256(source)) {
+    throw new Error("JPA index differs from its pinned release");
+  }
+  const html = mountNavigation("jpa", source.toString());
+  marker.files["index.html"] = { sha256: sha256(html), bytes: Buffer.byteLength(html) };
+  write(page, html);
+  write(metadata, JSON.stringify(marker, null, 2) + "\n");
+}
+
 export async function compose({ root, revision, commit, runId = "local", codes = buildCodes }) {
   const staging = path.join(root, ".portfolio-build");
   const config = readJson(path.join(root, "staticwebapp.config.json"));
@@ -43,6 +61,7 @@ export async function compose({ root, revision, commit, runId = "local", codes =
   return replaceDirectory(path.join(root, ".site-dist"), output => {
     // Start from the same allowlist as the preview server, even on repeat builds.
     for (const name of portal) cpSync(path.join(root, name), path.join(output, name));
+    if (portal.includes("jpa/index.html")) prepareJpa(output);
     const apps = [];
     for (const code of codes) {
       const source = path.join(staging, "apps", code);

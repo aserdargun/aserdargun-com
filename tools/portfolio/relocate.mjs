@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { legacyApplicationCodes as legacyCodes } from "../application-links.mjs";
 import { inventory, isPayload, markerName, sha256 } from "./artifact.mjs";
+import { mountNavigation } from "./interface.mjs";
 import { repository, site } from "./config.mjs";
 import { files, readJson, write } from "./files.mjs";
 
@@ -92,7 +93,7 @@ export function relocate({ code, source, destination, appDirectory, revision }) 
       const rewritten = Buffer.from(text);
       if (nativeLab && !rewritten.equals(bytes)) throw new Error("Changed path-native lab asset: " + code + "/" + name);
       if (name.endsWith(".html") && policy?.includes("'sha256-")) addInlineHashes(text, inline);
-      bytes = rewritten;
+      bytes = name.endsWith(".html") ? Buffer.from(mountNavigation(code, text)) : rewritten;
     }
     if (code === "dtr" && name === "release.json") {
       const release = JSON.parse(bytes);

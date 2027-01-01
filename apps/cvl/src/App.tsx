@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Layers, Cpu, Globe, ExternalLink, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { layerContent, LAYER_CONTENT, readingLink } from "./content/experiments";
 import { UI, localized, type Locale } from "./content/i18n";
+import { capabilityText, engineText, measurementNote, metricName, probeMessage } from "./content/measurements";
 import { LAYERS, runLayer } from "./engine/pipeline";
 import { buildScene } from "./engine/scene";
 import { cpuReport, selectEngine, type EngineReport } from "./engine/selectEngine";
@@ -212,25 +213,25 @@ export default function App(): React.JSX.Element {
             <tbody>
               {metricRows(run, locale).map((row) => (
                 <tr key={row.key} className={row.key === content.headlineMetric ? "headline" : undefined}>
-                  <th scope="row">{row.key}</th>
+                  <th scope="row">{metricName(locale, row.key)} <code>{row.key}</code></th>
                   <td>{row.value}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-        {run ? <p className="notes">{t(UI.notes)}: {run.notes}</p> : null}
+        {run ? <p className="notes">{t(UI.notes)}: {measurementNote(locale, run)}</p> : null}
       </section>
 
       <section className="engine" aria-label={t(UI.engine)}>
         <h2>{t(UI.engine)}</h2>
-        <p data-testid="engine-summary">{engine.summary}</p>
+        <p data-testid="engine-summary">{engineText(locale, engine)}</p>
         <ul>
           {engine.capabilities.map((capability) => (
             <li key={capability.layer} data-testid={`capability-${capability.layer}`}>
               {capability.gpu ? <Globe size={13} aria-hidden="true" /> : <Cpu size={13} aria-hidden="true" />}
-              <strong>{capability.layer}</strong>
-              <span>{capability.reason}</span>
+              <strong>{t(layerContent(capability.layer as LayerId).title)}</strong>
+              <span>{capabilityText(locale, capability)}</span>
             </li>
           ))}
         </ul>
@@ -239,7 +240,7 @@ export default function App(): React.JSX.Element {
           secureContext={String(engine.probe.secureContext)} · navigator.gpu={String(engine.probe.hasNavigatorGpu)} ·
           adapter={String(engine.probe.adapterFound)} · device={String(engine.probe.deviceFound)}
           {engine.probe.vendor ? ` · vendor=${engine.probe.vendor}` : ""}
-          {engine.probe.unavailableReason ? ` · ${engine.probe.unavailableReason}` : ""}
+          {engine.probe.unavailableReason ? ` · ${probeMessage(locale, engine.probe.unavailableReason)}` : ""}
         </p>
       </section>
 

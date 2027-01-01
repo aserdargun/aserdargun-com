@@ -78,12 +78,19 @@ test.describe("laboratory", () => {
         .locator("tr")
         .evaluateAll((rows) =>
           rows.map(
-            (row) => `${(row as HTMLElement).querySelector("th")!.textContent}=${(row as HTMLElement).querySelector("td")!.textContent}`,
+            (row) => `${(row as HTMLElement).querySelector("th code")!.textContent}=${(row as HTMLElement).querySelector("td")!.textContent}`,
           ),
         );
+    await expect(page.getByTestId("metrics-table")).toContainText("Ölçülen nesne sayısı");
+    await expect(page.locator(".notes")).toContainText("sıra korelasyonu");
+    await expect(page.getByTestId("engine-summary")).toContainText("tüm katmanlarda");
+    await expect(page.getByTestId("capability-motion")).toContainText("Her pencerenin");
     const before = await numbers();
     await page.getByTestId("locale-toggle").click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Computer Vision Laboratory");
+    await expect(page.getByTestId("metrics-table")).toContainText("Objects measured");
+    await expect(page.locator(".notes")).toContainText("Rank correlation");
+    await expect(page.getByTestId("engine-summary")).toContainText("every layer");
     expect(await numbers()).toEqual(before);
   });
 

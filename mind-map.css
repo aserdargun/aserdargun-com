@@ -449,3 +449,6 @@
   .mind-topic { justify-content: start; }
   .mind-topic span { position: static; }
 }
+
+.mind-caption .mind-symbol { flex: none; width: 1.3em; height: 1.3em; }
+.mind-leaf .mind-caption { gap: .42em; }

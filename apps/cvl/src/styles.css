@@ -309,3 +309,12 @@ h1 {
   .masthead { flex-wrap: wrap; gap: .5rem; }
   .language-nav { margin-left: auto; }
 }
+
+.metrics th code {
+  display: block;
+  max-width: 100%;
+  font-size: 0.8em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  opacity: 0.85;
+}

@@ -78,7 +78,7 @@ async function waitForWorld(page: Page): Promise<void> {
  * HUD'daki muhasebe farkının mutlak değerini verir (e).
  *
  * ⚠️ HUD verisi **kenar çubuğunda değil**, üstteki banner'da. Kenar çubuğu
- * yalnız CANLILAR/KİMLİK/SOY/… ve organizma satırlarını taşır; TİCK ve
+ * yalnız CANLILAR/KİMLİK/SOY/… ve organizma satırlarını taşır; ADIM ve
  * MUHASEBE FARKI orada **bulunmaz**. Yanlış öğe okuyan test, uygulama
  * sağlıklıyken de sessizce `null` döner ve bekler.
  */
@@ -91,7 +91,7 @@ async function residualOf(page: Page): Promise<number | null> {
 /** HUD'daki tick değerini verir. */
 async function tickOf(page: Page): Promise<number> {
   const txt = await page.evaluate(() => document.body.innerText)
-  return parseHudNumber(txt, 'TİCK') ?? 0
+  return parseHudNumber(txt, 'ADIM') ?? 0
 }
 
 /** HUD'daki bir panel düğmesine tıklar ve panelin açılmasını bekler. */
@@ -207,4 +207,23 @@ test.describe('diğer paneller', () => {
     const text = (await panel.innerText()) ?? ''
     expect(text, 'gözlemci panelinde bozuk karakter (U+FFFD) var').not.toContain('\uFFFD')
   })
+})
+test('CTM dil seçimi ana sayfa bağlantısını da günceller', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'aserdargun.com' })
+  for (const lang of ['en', 'tr'] as const) {
+    const button = nav.getByRole('button', { name: lang.toUpperCase(), exact: true })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(nav.getByRole('link')).toHaveAttribute('href', lang === 'tr'
+      ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/')
+    await expect(nav.getByRole('link')).toBeInViewport({ ratio: 1 })
+    await expect(button).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.stat__label').first()).toHaveText(lang === 'tr' ? 'Adım' : 'Tick')
+    await expect(page.locator('.slider__value').first()).toHaveText(lang === 'tr' ? /^\d,\d{2}$/ : /^\d\.\d{2}$/)
+    await expect(page.locator('.stat').last()).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.toolbar button').last()).toBeInViewport({ ratio: 1 })
+  }
 })

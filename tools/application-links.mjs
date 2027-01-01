@@ -3,10 +3,11 @@
 export const applicationLocaleRoutes = {
   ...Object.fromEntries(['jpa', 'prh', 'rsi', 'cpu', 'aia', 'vis', 'cvl', 'ilm'].map(code => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
   rtx: { en: '/?lang=en', tr: '/?lang=tr' },
-  pol: { en: '/', tr: '/' }, // English-only.
-  itl: { en: '/', tr: '/' }, // English-only.
-  eng: { en: '/', tr: '/' }, // English-only.
-  gpu: { en: '/en/', tr: '/' },
+  pol: { en: '/?lang=en', tr: '/?lang=tr' },
+  itl: { en: '/', tr: '/tr/' },
+  eng: { en: '/', tr: '/tr/' },
+  // Explicit Turkish overrides a previous English preference in GPU.
+  gpu: { en: '/en/', tr: '/?lang=tr' },
   ...Object.fromEntries(['llm', 'hns', 'sec', 'ctx', 'evl', 'usl', 'lcl', 'wfm', 'swi', 'aos'].map((code) => [code, { en: '/en/', tr: '/tr/' }])),
   ...Object.fromEntries(['ant', 'bee', 'tfl', 'arl', 'adp', 'wml', 'dtr', 'pdt', 'hex', 'dcl', 'dpl', 'cul', 'mem', 'cld', 'agr'].map((code) => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
   gex: { en: '/anatomy?lang=en', tr: '/anatomy?lang=tr' },

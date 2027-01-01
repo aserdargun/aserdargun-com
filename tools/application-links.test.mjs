@@ -12,7 +12,7 @@ test('every diagram and catalog application has an explicit language route', () 
 });
 
 test('English and Turkish entry routes bypass the destination default language', () => {
-  const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/'],
+  const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/?lang=tr'],
     ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
@@ -36,10 +36,10 @@ for (const locale of ['en', 'tr']) {
   });
 }
 
-test('single-language destinations retain their real entry point', () => {
-  for (const code of ['pol', 'itl', 'eng']) {
-    const app = applications.find(app => app.code === code);
-    for (const locale of ['en', 'tr']) assert.equal(applicationUrl(app, locale), app.address);
+test('every catalog entry provides two distinct locale destinations', () => {
+  for (const app of applications) {
+    assert.deepEqual([...app.languages].sort(), ['en', 'tr'], app.code);
+    assert.notEqual(applicationUrl(app, 'en'), applicationUrl(app, 'tr'), app.code);
   }
 });
 

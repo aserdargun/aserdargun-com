@@ -22,15 +22,36 @@ Experiment
 
 ## P-101 example
 
-| Field                    | Configuration                                                  |
-| ------------------------ | -------------------------------------------------------------- |
-| Asset                    | Boiler Feed Water Pump P-101                                   |
-| Objective                | Detect bearing degradation                                     |
-| Prediction horizon       | 7 days                                                         |
-| Candidate models         | Isolation Forest, XGBoost, Autoencoder, Physics Residual Model |
-| Candidate feature groups | temperature, vibration, process, physics-derived, temporal     |
-| Validation               | Walk-forward validation                                        |
-| Operational constraint   | Maximum one false alert per month                              |
+<dl className="technical-ledger">
+  <div>
+    <dt>Asset</dt>
+    <dd>Boiler Feed Water Pump P-101</dd>
+  </div>
+  <div>
+    <dt>Objective</dt>
+    <dd>Detect bearing degradation</dd>
+  </div>
+  <div>
+    <dt>Prediction horizon</dt>
+    <dd>7 days</dd>
+  </div>
+  <div>
+    <dt>Candidate models</dt>
+    <dd>Isolation Forest, XGBoost, Autoencoder, Physics Residual Model</dd>
+  </div>
+  <div>
+    <dt>Candidate feature groups</dt>
+    <dd>temperature, vibration, process, physics-derived, temporal</dd>
+  </div>
+  <div>
+    <dt>Validation</dt>
+    <dd>Walk-forward validation</dd>
+  </div>
+  <div>
+    <dt>Operational constraint</dt>
+    <dd>Maximum one false alert per month</dd>
+  </div>
+</dl>
 
 The search target is **the best solution for a particular machine, operating regime, failure mode, and operational constraint**—not the algorithm with the highest accuracy. A detector with a high aggregate detection rate may be unusable if false alerts overload maintenance, if lead time disappears in a high-flow regime, or if its required sensors are unreliable.
 

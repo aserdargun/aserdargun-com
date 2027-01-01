@@ -185,3 +185,18 @@ test('desktop navigation focus remains reachable after resizing to mobile', asyn
   await expect(page.locator('[data-menu-toggle]')).toBeFocused();
   await expect(page.locator('main')).toHaveJSProperty('inert', false);
 });
+
+test('the Turkish manifesto keeps all four years and seven specializations usable on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/tr/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.locator('[data-year]')).toHaveCount(4);
+  await expect(page.locator('.specialization-item')).toHaveCount(7);
+  await page.getByRole('button', { name: 'Menüyü aç' }).click();
+  await page.getByRole('link', { name: 'Müfredat', exact: true }).click();
+  await expect(page).toHaveURL(/\/tr\/#curriculum$/);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+});

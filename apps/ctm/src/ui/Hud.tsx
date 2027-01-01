@@ -15,21 +15,41 @@ import {
 } from '../engine/limits.ts';
 import type { SimClient, SpeedMultiplier } from '../engine/client.ts';
 
-function fmt(value: number, digits = 0): string {
-  if (!Number.isFinite(value)) return '—';
-  return value.toLocaleString('tr-TR', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+// The HUD is redrawn on every tick. Reuse the formatters across frames.
+function numbers(locale: string) {
+  const formats = [0, 1, 2, 3].map((digits) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }),
+  );
+  return (value: number, digits = 0): string =>
+    Number.isFinite(value) ? formats[digits]!.format(value) : '—';
 }
+
+const formatters = { tr: numbers('tr-TR'), en: numbers('en-US') };
 
 export function Hud({ client }: { client: SimClient }): React.ReactElement {
   const s = useStore();
   const t = getStrings(s.language);
+  const fmt = formatters[s.language];
 
   return (
     <header className="hud" role="banner">
-      <div className="hud__brand">
-        <span className="hud__title">{t.title}</span>
-        <span className="hud__subtitle">{t.subtitle}</span>
-      </div>
+      <nav className="hud__portfolio" aria-label="aserdargun.com">
+        <a className="hud__home" href={s.language === 'tr' ? 'https://aserdargun.com/tr/' : 'https://aserdargun.com/'} aria-label={t.home + ' · aserdargun.com'}>
+          <span aria-hidden="true">←</span> aserdargun.com
+        </a>
+        <img src="/ctm.svg" alt="" width="28" height="28" />
+        <strong>CTM</strong>
+        <div className="hud__brand">
+          <span className="hud__title">{t.title}</span>
+          <span className="hud__subtitle">{t.subtitle}</span>
+        </div>
+        <div className="hud__languages" role="group" aria-label={t.settings.language}>
+          {(['tr', 'en'] as const).map((lang) => (
+            <button key={lang} type="button" lang={lang} aria-pressed={s.language === lang}
+              onClick={() => s.setLanguage(lang)}>{lang.toUpperCase()}</button>
+          ))}
+        </div>
+      </nav>
 
       <div className="hud__stats">
         <Stat label={t.hud.tick} value={fmt(s.tick)} />
@@ -132,6 +152,7 @@ export function OrganismList({ client }: { client: SimClient }): React.ReactElem
   const selectedId = useStore((s) => s.selectedId);
   const language = useStore((s) => s.language);
   const t = getStrings(language);
+  const fmt = formatters[language];
   const [query, setQuery] = useState('');
   const listRef = useRef<HTMLUListElement>(null);
   const [focusIndex, setFocusIndex] = useState(0);
@@ -276,7 +297,7 @@ export function Toolbar({ client }: { client: SimClient }): React.ReactElement {
           min={0}
           max={0.2}
           step={0.005}
-          format={(v) => v.toFixed(3)}
+          digits={3}
           onChange={(v) => {
             set({ currentStrength: v });
             client.setSetting('currentStrength', v);
@@ -396,7 +417,7 @@ function Slider({
   max,
   step,
   onChange,
-  format,
+  digits = 2,
 }: {
   label: string;
   value: number;
@@ -404,8 +425,9 @@ function Slider({
   max: number;
   step: number;
   onChange: (value: number) => void;
-  format?: (value: number) => string;
+  digits?: 2 | 3;
 }): React.ReactElement {
+  const fmt = formatters[useStore((s) => s.language)];
   const id = `slider-${label.replace(/\s+/g, '-')}`;
   return (
     <div className="slider">
@@ -421,7 +443,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
       />
-      <span className="slider__value">{format ? format(value) : value.toFixed(2)}</span>
+      <span className="slider__value">{fmt(value, digits)}</span>
     </div>
   );
 }

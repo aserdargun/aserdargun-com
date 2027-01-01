@@ -57,7 +57,7 @@ export default function RootLayout({
           >
             <h2>Industrial Twin Lab</h2>
             <p>
-              An English research publication examining isolated digital-twin
+              A bilingual research publication examining isolated digital-twin
               experiments, evidence, uncertainty, and human-governed industrial
               machine intelligence. The interactive sections need JavaScript;
               the summary below does not.

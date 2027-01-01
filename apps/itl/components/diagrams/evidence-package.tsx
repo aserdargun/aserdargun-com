@@ -1,12 +1,15 @@
+import { original, type Translate } from "@/lib/display";
 import type { EvidencePackage as EvidencePackageData } from "@/lib/domain/types";
 
 export interface EvidencePackageProps {
+  readonly t?: Translate;
   readonly title: string;
   readonly caption?: string;
   readonly evidencePackage: EvidencePackageData;
 }
 
 export function EvidencePackage({
+  t = original,
   title,
   caption,
   evidencePackage,
@@ -22,155 +25,161 @@ export function EvidencePackage({
 
       {provenance.synthetic ? (
         <p className="diagram-disclosure">
-          Conceptual demonstration — synthetic fixture results.
+          {t("Conceptual demonstration — synthetic fixture results.")}
         </p>
       ) : null}
 
-      <section aria-label="Hypothesis and assumptions">
-        <h3>Hypothesis — not tested</h3>
-        <p>{evidencePackage.hypothesis.statement}</p>
+      <section aria-label={t("Hypothesis and assumptions")}>
+        <h3>{t("Hypothesis — not tested")}</h3>
+        <p>{t(evidencePackage.hypothesis.statement)}</p>
         <ul className="diagram-ledger-list">
           {evidencePackage.assumptions.map((assumption) => (
-            <li key={assumption}>{assumption}</li>
+            <li key={assumption}>{t(assumption)}</li>
           ))}
         </ul>
       </section>
 
-      <section aria-label="Replay identity">
-        <h3>Replay identity</h3>
+      <section aria-label={t("Replay identity")}>
+        <h3>{t("Replay identity")}</h3>
         <dl className="technical-ledger">
           <div>
-            <dt>Behavior version</dt>
+            <dt>{t("Behavior version")}</dt>
             <dd>{provenance.behaviorVersion}</dd>
           </div>
           <div>
-            <dt>Experiment version</dt>
+            <dt>{t("Experiment version")}</dt>
             <dd>{provenance.experimentVersion}</dd>
           </div>
           <div>
-            <dt>World version</dt>
+            <dt>{t("World version")}</dt>
             <dd>{provenance.worldVersion}</dd>
           </div>
           <div>
-            <dt>Metric version</dt>
+            <dt>{t("Metric version")}</dt>
             <dd>{provenance.metricVersion}</dd>
           </div>
           <div>
-            <dt>Snapshot tick</dt>
+            <dt>{t("Snapshot tick")}</dt>
             <dd>
-              {provenance.tick} / {provenance.tickUnit}
+              {provenance.tick} / {t(provenance.tickUnit)}
             </dd>
           </div>
         </dl>
       </section>
 
-      <section aria-label="Experiment record">
-        <h3>Experiment record</h3>
+      <section aria-label={t("Experiment record")}>
+        <h3>{t("Experiment record")}</h3>
         <dl className="technical-ledger">
           <div>
-            <dt>Model</dt>
+            <dt>{t("Model")}</dt>
             <dd>{evidencePackage.model.version}</dd>
           </div>
           <div>
-            <dt>Model status</dt>
-            <dd>{evidencePackage.model.status}</dd>
+            <dt>{t("Model status")}</dt>
+            <dd>{t(evidencePackage.model.status)}</dd>
           </div>
           <div>
-            <dt>Dataset</dt>
+            <dt>{t("Dataset")}</dt>
             <dd>{dataset.version}</dd>
           </div>
           <div>
-            <dt>Feature set</dt>
-            <dd>{evidencePackage.featureSet}</dd>
+            <dt>{t("Feature set")}</dt>
+            <dd>{t(evidencePackage.featureSet)}</dd>
           </div>
           <div>
-            <dt>Validation</dt>
-            <dd>{evidencePackage.validationMethod}</dd>
+            <dt>{t("Validation")}</dt>
+            <dd>{t(evidencePackage.validationMethod)}</dd>
           </div>
           <div>
-            <dt>Twin version</dt>
+            <dt>{t("Twin version")}</dt>
             <dd>{provenance.twinVersion}</dd>
           </div>
           <div>
-            <dt>Asset version</dt>
+            <dt>{t("Asset version")}</dt>
             <dd>{provenance.assetVersion}</dd>
           </div>
           <div>
-            <dt>Dataset version</dt>
+            <dt>{t("Dataset version")}</dt>
             <dd>{provenance.datasetVersion}</dd>
           </div>
           <div>
-            <dt>Simulator version</dt>
+            <dt>{t("Simulator version")}</dt>
             <dd>{provenance.simulatorVersion}</dd>
           </div>
           <div>
-            <dt>Feature pipeline</dt>
+            <dt>{t("Feature pipeline")}</dt>
             <dd>{provenance.featurePipelineVersion}</dd>
           </div>
           <div>
-            <dt>Provenance model</dt>
+            <dt>{t("Provenance model")}</dt>
             <dd>{provenance.modelVersion}</dd>
           </div>
           <div>
-            <dt>Code version</dt>
+            <dt>{t("Code version")}</dt>
             <dd>{provenance.codeVersion}</dd>
           </div>
           <div>
-            <dt>Configured asset</dt>
-            <dd>{provenance.experimentConfiguration.assetId}</dd>
+            <dt>{t("Configured asset")}</dt>
+            <dd>{t(provenance.experimentConfiguration.assetId)}</dd>
           </div>
           <div>
-            <dt>Problem</dt>
-            <dd>{provenance.experimentConfiguration.problem}</dd>
+            <dt>{t("Problem")}</dt>
+            <dd>{t(provenance.experimentConfiguration.problem)}</dd>
           </div>
           <div>
-            <dt>Configured feature set</dt>
-            <dd>{provenance.experimentConfiguration.featureSet}</dd>
+            <dt>{t("Configured feature set")}</dt>
+            <dd>{t(provenance.experimentConfiguration.featureSet)}</dd>
           </div>
           <div>
-            <dt>Algorithm</dt>
-            <dd>{provenance.experimentConfiguration.algorithm}</dd>
+            <dt>{t("Algorithm")}</dt>
+            <dd>{t(provenance.experimentConfiguration.algorithm)}</dd>
           </div>
           <div>
-            <dt>Configured validation</dt>
-            <dd>{provenance.experimentConfiguration.validation}</dd>
+            <dt>{t("Configured validation")}</dt>
+            <dd>{t(provenance.experimentConfiguration.validation)}</dd>
           </div>
           <div>
-            <dt>Random seed</dt>
+            <dt>{t("Random seed")}</dt>
             <dd>{provenance.randomSeed}</dd>
           </div>
           <div>
-            <dt>Timestamp label</dt>
-            <dd>{provenance.timestampLabel}</dd>
+            <dt>{t("Timestamp label")}</dt>
+            <dd>{t(provenance.timestampLabel)}</dd>
           </div>
         </dl>
       </section>
 
-      <section aria-label="Qualified evidence">
-        <h3>Qualified evidence</h3>
+      <section aria-label={t("Qualified evidence")}>
+        <h3>{t("Qualified evidence")}</h3>
         <div
           className="diagram-table-region"
           role="region"
-          aria-label="Qualified evidence, scroll horizontally to inspect all columns"
+          aria-label={t(
+            "Qualified evidence, scroll horizontally to inspect all columns",
+          )}
           tabIndex={0}
         >
           <table className="diagram-table">
             <thead>
               <tr>
-                <th scope="col">Evidence</th>
-                <th scope="col">Summary</th>
-                <th scope="col">Strength</th>
-                <th scope="col">Origin</th>
+                <th scope="col">{t("Evidence")}</th>
+                <th scope="col">{t("Summary")}</th>
+                <th scope="col">{t("Strength")}</th>
+                <th scope="col">{t("Origin")}</th>
               </tr>
             </thead>
             <tbody>
               {evidencePackage.evidence.map((item) => (
                 <tr key={item.id}>
                   <th scope="row">{item.id}</th>
-                  <td>{item.summary}</td>
-                  <td>{item.strength}</td>
+                  <td>{t(item.summary)}</td>
+                  <td>{t(item.strength)}</td>
                   <td>
-                    {item.synthetic ? "Synthetic fixture" : "Recorded evidence"}
+                    {t(
+                      item.synthetic
+                        ? "Synthetic fixture"
+                        : "Recorded evidence",
+                    )}
                   </td>
                 </tr>
               ))}
@@ -179,26 +188,28 @@ export function EvidencePackage({
         </div>
       </section>
 
-      <section aria-label="Metric results">
-        <h3>Metric results</h3>
+      <section aria-label={t("Metric results")}>
+        <h3>{t("Metric results")}</h3>
         <div
           className="diagram-table-region"
           role="region"
-          aria-label="Evidence metrics, scroll horizontally to inspect all columns"
+          aria-label={t(
+            "Evidence metrics, scroll horizontally to inspect all columns",
+          )}
           tabIndex={0}
         >
           <table className="diagram-table">
             <thead>
               <tr>
-                <th scope="col">Metric</th>
-                <th scope="col">Result</th>
+                <th scope="col">{t("Metric")}</th>
+                <th scope="col">{t("Result")}</th>
               </tr>
             </thead>
             <tbody>
               {evidencePackage.metrics.map((metric) => (
                 <tr key={metric.id}>
-                  <th scope="row">{metric.label}</th>
-                  <td>{metric.displayValue}</td>
+                  <th scope="row">{t(metric.label)}</th>
+                  <td>{t(metric.displayValue)}</td>
                 </tr>
               ))}
             </tbody>
@@ -206,88 +217,94 @@ export function EvidencePackage({
         </div>
       </section>
 
-      <section aria-label="Operating regimes">
-        <h3>Operating regimes</h3>
+      <section aria-label={t("Operating regimes")}>
+        <h3>{t("Operating regimes")}</h3>
         <ul className="diagram-ledger-list">
           {evidencePackage.operatingRegimes.map((regime) => (
-            <li key={regime}>{regime}</li>
+            <li key={regime}>{t(regime)}</li>
           ))}
         </ul>
       </section>
 
-      <section aria-label="Limitations">
-        <h3>Limitations</h3>
+      <section aria-label={t("Limitations")}>
+        <h3>{t("Limitations")}</h3>
         <ul className="diagram-ledger-list">
           {evidencePackage.limitations.map((limitation) => (
-            <li key={limitation}>{limitation}</li>
+            <li key={limitation}>{t(limitation)}</li>
           ))}
         </ul>
       </section>
 
-      <section aria-label="Uncertainty, explainability, and provenance">
-        <h3>Uncertainty, explainability, and provenance</h3>
+      <section aria-label={t("Uncertainty, explainability, and provenance")}>
+        <h3>{t("Uncertainty, explainability, and provenance")}</h3>
         <dl className="technical-ledger">
           <div>
-            <dt>Uncertainty</dt>
-            <dd>{evidencePackage.uncertainty}</dd>
+            <dt>{t("Uncertainty")}</dt>
+            <dd>{t(evidencePackage.uncertainty)}</dd>
           </div>
           <div>
-            <dt>Explainability</dt>
-            <dd>{evidencePackage.explainability}</dd>
+            <dt>{t("Explainability")}</dt>
+            <dd>{t(evidencePackage.explainability)}</dd>
           </div>
           <div>
-            <dt>Dataset source</dt>
-            <dd>{dataset.provenance.source}</dd>
+            <dt>{t("Dataset source")}</dt>
+            <dd>{t(dataset.provenance.source)}</dd>
           </div>
           <div>
-            <dt>Dataset disclosure</dt>
-            <dd>{dataset.provenance.statement}</dd>
+            <dt>{t("Dataset disclosure")}</dt>
+            <dd>{t(dataset.provenance.statement)}</dd>
           </div>
           <div>
-            <dt>Experiment source</dt>
-            <dd>{provenance.source}</dd>
+            <dt>{t("Experiment source")}</dt>
+            <dd>{t(provenance.source)}</dd>
           </div>
           <div>
-            <dt>Experiment disclosure</dt>
-            <dd>{provenance.statement}</dd>
+            <dt>{t("Experiment disclosure")}</dt>
+            <dd>{t(provenance.statement)}</dd>
           </div>
           <div>
-            <dt>Author agent</dt>
-            <dd>{provenance.authorAgent}</dd>
+            <dt>{t("Author agent")}</dt>
+            <dd>{t(provenance.authorAgent)}</dd>
           </div>
         </dl>
       </section>
 
       <p className="evidence-package__authority">
-        Human engineer retains decision authority. This package does not
-        authorize control, maintenance action, or safety certification.
+        {t(
+          "Human engineer retains decision authority. This package does not authorize control, maintenance action, or safety certification.",
+        )}
       </p>
-      <section aria-label="Separate authorities">
-        <h3>Four separate authorities</h3>
+      <section aria-label={t("Separate authorities")}>
+        <h3>{t("Four separate authorities")}</h3>
         <dl className="technical-ledger">
           <div>
-            <dt>Train a model</dt>
+            <dt>{t("Train a model")}</dt>
             <dd>
-              Not performed. A future training run requires its own
-              authorization.
+              {t(
+                "Not performed. A future training run requires its own authorization.",
+              )}
             </dd>
           </div>
           <div>
-            <dt>Recommend an action</dt>
-            <dd>No operational recommendation is issued by this fixture.</dd>
-          </div>
-          <div>
-            <dt>Approve an inference model</dt>
+            <dt>{t("Recommend an action")}</dt>
             <dd>
-              Requires separate engineering review for a named model version and
-              use.
+              {t("No operational recommendation is issued by this fixture.")}
             </dd>
           </div>
           <div>
-            <dt>Change a physical setpoint</dt>
+            <dt>{t("Approve an inference model")}</dt>
             <dd>
-              Outside Phase 1. An inference approval never grants this
-              authority.
+              {t(
+                "Requires separate engineering review for a named model version and use.",
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("Change a physical setpoint")}</dt>
+            <dd>
+              {t(
+                "Outside Phase 1. An inference approval never grants this authority.",
+              )}
             </dd>
           </div>
         </dl>

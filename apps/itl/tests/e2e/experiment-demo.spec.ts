@@ -328,3 +328,94 @@ test("invalid programmatic input fails closed and the mobile document does not o
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
 });
+
+test("both languages export the identical record for all 48 experiment configurations", async ({
+  page,
+}) => {
+  const records = new Map<string, string>();
+  for (const prefix of ["", "/tr"]) {
+    await page.goto(prefix + "/experiment-fabric/demo/");
+    await page.waitForLoadState("networkidle");
+    const feature = page.locator("#experiment-feature-set");
+    const algorithm = page.locator("#experiment-algorithm");
+    const validation = page.locator("#experiment-validation");
+    for (const f of ["process", "physics", "vibration", "combined"]) {
+      await feature.selectOption(f);
+      for (const a of [
+        "isolation-forest",
+        "autoencoder",
+        "xgboost",
+        "physics-residual",
+      ]) {
+        await algorithm.selectOption(a);
+        for (const v of [
+          "time-split",
+          "walk-forward",
+          "leave-one-regime-out",
+        ]) {
+          await validation.selectOption(v);
+          // Read the exact Blob prepared for download. Exercise real downloads
+          // separately so browsers need not allow a burst of 96 files.
+          const record = await page
+            .getByRole("button", {
+              name: prefix
+                ? "Kaydı JSON olarak dışa aktar"
+                : "Export replay JSON",
+            })
+            .evaluate(
+              (button) =>
+                new Promise<string>((resolve) => {
+                  document.addEventListener(
+                    "click",
+                    function capture(event) {
+                      const link = event.target;
+                      if (
+                        !(link instanceof HTMLAnchorElement) ||
+                        !link.download
+                      )
+                        return;
+                      event.preventDefault();
+                      document.removeEventListener("click", capture, true);
+                      resolve(fetch(link.href).then((res) => res.text()));
+                    },
+                    true,
+                  );
+                  (button as HTMLButtonElement).click();
+                }),
+            );
+          const key = [f, a, v].join("/");
+          expect(
+            JSON.parse(record).result.provenance.experimentConfiguration,
+          ).toMatchObject({ featureSet: f, algorithm: a, validation: v });
+          if (prefix) {
+            expect(record, key).toBe(records.get(key));
+            await expect(page.locator(".experiment-demo")).not.toContainText(
+              /compared under|alerts\/month| sensors| days/,
+            );
+          } else records.set(key, record);
+        }
+      }
+    }
+  }
+  expect(records.size).toBe(48);
+});
+
+test("a Turkish download can be restored in the English edition", async ({
+  page,
+}) => {
+  await page.goto("/tr/experiment-fabric/demo/");
+  await page.waitForLoadState("networkidle");
+  await page
+    .getByLabel("Algoritma", { exact: true })
+    .selectOption("autoencoder");
+  const saved = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Kaydı JSON olarak dışa aktar" })
+    .click();
+  const file = await saved;
+  await page.goto("/experiment-fabric/demo/");
+  await page
+    .getByLabel("Import replay JSON", { exact: true })
+    .setInputFiles((await file.path())!);
+  await expect(page.getByLabel("Algorithm")).toHaveValue("autoencoder");
+});

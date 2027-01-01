@@ -12,10 +12,11 @@ import { OBSERVER_SUMMARY_EN, OBSERVER_SUMMARY_TR } from './observerSummary.ts';
 
 export const tr = {
   title: 'Cell to Mind',
+  home: 'Ana sayfaya dön',
   subtitle: 'Yaşam evrilir. Zihinler belirir.',
 
   hud: {
-    tick: 'Tick',
+    tick: 'Adım',
     simTime: 'Simülasyon süresi',
     population: 'Canlı hücre',
     organisms: 'Organizma',
@@ -208,7 +209,7 @@ export const tr = {
     sourceLocal: 'Yerel kural özeti — dil/görsel model kullanılmadı',
     notMeasured: {
       free: 'Ücretsiz — gözlemci karesi tarayıcı tarafında yakalanır',
-      fixedStep: 'Simülasyon 50 ms sabit adımla ilerler; olaylar tick kimliğiyle eşleşir',
+      fixedStep: 'Simülasyon 50 ms’lik sabit adımlarla ilerler. Olaylar adım kimliğiyle eşleşir',
       reserves: 'Kaynak rezervleri sonludur; enerji paylaşımı enerji üretmez',
       regeneration: 'Rejenerasyon ve oyuncu besini dış girdidir ve ölçülür',
       control: 'Kontrol deneyi yapılmadan nedensellik iddiası kurulamaz',
@@ -279,7 +280,7 @@ export const tr = {
   units: {
     e: 'e',
     mb: 'mb',
-    tick: 'tick',
+    tick: 'adım',
     cells: 'hücre',
     seconds: 's',
   },
@@ -292,6 +293,7 @@ export type Strings = typeof tr;
 const en: Strings = {
   ...tr,
   title: 'Cell to Mind',
+  home: 'Back to home',
   subtitle: 'Life evolves. Minds emerge.',
   hud: {
     tick: 'Tick',

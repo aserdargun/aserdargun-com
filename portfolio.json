@@ -7,7 +7,7 @@
       "parentApp": null,
       "name": {
         "en": "AI Ecosystem Atlas",
-        "tr": "AI Ecosystem Atlas"
+        "tr": "Yapay Zekâ Ekosistemi Atlası"
       },
       "shortName": "AIA",
       "description": {
@@ -148,7 +148,7 @@
       "parentApp": null,
       "name": {
         "en": "LLM Runtime & Serving Atlas",
-        "tr": "LLM Runtime & Serving Atlas"
+        "tr": "Büyük Dil Modellerini Çalıştırma ve Sunma Atlası"
       },
       "shortName": "LLM",
       "description": {
@@ -202,7 +202,7 @@
       "parentApp": null,
       "name": {
         "en": "Harness Engineering Observatory",
-        "tr": "Harness Engineering Observatory"
+        "tr": "Ajan Altyapısı Mühendisliği Gözlemevi"
       },
       "shortName": "HNS",
       "description": {
@@ -606,7 +606,7 @@
       "parentApp": null,
       "name": {
         "en": "Unsloth Studio Learning Atlas",
-        "tr": "Unsloth Studio Learning Atlas"
+        "tr": "Unsloth Studio Öğrenme Atlası"
       },
       "shortName": "USL",
       "description": {
@@ -659,7 +659,7 @@
       "parentApp": null,
       "name": {
         "en": "GPU Kernel Engineering — Kernel Atlas",
-        "tr": "GPU Kernel Engineering — Kernel Atlas"
+        "tr": "GPU Çekirdek Mühendisliği — Çekirdek Atlası"
       },
       "shortName": "GPU",
       "description": {
@@ -717,16 +717,17 @@
       },
       "shortName": "POL",
       "description": {
-        "en": "English-only comparisons of the same tasks across programming languages: types, memory, paradigms and concurrency. Programming foundations that support GPU learning, but are not limited to GPU. Executed examples and hand-reviewed examples remain distinct.",
-        "tr": "İngilizce arayüzle aynı görevleri programlama dilleri arasında karşılaştır: tipler, bellek, paradigmalar ve eşzamanlılık. GPU öğrenimini destekleyen programlama temelleri; kapsamı GPU ile sınırlı değil. Çalıştırılan örnekler ile elle incelenen örnekler ayrı tutulur."
+        "en": "Compare the same 13 tasks in 15 programming languages in English or Turkish. Explore types, memory, paradigms and concurrency. These foundations support GPU learning but are not limited to GPU. See which examples passed output checks and which were reviewed by hand.",
+        "tr": "Aynı 13 görevi 15 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, belleği, programlama yaklaşımlarını ve eşzamanlılığı incele. Kapsam GPU ile sınırlı değil. Çıktısı sınanan örneklerle elle incelenenleri ayırt et."
       },
       "type": "tool",
       "status": "live",
       "statusLabel": {
-        "en": "Live · English only",
-        "tr": "Yayında · İngilizce"
+        "en": "Live",
+        "tr": "Yayında"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "productionUrl": "https://aserdargun.com/pol/",
@@ -807,7 +808,7 @@
       "parentApp": null,
       "name": {
         "en": "Local Compute Lab",
-        "tr": "Local Compute Lab"
+        "tr": "Yerel İşlem Laboratuvarı"
       },
       "shortName": "LCL",
       "description": {
@@ -860,7 +861,7 @@
       "parentApp": null,
       "name": {
         "en": "World Models Atlas",
-        "tr": "World Models Atlas"
+        "tr": "Dünya Modelleri Atlası"
       },
       "shortName": "WFM",
       "description": {
@@ -1067,12 +1068,12 @@
       "parentApp": null,
       "name": {
         "en": "Industrial Twin Lab",
-        "tr": "Industrial Twin Lab"
+        "tr": "Endüstriyel İkiz Laboratuvarı"
       },
       "shortName": "ITL",
       "description": {
-        "en": "An English research publication with authored deterministic P-101 evidence fixtures. Explore pump anatomy in PDT and computed synthetic decision experiments in DTR; each application has separate models and state, with no field connection or control authority.",
-        "tr": "Hazırlanmış deterministik P-101 kanıt örnekleri sunan İngilizce araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur."
+        "en": "A bilingual research publication with authored deterministic P-101 evidence fixtures. Explore pump anatomy in PDT and computed synthetic decision experiments in DTR; each application has separate models and state, with no field connection or control authority.",
+        "tr": "Hazırlanmış deterministik P-101 kanıt örnekleri sunan iki dilli araştırma yayını. PDT pompa anatomisini, DTR hesaplanan sentetik karar deneylerini keşfettirir; uygulamaların modelleri ve durumları ayrıdır, saha bağlantısı veya kontrol yetkisi yoktur."
       },
       "type": "lab",
       "status": "live",
@@ -1081,6 +1082,7 @@
         "tr": "Yayında"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "productionUrl": "https://aserdargun.com/itl/",
@@ -1119,20 +1121,21 @@
       "parentApp": null,
       "name": {
         "en": "Open Humanoid Engineering",
-        "tr": "Open Humanoid Engineering"
+        "tr": "Açık İnsansı Robot Mühendisliği"
       },
       "shortName": "ENG",
       "description": {
-        "en": "The learning system’s humanoid engineering horizon: an English manifesto following ITL, with HEX as its exploration companion. The proposed four-year spine, AI lab pipeline, and dated 2026 frontier signals are primary sources of truth. Seven specializations lead to portfolios; no degree, running AI laboratory, or completed physical robot is claimed.",
-        "tr": "Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği İngilizce manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur."
+        "en": "The learning system’s humanoid engineering horizon: a bilingual manifesto following ITL, with HEX as its exploration companion. The proposed four-year spine, AI lab pipeline, and dated 2026 frontier signals are primary sources of truth. Seven specializations lead to portfolios; no degree, running AI laboratory, or completed physical robot is claimed.",
+        "tr": "Öğrenme sisteminin insansı robot mühendisliği ufku: ITL’den ilerleyen, HEX’in keşifle eşlik ettiği iki dilli manifesto. Önerilen dört yıllık omurga, AI laboratuvar akışı ve tarihli 2026 araştırma sinyalleri temel doğruluk kaynaklarıdır. Yedi uzmanlık portföye yönelir; diploma, çalışan AI laboratuvarı veya tamamlanmış fiziksel robot iddiası yoktur."
       },
       "type": "horizon",
       "status": "active",
       "statusLabel": {
-        "en": "Horizon · English manifesto",
-        "tr": "Ufuk · İngilizce manifesto"
+        "en": "Horizon · Bilingual manifesto",
+        "tr": "Ufuk · İki dilli manifesto"
       },
       "languages": [
+        "tr",
         "en"
       ],
       "productionUrl": "https://aserdargun.com/eng/",
@@ -1496,7 +1499,7 @@
       "parentApp": "wfm",
       "name": {
         "en": "JEPA Lab",
-        "tr": "JEPA Lab"
+        "tr": "JEPA Laboratuvarı"
       },
       "shortName": "JPA",
       "description": {

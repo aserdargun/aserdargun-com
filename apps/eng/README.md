@@ -1,6 +1,6 @@
 # Open Humanoid Engineering
 
-An English manifesto for a project-based, AI-native engineering education that builds intelligence from matter up.
+A bilingual manifesto for a project-based, AI-native engineering education that builds intelligence from matter up.
 
 The proposed four-year core follows a deliberate sequence:
 
@@ -21,7 +21,7 @@ The fifth year becomes an intersectional research portfolio rather than another 
 
 The Platform section connects the curriculum to [HEX — Humanoid Engineering Explorer](https://hex.aserdargun.com/), an English/Turkish 3D companion application. A knee exploration exercise links component inspection to ENG project questions while keeping educational geometry and illustrative motion distinct from validated physical behavior.
 
-Revision 05 (21 September 2026) places ENG within the [aserdargun learning system](https://aserdargun.com/#learning): WFM and SWI are parallel research paths into ITL, which leads to the ENG horizon; HEX is ENG’s exploration companion. These are educational relationships between independent sites, with no shared runtime or experiment transfer. The site remains English-only; the parent portfolio carries Turkish and English descriptions.
+Revision 05 (21 September 2026) places ENG within the [aserdargun learning system](https://aserdargun.com/#learning): WFM and SWI are parallel research paths into ITL, which leads to the ENG horizon; HEX is ENG’s exploration companion. These are educational relationships between independent sites, with no shared runtime or experiment transfer. The full manifesto and navigation are available in English and Turkish. Update `src/tr.json` when changing the English source in `index.html`. The build verifies both editions.
 
 The frontier ledger was reviewed on 24 October 2026 against the linked DeepMind and NVIDIA primary sources. Its curriculum responses are editorial interpretations. Project outputs, the AI lab pipeline, and production-candidate review remain proposals. Evidence should identify simulated, estimated, and measured results, while human reviewers retain publication and physical-testing decisions.
 

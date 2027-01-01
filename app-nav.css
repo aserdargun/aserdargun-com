@@ -1,0 +1,78 @@
+:host {
+  all: initial;
+  display: block;
+  --rule: #474b4e;
+  --accent: #c8ff36;
+  --edge: clamp(16px, 3vw, 52px);
+  font: 500 14px/1.35 PortfolioInter, system-ui, sans-serif;
+  color: #f9f9f7;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+a, button, input { font: inherit; color: inherit; text-decoration: none; }
+button, input { background: none; border: none; padding: 0; }
+a, button { cursor: pointer; min-height: 44px; }
+svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
+a:hover, button:hover, .locale [aria-current] { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+nav, .identity, .locale, button, a, label { display: flex; align-items: center; }
+nav {
+  height: var(--portfolio-height);
+  background: #090a09;
+  padding: env(safe-area-inset-top, 0px) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left));
+  gap: 22px;
+  border-bottom: 1px solid #343835;
+}
+.home { font-size: 16px; font-weight: 710; letter-spacing: -.035em; gap: 12px; }
+.home svg { width: 22px; height: 22px; }
+.identity { flex: 1; min-width: 0; gap: 12px; border-left: 1px solid var(--rule); padding-left: 22px; }
+strong { font-size: 15px; font-weight: 750; letter-spacing: .02em; }
+.identity span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #c2c6ca; }
+button { gap: 10px; font-weight: 600; }
+.locale { position: relative; padding-left: 12px; margin-right: -9px; }
+.locale::before { content: ""; position: absolute; height: 25px; left: 0; border-left: 1px solid var(--rule); }
+.locale a { justify-content: center; width: 43px; font-weight: 680; position: relative; }
+.locale [aria-current]::after { content: ""; position: absolute; bottom: 4px; width: 1.5em; height: 2px; background: currentColor; }
+#apps {
+  position: fixed;
+  inset: calc(var(--portfolio-height) - 1px) var(--edge) auto auto;
+  margin: 0;
+  width: min(356px, 100% - 2 * var(--edge));
+  padding: 10px;
+  color: inherit;
+  background: #0c0e0f;
+  border: 1px solid #646a70;
+  border-radius: 10px;
+  box-shadow: 0 10px 38px #0005;
+  overflow: hidden;
+}
+label { height: 40px; border: 1px solid #696e72; gap: 10px; padding-inline: 12px; border-radius: 6px; }
+label:focus-within { border-color: var(--accent); }
+input { outline: none !important; width: 100%; min-width: 0; font-size: 16px; }
+input::placeholder { color: #c2c6ca; }
+.list { margin-top: 8px; overflow-y: auto; max-height: min(330px, 100dvh - var(--portfolio-height) - 105px); overscroll-behavior: contain; scrollbar-width: thin; }
+.list a { min-height: 66px; padding: 9px 12px; gap: 14px; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.list a[aria-current] { box-shadow: inset 4px 0 var(--accent); background: #202326; }
+.list a:hover, .list a:focus-visible { background: #262a2d; }
+.list strong { display: block; margin-bottom: 1px; }
+.list svg { margin-left: auto; }
+p { margin: 15px 5px; }
+@media (max-width: 700px) {
+  :host { --edge: 12px; }
+  nav { gap: 10px; }
+  .identity, .locale { padding-left: 10px; gap: 6px; }
+  .identity span, button span { display: none; }
+  .home { gap: 5px; font-size: 14px; }
+  .identity img { width: 24px; height: 24px; }
+  strong { font-size: 13px; }
+  .locale { gap: 0; padding-left: 4px; }
+  .locale a { width: 36px; font-size: 13px; }
+  button { width: 32px; justify-content: center; }
+}
+@media (max-width: 360px) {
+  nav { gap: 5px; }
+  .identity strong { display: none; }
+}
+/* Shadow CSS has no access to the document's element resets. */
+:host { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
