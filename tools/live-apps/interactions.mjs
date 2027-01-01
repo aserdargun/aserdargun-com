@@ -112,6 +112,18 @@ export const actions = {
     }
     await page.locator('a[href="#/tasks"]:visible').first().click();
     await expect(page.getByRole("heading", { name: name("Görevler", "Tasks")(lang), exact: true })).toBeVisible();
+    await page.locator('a[href="#/compare"]:visible').first().click();
+    const table = page.locator(".axes-table");
+    await expect(table.locator("tbody tr")).toHaveCount(12);
+    await expect(table.locator("td")).toHaveCount(24);
+    await expect(table).toContainText(lang === "tr" ? "duck typing" : "duck-typed");
+    await page.locator('select[data-slot="2"]').selectOption("go");
+    await expect(table.locator("td")).toHaveCount(36);
+    if (page.viewportSize().width <= 720) {
+      await expect(table.locator(".axis-language:visible")).toHaveCount(36);
+      await expect.poll(() => table.evaluate(element =>
+        element.parentElement.scrollWidth - element.parentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
   },
   prh: reveal,
   rsi: reveal,

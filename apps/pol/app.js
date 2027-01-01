@@ -494,10 +494,10 @@
       `<option value="${l.id}"${sel === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
 
     const rows = AXES.map((axis) => `
-      <tr><th>${esc(axis.label)}</th>${picks.map((id) => {
+      <tr><th scope="row">${esc(axis.label)}</th>${picks.map((id) => {
         let v = BY_ID[id][axis.key];
         if (Array.isArray(v)) v = v.join(' · ');
-        return `<td>${esc(String(v))}</td>`;
+        return `<td><strong class="axis-language" aria-hidden="true">${esc(BY_ID[id].name)}</strong>${esc(String(v))}</td>`;
       }).join('')}</tr>`).join('');
 
     const shared = TASKS.filter((t) => picks.every((id) => t.snippets[id]));

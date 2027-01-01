@@ -528,3 +528,33 @@ p, li, .axis, .position, .lang-card { overflow-wrap: anywhere; }
 [data-family="relational"] { --c: #c0609c; }
 [data-family="functional"] { --c: #4fa3b8; }
 [data-family="logic"] { --c: #b07d2a; }
+
+/* The comparison contains multi-sentence answers. On phones, give each
+   language the entire row and leave the header available to screen readers. */
+.axis-language { display: none; }
+@media screen and (max-width: 720px) {
+  table.axes-table,
+  table.axes-table tbody,
+  table.axes-table tr,
+  table.axes-table td,
+  table.axes-table tbody th:first-child {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  table.axes-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.axes-table tbody th:first-child {
+    background: var(--bg-soft);
+    color: var(--fg);
+    font-size: .95rem;
+  }
+  table.axes-table td { padding: .8rem .65rem; font-size: .9rem; }
+  .axis-language { display: block; color: var(--accent); margin-bottom: .3rem; }
+}
