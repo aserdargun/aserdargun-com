@@ -42,7 +42,7 @@ const expectedWorkflow = {
   on: {
     push: {
       branches: ["main"],
-      paths: ["apps/itl/**"],
+      paths: ["apps/itl/**", "packages/publication/**"],
     },
     workflow_dispatch: null,
   },
