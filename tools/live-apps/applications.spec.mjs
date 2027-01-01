@@ -22,8 +22,10 @@ async function checkScreen(page, { code, languages }, locale) {
   await expect(bar.locator(".home")).toHaveAttribute("href", locale === "tr" ? "/tr/" : "/");
   await expect(bar.locator("[hreflang=" + locale + "]")).toHaveAttribute("aria-current", "true");
   await expect(bar.locator(".identity img")).toHaveAttribute("src", "/icons/apps/" + code + ".svg");
-  await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
+  // Hydration can add a second favicon via rel="shortcut icon".
+  await expect(page.locator('link[rel~="icon"]')).toHaveCount(1);
   await expect(page.locator('link[rel="icon"][href="/icons/apps/' + code + '.svg"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", "/icons/apps/" + code + ".png");
   await expect(page.locator("body")).toContainText(/\S.{60}/s, { useInnerText: true });
   await expect(page.locator("body")).not.toContainText(
     /Application error: a client-side exception|Unexpected Application Error!|Worker threw exception|This page could not be found/,

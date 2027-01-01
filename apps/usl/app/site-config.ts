@@ -8,7 +8,12 @@ export const baseMetadata: Metadata = {
   applicationName: "USL - Unsloth Studio Learning",
   authors: [{ name: "Serdar Gündoğdu", url: "https://aserdargun.com" }],
   keywords: ["Unsloth", "LoRA", "QLoRA", "fine-tuning", "LLM", "RTX 4070 Ti Super", "learning atlas"],
-  icons: {
+  // Next restores this metadata on client navigation. Keep the mounted
+  // version aligned with the portfolio head, including the touch icon.
+  icons: process.env.NEXT_PUBLIC_PORTFOLIO_BASE === "/usl" ? {
+    icon: [{ url: "/icons/apps/usl.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/icons/apps/usl.png", sizes: "180x180", type: "image/png" }],
+  } : {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/icon.png", sizes: "180x180", type: "image/png" },
