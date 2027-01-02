@@ -34,6 +34,15 @@ test("the directory, glyphs and home-screen icons cover exactly the public catal
   assert.throws(() => mountNavigation("ctm", "<head></head>"), /Unknown application/);
 });
 
+test("navigation icons have intrinsic sizes even before the shadow stylesheet loads", () => {
+  const icons = read("app-nav.js").match(/<svg\b[^>]*>/g);
+  assert.ok(icons?.length);
+  for (const svg of icons) {
+    assert.match(svg, /\bwidth="(?:20|22)"/);
+    assert.match(svg, /\bheight="(?:20|22)"/);
+  }
+});
+
 test("changing language preserves lesson routes, selections and fragments", () => {
   for (const [code, en, tr] of [
     ["aud", "/aud/?lang=en&step=blind", "/aud/?lang=tr&step=blind"],

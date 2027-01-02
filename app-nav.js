@@ -54,22 +54,27 @@ function setup(code) {
   // DOM properties below. App styles and document-wide shortcuts stay outside.
   root.innerHTML = `
     <link rel="stylesheet" href="/app-nav.css">
-    <nav>
-      <a class="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>aserdargun.com</a>
+    <nav hidden>
+      <a class="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>aserdargun.com</a>
       <div class="identity"><img width="28" height="28" alt=""><strong></strong><span></span></div>
       <button type="button" popovertarget="apps" aria-controls="apps" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg>
         <span></span>
       </button>
       <div class="locale" role="group"><a lang="tr" hreflang="tr">TR</a><a lang="en" hreflang="en">EN</a></div>
       <div popover id="apps">
-        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input type="search" autocomplete="off" autofocus></label>
         <div class="list"></div>
         <p role="status" hidden></p>
       </div>
     </nav>`;
   const find = selector => root.querySelector(selector);
+  // The host reserves the bar's space. Shadow styles don't block first paint,
+  // so reveal the controls together, with native links if the CSS fails.
+  const showNavigation = () => { find("nav").hidden = false; };
+  find("link").addEventListener("load", showNavigation, { once: true });
+  find("link").addEventListener("error", showNavigation, { once: true });
   const home = find(".home");
   const opener = find("button");
   const panel = find("#apps");
@@ -127,7 +132,7 @@ function setup(code) {
       link.href = "/" + id + entry[language];
       if (id === code) link.setAttribute("aria-current", "page");
       link.dataset.search = fold([id, title.en, title.tr, ...searchTerms].join(" "));
-      link.innerHTML = '<img width="34" height="34" alt=""><span><strong></strong><span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      link.innerHTML = '<img width="34" height="34" alt=""><span><strong></strong><span></span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
       link.querySelector("img").src = icon(id);
       link.querySelector("strong").textContent = id.toUpperCase();
       link.querySelector("span span").textContent = title[language].replace(/^[A-Z]{3} — /, "");
