@@ -96,7 +96,7 @@ See the [release guide](cloudflare/README.md) for verification and recovery.
 
 [JEPA Lab](https://aserdargun.com/jpa/) is a companion to WFM alongside WML. Its [public source](apps/jpa/) lives in this repository. The root site deploys only its verified static snapshot. The catalog release SHA identifies the source revision in jpa/release.json. The portal workflow publishes that revision.
 
-For an update, run npm ci and npm run validate inside `apps/jpa` from a clean, committed source checkout. Replace the jpa/ snapshot with its dist/ output. Update the JPA entry in data/living-system.json, regenerate the portal and run npm test. The artifact tests check the file set, byte counts and hashes against the release manifest.
+For an update, run npm ci and npm run validate inside `apps/jpa` from a clean, committed source checkout. Replace the jpa/ snapshot with its dist/ output. Run `npm run sync:catalog` and `npm test` at the repository root. The artifact tests check the file set, byte counts and hashes against the release manifest.
 
 ## Extending the learning system
 
@@ -162,12 +162,28 @@ design rather than a shipped runtime.
 
 ## Verification and freshness
 
-`lastVerified` records the date the public identity and cited scope of an
-application were last checked, `lastReleased` and `releaseSha` record the newest
-confirmed deployment, and `researchCutoff` records a research review. They are
-different events and a deployment never renews a research cutoff.
+The portal workflow derives `releaseSha` from the last commit touching each
+`apps/<code>/` directory. JPA uses the checked snapshot in `jpa/release.json`.
+Only a changed release gets a new UTC `lastReleased` date. A deployment leaves
+`lastVerified` (public identity and scope), `updatedAt` and `researchCutoff`
+alone. Research and scope checks have their own evidence.
 
-Re-run the verification pass over the whole catalog:
+Each run regenerates the public registry and both catalog languages, then
+checks them against the actual application artifacts. Pull requests only
+validate. If the catalog needs changes on `main`, a separate job reproduces
+the tested tree and commits only the canonical catalog and its three public
+outputs. A newer `main` takes precedence. The bot queues a deployment for the
+exact catalog commit. A matching catalog deploys directly with no extra commit.
+
+The first run confirms the candidate. Publication is confirmed by the deployment
+run after it checks the live manifests, entry hashes, `/portfolio.json` and both
+language pages on Azure and Cloudflare. The `catalog-verification-<attempt>`
+artifact retains per-app comparisons for 30 days. If dispatch fails, run
+`Azure Static Web Apps CI/CD` on the latest `main` to resume.
+
+To preview the catalog locally, use `npm run sync:catalog` after committing
+the app changes in a checkout with full Git history. To audit the live site
+independently, run one of the following commands.
 
 ```bash
 npm run verify:applications            # addresses, releases, staleness

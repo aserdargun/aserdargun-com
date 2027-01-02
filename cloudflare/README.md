@@ -6,8 +6,9 @@ a workers.dev address. Its configuration contains no custom domains or DNS rules
 
 ## Automatic deployment
 
-Every push to `main` starts the portal workflow, including documentation-only
-changes. The shared deployment queue keeps the Azure build, Worker upload and
+The portal workflow validates the catalog and staged output on every production
+run. If it updates the catalog, the bot queues a new run on that exact commit
+and upload waits for the new run. The shared deployment queue keeps the Azure build, Worker upload and
 browser verification together. The Cloudflare job starts only after the
 production Azure upload succeeds. Pull requests run validation without publishing.
 The job reuses the same six build artifacts, verifies their hashes and rebuilds
@@ -22,7 +23,11 @@ scoped to **Specified Workers** with **Individual Workers Editor** on
 receives these secrets. The CLI and its dependencies are locked in `cli/`.
 
 Both endpoints must match the local manifest and application entry hashes,
-including the pinned JEPA snapshot. The checks also compare both homepages,
+including the pinned JEPA snapshot. Both language versions of the catalog and
+`portfolio.json` must match the package byte for byte. The workflow saves
+`catalog-azure.json` and `catalog-cloudflare.json` with the per-app revisions
+and live marker addresses in the `catalog-verification-<attempt>` artifact.
+The checks also compare both homepages,
 weekly-data.json and the reassembled CPU layout, and check the archive with a
 read-only request. A mismatch fails the workflow. The weekly data job waits
 for this workflow and initiates a fresh deployment if no data changed but

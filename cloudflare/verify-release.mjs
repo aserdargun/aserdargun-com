@@ -1,9 +1,10 @@
 // No credentials are needed to compare a public deployment with the build.
 import { isDeepStrictEqual } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readPortfolio, readApplicationRelease } from "../tools/portal-release.mjs";
+import { catalogPages, checkPackage } from "../tools/portfolio/catalog.mjs";
 import { sha256 } from "../tools/portfolio/artifact.mjs";
 import { buildCodes, publicCodes, repository, site } from "../tools/portfolio/config.mjs";
 import { isMain, readJson } from "../tools/portfolio/files.mjs";
@@ -45,6 +46,7 @@ export async function checkCurrent(commit, request = fetch) {
     const release = await readPortfolio(get, null);
     requireRelease(release, commit, release.runId);
     await checkFile(get, "/weekly-data.json", "weekly-data.json");
+    for (const [route, file] of catalogPages) await checkFile(get, route, file);
     return release;
   }));
   if (!isDeepStrictEqual(primary, copy)) throw new Error("Production deployments have diverged");
@@ -64,21 +66,22 @@ export async function verify(target, commit, runId, folder = ".site-dist") {
   if (target !== "azure" && target !== "cloudflare") throw new Error("Invalid deployment target");
   const expected = readJson(join(folder, "portfolio-release.json"));
   requireRelease(expected, commit, runId);
+  const pins = checkPackage(folder, expected);
   const origin = target === "azure" ? site : mirror;
+  const rows = new Map();
   const request = forOrigin(origin);
   const checkManifest = async get => {
     if (!isDeepStrictEqual(await readPortfolio(get, null), expected)) {
       throw new Error("The live release does not match this production run");
     }
   };
-  await retry(() => checkManifest(request), 12);
   const checks = publicCodes.map(code => async () => {
     const app = await readApplicationRelease(code, expected, request);
-    if (code === "jpa" && app.sha !== readJson(join(folder, "jpa/release.json")).commit) {
-      throw new Error("JEPA snapshot changed");
-    }
+    rows.set(code, { code, catalog: pins.get(code), live: app.sha, marker: app.url.replace(site, origin) });
+    if (app.sha !== pins.get(code)) throw new Error(code + " live revision differs from the catalog");
   });
   for (const [route, file] of [
+    ...catalogPages,
     ["/", "index.html"], ["/tr/", "tr/index.html"], ["/weekly-data.json", "weekly-data.json"],
     ["/jpa/release.json", "jpa/release.json"], [largeAsset, largeAsset.slice(1)],
   ]) checks.push(() => checkFile(request, route, join(folder, file)));
@@ -91,11 +94,25 @@ export async function verify(target, commit, runId, folder = ".site-dist") {
     }
   });
   const count = checks.length;
-  await Promise.all(Array.from({length: 5}, async () => {
-    while (checks.length) await retry(checks.shift(), 4);
-  }));
-  await checkManifest(request);
-  if (target === "cloudflare") await checkManifest(forOrigin(site));
+  const report = { origin, commit, runId, verified: false };
+  try {
+    await retry(() => checkManifest(request), 12);
+    await Promise.all(Array.from({length: 5}, async () => {
+      while (checks.length) await retry(checks.shift(), 6);
+    }));
+    await checkManifest(request);
+    if (target === "cloudflare") await checkManifest(forOrigin(site));
+    report.verified = true;
+  } finally {
+    report.applications = publicCodes.map(code => rows.get(code) ?? { code, catalog: pins.get(code), live: null });
+    if (process.env.RUNNER_TEMP) {
+      writeFileSync(join(process.env.RUNNER_TEMP, "catalog-" + target + ".json"), JSON.stringify(report, null, 2) + "\n");
+    }
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+      `\n${origin} · ${rows.size}/${publicCodes.length} catalog revisions and entry hashes verified. Both catalog languages and portfolio.json match the release.\n`);
+  }
   console.log(origin, commit, "run", runId, publicCodes.length, "apps,", count, "checks passed");
 }
 

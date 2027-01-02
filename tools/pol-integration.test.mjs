@@ -30,10 +30,11 @@ test("POL is one public canonical record parented under gpu with truthful metada
   assert.equal(pol.visibility, "public");
   assert.equal(pol.repository, "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol");
   assert.equal(pol.address, "https://aserdargun.com/pol/");
-  // This is the source revision delivered under /pol/ in the combined release.
-  assert.equal(pol.lastVerified, "2027-01-02", "POL verification date records the reproduced public identity check");
-  assert.equal(pol.lastReleased, "2027-01-02", "POL release date records its newest successful deployment run");
-  assert.equal(pol.releaseSha, "2a6f6756d5e3df5a82fff5d293500903dff6ede4", "POL release SHA must match the deployed commit");
+  const registry = JSON.parse(await readFile(path.join(rootDir, "portfolio.json"), "utf8"));
+  const record = registry.applications.find(app => app.code === pol.code);
+  assert.equal(record.lastVerified, pol.lastVerified);
+  assert.equal(record.lastReleased, pol.lastReleased);
+  assert.equal(record.releaseSha, pol.releaseSha);
   assert.equal(pol.researchCutoff, undefined, "a deployment is not a research cutoff");
 });
 

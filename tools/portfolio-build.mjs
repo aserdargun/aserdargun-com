@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sourceRevision } from "./portfolio/catalog.mjs";
 import { compose } from "./portfolio/compose.mjs";
 import { buildPlan, selectCodes } from "./portfolio/config.mjs";
 import { isMain, replaceDirectory, write } from "./portfolio/files.mjs";
@@ -10,7 +11,7 @@ import { relocate } from "./portfolio/relocate.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
-const revision = code => git("log", "-1", "--format=%H", "--", "apps/" + code);
+const revision = code => sourceRevision(root, code);
 
 function build(appDirectory, plan, sha) {
   const env = {

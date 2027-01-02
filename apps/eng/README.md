@@ -89,11 +89,12 @@ are not implemented in ENG. The version contract is also exported by `src/site-b
 
 Vite writes `dist/release-manifest.json` with source and artifact SHA-256 checksums,
 the checkout commit, and whether the working tree is dirty. Local previews may be dirty.
-Publication rejects dirty artifacts, changed content, and an ENG `releaseSha` that does
-not match the intended commit in the canonical `aserdargun-com/data/living-system.json`.
-Before an authorized deployment, record the intended ENG commit in that repository;
-the workflow checks out this evidence and verifies it before uploading `dist/`.
-Historical release dates and SHAs must never be replaced by local QA results.
+The standalone workflow validates the built candidate. For publication under
+`/eng/`, the [portfolio workflow](../../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml)
+derives `releaseSha` from the latest commit touching `apps/eng/`. It updates
+the catalog automatically when that revision changes. The deployment checks
+the entry page and both published catalogs on Azure and Cloudflare.
+A local preview cannot confirm a deployment or renew a research date.
 
 Browser tests use the built `dist/` via Vite preview on an isolated loopback port.
 Run `npm run build` before standalone `npm run test:e2e`. Stop tests allocate their own
