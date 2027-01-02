@@ -418,6 +418,7 @@ function validateLearningSystem(locale, html) {
       "tfl:practice-lab",
       "arl:practice-lab",
       "adp:practice-lab",
+      "rlv:practice-lab",
       "dcl:decision-lab",
       "dpl:practice-lab",
       "cul:practice-lab",

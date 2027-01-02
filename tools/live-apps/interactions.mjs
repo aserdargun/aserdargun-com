@@ -169,6 +169,15 @@ export const actions = {
   },
   prh: reveal,
   rsi: reveal,
+  rlv: async (page, lang) => {
+    await page.locator('header a[href="#rewards"]').click();
+    const first = page.locator(".scores tbody tr").first();
+    const score = rule => first.locator(".score-" + rule + " strong");
+    await expect(score("b")).toHaveText(name("47,05", "47.05")(lang));
+    await page.locator("#support").click();
+    await expect(score("a")).toHaveText(name("97,27", "97.27")(lang));
+    await expect(score("b")).toHaveText(name("99,05", "99.05")(lang));
+  },
   dgm: async (page) => {
     await page.locator('header a[href="#maze"]').click();
     const score = page.locator(".lab-block > div:first-child .readout strong");

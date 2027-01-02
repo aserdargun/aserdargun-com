@@ -326,6 +326,26 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "rlv": {
+    "title": {
+      "en": "RLV — Reinforcement Learning with Verifiable Rewards Lab",
+      "tr": "RLV — Doğrulanabilir Ödüllerle Pekiştirmeli Öğrenme Laboratuvarı"
+    },
+    "searchTerms": [
+      "RLVR",
+      "P-101",
+      "ödül",
+      "reward",
+      "GRPO",
+      "reward hacking",
+      "pekiştirmeli öğrenme",
+      "reinforcement learning"
+    ],
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "wml": {
     "title": {
       "en": "World Model Laboratory",

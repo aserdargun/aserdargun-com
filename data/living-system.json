@@ -720,7 +720,8 @@
       "evidencePolicy": "primary-source-backed",
       "upstreamApps": [
         "hns",
-        "lha"
+        "lha",
+        "rlv"
       ],
       "downstreamApps": [
         "cld",
@@ -788,6 +789,7 @@
       "downstreamApps": [
         "adp",
         "hns",
+        "rlv",
         "ilm"
       ],
       "tracks": [
@@ -1970,6 +1972,7 @@
         "usl"
       ],
       "downstreamApps": [
+        "rlv",
         "ilm"
       ],
       "tracks": [
@@ -1984,6 +1987,80 @@
       "focusState": "active",
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
+      ]
+    },
+    {
+      "code": "rlv",
+      "parentApp": "usl",
+      "diagramLabel": {
+        "en": "RLVR rewards",
+        "tr": "RLVR ödülleri"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "RLV — Reinforcement Learning with Verifiable Rewards Lab",
+        "tr": "RLV — Doğrulanabilir Ödüllerle Pekiştirmeli Öğrenme Laboratuvarı"
+      },
+      "summary": {
+        "en": "Compare two RLVR verifiers on the same six P-101 responses. Change evidence and reward weights, then check false acceptance and abstention against simulated flow. The policy simulation uses saved forecasts and trains no model.",
+        "tr": "P-101 için aynı altı yanıtı iki RLVR doğrulayıcısıyla puanla. Kanıtı ve ödül ağırlıklarını değiştir. Hatalı kabulü ve çekimserliği simüle edilen debiye göre denetle. Politika deneyi kayıtlı tahminleri kullanır, model eğitmez."
+      },
+      "guidingQuestion": {
+        "en": "Did the agent learn to make better decisions or find a way to score more points?",
+        "tr": "Ajan daha iyi karar vermeyi mi öğrendi, yoksa daha yüksek puan almanın yolunu mu buldu?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rlv",
+      "address": "https://aserdargun.com/rlv/",
+      "updatedAt": "2027-01-02",
+      "researchCutoff": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "1266bb4e8c526aa69b2be7e93caf6f386f023c27",
+      "sourceCount": 4,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "usl",
+        "adp",
+        "dtr"
+      ],
+      "downstreamApps": [
+        "evl"
+      ],
+      "tracks": [
+        "rlvr",
+        "p-101",
+        "reward",
+        "grpo",
+        "reinforcement-learning",
+        "evaluation"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "foundation",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ],
+      "searchTerms": [
+        "RLVR",
+        "P-101",
+        "ödül",
+        "reward",
+        "GRPO",
+        "reward hacking",
+        "pekiştirmeli öğrenme",
+        "reinforcement learning"
       ]
     },
     {
@@ -2213,6 +2290,7 @@
       ],
       "downstreamApps": [
         "tsf",
+        "rlv",
         "ilm"
       ],
       "tracks": [
@@ -3313,7 +3391,8 @@
         "rsi",
         "dgm",
         "bld",
-        "tsf"
+        "tsf",
+        "rlv"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",

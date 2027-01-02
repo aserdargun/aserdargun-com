@@ -70,8 +70,9 @@ Run `compose` again after root deployment tests regenerate the portal output.
 | [DGM · Darwin Gödel Machine](dgm/) | [aserdargun.com/dgm](https://aserdargun.com/dgm/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [TSF · Time Series Foundation Models Lab](tsf/) | [aserdargun.com/tsf](https://aserdargun.com/tsf/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [LHA · Long-Horizon Agents Lab](lha/) | [aserdargun.com/lha](https://aserdargun.com/lha/) | [Validate](../.github/workflows/learning-labs.yml) |
+| [RLV · Reinforcement Learning with Verifiable Rewards](rlv/) | [aserdargun.com/rlv](https://aserdargun.com/rlv/) | [Validate](../.github/workflows/learning-labs.yml) |
 
-These applications started in the monorepo. PRH, BLD, RSI and DGM share
+These applications started in the monorepo. PRH, BLD, RSI, DGM and RLV share
 [the lesson UI](../packages/lab-ui/). TSF uses the P-101 experiment layout.
 LHA uses the shared language checks and its own three-shift simulation.
 

@@ -322,7 +322,7 @@ test("the approved diagram has one node per application and eleven non-overlappi
 const LANE_CONTENT = [
   ["ARCHITECT", ["aia"], []],
   ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "gpu", "pol", "gex", "bld", "vis", "cvl"], ["llm", "gpu", "vis"]],
-  ["RUNTIME", ["usl", "adp"], ["usl"]],
+  ["RUNTIME", ["usl", "adp", "rlv"], ["usl"]],
   ["AGENT SYSTEM", ["hns", "arl", "dpl", "lha", "cul", "agr", "aos", "rsi", "dgm"], ["hns"]],
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],

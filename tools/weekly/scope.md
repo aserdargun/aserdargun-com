@@ -37,6 +37,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | dgm | src/lesson.ts | Darwin Gödel Machine ve ilgili arXiv makaleleri | Makale revizyonları ve belge farkları | Arşiv seçimi, araştırma sonuçları ve labirent deneyleri |
 | lha | src/engine.ts, src/copy.ts | Kurgusal santral olayı ve yerel karar kuralları | Sabit | Vardiya devri, kayıt noktası, kanıt ve sürüm karşılaştırması |
 | rsi | src/lesson.ts | Derste belirtilen arXiv makaleleri | Makale revizyonları | Öğretici deney ve iddialar |
+| rlv | src/lesson.ts | RLVR, GRPO ve ödül tasarımı üzerine arXiv makaleleri | Makale revizyonları | P-101 sentetik izleri, doğrulayıcı kuralları ve karar bedelleri |
 | adp | src/core/models.ts, src/lessons/lessons.ts | PEFT yayınları ve eğitim modeli | PEFT kararlı sürümü | Bellek, eğitim süresi ve sentetik parametreler |
 | wml | src/lessons/sources.ts | Makaleler ve Nature | arXiv revizyonları | Dünya modeli deneyleri ve adaptörler |
 | jpa | src/sources.ts, src/Research.tsx | JEPA makaleleri, OpenReview ve Meta depoları | Makale ve depo revizyonları | Sabitlenmiş yayın, temsil deneyi ve kaynak yorumu |

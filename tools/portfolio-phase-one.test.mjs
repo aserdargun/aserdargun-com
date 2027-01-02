@@ -244,7 +244,7 @@ test("companion learning apps connect to their research parents across both loca
 test('adaptation, serving and agent companions retain ownership while DCL bridges both deployment choices', async () => {
   const data = await readData();
   const {renderCompanionLinks, renderDeploymentLab} = await import('./render-living-system.mjs');
-  for (const [code, parentCode, layer] of [['adp','usl','foundation'],['tfl','llm','foundation'],['arl','hns','agent-system']]) {
+  for (const [code, parentCode, layer] of [['adp','usl','foundation'],['rlv','usl','foundation'],['tfl','llm','foundation'],['arl','hns','agent-system']]) {
     const app=data.applications.find(app=>app.code===code);
     assert.equal(app.parentApp,parentCode);
     assert.equal(app.portfolioLayer,layer);
@@ -325,5 +325,30 @@ test("TSF links the P-101 family to forecasting and evaluation on both paths", a
     assert.ok(row.includes('href="' + url + '"'));
     assert.match(journey, /data-practice-lab="tsf" data-learning-parent="itl"/);
     assert.ok(journey.includes(app.guidingQuestion[locale]));
+  }
+});
+
+test("RLV is discoverable by both reward terms and links the USL lab to P-101 and evaluation", async () => {
+  const data = await readData();
+  const app = data.applications.find(({ code }) => code === "rlv");
+  assert.deepEqual(app.upstreamApps, ["usl", "adp", "dtr"]);
+  assert.deepEqual(app.downstreamApps, ["evl"]);
+  const { directory } = await import("../app-directory.js");
+  for (const locale of ["en", "tr"]) {
+    const prefix = locale === "tr" ? "tr/" : "";
+    const url = applicationUrl(app, locale);
+    const [home, catalog, journey] = await Promise.all(["", "applications/", "journey/"].map(section =>
+      readFile(path.join(rootDir, prefix, section, "index.html"), "utf8")));
+    for (const view of ["learning", "flow"]) {
+      const link = home.match(new RegExp('<a [^>]*data-' + view + '-app="rlv"[^>]*>', 'g'));
+      assert.equal(link?.length, 1);
+      assert.ok(link[0].includes('href="' + url + '"') && link[0].includes('data-learning-parent="usl"'));
+    }
+    const row = catalog.match(/<tr[^>]*data-app-code="rlv"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? "";
+    for (const term of ["RLVR", "P-101", "ödül", "reward", "GRPO"]) {
+      assert.ok(row.includes(term) && directory.rlv.searchTerms.includes(term));
+    }
+    assert.ok(row.includes('href="' + url + '"'));
+    assert.ok(journey.includes(app.guidingQuestion[locale]) && journey.includes('href="' + url + '"'));
   }
 });

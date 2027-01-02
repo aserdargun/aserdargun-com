@@ -77,7 +77,7 @@ export function relocate({ code, source, destination, appDirectory, revision }) 
   const { globalHeaders: headers = {}, mimeTypes = {} } = configFile ? readJson(configFile) : {};
   const policy = headers["Content-Security-Policy"];
   const inline = new Set();
-  const nativeLab = ["bld", "prh", "rsi", "dgm", "tsf", "lha"].includes(code);
+  const nativeLab = ["bld", "prh", "rsi", "dgm", "rlv", "tsf", "lha"].includes(code);
   const resources = nativeLab ? null : localResources(source, code);
   const contents = inventory(code, revision);
 

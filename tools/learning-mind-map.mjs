@@ -22,7 +22,7 @@ const branches = [
   },
   {
     id: "language", name: ["Language models", "Dil modelleri"],
-    apps: ["llm", "tfl", "usl", "adp"],
+    apps: ["llm", "tfl", "usl", "adp", "rlv"],
     question: ["How much memory does fine-tuning take?", "İnce ayar için ne kadar bellek gerekir?"],
     trail: ["llm", "usl", "adp"],
     icon: '<path d="m24 4 21 10-21 10L3 14Z M4 24l20 10 20-10M4 34l20 10 20-10"/>',
@@ -74,7 +74,7 @@ const names = {
   vis: ["Vision", "Görü"], cvl: ["Vision lab", "Görü labı"], wfm: ["World models", "Dünya modeli"],
   wml: ["Prediction", "Tahmin"], jpa: ["JEPA lab", "JEPA labı"], prh: ["Representation", "Temsil"],
   llm: ["Serving", "Model sunumu"], tfl: ["Token flow", "Token akışı"],
-  usl: ["Fine-tuning", "İnce ayar"], adp: ["Adaptation", "Uyarlama"],
+  usl: ["Fine-tuning", "İnce ayar"], adp: ["Adaptation", "Uyarlama"], rlv: ["RLVR rewards", "RLVR ödülleri"],
   swi: ["Swarms", "Sürüler"], ant: ["Ant colony", "Karıncalar"], bee: ["Honey bees", "Bal arıları"],
   itl: ["Digital twins", "Dijital ikiz"], pdt: ["P-101 pump", "P-101 pompa"], dtr: ["Digital triplet", "Dijital üçüz"],
   tsf: ["Time series", "Zaman serisi"],
