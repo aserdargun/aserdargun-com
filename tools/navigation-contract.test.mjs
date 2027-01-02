@@ -591,13 +591,21 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       const twin = flowLinks.find(({ openingTag }) => attribute(openingTag, "data-flow-app") === code);
       assert.ok(twin, `missing flow link for ${code}`);
       assert.equal(attribute(tag, "href"), applicationUrl({ code, address }, document.locale));
-      for (const name of ["href", "target", "rel", "data-learning-role", "data-learning-plane"]) {
+      for (const name of ["href", "target", "rel", "data-learning-role", "data-learning-plane", "data-learning-parent", "data-learning-parents"]) {
         assert.equal(attribute(tag, name), attribute(twin.openingTag, name), `${code} ${name}`);
       }
       assert.equal(attribute(tag, "data-learning-parent"), parentApp ?? null);
       assert.equal(attribute(tag, "data-learning-parents"), sharedParentApps?.join(" ") ?? null);
       assert.deepEqual(attribute(tag, "data-related").split(" ").filter(Boolean).sort(), [...new Set([...upstreamApps, ...downstreamApps])].sort());
       assert.ok(content.includes(`<b>${code.toUpperCase()}</b>`));
+    }
+    for (const [topic, codes] of Object.entries({
+      language: ["dlm", "rlv"], agents: ["lha"], twins: ["tsf", "aud", "vla"],
+    })) {
+      const branch = branches.find(part => part.includes(`data-topic="${topic}"`));
+      for (const code of codes) {
+        assert.ok(branch?.includes(`data-learning-app="${code}"`), `${code} must be in ${topic}`);
+      }
     }
     for (const branch of branches) {
       const leaves = openingTags(branch, "data-learning-app").map(tag => attribute(tag, "data-learning-app")).filter(code => code !== "ilm");
@@ -607,6 +615,28 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       assert.ok(leaves.includes(trail[0]));
       assert.equal(new Set(trail).size, 3);
       assert.ok(trail.every(code => apps.some(app => app.code === code)));
+    }
+  });
+
+  test(`${document.route} announces application codes once before localized learning titles`, async () => {
+    const html = await readFile(path.join(rootDir, document.file), "utf8");
+    const links = activeDocumentModel(html).filter(element => element.tagName === "a");
+    for (const app of navigationData.applications) {
+      const id = app.code.toUpperCase();
+      const title = app.title[document.locale];
+      const map = links.find(link => link.attributes.get("data-learning-app") === app.code);
+      const flow = links.find(link => link.attributes.get("data-flow-app") === app.code);
+      const mapName = decodeHtmlReferences(accessibleName(map, new Map()));
+      const flowName = decodeHtmlReferences(accessibleName(flow, new Map()));
+      assert.ok(mapName.startsWith(id + " "), mapName);
+      assert.ok(flowName.startsWith(id + " "), flowName);
+      assert.ok(flowName.includes(title), flowName);
+      assert.ok(!flowName.startsWith(id + " " + id + " "), flowName);
+      const prefix = id + " — ";
+      if (title.startsWith(prefix)) {
+        assert.ok(mapName.includes(title.slice(prefix.length)), mapName);
+        assert.ok(!mapName.includes(" · " + id + " — "), mapName);
+      }
     }
   });
 

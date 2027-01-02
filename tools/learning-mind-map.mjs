@@ -132,10 +132,13 @@ export function renderMindMap({ locale, nodes, attributes }) {
     assigned.add(code);
     const { app } = node;
     const title = [app.title[locale], applicationOwnership(app, locale)].filter(Boolean).join(" · ");
+    // The visible caption already supplies the code, including in cloned reading paths.
+    const prefix = code.toUpperCase() + " — ";
+    const detail = title.startsWith(prefix) ? title.slice(prefix.length) : title;
     const related = [...new Set([...(app.upstreamApps ?? []), ...(app.downstreamApps ?? [])])].join(" ");
     const image = type === "origin" ? '<img src="/images/profile/learning-mind.webp" width="672" height="896" loading="lazy" decoding="async" alt="">' : "";
     const start = app.address ? `a href="${escapeHtml(applicationUrl(app, locale))}" target="_blank" rel="noreferrer"` : "span";
-    return `<${start} class="mind-link mind-${type}" ${attributes(node)} data-related="${related}" title="${escapeHtml(title)}">${image}<span class="mind-caption"><img class="mind-symbol" src="/icons/apps/${code}.svg" width="18" height="18" loading="lazy" alt=""><b>${code.toUpperCase()}</b> <span>${escapeHtml(say(...names[code]))}</span>${type === "leaf" ? "" : arrow("upRight")}</span><span class="sr-only mind-name"> · ${escapeHtml(title)}</span></${app.address ? "a" : "span"}>`;
+    return `<${start} class="mind-link mind-${type}" ${attributes(node)} data-related="${related}" title="${escapeHtml(title)}">${image}<span class="mind-caption"><img class="mind-symbol" src="/icons/apps/${code}.svg" width="18" height="18" loading="lazy" alt=""><b>${code.toUpperCase()}</b> <span>${escapeHtml(say(...names[code]))}</span>${type === "leaf" ? "" : arrow("upRight")}</span><span class="sr-only mind-name"> · ${escapeHtml(detail)}</span></${app.address ? "a" : "span"}>`;
   }
 
   const half = branches.length / 2;
