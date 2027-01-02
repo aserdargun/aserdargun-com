@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { lessonChecks } from '@aserdargun/lab-ui/checks'
+import { lessonChecks, switchLanguage } from '@aserdargun/lab-ui/checks'
 import { filename, ownership, service, transfer } from '../src/model'
 
 const experiments = ['minutes', 'ownership', 'effects', 'tests']
@@ -15,7 +15,7 @@ test('check the limit, keep the selection when changing language and download th
   await expect(page.locator('.ticket')).toHaveAttribute('data-open', 'false')
   await page.getByRole('button', { name: '<= 30' }).click()
   await expect(page.locator('.explanation')).toContainText('Test başarısız')
-  await page.locator('.lang select').selectOption('en')
+  await switchLanguage(page, 'en')
   await expect(page.locator('.ticket')).toHaveAttribute('data-open', 'true')
   await expect(page.locator('.explanation')).toContainText('Test failed')
   const pending = page.waitForEvent('download')

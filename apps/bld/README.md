@@ -35,6 +35,9 @@ npm run validate
 npm run dev
 ```
 
+To check the published lesson through the shared navigation, run
+`LAB_BASE_URL=https://aserdargun.com/bld/ npm run test:e2e`.
+
 The lesson uses [lab-ui](../../packages/lab-ui/) and [JEPA styles](../jpa/src/style.css).
 Reinstall after changing lab-ui. See the [third-party notices](public/licenses.txt).
 

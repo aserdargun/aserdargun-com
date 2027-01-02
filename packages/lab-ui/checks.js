@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+
+// The portfolio mounts a shared language bar and hides the standalone select.
+export async function switchLanguage(page, language) {
+  const bar = page.locator('aserdargun-nav')
+  if (await bar.count()) {
+    await bar.locator('[hreflang="' + language + '"]').click()
+  } else {
+    await page.locator('.lang select').selectOption(language)
+  }
+  await expect(page.locator('html')).toHaveAttribute('lang', language)
+}
+
 export function lessonChecks(code, title, source, experiments, firstAnswer) {
   for (const width of [320, 390, 820, 1340]) {
     test('lesson in both languages at ' + width, async ({ page }) => {
@@ -17,8 +29,7 @@ export function lessonChecks(code, title, source, experiments, firstAnswer) {
       await page.getByRole('button', { name: 'Sonraki soru' }).click()
       await page.getByRole('button', { name: 'Yanıtı göster' }).click()
       await expect(page.locator('.photo-label')).toBeVisible()
-      await page.locator('.lang select').selectOption('en')
-      await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+      await switchLanguage(page, 'en')
       await expect(page).toHaveTitle(new RegExp(title))
       await expect(page.locator('.topic')).toHaveText(title)
       await page.locator('header a[href="#guide"]').click()
