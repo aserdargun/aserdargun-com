@@ -10,7 +10,7 @@ export function Results({ groups, settings: { lang, scenario, target, horizon, s
   const current = scores[seed - 1]
   const winner = best(current[target])
   const leader = best(mean[target])
-  const value = (x: number) => (x > 0 && x < 0.001 ? '<' + number(lang, 0.001, 3) : number(lang, x, 3))
+  const value = (x: number) => number(lang, x, x > 0 && x < 0.001 ? 6 : 3)
   const next = changes.find((n) => n > seed) ?? changes[0]
   return (
     <div className="results">

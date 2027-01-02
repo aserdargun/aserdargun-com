@@ -70,7 +70,7 @@ export const copy = {
         'Zaman serisi, zaman sırasını koruyan ölçümlerdir. Beyaz çizgide saniyede bir okuma var. Sıfırıncı saniyeyi de sayınca 20. saniyeye kadar 21 değer eder. Tahmin ufku sonraki 60 adım, yani 21–80. saniyelerdir.',
       ],
       [
-        'Sıfır örnekle tahmin',
+        'Ek eğitim olmadan tahmin (zero-shot)',
         'Zaman serisi temel modeli önceden birçok seriden örüntü öğrenir. Chronos-Bolt Tiny geçmişi küçük parçalara ayırıp kodlar ve gelecek adımlar için farklı yüzdelikler üretir. Burada her adımın ortanca tahminini (P50) görüyorsun. P-101 için yeniden eğitim veya ince ayar yapılmadı.',
       ],
       [

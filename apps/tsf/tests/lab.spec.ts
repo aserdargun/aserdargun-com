@@ -39,6 +39,7 @@ for (const lang of ['tr', 'en']) {
         else await pump.click()
         await expect(winner).toHaveAttribute('data-best', 'twin')
         expect(await forecasts()).toEqual(points)
+        await expect(page.locator('[data-method=twin] td').nth(1)).toContainText(tr ? '0,000124' : '0.000124')
         await page.locator('[data-scenario=mismatch]').click()
         await page.locator('.example').click()
         await expect(page.locator('#seed')).toHaveValue('45')
@@ -113,4 +114,21 @@ test('reject incomplete forecasts, then recover on reload', async ({ page }) => 
   await expect(page.locator('table')).toHaveCount(0)
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(page.locator('table')).toBeVisible()
+})
+
+test('a hidden chart keeps valid geometry until its next visible layout', async ({ page }) => {
+  await page.goto('?lang=en&horizon=10')
+  const plot = page.locator('.plot')
+  await plot.waitFor()
+  await plot.evaluate(async (svg) => {
+    svg.style.display = 'none'
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
+  expect(
+    await plot
+      .locator('rect')
+      .evaluateAll((rects) => rects.every((r) => Number(r.getAttribute('width')) > 0)),
+  ).toBe(true)
+  await plot.evaluate((svg) => svg.style.removeProperty('display'))
+  await fits(page)
 })

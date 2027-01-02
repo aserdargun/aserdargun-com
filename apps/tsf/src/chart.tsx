@@ -47,7 +47,10 @@ export function Chart({ run, winner, settings: { lang, target, horizon } }: Prop
   const ref = useRef<SVGSVGElement>(null)
   const [width, resize] = useState(960)
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => resize(entry.contentRect.width))
+    const observer = new ResizeObserver(([entry]) => {
+      // A hidden plot can report zero width between layouts or during navigation.
+      if (entry.contentRect.width > 55) resize(entry.contentRect.width)
+    })
     observer.observe(ref.current!)
     return () => observer.disconnect()
   }, [])
