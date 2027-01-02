@@ -1,0 +1,22 @@
+{
+  "tr": {
+    "clean": {
+      "sha256": "7b8d5a8daf00471c8bbd20af0bdda22ebe40da404ac7462a17b874c874732556",
+      "text": "P100 bir pompasında yeni bir ses var. Devir dakikada 1500. Titreşim kaydı da değişti mi?"
+    },
+    "noisy": {
+      "sha256": "e9877b2a19d818ef4c3eb2cc8fa8451850269eabc28db5dbfc13f1eac284dfd2",
+      "text": "Ve yüz bir pompasında yeni bir ses vuruyor. Değil, dakikada 1500. Titreşim kaydı da değiştiriyor."
+    }
+  },
+  "en": {
+    "clean": {
+      "sha256": "5465210ce2d06d7d5d5004bb01c6ff7a59c1aca74fd922564d22c9b7f4c188b3",
+      "text": "The P101 pump sounds different. It's running at 1500 revolutions per minute. Has the vibration signal changed too?"
+    },
+    "noisy": {
+      "sha256": "28668466929baafba583fba1304da034f05af903dc9da1a16a017ef4cfb89d25",
+      "text": "The P101 pump sounds different. It's running at 1500 revolutions per minute, as the vibration signal changed too."
+    }
+  }
+}
