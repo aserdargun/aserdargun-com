@@ -136,6 +136,16 @@ for (const lang of ['tr', 'en'])
         await expect(active('.panel').locator('canvas')).toHaveCount(1)
         await page.locator('.notes').click()
         await expect(page.getByRole('dialog')).toContainText('Audio-JEPA')
+        const lessons = page.locator('dialog a[href^="/"]')
+        expect(await lessons.evaluateAll((list) => list.map((a) => a.getAttribute('href')))).toEqual([
+          '/pdt/?lang=' + lang,
+          t('/itl/tr/', '/itl/'),
+          '/tsf/?lang=' + lang,
+          '/jpa/?lang=' + lang,
+          '/arl/?lang=' + lang,
+          '/lha/?lang=' + lang,
+          '/evl/' + lang + '/',
+        ])
         await overflow(page)
         await click(t('Kapat', 'Close'))
         expect(errors).toEqual([])

@@ -5,6 +5,11 @@ import { useLanguage } from './locale'
 export function Notes({ onOpen }: { onOpen: () => void }) {
   const { lang, t } = useLanguage()
   const dialog = useRef<HTMLDialogElement>(null)
+  function lessonPath(code: string) {
+    if (code === 'itl') return t('/itl/tr/', '/itl/')
+    if (code === 'evl') return '/evl/' + lang + '/'
+    return '/' + code + '/?lang=' + lang
+  }
   const links = [
     ['pdt', t('Pompanın parçaları', 'Pump anatomy')],
     ['itl', t('Endüstriyel ikiz', 'Industrial twin')],
@@ -86,7 +91,7 @@ export function Notes({ onOpen }: { onOpen: () => void }) {
         <h3>{t('Öğrenmeye devam et', 'Keep learning')}</h3>
         <div className="links">
           {links.map(([code, label]) => (
-            <a key={code} href={'/' + code + (code === 'itl' ? t('/tr/', '/') : '/?lang=' + lang)}>
+            <a key={code} href={lessonPath(code)}>
               {code.toUpperCase()} · {label}
               <ArrowUpRight />
             </a>
