@@ -33,7 +33,7 @@ test("POL is one public canonical record parented under gpu with truthful metada
   // This is the source revision delivered under /pol/ in the combined release.
   assert.equal(pol.lastVerified, "2027-01-02", "POL verification date records the reproduced public identity check");
   assert.equal(pol.lastReleased, "2027-01-02", "POL release date records its newest successful deployment run");
-  assert.equal(pol.releaseSha, "caf812cdd84397340f532c883dcaf1807ca037d4", "POL release SHA must match the deployed commit");
+  assert.equal(pol.releaseSha, "d7d2e5bafe899c55ed96bbf2c4c7f6621964908b", "POL release SHA must match the deployed commit");
   assert.equal(pol.researchCutoff, undefined, "a deployment is not a research cutoff");
 });
 
@@ -43,6 +43,9 @@ test("POL localized titles and summaries describe the bilingual corpus", async (
   assert.ok(pol.title.en.length > 0 && pol.title.tr.length > 0, "POL title must be localized");
   assert.ok(pol.summary.en.length > 0 && pol.summary.tr.length > 0, "POL summary must be localized");
   assert.match(pol.title.en, /POL/i, "POL English title must include the code");
+  assert.match(pol.summary.en, /13 tasks across 16 programming languages/);
+  assert.match(pol.summary.tr, /13 görevi 16 programlama dilinde/);
+  for (const text of Object.values(pol.summary)) assert.ok(text.includes("Blood 0.0.30"));
   assert.match(pol.summary.en, /English or Turkish/i, "POL English summary must mention both languages");
   assert.match(pol.summary.en, /not limited to GPU/i, "POL English summary must clarify it is not limited to GPU");
   assert.match(pol.summary.tr, /İngilizce/i, "POL Turkish summary must mention İngilizce");

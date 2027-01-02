@@ -130,6 +130,13 @@ export const actions = {
     await expect(table).toContainText(lang === "tr" ? "duck typing" : "duck-typed");
     await page.locator('select[data-slot="2"]').selectOption("go");
     await expect(table.locator("td")).toHaveCount(36);
+    await page.locator('select[data-slot="0"]').selectOption("blood");
+    await expect(page.locator('.compare-task .snippet[id$="-blood"] .badge.ok')).toHaveCount(13);
+    await page.locator('select[data-act="compare-task"]').selectOption("concurrency");
+    await expect(page.locator(".compare-task")).toHaveCount(1);
+    await expect(page.locator("#s-concurrency-blood .code")).toContainText("std.tasks.Task.join_ok");
+    await expect(page.locator("#s-concurrency-blood .expect pre")).toHaveText("total=10");
+    await expect(page).toHaveURL(/#\/compare\?langs=blood,rust,go&task=concurrency$/);
     if (page.viewportSize().width <= 720) {
       await expect(table.locator(".axis-language:visible")).toHaveCount(36);
       await expect.poll(() => table.evaluate(element =>

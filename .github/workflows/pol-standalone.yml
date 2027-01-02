@@ -35,11 +35,18 @@ jobs:
         with:
           node-version: '22'
 
-      # Structure, escaping and every snippet whose toolchain exists on the
-      # runner: c, c++, python, javascript, bash and sql. The assembly
-      # examples target arm64 macOS and are skipped by --portable.
-      - name: Verify the corpus
-        run: node tools/verify.mjs --portable --no-write
+      - name: Verify Blood 0.0.30 and the portable examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/blood-0.0.30"
+          mkdir -p "$dest"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz \
+            --output "$dest/compiler.tar.gz"
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $dest/compiler.tar.gz" | sha256sum --check
+          tar -xzf "$dest/compiler.tar.gz" -C "$dest"
+          BLOOD_BIN="$dest/blood" node tools/verify.mjs --portable --no-write
 
       - name: Assert the artifact is complete and relocatable
         run: |
