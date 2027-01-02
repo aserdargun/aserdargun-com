@@ -244,6 +244,7 @@
         "agr",
         "rsi",
         "dgm",
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -291,6 +292,7 @@
         "hns"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -539,6 +541,7 @@
         "ctx"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -585,7 +588,8 @@
       "claimCount": null,
       "evidencePolicy": "primary-source-backed",
       "upstreamApps": [
-        "hns"
+        "hns",
+        "lha"
       ],
       "downstreamApps": [
         "cld",
@@ -1345,6 +1349,7 @@
         "hns"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -1355,6 +1360,59 @@
         "evaluation"
       ],
       "entityIds": [],
+      "portfolioLayer": "agent-system",
+      "focusState": "active"
+    },
+    {
+      "code": "lha",
+      "parentApp": "hns",
+      "name": {
+        "en": "LHA — Long-Horizon Agents Lab",
+        "tr": "LHA — Uzun Süreli Ajan Görevleri Laboratuvarı"
+      },
+      "shortName": "LHA",
+      "description": {
+        "en": "Carry one synthetic power plant incident across three shifts. Compare shift handover strategies, resume an interrupted task and recheck sensor identity and procedure versions.",
+        "tr": "Sentetik bir santral olayını üç vardiya boyunca izle. Devir kararlarını karşılaştır, kesilen göreve dön ve sensör kimliğiyle prosedür sürümünü yeniden doğrula."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic simulation",
+        "tr": "Yayında · Sentetik simülasyon"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/lha/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/lha",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "6d5b5879d9f0cb527ebc3e00198bc7d544ce3f96",
+      "sourceCount": null,
+      "claimCount": null,
+      "evidencePolicy": "deterministic-synthetic-simulation",
+      "upstreamApps": [
+        "hns",
+        "arl",
+        "mem",
+        "dpl"
+      ],
+      "downstreamApps": [
+        "evl"
+      ],
+      "tracks": [
+        "agent",
+        "long-horizon",
+        "shift-handover",
+        "memory",
+        "verification"
+      ],
+      "entityIds": [
+        "entity:agent-harness",
+        "entity:agent-memory"
+      ],
       "portfolioLayer": "agent-system",
       "focusState": "active"
     },

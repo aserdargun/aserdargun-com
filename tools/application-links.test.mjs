@@ -13,7 +13,7 @@ test('every diagram and catalog application has an explicit language route', () 
 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/?lang=tr'],
-    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
+    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'lha'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {
@@ -54,5 +54,32 @@ test('WFM links to the local JEPA lesson in the selected language', async () => 
       assert.ok(html.includes('href="'+target+'"'),prefix+section);
       assert.doesNotMatch(html,/https:\/\/jpa\.aserdargun\.com/);
     }
+  }
+});
+
+test('LHA connects both agent views, the catalog and the handover path in both languages', async () => {
+  const byCode = code => applications.find(app => app.code === code);
+  const lab = byCode('lha');
+  assert.equal(lab.parentApp, 'hns');
+  assert.equal(lab.portfolioLayer, 'agent-system');
+  assert.deepEqual(lab.upstreamApps, ['hns','arl','mem','dpl']);
+  assert.deepEqual(lab.downstreamApps, ['evl']);
+  for (const code of lab.upstreamApps) assert.ok(byCode(code).downstreamApps.includes('lha'));
+  assert.ok(byCode('evl').upstreamApps.includes('lha'));
+  for (const locale of ['en', 'tr']) {
+    const prefix = locale === 'tr' ? 'tr/' : '';
+    const load = folder => readFile(new URL('../'+prefix+folder+'index.html', import.meta.url),'utf8');
+    const href = 'href="' + applicationUrl(lab, locale) + '"';
+    const home = await load('');
+    for (const view of ['learning', 'flow']) {
+      const links = home.match(new RegExp('<a [^>]*data-'+view+'-app="lha"[^>]*>', 'g'));
+      assert.equal(links?.length, 1);
+      assert.ok(links[0].includes(href) && links[0].includes('data-learning-parent="hns"'));
+    }
+    assert.match(home, /data-topic="agents"(?:(?!data-topic=)[\s\S])*data-learning-app="lha"/);
+    const row = (await load('applications/')).match(/<tr [^>]*data-app-code="lha"[\s\S]*?<\/tr>/)?.[0];
+    assert.ok(row?.includes(href) && row.includes('data-app-parent="hns"'));
+    for (const phrase of ['vardiya','uzun süreli görev','long horizon','shift handover']) assert.ok(row.includes(phrase));
+    for (const path of ['journey/', 'memory/']) assert.ok((await load(path)).includes(href));
   }
 });

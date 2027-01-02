@@ -107,6 +107,23 @@ export const actions = {
   jpa: toggle("Maskeyi kaldır", "Remove mask", "Maskeyi geri koy", "Restore mask"),
   lcl: route("/lcl/:lang/models"),
   llm: route("/llm/:lang/learn"),
+  lha: async (page, lang) => {
+    const bar = page.locator("aserdargun-nav");
+    await bar.locator("button").click();
+    for (const term of ["LHA", "vardiya", "uzun süreli görev", "long horizon", "shift handover"]) {
+      await bar.getByRole("searchbox").fill(term);
+      await expect(bar.locator('.list a[href="/lha/?lang=' + lang + '"]')).toBeVisible();
+    }
+    await bar.getByRole("searchbox").press("Escape");
+    for (const choice of ["record", "ledger", "restore", "registry", "current", "review"]) {
+      await page.locator('input[value="' + choice + '"]').check();
+      await page.locator("button[type=submit]").click();
+    }
+    await expect(page.locator("[data-result=stale] td")).toHaveText(["0", "2", "0"]);
+    await expect(page.locator("[data-result=resumed] td")).toHaveText(["1", "0", "1"]);
+    await page.locator(".pick select").selectOption("1");
+    await expect(page.locator("[data-event=register]")).toHaveCount(2);
+  },
   mem: compare,
   pdt: activate("Kesit", "Cutaway"),
   pol: async (page, lang) => {

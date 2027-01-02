@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         codes:
-          - 'aia adp ant arl cul rtx'
+          - 'aia adp ant arl cul rtx lha'
           - 'bee agr aos dtr mem vis prh rsi dgm'
           - 'itl cld cvl dpl eng hex'
           - 'swi cpu ctx dcl hns llm'

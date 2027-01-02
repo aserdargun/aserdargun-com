@@ -25,7 +25,7 @@ export function buildPlan(code) {
 
   return {
     env,
-    testBeforeBuild: ["pol", "bld", "prh", "rsi", "dgm"].includes(code),
+    testBeforeBuild: ["pol", "bld", "prh", "rsi", "dgm", "lha"].includes(code),
     output: next || code === "gpu" ? "out" : code === "gex" ? "azure-artifact/gex" : "dist",
     installArgs: ["agr", "adp", "gex", "wml"].includes(code) ? ["--legacy-peer-deps"] : [],
     script: code === "pol" ? null : ["gpu", "usl", "gex"].includes(code) ? "build:azure" : "build",

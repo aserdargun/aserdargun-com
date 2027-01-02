@@ -1,12 +1,12 @@
 # AI Learning System — Serdar Gündoğdu
 
-> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 41 applications, including a learning game below the last lane.
+> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 42 applications, including a learning game below the last lane.
 
 ## Start here
 - [System overview](https://aserdargun.com/): Selected engineering projects, an eight-branch mind map and the nine-stage learning flow.
 - [About Serdar](https://aserdargun.com/about/): From steel pipe production to power generation and local AI. The interactive bearing-temperature example uses synthetic data and is not a plant result.
 - [Journey](https://aserdargun.com/journey/): Learning path, six detailed stages, and the physical AI horizon with colony, world-model, pump-twin, digital-triplet, and humanoid learning laboratories.
-- [Application Map](https://aserdargun.com/applications/): Search 41 applications by topic and layer; inspect research, verification and release evidence.
+- [Application Map](https://aserdargun.com/applications/): Search 42 applications by topic and layer; inspect research, verification and release evidence.
 - [Now](https://aserdargun.com/now/): Dated work and planned direction. Read its date before describing an item as current.
 - [Knowledge](https://aserdargun.com/memory/): Authored public research notes and decisions with sources.
 - [Portfolio registry](https://aserdargun.com/portfolio.json): Structured public application identities and relationships.
@@ -38,6 +38,7 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 - [AGR — Agora](https://aserdargun.com/agr/): A deliberation panel of OpenRouter’s free models. Every seat answers alone, then answers the others by name, and the dissenters are invited back once more. Status: design, not yet deployed; no live session has been run.
 - [RSI — Recursive Self-Improvement](https://aserdargun.com/rsi/?lang=en) · [Türkçe](https://aserdargun.com/rsi/?lang=tr) — Change a search method and compare development and holdout results with a simulated marble sorter.
 - [DGM — Darwin Gödel Machine](https://aserdargun.com/dgm/?lang=en) · [Türkçe](https://aserdargun.com/dgm/?lang=tr) — Follow maze-solving agents through a branching archive and compare two parent selection rules on the same trial budget.
+- [LHA — Long-Horizon Agents Lab](https://aserdargun.com/lha/?lang=en) · [Türkçe](https://aserdargun.com/lha/?lang=tr) — Explore shift handover in a synthetic power plant incident. Compare resuming from memory with checking the sensor, calibration and procedure again.
 - [ARL — Agent Runtime Laboratory](https://aserdargun.com/arl/): HNS companion connecting context, security, evaluation and one-use approval inside a deterministic agent simulation.
 - [DPL — Decision Plane Laboratory](https://aserdargun.com/dpl/): HNS companion exploring when an agent decides, asks for evidence, waits for approval, abstains or blocks an action.
 - [CUL — Computer Use Laboratory](https://aserdargun.com/cul/): HNS companion for synthetic computer-use scenarios with targeting, approval and result verification.

@@ -270,6 +270,17 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "lha": {
+    "title": {
+      "en": "LHA — Long-Horizon Agents Lab",
+      "tr": "LHA — Uzun Süreli Ajan Görevleri Laboratuvarı"
+    },
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    },
+    "aliases": "vardiya devri uzun süreli görev long horizon shift handover"
+  },
   "agr": {
     "title": {
       "en": "Agora",

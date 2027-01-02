@@ -1,4 +1,4 @@
-import { applicationUrl } from "./application-links.mjs";
+import { applicationUrl, searchAliases } from "./application-links.mjs";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -364,7 +364,8 @@ export function renderApplicationMap({ locale, data, today, page }) {
       ? renderFreshness({ locale, dateOnly: freshnessDate, today })
       : `<span class="app-updated app-updated-horizon"><span class="app-horizon-dot" aria-hidden="true"></span>${escapeHtml(application.statusLabel?.[locale] ?? statusLabels[application.status])}</span>`;
     const rowClasses = [sourceApplication.systemRole === "horizon" ? "app-row-horizon" : "", depth ? "app-row-child" : ""].filter(Boolean).join(" ");
-    const rowClass = ` data-app-row data-app-code="${escapeHtml(application.code)}" data-app-layer="${escapeHtml(application.portfolioLayer ?? "")}" data-app-depth="${depth}"${application.sharedParentApps ? ` data-app-parents="${application.sharedParentApps.join(" ")}"` : ""}${application.parentApp ? ` data-app-parent="${escapeHtml(application.parentApp)}"` : ""} style="--app-depth: ${depth}"${rowClasses ? ` class="${rowClasses}"` : ""}`;
+    const aliases = searchAliases[application.code];
+    const rowClass = ` data-app-row data-app-code="${escapeHtml(application.code)}" data-app-layer="${escapeHtml(application.portfolioLayer ?? "")}" data-app-depth="${depth}"${application.sharedParentApps ? ` data-app-parents="${application.sharedParentApps.join(" ")}"` : ""}${application.parentApp ? ` data-app-parent="${escapeHtml(application.parentApp)}"` : ""}${aliases ? ` data-app-aliases="${escapeHtml(aliases)}"` : ""} style="--app-depth: ${depth}"${rowClasses ? ` class="${rowClasses}"` : ""}`;
     const ownership = applicationParents(application).length ? `<small class="app-parent-label">${escapeHtml(applicationOwnership(application, locale))}</small>` : "";
     const title = escapeHtml(application.name[locale]);
     const applicationSummary = escapeHtml(application.description[locale]);
@@ -751,6 +752,10 @@ export function renderDocument({ html, page, locale, data, today, archiveLinks =
   if (!['en', 'tr'].includes(locale)) throw new Error(`Unknown render locale: ${locale}`);
   assertValidLivingSystemData(data, { today });
   assertRecognizedMarkers(html);
+  if (page === "home") {
+    // Keep homepage descriptions and structured metadata in step with the catalog.
+    html = html.replace(/\b\d+(?= industrial AI applications| uygulamayı etkileşimli zihin)/g, String(data.applications.length));
+  }
 
   const renderers = {
     "site-header": () => renderSiteHeader({ locale, page }),

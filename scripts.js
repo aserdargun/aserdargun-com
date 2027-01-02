@@ -161,7 +161,7 @@ function initializeApplicationDiscovery() {
   const empty = document.querySelector("[data-app-empty]");
   const rows = [...document.querySelectorAll("[data-app-row]")].map((element) => ({
     element,
-    text: normalizeApplicationSearch(element.textContent),
+    text: normalizeApplicationSearch([element.textContent, element.dataset.appAliases ?? ""].join(" ")),
     layer: element.dataset.appLayer,
   }));
   if (!search || !layer || !count || !empty) return;
