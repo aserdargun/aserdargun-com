@@ -33,7 +33,7 @@ jobs:
           - 'aia adp ant arl cul rtx rlv lha'
           - 'bee agr aos dtr mem vis prh rsi dgm tsf'
           - 'itl cld cvl dpl eng hex vla'
-          - 'swi cpu ctx dcl hns llm'
+          - 'swi cpu ctx dcl hns llm dlm'
           - 'usl evl gex lcl pdt pol bld'
           - 'gpu tfl wml ilm sec wfm'
     steps:

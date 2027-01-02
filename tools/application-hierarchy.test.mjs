@@ -321,7 +321,7 @@ test("the approved diagram has one node per application and eleven non-overlappi
 // rule so the gutter between two lanes is one uniform gap.
 const LANE_CONTENT = [
   ["ARCHITECT", ["aia"], []],
-  ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "gpu", "pol", "gex", "bld", "vis", "cvl"], ["llm", "gpu", "vis"]],
+  ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "dlm", "gpu", "pol", "gex", "bld", "vis", "cvl"], ["llm", "gpu", "vis"]],
   ["RUNTIME", ["usl", "adp", "rlv"], ["usl"]],
   ["AGENT SYSTEM", ["hns", "arl", "dpl", "lha", "cul", "agr", "aos", "rsi", "dgm"], ["hns"]],
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],

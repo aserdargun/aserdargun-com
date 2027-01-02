@@ -15,7 +15,7 @@ supports pinch zoom. The site footer follows the selected view directly.
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,
   credentials, and future direction.
-- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / ARL / LHA / WML / PDT / DTR / TSF / VLA / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
+- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / DLM / ARL / LHA / WML / PDT / DTR / TSF / VLA / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
 - `/applications/` and `/tr/applications/` contain the complete application map,
   localized search, layer filters, and expandable evidence and knowledge links.
 - `/now/` and `/tr/now/` retain dated current work; the historical snapshots keep
@@ -142,8 +142,9 @@ Extend the layout if a growing family needs more space; never hide an applicatio
 to make it fit. Regenerate with `npm run generate:site` and verify both languages.
 The detailed learning path remains in the Journey pages.
 
-In the public catalog, ADP and RLV belong to USL, TFL
+In the public catalog, ADP and RLV belong to USL, TFL and DLM
 to LLM, and ARL, DPL, LHA, CUL, AOS, AGR, RSI and DGM to HNS. MEM belongs to CTX.
+[DLM](apps/dlm/) compares left-to-right and masked generation of two fields in a synthetic shift note. The step counts describe prediction passes. Neither duration nor hardware performance is measured.
 [RLV](apps/rlv/) compares two verifiable rewards on the same P-101 forecasts and decisions.
 DGM follows RSI with an interactive version archive and a comparison of parent selection methods.
 [LHA](apps/lha/) follows agent runtime, memory and decision work with a three-shift handover simulation. Its two reference runs share one synthetic incident. EVL continues the evaluation path.

@@ -244,7 +244,7 @@ test("companion learning apps connect to their research parents across both loca
 test('adaptation, serving and agent companions retain ownership while DCL bridges both deployment choices', async () => {
   const data = await readData();
   const {renderCompanionLinks, renderDeploymentLab} = await import('./render-living-system.mjs');
-  for (const [code, parentCode, layer] of [['adp','usl','foundation'],['rlv','usl','foundation'],['tfl','llm','foundation'],['arl','hns','agent-system']]) {
+  for (const [code, parentCode, layer] of [['adp','usl','foundation'],['rlv','usl','foundation'],['tfl','llm','foundation'],['dlm','llm','foundation'],['arl','hns','agent-system']]) {
     const app=data.applications.find(app=>app.code===code);
     assert.equal(app.parentApp,parentCode);
     assert.equal(app.portfolioLayer,layer);
@@ -350,5 +350,32 @@ test("RLV is discoverable by both reward terms and links the USL lab to P-101 an
     }
     assert.ok(row.includes('href="' + url + '"'));
     assert.ok(journey.includes(app.guidingQuestion[locale]) && journey.includes('href="' + url + '"'));
+  }
+});
+
+test("DLM belongs to LLM and can be reached from TFL, both views and both directories", async () => {
+  const { applications } = await readData();
+  const app = applications.find(item => item.code === "dlm");
+  assert.deepEqual(app.upstreamApps, ["llm", "tfl"]);
+  for (const code of app.upstreamApps) {
+    assert.ok(applications.find(item => item.code === code).downstreamApps.includes("dlm"));
+  }
+  const { directory } = await import("../app-directory.js");
+  for (const locale of ["tr", "en"]) {
+    const prefix = locale === "tr" ? "tr/" : "";
+    const [home, catalog, journey] = await Promise.all(["", "applications/", "journey/"].map(section =>
+      readFile(path.join(rootDir, prefix, section, "index.html"), "utf8")));
+    const href = 'href="' + applicationUrl(app, locale) + '"';
+    for (const view of ["learning", "flow"]) {
+      const links = home.match(new RegExp('<a [^>]*data-' + view + '-app="dlm"[^>]*>', 'g'));
+      assert.equal(links?.length, 1);
+      assert.ok(links[0].includes(href) && links[0].includes('data-learning-parent="llm"'));
+    }
+    const row = catalog.match(/<tr[^>]*data-app-code="dlm"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? "";
+    for (const term of ["difüzyon dil modelleri", "diffusion language models", "maskeli difüzyon", "remasking", "CAPDEC"]) {
+      assert.ok(row.includes(term) && directory.dlm.searchTerms.includes(term));
+    }
+    assert.ok(row.includes(href));
+    assert.ok(journey.includes(app.guidingQuestion[locale]) && journey.includes(href));
   }
 });

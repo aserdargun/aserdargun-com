@@ -2,9 +2,9 @@ name: Validate interactive learning labs
 on:
   push:
     branches: [main]
-    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/rlv/**', 'apps/tsf/**', 'apps/lha/**', 'apps/vla/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
+    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/dlm/**', 'apps/rlv/**', 'apps/tsf/**', 'apps/lha/**', 'apps/vla/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
   pull_request:
-    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/rlv/**', 'apps/tsf/**', 'apps/lha/**', 'apps/vla/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
+    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/dlm/**', 'apps/rlv/**', 'apps/tsf/**', 'apps/lha/**', 'apps/vla/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 12
     strategy:
       matrix:
-        app: [bld, prh, rsi, dgm, tsf, lha, rlv, vla]
+        app: [bld, prh, rsi, dgm, dlm, tsf, lha, rlv, vla]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}

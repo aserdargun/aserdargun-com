@@ -232,6 +232,23 @@ export const actions = {
     await page.locator(".example").click();
     await expect(page.locator("#seed")).toHaveValue("45");
   },
+  dlm: async (page, lang) => {
+    const bar = page.locator("aserdargun-nav");
+    await bar.locator("button").click();
+    for (const query of ["DLM", "difüzyon dil modelleri", "diffusion language models", "remasking"]) {
+      await bar.getByRole("searchbox").fill(query);
+      await expect(bar.locator('.list a[href="/dlm/?lang=' + lang + '"]')).toBeVisible();
+    }
+    await bar.getByRole("searchbox").press("Escape");
+    const diffusion = page.locator(".diffusion");
+    await page.locator("#next").click();
+    await expect(diffusion).toHaveAttribute("data-status", "mixed");
+    await expect(diffusion.locator('[data-count="conflicts"]')).toHaveText("1");
+    await page.locator("#compare").click();
+    await expect(diffusion).toHaveAttribute("data-status", "supported");
+    await expect(diffusion.locator('[data-count="steps"]')).toHaveText("2");
+    await expect(diffusion.locator('[data-slot="unit"] strong')).toHaveText("m³/h");
+  },
   tfl: activate("Bellek", "Memory"),
   usl: route("/usl/:lang/labs/"),
   vis: activate("Tekrar", "Review"),

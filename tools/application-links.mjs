@@ -9,7 +9,7 @@ export const applicationLocaleRoutes = {
   // Explicit Turkish overrides a previous English preference in GPU.
   gpu: { en: '/en/', tr: '/?lang=tr' },
   ...Object.fromEntries(['llm', 'hns', 'sec', 'ctx', 'evl', 'usl', 'lcl', 'wfm', 'swi', 'aos'].map((code) => [code, { en: '/en/', tr: '/tr/' }])),
-  ...Object.fromEntries(['ant', 'bee', 'tfl', 'arl', 'adp', 'rlv', 'wml', 'dtr', 'pdt', 'hex', 'dcl', 'dpl', 'cul', 'mem', 'cld', 'agr'].map((code) => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
+  ...Object.fromEntries(['ant', 'bee', 'tfl', 'dlm', 'arl', 'adp', 'rlv', 'wml', 'dtr', 'pdt', 'hex', 'dcl', 'dpl', 'cul', 'mem', 'cld', 'agr'].map((code) => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
   gex: { en: '/anatomy?lang=en', tr: '/anatomy?lang=tr' },
 };
 
