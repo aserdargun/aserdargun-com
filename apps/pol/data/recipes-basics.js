@@ -195,47 +195,92 @@ greeting("Hello, World!").
     title: 'Values, types and mutation',
     prompt: 'Hold an integer (42), a floating-point number (3.14), a string ("Ada"), a list of strings and a small lookup table. Increment the integer by one, then print everything on one line as: age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
     why: 'Names, types and mutability are the first real design decisions a language makes. This task makes the same five values exist in all sixteen and shows what each language calls a "variable" — a box, a binding, a cell, or nothing at all.',
-    takeaway: 'The task compares naming, mutation and data representation. Some examples print a reduced result, identified on the card. Collections may be language syntax, library types, parallel arrays or relations; these choices do not determine whether a language can represent the information at all.',
+    takeaway: 'Watch which value changes and how a name finds its score. Python looks up a key in a dictionary. Assembly walks key–value pairs, while SQL and Datalog represent the same information as rows.',
     snippets: {
       asm: {
-        file: 'variables.s', effort: 5, expect: 'age=43 pi=3.14 name=Ada tags=[c,rust]',
+        file: 'variables.s', effort: 5,
         run: 'clang -arch arm64 variables.s -o variables && ./variables',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #32                 // room for four variadic arguments
-    adrp  x19, nums@PAGE              // x19 = address of the numeric block
-    add   x19, x19, nums@PAGEOFF
-    ldr   w1, [x19]                   // "mutating" is load, add, store
-    add   w1, w1, #1
-    str   w1, [x19]
-    str   x1, [sp]                    // vararg 1: the int — one 8-byte slot each
-    ldr   d0, [x19, #8]               // the double sits at offset 8
-    str   d0, [sp, #8]                // vararg 2: the double
-    adrp  x2, name@PAGE
-    add   x2, x2, name@PAGEOFF
-    str   x2, [sp, #16]               // vararg 3: the string pointer
-    adrp  x3, tags@PAGE
-    add   x3, x3, tags@PAGEOFF
-    str   x3, [sp, #24]               // vararg 4: the list, already formatted
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #32
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    sub  sp, sp, #80             // nine variadic slots, 16-byte alignment
+    adrp x8, age@PAGE
+    add  x8, x8, age@PAGEOFF
+    ldr  x9, [x8]
+    add  x9, x9, #1
+    str  x9, [x8]
+    ldr  d0, [x8, #8]
+    str  x9, [sp]
+    str  d0, [sp, #8]
+    adrp x8, name@PAGE
+    add  x8, x8, name@PAGEOFF
+    str  x8, [sp, #16]
+    adrp x8, tags@PAGE
+    add  x8, x8, tags@PAGEOFF
+    ldp  x9, x10, [x8]
+    stp  x9, x10, [sp, #24]
+
+    // Fetch both scores by key, regardless of the table order.
+    adrp x0, alice@PAGE
+    add  x0, x0, alice@PAGEOFF
+    str  x0, [sp, #40]
+    bl   lookup
+    str  x0, [sp, #48]
+    adrp x0, bob@PAGE
+    add  x0, x0, bob@PAGEOFF
+    str  x0, [sp, #56]
+    bl   lookup
+    str  x0, [sp, #64]
+    adrp x0, fmt@PAGE
+    add  x0, x0, fmt@PAGEOFF
+    bl   _printf
+    mov  w0, #0
+    mov  sp, x29
+    ldp  x29, x30, [sp], #16
     ret
 
-    .section __DATA,__data
-fmt:   .asciz "age=%d pi=%.2f name=%s tags=%s"
-name:  .asciz "Ada"
-tags:  .asciz "[c,rust]"
-    .p2align 3                        // keep the numeric block 8-byte aligned
-nums:  .quad 42                       // an int, then a double right behind it
-       .double 3.14`,
-        note: 'A "variable" here is a labelled address. There is no list type and no map: you would hand-build a table layout and write the lookup loop yourself, which is exactly what C++ and Python do for you. Apple\'s arm64 ABI also passes variadic arguments on the stack rather than in registers, which is why x1 and d0 are stored to [sp] before calling printf.',
-        partial: 'There is no map, so the line stops after the list.'
+// Each row is a string pointer followed by a 64-bit score.
+lookup:
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    stp  x19, x20, [sp, #-16]!
+    mov  x19, x0
+    adrp x20, scores@PAGE
+    add  x20, x20, scores@PAGEOFF
+Lnext:
+    ldr  x1, [x20]
+    cbz  x1, Lmissing
+    mov  x0, x19
+    bl   _strcmp
+    cbz  w0, Lfound
+    add  x20, x20, #16
+    b    Lnext
+Lmissing:
+    mov  x0, #-1
+    b    Lreturn
+Lfound:
+    ldr  x0, [x20, #8]
+Lreturn:
+    ldp  x19, x20, [sp], #16
+    ldp  x29, x30, [sp], #16
+    ret
+
+    .data
+    .p2align 3
+age:    .quad 42
+        .double 3.14
+tags:   .quad tagC, tagRust
+scores: .quad bob, 2, alice, 1, 0, 0
+name:   .asciz "Ada"
+tagC:   .asciz "c"
+tagRust:.asciz "rust"
+alice:  .asciz "alice"
+bob:    .asciz "bob"
+fmt:    .asciz "age=%ld pi=%.2f name=%s tags=[%s,%s] scores={%s:%ld,%s:%ld}\\n"`,
+        expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
+        note: 'Each row holds a key and a score. The table starts with Bob, yet the output starts with Alice. Follow `lookup` to see how comparing the keys makes the result independent of row order.'
       },
       c: {
         file: 'variables.c', effort: 3,

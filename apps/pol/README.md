@@ -52,10 +52,9 @@ filesystem. The only external requirement is a browser.
 |---|---|---|
 | Languages | 16 | profiled on the same twelve axes, in the order C grew up: machine → systems → managed → dynamic → shell → relational → functional → logic |
 | Tasks | 13 | each one isolates a different fundamental and has a prompt in English and Turkish |
-| Code examples | 200 | implementations, including explicitly reduced examples |
-| Executed & output-checked | 200 | 191 console outputs and 9 sets of Soufflé output files |
+| Code examples | 208 | a complete solution for every task in every language |
+| Executed & output-checked | 208 | 195 console outputs and 13 sets of Soufflé output files |
 | Awaiting execution | 0 | every card with source code has a passing result |
-| Scope notes | 8 | omitted implementations or dialect limits, not blanket impossibility claims |
 
 The tasks, in the order the app presents them:
 
@@ -99,9 +98,7 @@ tools/check-ui.mjs         identity + highlighter invariants + headless-browser 
   run: 'clang fizzbuzz.c -o fizzbuzz && ./fizzbuzz',
   code: `...`,
   expect: '1\n2\nFizz\n...', // expected stdout, or named Soufflé tables
-  note: 'why it looks like this in this language',
-  partial: 'scope reduced, and why',   // optional
-  na: true                             // optional: omitted from this corpus, with a scope note
+  note: 'why it looks like this in this language'
 }
 ```
 
@@ -149,7 +146,15 @@ Each expected block starts with a filename, then one row per line. The check com
 file names and rows, including repeated rows, and ignores row order. The SQL checks
 pass the saved file to SQLite through standard input.
 
-The [POL workflow](../../.github/workflows/pol-standalone.yml) runs all 200 programs
+The [concurrency comparison](https://aserdargun.com/pol/?lang=en#/compare?langs=asm,sql,datalog&task=concurrency)
+shows two kinds of coordination. Assembly uses POSIX threads and separate slots
+in shared memory. For SQLite and Soufflé, copy the entire Bash command after
+saving the program. Bash starts two processes, waits for both and passes their
+subtotals to the final query or rule. The verifier uses that same command.
+A passing output check establishes the total for these inputs. It cannot tell
+whether both workers ran on different cores at the same instant.
+
+The [POL workflow](../../.github/workflows/pol-standalone.yml) runs all 208 programs
 independently of the portfolio deployment. Its Apple silicon job covers Assembly,
 OCaml and Datalog. Ubuntu runs the other 13 languages and checks the Blood compiler
 archive against its pinned SHA-256. The portfolio build checks every card against
@@ -182,13 +187,13 @@ break — the deploy workflow enforces that too.
 
 ## Execution record for 2 January 2027
 
-All 200 programs passed. The 8 scope notes contain no source. The six Assembly
-examples with a narrower goal keep their reduced-scope labels.
+All 208 programs passed the output checks for their task inputs.
+Both report generation and merging reject missing or reduced programs.
 
 | Host | Programs | Tools |
 |---|---:|---|
-| macOS arm64 | 136 | Apple Clang 21.0.0 (Assembly, C, C++), Blood 0.0.30, OpenJDK 27.0.1.1, .NET SDK 10.0.405, Python 3.15.3, Node.js 26.15.1, Bash 3.2.57, SQLite 3.54.0, Soufflé 2.5 (64-bit) |
-| Ubuntu arm64 | 64 | rustc 1.75.0, Go 1.22.2, GHC 9.4.7, OCaml 5.3.0, SWI-Prolog 9.0.4 |
+| macOS arm64 | 143 | Apple Clang 21.0.0 (Assembly, C, C++), Blood 0.0.30, OpenJDK 27.0.1.1, .NET SDK 10.0.405, Python 3.15.3, Node.js 26.15.1, Bash 3.2.57, SQLite 3.54.0, Soufflé 2.5 (64-bit) |
+| Ubuntu arm64 | 65 | rustc 1.75.0, Go 1.22.2, GHC 9.4.7, OCaml 5.3.0, SWI-Prolog 9.0.4 |
 
 The [verification page](https://aserdargun.com/pol/?lang=en#/about) lists the recorded
 version and host for each language. These results cover the supplied inputs only.
@@ -197,11 +202,12 @@ version and host for each language. These results cover the supplied inputs only
 
 **A task:** add an entry to the right `data/recipes-*.js` file, or make a new one and add a
 `<script>` tag to `index.html` plus the filename to the concat list at the top of `app.js`.
+Update the expected corpus dimensions in the verifier and tests.
 Run `node tools/verify.mjs --only <taskId>` — it will tell you which languages are missing and
 which snippets disagree with their declared output.
 
 **A language:** add an object to `window.LANGUAGES` with the twelve axes from `window.AXES`,
-add a tokenizer spec in `assets/highlight.js` and, if execution is supported, a runner to `tools/verify.mjs`, then
+add a tokenizer spec in `assets/highlight.js` and a runner to `tools/verify.mjs`, then
 fill in the snippets, matrix cells and concept positions. Update the scope list, translations and tests.
 
 ## Running a copied program

@@ -389,8 +389,30 @@ main :-
         note: 'There is no exception here: the second clause also *describes* the failing case, and the cut stops the engine looking for further options. Prolog has exceptions too, but "no proof found" is the paradigm\'s native answer to a bad question.'
       },
       datalog: {
-        file: 'errors.dl', effort: 3, na: true,
-        note: 'A Datalog error-handling example is omitted here. Success and failure could be encoded as explicit relations. An unsatisfied body derives no tuple, but type errors, invalid operations and resource failures can still occur in the engine. An empty result is not a general error-handling strategy.'
+        file: 'errors.dl', effort: 3,
+        run: 'souffle errors.dl',
+        code: `.decl request(id:number, a:number, b:number)
+request(1, 10, 2).
+request(2, 10, 0).
+
+// Only rows with a nonzero divisor reach the division rule.
+.decl valid(id:number, a:number, b:number)
+valid(i, a, b) :- request(i, a, b), b != 0.
+
+.type Outcome = Ok {n:number} | Err {message:symbol}
+.decl outcome(id:number, value:Outcome)
+outcome(i, $Ok(a / b)) :- valid(i, a, b).
+outcome(i, $Err("division by zero")) :- request(i, _, 0).
+
+.decl report(id:number, text:symbol)
+report(i, cat("ok=", to_string(n))) :- outcome(i, $Ok(n)).
+report(i, cat("err=", msg)) :- outcome(i, $Err(msg)).
+
+.decl result(line:symbol)
+result(cat(a, " ", b)) :- report(1, a), report(2, b).
+.output result`,
+        expect: 'result.csv\nok=5 err=division by zero',
+        note: 'Only a nonzero divisor enters `valid`. The other rule derives an explicit error value. Matching these two outcomes lets the caller display both the quotient and the reason for failure.'
       }
     }
   }

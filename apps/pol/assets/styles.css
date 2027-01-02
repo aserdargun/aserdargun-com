@@ -303,7 +303,6 @@ footer {
   padding: .6rem .7rem .8rem;
   min-width: 0;
 }
-.snippet.na { border-left: 3px solid var(--warn); }
 .card-head { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .5rem; }
 .card-head .meta { font-size: .72rem; color: var(--fg-muted); font-family: var(--mono); }
 
@@ -316,7 +315,6 @@ footer {
   white-space: nowrap;
 }
 .badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
-.badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
 
 .effort { display: inline-flex; gap: 2px; }
 .effort i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); display: block; }
@@ -341,8 +339,6 @@ pre.code > code { font-size: .93em; }
   .compare-row .card-head { min-height: 3.8rem; align-content: center; }
 }
 .note { font-size: .84rem; color: var(--fg-soft); margin: .6rem 0 .3rem; }
-.partial { font-size: .8rem; color: var(--warn); margin: .2rem 0; }
-.na-title { font-weight: 600; color: var(--warn); font-size: .88rem; margin: .2rem 0 .3rem; }
 
 .runrow { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
 .runrow code {
@@ -354,6 +350,15 @@ pre.code > code { font-size: .93em; }
   color: var(--fg-soft);
   overflow-x: auto;
   max-width: 100%;
+}
+
+.runrow.multiline { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.runrow.multiline code {
+  grid-area: 2 / 1 / 3 / -1;
+  padding: .6rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
 }
 
 .tested-with { font-size: .75rem; margin: .55rem 0 0; color: var(--fg-soft); }

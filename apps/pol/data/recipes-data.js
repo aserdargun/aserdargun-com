@@ -284,16 +284,24 @@ printf 'factorial(5)=%s iterative(5)=%s\\n' "$(fact_rec 5)" "$(fact_it 5)"`,
       },
       sql: {
         file: 'factorial.sql', effort: 3,
-        run: `sqlite3 :memory: < factorial.sql`,
-        code: `-- Recursion with no stack in your code: this CTE derives rows (2, 2), (3, 6), …
-WITH RECURSIVE f(n, acc) AS (
-  SELECT 1, 1
-  UNION ALL
-  SELECT n + 1, acc * (n + 1) FROM f WHERE n < 5
-)
-SELECT 'factorial(5)=' || acc || ' iterative(5)=' || acc FROM f WHERE n = 5;`,
+        run: 'sqlite3 :memory: < factorial.sql',
+        code: `WITH RECURSIVE
+  -- Build factorials from the base case f(0) = 1.
+  fact(n, value) AS (
+    VALUES (0, 1)
+    UNION ALL
+    SELECT n + 1, (n + 1) * value FROM fact WHERE n < 5
+  ),
+  -- Model a loop with a decreasing counter and a running product.
+  steps(remaining, acc) AS (
+    VALUES (5, 1)
+    UNION ALL
+    SELECT remaining - 1, acc * remaining FROM steps WHERE remaining > 0
+  )
+SELECT 'factorial(5)=' || value || ' iterative(5)=' || acc
+FROM fact, steps WHERE n = 5 AND remaining = 0;`,
         expect: 'factorial(5)=120 iterative(5)=120',
-        note: 'There is only one way to recurse, and it is not a function call at all: the CTE produces a set, and the engine decides how many rows to materialise. The "iterative" and "recursive" forms are the same query here.'
+        note: 'The first CTE builds factorials from 0 up to 5. The second models a loop by counting down from 5 while updating the accumulator. Both use recursive SQL and produce independent results.'
       },
       haskell: {
         file: 'factorial.hs', effort: 1,
@@ -348,15 +356,22 @@ main :-
       },
       datalog: {
         file: 'factorial.dl', effort: 3,
-        expect: 'fact.csv\n0\t1\n1\t1\n2\t2\n3\t6\n4\t24\n5\t120',
         run: 'souffle factorial.dl',
-        code: `.decl fact(n: number, value: number)
-fact(0, 1).                                   // the base case
-fact(n + 1, value * (n + 1)) :-               // the recursive case
-    fact(n, value), n < 5.
+        code: `.decl fact(n:number, value:number)
+fact(0, 1).
+fact(n + 1, (n + 1) * value) :- fact(n, value), n < 5.
 
-.output fact`,
-        note: 'The n < 5 guard bounds this derivation. Soufflé extends classical Datalog with arithmetic, so removing a bound can produce a non-terminating program.'
+// Model a loop by recording the counter and accumulator at each step.
+.decl step(remaining:number, acc:number)
+step(5, 1).
+step(k - 1, acc * k) :- step(k, acc), k > 0.
+
+.decl result(line:symbol)
+result(cat("factorial(5)=", to_string(f), " iterative(5)=", to_string(a))) :-
+    fact(5, f), step(0, a).
+.output result`,
+        expect: 'result.csv\nfactorial(5)=120 iterative(5)=120',
+        note: 'Follow `fact` upward from the base case and `step` downward from five. The second relation records the states of a loop. Both rules have a stopping condition because Soufflé allows arithmetic on new values.'
       }
     }
   },
@@ -370,67 +385,80 @@ fact(n + 1, value * (n + 1)) :-               // the recursive case
     takeaway: 'The same total, filter and maximum can be expressed by explicit loops, library operations or relational queries. Go uses a loop here; Prolog also supports ordered lists. SQL generally uses bag semantics, while Datalog relations are sets. Output order needs an explicit convention in relational examples.',
     snippets: {
       asm: {
-        file: 'collections.s', effort: 5, expect: 'sum=15 evens=[2,4] max=5',
+        file: 'collections.s', effort: 5,
         run: 'clang -arch arm64 collections.s -o collections && ./collections',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #32                // three variadic slots
-    adrp  x19, nums@PAGE
-    add   x19, x19, nums@PAGEOFF
-    mov   w20, #0                    // index
-    mov   w21, #0                    // sum
-    mov   w22, #0                    // max
-    mov   w24, #0                    // even count, for formatting
-scan:
-    cmp   w20, #5
-    b.ge  scan_done
-    ldr   w23, [x19, w20, SXTW #2]   // nums[i]
-    add   w21, w21, w23              // sum += nums[i]
-    cmp   w23, w22
-    csel  w22, w23, w22, gt          // max = (nums[i] > max) ? nums[i] : max
-    add   w20, w20, #1
-    b     scan
-scan_done:
-    // a second pass with a conditional store builds the evens list
-    adrp  x25, buff@PAGE
-    add   x25, x25, buff@PAGEOFF
-    mov   w20, #0
-    mov   w26, #0
-evens:
-    cmp   w20, #5
-    b.ge  evens_done
-    ldr   w23, [x19, w20, SXTW #2]
-    tst   w23, #1                    // the hardware test for "even"
-    b.ne  skip
-    str   w23, [x25, w26, SXTW #2]
-    add   w26, w26, #1
-skip:
-    add   w20, w20, #1
-    b     evens
-evens_done:
-    ldr   w4, [x25]                  // buff[0]
-    ldr   w5, [x25, #4]              // buff[1] — we know there are exactly two
-    str   x21, [sp]                  // every %d below is a vararg: sum,
-    str   x4,  [sp, #8]              // evens[0], evens[1] and max,
-    str   x5,  [sp, #16]             // one 8-byte slot each
-    str   x22, [sp, #24]
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #32
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    stp  x19, x20, [sp, #-16]!
+    stp  x21, x22, [sp, #-16]!
+    sub  sp, sp, #16
+    adrp x19, nums@PAGE
+    add  x19, x19, nums@PAGEOFF
+    adrp x20, numsEnd@PAGE
+    add  x20, x20, numsEnd@PAGEOFF
+    mov  x8, x19
+    mov  x9, #0
+    cmp  x8, x20
+    b.eq Lempty
+    ldrsw x21, [x8]              // first value, even for negative data
+Lscan:
+    ldrsw x10, [x8], #4
+    add  x9, x9, x10
+    cmp  x10, x21
+    csel x21, x10, x21, gt
+    cmp  x8, x20
+    b.lo Lscan
+
+    str  x9, [sp]
+    adrp x0, header@PAGE
+    add  x0, x0, header@PAGEOFF
+    bl   _printf
+    mov  w22, #0
+Lfilter:
+    cmp  x19, x20
+    b.hs Lfinish
+    ldrsw x8, [x19], #4
+    tbnz w8, #0, Lfilter         // an odd value has bit zero set
+    str  x8, [sp]
+    adrp x0, item@PAGE
+    add  x0, x0, item@PAGEOFF
+    cbnz w22, Lemit
+    add  x0, x0, #1              // skip the first comma
+Lemit:
+    bl   _printf
+    mov  w22, #1
+    b    Lfilter
+Lfinish:
+    str  x21, [sp]
+    adrp x0, footer@PAGE
+    add  x0, x0, footer@PAGEOFF
+    bl   _printf
+    b    Ldone
+Lempty:
+    adrp x0, empty@PAGE
+    add  x0, x0, empty@PAGEOFF
+    bl   _puts
+Ldone:
+    mov  w0, #0
+    add  sp, sp, #16
+    ldp  x21, x22, [sp], #16
+    ldp  x19, x20, [sp], #16
+    ldp  x29, x30, [sp], #16
     ret
 
-    .section __DATA,__data
-fmt:  .asciz "sum=%d evens=[%d,%d] max=%d\\n"
+    .data
     .p2align 2
-nums: .word 1, 2, 3, 4, 5
-buff: .space 20                       // room for the filtered values`,
-        note: 'The list is three things you keep in step yourself: a pointer, a length, and the discipline not to run past it. `tst w23, #1` is the even test — bit 0 clear means even, which is what `% 2 == 0` compiles to.',
-        partial: 'The filtered list is built into a fixed buffer; nothing bounds-checks it.'
+nums:    .long 1, 2, 3, 4, 5
+numsEnd:
+header:  .asciz "sum=%ld evens=["
+item:    .asciz ",%ld"
+footer:  .asciz "] max=%ld\\n"
+empty:   .asciz "sum=0 evens=[] max=none"`,
+        expect: 'sum=15 evens=[2,4] max=5',
+        note: 'The first pass adds every value and keeps the largest seen so far. The second prints even values as it finds them. Testing bit zero works for negative integers too, and the output needs no fixed buffer.'
       },
       c: {
         file: 'collections.c', effort: 3, 
@@ -719,8 +747,8 @@ even(n) :- nums(n), n % 2 = 0.
     group: 'Data & Algorithms',
     title: 'Sorting (insertion sort)',
     prompt: 'Sort the numbers 5, 3, 8, 1, 9, 2 into ascending order using insertion sort — take each element and insert it into the already-sorted part. Print: sorted=[1,2,3,5,8,9]',
-    why: 'Sorting is the canonical algorithm exercise, and choosing insertion sort keeps the comparison fair: it is short enough to write everywhere, but it still demands an index, a comparison, and a shift. Comparing the results shows which languages make you write the algorithm and which ones consider it a primitive.',
-    takeaway: 'In C, C++, Rust, Go, Java, C#, Python, JavaScript, Bash, Haskell and OCaml you write the same nested loop or its functional equivalent. In Haskell and OCaml the algorithm becomes a fold with an insert helper — same idea, no indices. In Prolog it is a relation over lists. In Assembly the whole thing is a loop over memory addresses, with the element size baked into the addressing mode. SQL does not sort with an algorithm at all: ORDER BY is a *request*, and the engine decides whether to sort, index or merge. And Datalog has no ordering concept whatsoever: results are sets.',
+    why: 'Trace the fourth number, 1, as it enters the sorted prefix [3,5,8]. Which values must move? The examples show how to express this step with arrays, lists or rows.',
+    takeaway: 'Insertion sort grows a sorted prefix one item at a time. Imperative versions move elements in an array. Haskell and OCaml insert into a list. SQLite and Soufflé record each step with positions, so two equal numbers can occupy different slots.',
     snippets: {
       asm: {
         file: 'sorting.s', effort: 5, expect: 'sorted=[1,2,3,5,8,9]',
@@ -1025,15 +1053,29 @@ printf 'sorted=[%s]\\n' "$(IFS=,; echo "\${a[*]}")"
         note: 'C-style `for (( ))` loops exist in bash, so the algorithm survives translation — but every element is still a string being compared numerically by an integer coercion, and the sort tool one line below is what a real script would use.'
       },
       sql: {
-        file: 'sorting.sql', effort: 1, 
-        run: `sqlite3 :memory: < sorting.sql`,
-        code: `-- There is no algorithm here, and that is the point: ORDER BY is a
--- request, and the engine chooses how to satisfy it (sort, index, merge).
-WITH nums(n) AS (VALUES (5), (3), (8), (1), (9), (2)),
-     ordered AS (SELECT n FROM nums ORDER BY n)
-SELECT 'sorted=[' || group_concat(n, ',') || ']' AS result FROM ordered;`,
+        file: 'sorting.sql', effort: 4,
+        run: 'sqlite3 :memory: < sorting.sql',
+        code: `WITH RECURSIVE
+  input(i, n) AS (VALUES (1,5), (2,3), (3,8), (4,1), (5,9), (6,2)),
+  -- Place a new value after all earlier values <= it.
+  slots(i, n, pos) AS (
+    SELECT i, n, 1 + (SELECT count(*) FROM input AS old
+                       WHERE old.i < x.i AND old.n <= x.n)
+    FROM input AS x
+  ),
+  step(i, pos, n) AS (
+    SELECT i, pos, n FROM slots
+    UNION ALL
+    -- Carry each previous value forward, shifting the suffix right.
+    SELECT s.i, p.pos + (p.pos >= s.pos), p.n
+    FROM step AS p JOIN slots AS s ON s.i = p.i + 1
+  ),
+  final AS (
+    SELECT n FROM step WHERE i = (SELECT max(i) FROM input) ORDER BY pos
+  )
+SELECT 'sorted=[' || group_concat(n, ',') || ']' FROM final;`,
         expect: 'sorted=[1,2,3,5,8,9]',
-        note: 'This example requests ORDER BY rather than implementing insertion sort. The engine chooses the plan. Recursive SQL can encode algorithms, but doing so would obscure the relational comparison here.'
+        note: 'For each new value, count earlier values no larger than it to find its insertion position. Each step shifts the suffix one place to the right. The last `ORDER BY` reads the computed positions, so it never compares the original values.'
       },
       haskell: {
         file: 'sorting.hs', effort: 2, 
@@ -1090,18 +1132,27 @@ main :-
       },
       datalog: {
         file: 'sorting.dl', effort: 4,
-        expect: 'rank.csv\n1\t1\n2\t2\n3\t3\n5\t4\n8\t5\n9\t6',
         run: 'souffle sorting.dl',
-        code: `.decl nums(n: number)
-nums(5). nums(3). nums(8). nums(1). nums(9). nums(2).
+        code: `// Keep the insertion order, including repeated values.
+.decl item(i:number, n:number)
+item(1, 5). item(2, 3). item(3, 8).
+item(4, 1). item(5, 9). item(6, 2).
 
-// Relations are SETS: there is no order and no "first element" to compare.
-// What Datalog can express is "the rank of n", not "the sorted list".
-.decl rank(n: number, r: number)
-rank(n, r) :- nums(n), r = 1 + count : { nums(m), m < n }.
+// Insert just after all earlier values less than or equal to n.
+.decl slot(i:number, pos:number)
+slot(i, p) :- item(i, n), p = 1 + count : { item(j, m), j < i, m <= n }.
 
+// At each step insert one value and shift the old suffix right.
+.decl step(i:number, pos:number, n:number)
+step(i, p, n)     :- item(i, n), slot(i, p).
+step(i, p, n)     :- step(j, p, n), i = j + 1, slot(i, k), p < k.
+step(i, p + 1, n) :- step(j, p, n), i = j + 1, slot(i, k), p >= k.
+
+.decl rank(n:number, pos:number)
+rank(n, p) :- last = max i : { item(i, _) }, step(last, p, n).
 .output rank`,
-        note: 'Open `rank.csv`. For each number in the first column, the second column gives its position. For example, three values are smaller than 5, so its rank is 4. Row order can vary. This rule calculates ranks without performing insertion sort.'
+        expect: 'rank.csv\n1\t1\n2\t2\n3\t3\n5\t4\n8\t5\n9\t6',
+        note: 'The first column of `step` identifies the insertion step. Each new item gets a slot and later positions shift right. Open `rank.csv` and read the second column for the final position of each value. Keeping the position preserves duplicates even when file rows arrive out of order.'
       }
     }
   },
@@ -1112,57 +1163,112 @@ rank(n, r) :- nums(n), r = 1 + count : { nums(m), m < n }.
     title: 'Text processing (word frequency)',
     prompt: 'Take the sentence "the cat sat on the mat the cat", count how often each word appears, and print the two most frequent words as word=count, most frequent first: the=3 then cat=2',
     why: 'Text is where programming languages meet the real world of messy input and formatted output. This task needs iteration, a lookup structure, comparison and formatting — so it exposes the difference between languages that make strings first-class and those that treat them as byte arrays.',
-    takeaway: 'The examples compare splitting, counting and ranking through maps, grouped sequences, pipelines and queries. Some use pre-tokenized input or reduced output; the notes identify those boundaries. The same requested result does not mean every version performs the same algorithm or amount of work.',
+    takeaway: 'The key question is how to remember repeated words. Assembly updates a count in a table. SQL groups rows. In Datalog, recording the position of each word keeps repeated occurrences distinct. Ranking then selects the two most frequent words.',
     snippets: {
       asm: {
-        file: 'wordcount.s', effort: 5, expect: 'the=3',
+        file: 'wordcount.s', effort: 5,
         run: 'clang -arch arm64 wordcount.s -o wordcount && ./wordcount',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #16
-    adrp  x19, words@PAGE
-    add   x19, x19, words@PAGEOFF
-    mov   w20, #0                    // index
-    mov   w21, #0                    // how many times "the" appears
-wc_loop:
-    cmp   w20, #8
-    b.ge  wc_done
-    ldr   x0, [x19, x20, LSL #3]     // words[i] — 8-byte pointer, scaled
-    adrp  x1, needle@PAGE
-    add   x1, x1, needle@PAGEOFF
-    bl    _strcmp
-    cbnz  w0, wc_next
-    add   w21, w21, #1
-wc_next:
-    add   w20, w20, #1
-    b     wc_loop
-wc_done:
-    str   x21, [sp]
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #16
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    stp  x19, x20, [sp, #-16]!
+    stp  x21, x22, [sp, #-16]!
+    sub  sp, sp, #16
+    adrp x21, sentence@PAGE
+    add  x21, x21, sentence@PAGEOFF
+    mov  x0, x21
+    bl   _strlen
+    add  x0, x0, #1              // upper bound on distinct words
+    mov  x1, #16                 // row = word pointer and count
+    bl   _calloc
+    cbz  x0, Lfail
+    mov  x19, x0                 // table
+    mov  x20, #0                 // number of rows
+    mov  x0, x21                 // strtok modifies the writable string
+Ltoken:
+    adrp x1, spaces@PAGE
+    add  x1, x1, spaces@PAGEOFF
+    bl   _strtok
+    cbz  x0, Lrank
+    mov  x21, x0
+    mov  x22, #0
+Lfind:
+    cmp  x22, x20
+    b.eq Lnew
+    add  x8, x19, x22, lsl #4
+    ldr  x0, [x8]
+    mov  x1, x21
+    bl   _strcmp
+    cbz  w0, Lcount
+    add  x22, x22, #1
+    b    Lfind
+Lnew:
+    add  x8, x19, x22, lsl #4
+    str  x21, [x8]
+    add  x20, x20, #1
+Lcount:
+    add  x8, x19, x22, lsl #4
+    ldr  x9, [x8, #8]
+    add  x9, x9, #1
+    str  x9, [x8, #8]
+    mov  x0, #0                  // resume tokenization
+    b    Ltoken
+Lrank:
+    mov  x0, x19
+    mov  x1, x20
+    mov  x2, #16
+    adrp x3, byCount@PAGE
+    add  x3, x3, byCount@PAGEOFF
+    bl   _qsort
+    mov  x22, #0
+Lprint:
+    cmp  x22, x20
+    b.hs Lfree
+    add  x8, x19, x22, lsl #4
+    ldp  x9, x10, [x8]
+    stp  x9, x10, [sp]
+    adrp x0, fmt@PAGE
+    add  x0, x0, fmt@PAGEOFF
+    bl   _printf
+    add  x22, x22, #1
+    cmp  x22, #2
+    b.lo Lprint
+Lfree:
+    mov  x0, x19
+    bl   _free
+    mov  w0, #0
+    b    Ldone
+Lfail:
+    mov  w0, #1
+Ldone:
+    add  sp, sp, #16
+    ldp  x21, x22, [sp], #16
+    ldp  x19, x20, [sp], #16
+    ldp  x29, x30, [sp], #16
     ret
 
-    .section __DATA,__data
-needle: .asciz "the"
-fmt:    .asciz "the=%d\\n"
-    .p2align 3
-words:  .quad w0, w1, w2, w3, w4, w5, w6, w7
-w0:     .asciz "the"
-w1:     .asciz "cat"
-w2:     .asciz "sat"
-w3:     .asciz "on"
-w4:     .asciz "the"
-w5:     .asciz "mat"
-w6:     .asciz "the"
-w7:     .asciz "cat"`,
-        note: 'A pointer table, a strcmp call and a counter — for one fixed word. The general version needs dynamic memory, a hash function, collision handling and a sort, which is a few hundred lines of this: precisely the work every other language here is doing behind a function call.',
-        partial: 'This counts occurrences of the single known word "the", not all words.'
+// Descending count, then alphabetical order for ties.
+byCount:
+    ldr  x8, [x0, #8]
+    ldr  x9, [x1, #8]
+    cmp  x8, x9
+    b.eq Ltie
+    mov  w0, #1
+    cneg w0, w0, hi
+    ret
+Ltie:
+    ldr  x0, [x0]
+    ldr  x1, [x1]
+    b    _strcmp
+
+    .data
+sentence: .asciz "the cat sat on the mat the cat"
+spaces:   .asciz " \\t\\n"
+fmt:      .asciz "%s=%ld\\n"`,
+        expect: 'the=3\ncat=2',
+        note: '`strtok` splits a writable sentence into words. Each token updates a row or starts a new one. `qsort` puts the largest counts first and breaks ties alphabetically. The loop prints at most two rows.'
       },
       c: {
         file: 'wordcount.c', effort: 4, 
@@ -1401,20 +1507,20 @@ echo "the cat sat on the mat the cat" |
         note: 'This is the whole idea of the shell: tr splits, sort groups, uniq counts, sort ranks, awk formats. Each stage is a separate process, and the "data structure" is the stream between them.'
       },
       sql: {
-        file: 'wordcount.sql', effort: 3, 
-        run: `sqlite3 :memory: < wordcount.sql`,
-        code: `-- The sentence has to become rows before it can be queried: that
--- conversion is the impedance mismatch between text and tables.
-WITH words(w) AS (
-  VALUES ('the'),('cat'),('sat'),('on'),('the'),('mat'),('the'),('cat')
+        file: 'wordcount.sql', effort: 3,
+        run: 'sqlite3 :memory: < wordcount.sql',
+        code: `WITH RECURSIVE words(w, rest) AS (
+  VALUES ('', 'the cat sat on the mat the cat ')
+  UNION ALL
+  SELECT substr(rest, 1, instr(rest, ' ') - 1),
+         substr(rest, instr(rest, ' ') + 1)
+  FROM words WHERE rest <> ''
 )
-SELECT w || '=' || COUNT(*) AS line
-FROM words
-GROUP BY w
-ORDER BY COUNT(*) DESC, w
-LIMIT 2;`,
+SELECT w || '=' || count(*)
+FROM words WHERE w <> ''
+GROUP BY w ORDER BY count(*) DESC, w LIMIT 2;`,
         expect: 'the=3\ncat=2',
-        note: 'GROUP BY counts rows and ORDER BY ranks them. The query planner may choose different aggregation strategies; a hash table is not guaranteed. This SQLite example starts from token rows rather than splitting the original sentence.'
+        note: 'Each recursive step removes one word from the sentence. A trailing space also marks the end of the last word. Grouping counts the tokens, and the result keeps the two highest counts.'
       },
       haskell: {
         file: 'wordcount.hs', effort: 2, 
@@ -1481,23 +1587,37 @@ main :-
         note: 'setof and findall *materialise* the search space: the "loop" is the backtracking of member/2, and counting is a library aggregate over its solutions. Nothing was hashed; the words were enumerated.'
       },
       datalog: {
-        file: 'wordcount.dl', effort: 4,
-        expect: 'frequency.csv\nthe\t3\ncat\t2\nsat\t1\non\t1\nmat\t1\n\ndistinct_word.csv\nthe\ncat\nsat\non\nmat',
+        file: 'wordcount.dl', effort: 5,
         run: 'souffle wordcount.dl',
-        code: `// Relations are sets, so a repeated word would collapse into one fact.
-// Multiplicity has to be encoded as a position.
-.decl token(pos: number, word: symbol)
-token(1, "the"). token(2, "cat"). token(3, "sat"). token(4, "on").
-token(5, "the"). token(6, "mat"). token(7, "the"). token(8, "cat").
+        code: `// A trailing space closes the last word.
+.decl text(s:symbol)
+text("the cat sat on the mat the cat ").
 
-.decl frequency(word: symbol, n: number)
+// Track the start of the current word and the character being read.
+.decl scan(start:number, pos:number)
+scan(0, 0).
+scan(a, i + 1) :- scan(a, i), text(s), i < strlen(s), substr(s, i, 1) != " ".
+scan(i + 1, i + 1) :- scan(_, i), text(s), i < strlen(s), substr(s, i, 1) = " ".
+
+.decl token(pos:number, word:symbol)
+token(a, substr(s, a, i - a)) :-
+    scan(a, i), text(s), i < strlen(s), substr(s, i, 1) = " ", a < i.
+
+.decl frequency(word:symbol, n:number)
 frequency(w, n) :- token(_, w), n = count : { token(_, w) }.
 
-.decl distinct_word(w: symbol)
-distinct_word(w) :- token(_, w).
-
-.output frequency, distinct_word`,
-        note: 'The position makes repeated words distinct facts. Open `frequency.csv` and compare the counts of the two most frequent words. The file contains all words and their counts. Sort by the second column to see the leaders first.'
+// Rank by count, breaking ties by first occurrence.
+.decl first(word:symbol, pos:number)
+first(w, p) :- token(_, w), p = min i : { token(i, w) }.
+.decl ahead(w:symbol, v:symbol)
+ahead(w, v) :- frequency(w, n), frequency(v, m), m > n.
+ahead(w, v) :- frequency(w, n), frequency(v, n), first(w, i), first(v, j), j < i.
+.decl top(rank:number, line:symbol)
+top(k, cat(w, "=", to_string(n))) :-
+    frequency(w, n), k = 1 + count : { ahead(w, _) }, k <= 2.
+.output top`,
+        expect: 'top.csv\n1\tthe=3\n2\tcat=2',
+        note: 'A word and its starting position form a unique fact. Counting positions preserves repeated words. A word ranks first if no other word is ahead of it. The first column of `top.csv` gives the rank, with ties decided by first appearance.'
       }
     }
   }

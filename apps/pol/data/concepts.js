@@ -14,7 +14,7 @@ window.CONCEPTS = [
     title: 'What a program is',
     tagline: 'The deepest difference in the list, and the one everything else follows from.',
     same: [
-      'Every language here can express computations; some task entries are deliberately omitted or reduced, with their scope explained.',
+      'Each language tackles the same thirteen tasks. Compare the data, operations and tools each solution needs.',
       'Every one has a notion of a named, reusable unit of work: a label, a function, a predicate, a rule, a query block, or a class.',
       'Every one is ultimately executed by the same kind of machine: a CPU executing instructions, or an interpreter that itself is one.'
     ],
@@ -192,7 +192,7 @@ window.CONCEPTS = [
     same: [
       'All sixteen can branch on a condition (in Datalog, by writing two rules with disjoint guards).',
       'All sixteen can repeat: with a loop, with recursion, with a query, or by iterating to a fixpoint.',
-      'The tasks illustrate repetition across dialects; scope notes mark implementations that this corpus does not supply.'
+      'Follow the factorial example to compare a loop counter with the successive rows of a recursive query.'
     ],
     differs: [
       {
@@ -518,7 +518,7 @@ window.CONCEPTS = [
     same: [
       'Concurrency allows work to be in progress together; parallelism executes work simultaneously. The same output does not establish either scheduling behavior.',
       'Shared mutable state needs coordination. Message passing reduces direct sharing, but deadlocks, ordering bugs and external-resource races can remain.',
-      'Every one of them has a way to wait for completion: join, WaitGroup, await, wait, or a transaction boundary.'
+      'Follow the point at which each solution waits. A thread join, a channel read or a shell wait can keep a partial result from reaching the final sum.'
     ],
     differs: [
       {
@@ -535,17 +535,18 @@ window.CONCEPTS = [
           { label: 'Background processes and pipelines', langs: ['bash'] },
           { label: 'Green threads plus software transactional memory', langs: ['haskell'] },
           { label: 'Domains: real parallelism with shared memory', langs: ['ocaml'], note: 'OCaml 5 and later' },
-          { label: 'Not expressed in the language: the engine owns the threads', langs: ['sql', 'datalog'] },
+          { label: 'For these queries and rules, Bash starts the two workers as separate processes.', langs: ['sql', 'datalog'] },
           { label: 'Runtime extensions: SWI-Prolog provides threads, mutexes and message queues', langs: ['prolog'] }
         ]
       },
       {
         axis: 'How you avoid the races',
         positions: [
-          { label: 'A lock around the shared data, manually', langs: ['asm', 'c', 'cpp', 'java', 'csharp', 'python', 'ocaml'] },
-          { label: 'Channels: share by communicating instead', langs: ['go', 'rust'] },
+          { label: 'A lock around the shared data, manually', langs: ['c', 'cpp', 'rust', 'java', 'csharp', 'python', 'ocaml'] },
+          { label: 'Channels: share by communicating instead', langs: ['go'] },
+          { label: 'One callback at a time on the event loop', langs: ['js'] },
           { label: 'Atomic operations on a single cell', langs: ['java', 'csharp', 'rust', 'c'] },
-          { label: 'Do not share: keep everything local and combine at the end', langs: ['js', 'blood', 'bash'] },
+          { label: 'Keep a separate result for each worker and combine the results after both finish', langs: ['asm', 'blood', 'bash', 'sql', 'prolog', 'datalog'] },
           { label: 'STM: transactional variables, composable blocks', langs: ['haskell'] },
           { label: 'Isolation levels: you declare what you tolerate', langs: ['sql'] },
           { label: 'Immutability makes it moot', langs: ['haskell', 'datalog'] }
@@ -726,7 +727,7 @@ window.MATRIX = [
     capability: 'Concurrency',
     why: 'Does the language itself have something to say about doing two things at once?',
     cells: { asm: 'p', c: 'y', cpp: 'y', rust: 'y', blood: 'y', go: 'y', java: 'y', csharp: 'y', python: 'p', js: 'p', bash: 'y', sql: 'x', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'x' },
-    notes: { blood: 'The example forks two tasks and joins them in the parent scope.', prolog: 'SWI-Prolog threads and message queues', asm: 'atomics and threads via the OS, with no safety net', c: 'pthreads', rust: 'Send/Sync make data races a compile error', go: 'goroutines and channels', python: 'the GIL limits threads; asyncio for I/O', js: 'one event loop; workers for real parallelism', bash: 'background jobs and wait', haskell: 'STM: atomic blocks that compose', sql: 'isolation levels; the engine owns the threads' }
+    notes: { blood: 'The example forks two tasks and joins them in the parent scope.', prolog: 'SWI-Prolog threads and message queues', asm: 'atomics and threads via the OS, with no safety net', c: 'pthreads', rust: 'Send/Sync make data races a compile error', go: 'goroutines and channels', python: 'the GIL limits threads; asyncio for I/O', js: 'one event loop; workers for real parallelism', bash: 'background jobs and wait', haskell: 'STM: atomic blocks that compose', sql: 'Bash starts the two SQLite processes. SQL calculates the subtotals and the final sum.' }
   },
   {
     capability: 'Lazy evaluation',

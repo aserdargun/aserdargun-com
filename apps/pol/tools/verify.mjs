@@ -47,11 +47,22 @@ function toolVersion(lang) {
 function execute(lang, taskId, s, cwd) {
   assert.match(s.file, /^[A-Za-z0-9_]+\.[A-Za-z0-9]+$/);
   assert.match(taskId, /^[a-z]+$/);
+  const file = path.join(cwd, s.file);
+  fs.writeFileSync(file, s.code);
+  const options = { cwd, env, stdio: 'pipe', timeout: 90000, encoding: 'utf8' };
+  // These two cards include their own multi-process Bash launcher. Pass
+  // its displayed body directly to Bash without a second shell expansion.
+  if (taskId === 'concurrency' && ['sql', 'datalog'].includes(lang)) {
+    assert.equal(s.file, lang === 'sql' ? 'concurrency.sql' : 'concurrency.dl');
+    const launcher = /^bash -c '([^']+)'$/.exec(s.run);
+    assert.ok(launcher && launcher[1].includes(s.file), 'Invalid worker command');
+    return execFileSync('bash', ['-c', launcher[1]], options);
+  }
   const flags = {
     asm: ['-arch', 'arm64'], cpp: ['-std=c++20'], blood: ['run', '--offline'],
     go: ['run'], csharp: ['run'], sql: [':memory:'], prolog: ['-q', '-g', 'main', '-t', 'halt']
   }[lang] || [];
-  if (['cpp', 'c'].includes(lang) && taskId === 'concurrency') flags.push('-pthread');
+  if (['asm', 'cpp', 'c'].includes(lang) && taskId === 'concurrency') flags.push('-pthread');
   const compile = ['asm', 'c', 'cpp', 'rust'].includes(lang);
   const sql = lang === 'sql';
   const argv = sql ? flags : [...flags, s.file];
@@ -59,9 +70,6 @@ function execute(lang, taskId, s, cwd) {
   const command = [tools[lang], ...argv].join(' ') + (sql ? ' < ' + s.file : '') +
     (compile ? ' && ./' + taskId : '');
   assert.equal(s.run, command);
-  const file = path.join(cwd, s.file);
-  fs.writeFileSync(file, s.code);
-  const options = { cwd, env, stdio: 'pipe', timeout: 90000, encoding: 'utf8' };
   const output = execFileSync(binary(lang), argv, { ...options, input: sql ? fs.readFileSync(file) : undefined });
   return compile ? execFileSync('./' + taskId, [], options) : output;
 }
@@ -82,6 +90,10 @@ const tasks = Object.keys(W)
   .filter(k => k.startsWith('RECIPES_'))
   .flatMap(k => W[k]);
 const langIds = W.LANGUAGE_ORDER;
+assert.equal(new Set(langIds).size, 16);
+assert.equal(langIds.length, 16);
+assert.equal(new Set(tasks.map(t => t.id)).size, 13);
+assert.equal(tasks.length, 13);
 
 const errors = [];
 const warnings = [];
@@ -122,12 +134,9 @@ for (const task of tasks) {
   for (const id of langs) {
     if (!langIds.includes(id)) errors.push(`${task.id}/${id}: unknown language id`);
     const s = task.snippets[id];
-    if (s.na) {
-      if (!s.note) errors.push(`${task.id}/${id}: not-applicable entry without a reason`);
-      continue;
-    }
+    if (s.na || s.partial) errors.push(task.id + '/' + id + ': expected a complete program');
     if (QUOTE_CHECKED.has(id) && s.code && brokenString(s.code)) errors.push(task.id + '/' + id + ': unterminated string');
-    if (!s.code) errors.push(`${task.id}/${id}: no code`);
+    if (!s.code?.trim()) errors.push(`${task.id}/${id}: no code`);
     if (!s.run) errors.push(`${task.id}/${id}: no run command`);
     if (!s.file) errors.push(`${task.id}/${id}: no filename`);
     if (!s.note) warnings.push(`${task.id}/${id}: no note`);
@@ -149,7 +158,7 @@ function run(languages) {
       const passed = [];
       for (const task of tasks) {
         const s = task.snippets[lang];
-        if (s.na || (only && task.id !== only)) continue;
+        if (only && task.id !== only) continue;
         const label = task.id + '/' + lang;
         const cwd = fs.mkdtempSync(path.join(tmpRoot, 'case-'));
         try {

@@ -10,12 +10,88 @@ window.RECIPES_SYSTEMS = [
     group: 'Systems reality',
     title: 'Concurrency',
     prompt: 'Compute the sum of 1 to 4 with two workers or concurrent tasks: one takes 1 and 2, the other 3 and 4. Combine their contributions and print total=10. State whether the example uses parallel execution, interleaving, shared memory or message passing.',
-    why: 'Concurrency is where a language stops being notation and becomes a runtime. The five real options — OS threads with locks, green threads with channels, a managed thread pool, an event loop, and background processes — each come with a different failure mode, and the language you choose decides which one you will be fighting.',
-    takeaway: 'The same total can come from different scheduling and sharing models. C and C++ use threads and locks; Rust checks safe sharing, Go schedules goroutines, and managed runtimes offer task or thread APIs. This JavaScript example interleaves tasks on one event loop; workers would require another implementation. Bash combines process results. Haskell uses STM and OCaml 5 uses domains. SQL and Datalog leave worker scheduling to their engines. Equal output does not prove parallel execution or equal performance.',
+    why: 'A correct total depends on who can write each result and when it is safe to read. Find where each example starts two workers, then find the step that waits for them.',
+    takeaway: 'Look at where the subtotals go and who waits. Assembly uses two memory slots and SWI-Prolog returns two exit terms. For SQLite and Soufflé, Bash starts two processes and waits for both, then the query or rule combines their results. JavaScript interleaves tasks on one event loop. The same total cannot tell us whether two cores ran at the same time.',
     snippets: {
       asm: {
-        file: 'concurrency.s', effort: 5, na: true,
-        note: 'A threaded assembly example is omitted here. Assembly can call pthread_create and synchronization APIs just as C can; atomics alone do not replace a complete synchronization protocol.'
+        file: 'concurrency.s', effort: 5,
+        run: 'clang -arch arm64 -pthread concurrency.s -o concurrency && ./concurrency',
+        code: `.text
+    .globl _main
+_main:
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    sub  sp, sp, #32              // two thread handles and a join status
+
+    mov  x0, sp
+    mov  x1, #0
+    adrp x2, worker@PAGE
+    add  x2, x2, worker@PAGEOFF
+    adrp x3, leftJob@PAGE
+    add  x3, x3, leftJob@PAGEOFF
+    bl   _pthread_create
+    cbnz w0, Lfail
+
+    add  x0, sp, #8
+    mov  x1, #0
+    adrp x2, worker@PAGE
+    add  x2, x2, worker@PAGEOFF
+    adrp x3, rightJob@PAGE
+    add  x3, x3, rightJob@PAGEOFF
+    bl   _pthread_create
+    cbnz w0, LjoinFirst
+
+    ldr  x0, [sp]
+    mov  x1, #0
+    bl   _pthread_join
+    str  w0, [sp, #16]
+    ldr  x0, [sp, #8]
+    mov  x1, #0
+    bl   _pthread_join
+    cbnz w0, Lfail
+    ldr  w8, [sp, #16]
+    cbnz w8, Lfail
+
+    // Only read the results after both joins have succeeded.
+    adrp x8, leftJob@PAGE
+    add  x8, x8, leftJob@PAGEOFF
+    adrp x9, rightJob@PAGE
+    add  x9, x9, rightJob@PAGEOFF
+    ldr  x8, [x8, #16]
+    ldr  x9, [x9, #16]
+    add  x8, x8, x9
+    str  x8, [sp]
+    adrp x0, fmt@PAGE
+    add  x0, x0, fmt@PAGEOFF
+    bl   _printf
+    mov  w0, #0
+    b    Ldone
+LjoinFirst:                      // second creation failed
+    ldr  x0, [sp]
+    mov  x1, #0
+    bl   _pthread_join
+Lfail:
+    mov  w0, #1
+Ldone:
+    mov  sp, x29
+    ldp  x29, x30, [sp], #16
+    ret
+
+// Each thread receives a different record, with its own result slot.
+worker:
+    ldp  x8, x9, [x0]
+    add  x8, x8, x9
+    str  x8, [x0, #16]
+    mov  x0, #0
+    ret
+
+    .data
+    .p2align 3
+leftJob:  .quad 1, 2, 0
+rightJob: .quad 3, 4, 0
+fmt:      .asciz "total=%ld\\n"`,
+        expect: 'total=10',
+        note: 'Two calls to `pthread_create` start threads that share memory but write separate subtotals. The main thread waits for both with `pthread_join` before reading either value. The operating system can schedule them on different cores.'
       },
       c: {
         file: 'concurrency.c', effort: 3, 
@@ -285,8 +361,35 @@ printf 'total=%s\\n' "$total"`,
         note: 'Background jobs can run in parallel. Separate files carry the subtotals in this example. Processes can still race on shared files or other external resources; isolation of local variables does not remove every race.'
       },
       sql: {
-        file: 'concurrency.sql', effort: 2, na: true,
-        note: 'SQL has no concurrency constructs because the engine owns the threads. What you declare instead is the isolation level — which anomalies you are willing to tolerate — and the engine implements it with locking or MVCC. Two sessions updating the same row concurrently is exactly what BEGIN ... COMMIT and SELECT ... FOR UPDATE are for.'
+        file: 'concurrency.sql', effort: 4,
+        run: `bash -c '
+set -eu
+d=$(mktemp -d)
+cleanup() { rm -f "$d/a" "$d/b"; rmdir "$d"; }
+trap cleanup EXIT
+work() {
+  sqlite3 -bail :memory: -cmd ".parameter set :worker $1" < concurrency.sql
+}
+work 1 > "$d/a" & left=$!
+work 2 > "$d/b" & right=$!
+status=0
+wait "$left" || status=1
+wait "$right" || status=1
+[ "$status" = 0 ]
+sqlite3 -bail :memory: \\
+  -cmd ".parameter set :a $(cat "$d/a")" \\
+  -cmd ".parameter set :b $(cat "$d/b")" < concurrency.sql
+'`,
+        code: `-- Each worker receives a batch number. The final call gets two sums.
+WITH jobs(batch, n) AS (
+  VALUES (1, 1), (1, 2), (2, 3), (2, 4)
+)
+SELECT sum(n) FROM jobs WHERE batch = :worker GROUP BY batch
+UNION ALL
+SELECT 'total=' || (:a + :b)
+WHERE :a IS NOT NULL AND :b IS NOT NULL;`,
+        expect: 'total=10',
+        note: 'Save the query and copy the entire Bash command. Bash launches two SQLite processes with separate in-memory databases. Each writes one subtotal to a file. After both finish, a third call binds these values to `:a` and `:b` and adds them in SQL.'
       },
       haskell: {
         file: 'concurrency.hs', effort: 2, 
@@ -341,12 +444,61 @@ let () =
         note: 'Domains are OCaml 5\'s real parallelism, and they run on separate cores with shared memory — which is why the lock is still there. Before OCaml 5 there was only one runtime lock, so threads gave you concurrency without parallelism.'
       },
       prolog: {
-        file: 'concurrency.pl', effort: 3, na: true,
-        note: 'The corpus omits a threaded Prolog implementation. SWI-Prolog supports thread_create/3, message queues and mutexes; concurrency is a runtime capability even though it is not part of pure Horn-clause logic.'
+        file: 'concurrency.pl', effort: 3,
+        run: 'swipl -q -g main -t halt concurrency.pl',
+        code: `worker(X, Y) :-
+    Sum is X + Y,
+    thread_exit(Sum).
+
+main :-
+    thread_create(worker(1, 2), Left, []),
+    thread_create(worker(3, 4), Right, []),
+    thread_join(Left, LeftStatus),
+    thread_join(Right, RightStatus),
+    LeftStatus = exited(A),
+    RightStatus = exited(B),
+    Total is A + B,
+    format("total=~d~n", [Total]).`,
+        expect: 'total=10',
+        note: 'Each SWI-Prolog thread returns its subtotal via `thread_exit/1`. The parent waits for both with `thread_join/2` and accepts only the two expected exit terms. The workers can run in parallel without a shared counter.'
       },
       datalog: {
-        file: 'concurrency.dl', effort: 3, na: true,
-        note: 'Datalog has no concurrency constructs, and does not need them: a program is a set of rules with no evaluation order, so an engine is free to evaluate rules in parallel, in any order, on any number of threads — and the answer must come out the same. Soufflé does exactly that. This is the strongest possible statement of the declarative idea.'
+        file: 'concurrency.dl', effort: 4,
+        run: `bash -c '
+set -eu
+d=$(mktemp -d)
+mkdir "$d/a" "$d/b"
+cleanup() {
+  rm -f "$d/a/part.csv" "$d/b/part.csv" "$d/part.facts"
+  rmdir "$d/a" "$d/b" "$d"
+}
+trap cleanup EXIT
+souffle -M WORKER=1 -D "$d/a" concurrency.dl & left=$!
+souffle -M WORKER=2 -D "$d/b" concurrency.dl & right=$!
+status=0
+wait "$left" || status=1
+wait "$right" || status=1
+[ "$status" = 0 ]
+cat "$d/a/part.csv" "$d/b/part.csv" > "$d/part.facts"
+souffle -F "$d" concurrency.dl
+'`,
+        code: `.decl part(batch:number, subtotal:number)
+
+#ifdef WORKER
+// Each process evaluates the same rules with a different batch ID.
+.decl job(batch:number, n:number)
+job(1, 1). job(1, 2). job(2, 3). job(2, 4).
+part(WORKER, s) :- s = sum n : { job(WORKER, n) }.
+.output part
+#else
+// Read both worker results. A missing batch cannot produce a total.
+.input part
+.decl result(line:symbol)
+result(cat("total=", to_string(a + b))) :- part(1, a), part(2, b).
+.output result
+#endif`,
+        expect: 'result.csv\ntotal=10',
+        note: 'Bash starts two Soufflé processes with different `WORKER` values and separate output directories. They can run in parallel. Bash waits for both, then collects their rows in `part.facts`. The final rule needs both batch IDs to derive the total.'
       }
     }
   },
@@ -357,103 +509,133 @@ let () =
     title: 'Graph reachability — imperative versus declarative',
     prompt: 'Given the directed graph a→b, b→c, a→d, d→e, find every node reachable from node a, excluding a itself, and print them in alphabetical order: reachable=b,c,d,e',
     why: 'This is the same question as the transitive closure of a relation, and it is the task where the paradigms stop being a matter of taste. In an imperative language you choose a traversal, manage a frontier and a visited set, and then argue with yourself about duplicates and ordering. In the declarative three, reachability *is* the recursive definition, and the engine is responsible for computing it.',
-    takeaway: 'The supplied acyclic graph lets us compare explicit traversal and recursive relations. Some imperative examples use worklists, assembly uses Warshall closure, and functional examples use recursive sets. SQL UNION and Datalog set semantics remove duplicates during derivation. The untabled Prolog clauses use depth-first search; sorting afterward removes duplicate answers but does not prevent non-termination on cyclic input.',
+    takeaway: 'Assembly uses a queue for breadth-first search. SQL UNION and Datalog set semantics discard duplicates during derivation. The Prolog version uses depth-first search on this acyclic input. Sorting the answers afterward would not stop its recursion on a cycle.',
     snippets: {
       asm: {
-        file: 'graph.s', effort: 5, expect: 'reachable=b,c,d,e',
+        file: 'graph.s', effort: 5,
         run: 'clang -arch arm64 graph.s -o graph && ./graph',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #16                 // one variadic slot for printf
-    // Warshall's algorithm on a 5x5 byte matrix: for each k, for each i,
-    // for each j:  reach[i][j] |= reach[i][k] & reach[k][j]
-    adrp  x19, matrix@PAGE
-    add   x19, x19, matrix@PAGEOFF
-    mov   w25, #5                     // row stride
-    mov   w20, #0                     // k
-k_loop:
-    cmp   w20, #5
-    b.ge  build_string
-    mov   w21, #0                     // i
-i_loop:
-    cmp   w21, #5
-    b.ge  k_next
-    mov   w22, #0                     // j
-    // if reach[i][k]:
-    //   for j: if reach[k][j]: reach[i][j] = 1
-    madd  w23, w21, w25, w20          // index i*5 + k
-    ldrb  w23, [x19, x23]             // byte access needs the 64-bit index
-    cbz   w23, j_next
-j_loop:
-    cmp   w22, #5
-    b.ge  j_next
-    madd  w24, w20, w25, w22          // k*5 + j
-    ldrb  w24, [x19, x24]
-    cbz   w24, j_skip
-    madd  w26, w21, w25, w22          // i*5 + j
-    mov   w24, #1
-    strb  w24, [x19, x26]
-j_skip:
-    add   w22, w22, #1
-    b     j_loop
-j_next:
-    add   w21, w21, #1
-    b     i_loop
-k_next:
-    add   w20, w20, #1
-    b     k_loop
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    stp  x19, x20, [sp, #-16]!
+    stp  x21, x22, [sp, #-16]!
+    stp  x23, x24, [sp, #-16]!
+    sub  sp, sp, #16
 
-build_string:
-    adrp  x19, matrix@PAGE
-    add   x19, x19, matrix@PAGEOFF
-    adrp  x22, out@PAGE                // build "b,c,d,e" in a buffer
-    add   x22, x22, out@PAGEOFF
-    mov   w21, #1                      // skip node 0 (a itself)
-    mov   w26, #0                      // characters written
-str_loop:
-    cmp   w21, #5
-    b.ge  str_done
-    ldrb  w23, [x19, x21]              // row 0, column j: the index is just j
-    cbz   w23, str_next
-    cbz   w26, no_comma
-    mov   w24, #','
-    strb  w24, [x22, x26]
-    add   w26, w26, #1
-no_comma:
-    add   w24, w21, #97                // 'a' + index
-    strb  w24, [x22, x26]
-    add   w26, w26, #1
-str_next:
-    add   w21, w21, #1
-    b     str_loop
-str_done:
-    mov   w24, #0
-    strb  w24, [x22, x26]              // NUL-terminate for printf
-
-    adrp  x1, out@PAGE
-    add   x1, x1, out@PAGEOFF
-    str   x1, [sp]                     // a pointer vararg: on the stack too
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #16
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    // At most one new destination per edge, plus the source.
+    adrp x8, edges@PAGE
+    add  x8, x8, edges@PAGEOFF
+    adrp x23, edgesEnd@PAGE
+    add  x23, x23, edgesEnd@PAGEOFF
+    sub  x0, x23, x8
+    lsr  x0, x0, #4              // two pointers per edge
+    add  x0, x0, #1
+    mov  x1, #8
+    bl   _calloc
+    cbz  x0, Lfail
+    mov  x19, x0                 // queue doubles as the visited set
+    adrp x8, nodeA@PAGE
+    add  x8, x8, nodeA@PAGEOFF
+    str  x8, [x19]               // mark the source before visiting it
+    mov  x20, #1                 // tail
+    mov  x21, #0                 // head
+Lvisit:
+    cmp  x21, x20
+    b.hs Lsort
+    adrp x22, edges@PAGE
+    add  x22, x22, edges@PAGEOFF
+Ledge:
+    cmp  x22, x23
+    b.hs Ladvance
+    ldr  x0, [x19, x21, lsl #3]
+    ldr  x1, [x22]               // from
+    bl   _strcmp
+    cbnz w0, Lnext
+    mov  x24, #0
+Lseen:
+    cmp  x24, x20
+    b.hs Lappend
+    ldr  x0, [x19, x24, lsl #3]
+    ldr  x1, [x22, #8]           // to
+    bl   _strcmp
+    cbz  w0, Lnext
+    add  x24, x24, #1
+    b    Lseen
+Lappend:
+    ldr  x8, [x22, #8]
+    str  x8, [x19, x20, lsl #3]
+    add  x20, x20, #1
+Lnext:
+    add  x22, x22, #16
+    b    Ledge
+Ladvance:
+    add  x21, x21, #1
+    b    Lvisit
+Lsort:
+    add  x0, x19, #8             // exclude the source
+    sub  x1, x20, #1
+    mov  x2, #8
+    adrp x3, compareNames@PAGE
+    add  x3, x3, compareNames@PAGEOFF
+    bl   _qsort
+    adrp x0, prefix@PAGE
+    add  x0, x0, prefix@PAGEOFF
+    bl   _printf
+    mov  x21, #1
+Lprint:
+    cmp  x21, x20
+    b.hs Lend
+    ldr  x8, [x19, x21, lsl #3]
+    str  x8, [sp]
+    adrp x0, item@PAGE
+    add  x0, x0, item@PAGEOFF
+    cmp  x21, #1
+    b.ne Lemit
+    add  x0, x0, #1
+Lemit:
+    bl   _printf
+    add  x21, x21, #1
+    b    Lprint
+Lend:
+    mov  w0, #10
+    bl   _putchar
+    mov  x0, x19
+    bl   _free
+    mov  w0, #0
+    b    Ldone
+Lfail:
+    mov  w0, #1
+Ldone:
+    add  sp, sp, #16
+    ldp  x23, x24, [sp], #16
+    ldp  x21, x22, [sp], #16
+    ldp  x19, x20, [sp], #16
+    ldp  x29, x30, [sp], #16
     ret
+compareNames:
+    ldr  x0, [x0]
+    ldr  x1, [x1]
+    b    _strcmp
 
-    .section __DATA,__data
-fmt:    .asciz "reachable=%s\\n"
-    .p2align 2
-matrix: .byte 0,1,0,1,0            // a → b and a → d
-        .byte 0,0,1,0,0            // b → c
-        .byte 0,0,0,0,0
-        .byte 0,0,0,0,1            // d → e
-        .byte 0,0,0,0,0
-out:    .space 16`,
-        note: 'Warshall\'s triple loop computes the transitive closure in place — the same fixpoint a Datalog engine reaches, except here you own the iteration order and the termination proof. Note the row stride arithmetic for a flat byte matrix.',
-        partial: 'Closure and formatting for this fixed five-node graph; the general case needs dynamic containers.'
+    .data
+    .p2align 3
+edges:
+    .quad nodeA, nodeB
+    .quad nodeB, nodeC
+    .quad nodeA, nodeD
+    .quad nodeD, nodeE
+edgesEnd:
+nodeA:  .asciz "a"
+nodeB:  .asciz "b"
+nodeC:  .asciz "c"
+nodeD:  .asciz "d"
+nodeE:  .asciz "e"
+prefix: .asciz "reachable="
+item:   .asciz ",%s"`,
+        expect: 'reachable=b,c,d,e',
+        note: 'Breadth-first search uses one queue for both pending and visited nodes. The queue grows within a bound calculated from the number of edges. Marking the source first prevents a cycle from adding it again. Only the other names are sorted.'
       },
       c: {
         file: 'graph.c', effort: 3, 

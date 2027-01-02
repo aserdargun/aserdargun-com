@@ -157,7 +157,7 @@ for (const [taskId, langs] of Object.entries(W.VERIFICATION)) for (const [id, st
 let checked = 0;
 for (const task of tasks) {
   for (const [lang, s] of Object.entries(task.snippets)) {
-    if (s.na) continue;
+    if (s.na || s.partial) problems.push('Incomplete program ' + task.id + '/' + lang);
     if (W.VERIFICATION[task.id]?.[lang] !== 'executed') problems.push('Missing pass for ' + task.id + '/' + lang);
     const html = W.highlightCode(s.code, lang);
     checked++;
@@ -196,13 +196,14 @@ const CHROME = process.env.POL_CHROME || headlessChrome || '/Applications/Google
 const routes = [
   { hash: '#/', expect: [IDENTITY.title, 'Sixteen ways to write the same program', 'Prolog', 'Capability matrix'] },
   { hash: '#/tasks', expect: ['Conditionals and loops', 'Graph reachability'] },
-  { hash: '#/task/graph', expect: ['reachable=b,c,d,e', 'Warshall', 'recursive CTE'] },
+  { hash: '#/task/graph', expect: ['reachable=b,c,d,e', 'breadth-first search', 'recursive CTE'] },
   /* The filter is a URL the app itself hands out — every search hit links to
    * "#/task/<id>?langs=<language>" — so it is a route a visitor can land on.
    * The page must show the one selected language, not all sixteen. */
   { hash: '#/task/graph?langs=python', expect: ['reachable=b,c,d,e'], snippetCards: 1 },
   { hash: '#/task/factorial', expect: ['factorial(5)=120', 'Datalog'] },
-  { hash: '#/task/hof', expect: ['Outside this example’s scope', 'sum=10'] },
+  { hash: '#/task/hof', expect: ['blr x21', '$Twice()', 'sum=10'], snippetCards: 16 },
+  { hash: '#/compare?langs=asm,sql,datalog&task=concurrency', expect: ['pthread_join', 'WORKER=2', 'sqlite3 -bail', 'total=10'], snippetCards: 3 },
   { hash: '#/languages', expect: ['Datalog', 'Machine'] },
   { hash: '#/language/python', expect: ['The twelve axes', 'average ceremony', 'duck'] },
   { hash: '#/language/datalog', expect: ['Soufflé', 'rank.csv', 'reachable.csv', 'total.csv'], snippetCards: 13 },
