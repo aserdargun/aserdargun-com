@@ -162,6 +162,25 @@ export const actions = {
   rtx: lesson("02 Grace CPU", "02 Grace CPU", /Yirmi çekirdek|Twenty cores/i),
   sec: route("/sec/:lang/threats"),
   swi: route("/swi/:lang/atlas/"),
+  tsf: async (page, lang) => {
+    const nav = page.locator("aserdargun-nav");
+    await nav.locator("button").click();
+    const query = nav.getByRole("searchbox");
+    for (const term of ["P-101", "Chronos", "zaman serisi", "time series"]) {
+      await query.fill(term);
+      await expect(nav.locator('.list a[href^="/tsf/"]')).toBeVisible();
+    }
+    await query.press("Escape");
+    await expect(nav.locator(".list")).toBeHidden();
+    const result = page.locator("[data-best]");
+    await expect(result).toHaveAttribute("data-best", "last");
+    await button(name("Süreç debisi", "Process flow")(lang))(page).click();
+    await expect(result).toHaveAttribute("data-best", "twin");
+    await expect(page.locator(".bars b")).toHaveText(["100 / 100", "0 / 100", "1 / 100", "22 / 100"]);
+    await page.locator("[data-scenario=mismatch]").click();
+    await page.locator(".example").click();
+    await expect(page.locator("#seed")).toHaveValue("45");
+  },
   tfl: activate("Bellek", "Memory"),
   usl: route("/usl/:lang/labs/"),
   vis: activate("Tekrar", "Review"),

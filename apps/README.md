@@ -17,13 +17,13 @@ Run one local preview at a time when projects use the same port.
 The active workflows live in the root [workflows directory](../.github/workflows).
 App-specific workflows validate the source and standalone build.
 The [portal workflow](../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml)
-publishes all 41 live apps as one deployment, including AGR's archive API.
+publishes all 42 live apps as one deployment, including AGR's archive API.
 CTM runs its checks without publication. JPA ships as a
 [pinned snapshot](../README.md#jepa-lab-under-jpa).
 
 ## Shared portfolio navigation
 
-Each of the 41 public apps uses the same home link, searchable directory,
+Each of the 42 public apps uses the same home link, searchable directory,
 language selector and icon in the composed export. The home link follows the
 current language. The apps retain their own models, diagrams and controls.
 [The export step](../tools/portfolio/interface.mjs) mounts these elements after
@@ -45,7 +45,7 @@ the interface and the linked reading material.
 
 To exercise the integrated site, run these commands from the repository root
 with Node.js 22 and the Playwright Chromium browser installed. The first
-command installs each application's dependencies and builds the 40 exports.
+command installs each application's dependencies and builds the 41 exports.
 After a single app changes, pass its code to `build` to reuse the other exports.
 
 ```sh
@@ -68,8 +68,10 @@ Run `compose` again after root deployment tests regenerate the portal output.
 | [BLD · Blood Programming Language](bld/) | [aserdargun.com/bld](https://aserdargun.com/bld/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [RSI · Recursive Self-Improvement](rsi/) | [aserdargun.com/rsi](https://aserdargun.com/rsi/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [DGM · Darwin Gödel Machine](dgm/) | [aserdargun.com/dgm](https://aserdargun.com/dgm/) | [Validate](../.github/workflows/learning-labs.yml) |
+| [TSF · Time Series Foundation Models Lab](tsf/) | [aserdargun.com/tsf](https://aserdargun.com/tsf/) | [Validate](../.github/workflows/learning-labs.yml) |
 
-These applications started in the monorepo and share [the lesson UI](../packages/lab-ui/).
+These applications started in the monorepo. PRH, BLD, RSI and DGM share
+[the lesson UI](../packages/lab-ui/). TSF uses the P-101 experiment layout.
 
 ## Source and deployment index
 

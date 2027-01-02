@@ -13,7 +13,7 @@ test('every diagram and catalog application has an explicit language route', () 
 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/?lang=tr'],
-    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
+    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'tsf'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {

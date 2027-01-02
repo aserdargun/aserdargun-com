@@ -402,7 +402,10 @@ export function renderApplicationMap({ locale, data, today, page }) {
         : `${application.claimCount} ${label(locale, application.claimCount === 1 ? "claim" : "claims", application.claimCount === 1 ? "iddia" : "iddia")}`,
     ].filter(Boolean);
     const evidenceScale = evidenceCounts.length === 0 ? "" : `                  <div><dt>${label(locale, "Evidence", "Kanıt")}</dt><dd>${evidenceCounts.join(" · ")}</dd></div>`;
+    // The catalog search indexes row text, including hidden aliases in either language.
+    const searchTerms = sourceApplication.searchTerms;
     const applicationDetails = [
+      searchTerms ? `                <span hidden>${escapeHtml([application.name[locale === "en" ? "tr" : "en"], ...searchTerms].join(" "))}</span>` : "",
       '                <dl class="app-record-meta">',
       `                  <div><dt>${label(locale, "Kind", "Tür")}</dt><dd>${kindLabels[application.type]}</dd></div>`,
       `                  <div><dt>${label(locale, "Status", "Durum")}</dt><dd>${escapeHtml(application.statusLabel?.[locale] ?? statusLabels[application.status])}</dd></div>`,

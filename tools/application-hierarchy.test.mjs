@@ -216,10 +216,10 @@ test("shared ownership validates both parents and detects cycles through either 
 });
 
 
-test("the approved diagram has 41 unique nodes and eleven non-overlapping frames", () => {
+test("the approved diagram has 42 unique nodes and eleven non-overlapping frames", () => {
   const { nodes, families, edges } = learningDiagramLayout(data.applications);
-  assert.equal(nodes.length, 41);
-  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 41);
+  assert.equal(nodes.length, 42);
+  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 42);
   assert.deepEqual(families.map(({ code }) => code), ["llm", "gpu", "vis", "usl", "hns", "ctx", "deployment", "wfm", "swi", "itl", "eng"]);
   for (const [i, frame] of families.entries()) {
     for (const other of families.slice(i + 1)) {
@@ -327,7 +327,7 @@ const LANE_CONTENT = [
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],
   ["PHYSICAL AI", ["wfm", "wml", "jpa", "prh", "swi", "ant", "bee"], ["wfm", "swi"]],
-  ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr"], ["itl"]],
+  ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr", "tsf"], ["itl"]],
   ["EMBODIED AI", ["eng", "hex"], ["eng"]],
   ["LEARNING GAME", ["ilm"], []],
 ];

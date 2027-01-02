@@ -423,6 +423,7 @@ function validateLearningSystem(locale, html) {
       "aos:practice-lab",
       "mem:practice-lab",
       "dtr:practice-lab",
+      "tsf:practice-lab",
       "agr:decision-lab",
       "vis:atlas",
       "cvl:practice-lab",

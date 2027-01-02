@@ -15,7 +15,7 @@ supports pinch zoom. The site footer follows the selected view directly.
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,
   credentials, and future direction.
-- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / TFL / ARL / WML / PDT / DTR / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
+- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / TFL / ARL / WML / PDT / DTR / TSF / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
 - `/applications/` and `/tr/applications/` contain the complete application map,
   localized search, layer filters, and expandable evidence and knowledge links.
 - `/now/` and `/tr/now/` retain dated current work; the historical snapshots keep
@@ -32,7 +32,7 @@ current page. Existing application names remain their canonical product names;
 ## Application source
 
 [The application index](apps/README.md) links the source, validation workflows
-and original Git history. The portal publishes 40 application builds including
+and original Git history. The portal publishes 41 application builds including
 [AOS](apps/aos/) and [DTR](apps/dtr/) under their three-letter paths, plus the
 pinned JEPA Lab snapshot. CTM stays unpublished. INF, NXT and STK remain separate.
 
@@ -109,8 +109,8 @@ layer and keep research, verification, and release dates separate.
 the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
-MEM under CTX, POL under GPU, and DTR under ITL alongside PDT. The registered
-catalog and the diagram both contain 41 applications.
+MEM under CTX, POL under GPU, and PDT, DTR and TSF under ITL. The registered
+catalog and the diagram both contain 42 applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
 application, or the three-letter code of its owner for a sub-application.
@@ -142,7 +142,7 @@ Extend the layout if a growing family needs more space; never hide an applicatio
 to make it fit. Regenerate with `npm run generate:site` and verify both languages.
 The detailed learning path remains in the Journey pages.
 
-The public catalog currently contains 41 applications. ADP belongs to USL, TFL
+The public catalog currently contains 42 applications. ADP belongs to USL, TFL
 to LLM, and ARL, DPL, CUL, AOS, AGR, RSI and DGM to HNS. MEM belongs to CTX.
 DGM follows RSI with an interactive version archive and a comparison of parent selection methods.
 [BLD](apps/bld/) is a Blood programming lab under POL, inside the compute frame.
@@ -315,9 +315,17 @@ records are browser-only learning tools. ITL ownership and the PDT relationship
 describe learning context, not shared state, field connectivity or ILS adoption.
 The release catalog records the monorepo source revision for DTR and links to its public source under `apps/dtr`.
 
+[TSF](apps/tsf/) follows PDT and DTR on the twins path. Its 400 synthetic
+P-101 runs pair stored Chronos-Bolt Tiny forecasts with a simple baseline
+and the DTR twin. Switch the target to rescore the same forecasts or open
+[run 45](https://aserdargun.com/tsf/?lang=en&scenario=mismatch&seed=45)
+to see a change in the lowest-error method. WFM and EVL connect the
+experiment to model assumptions and evaluation. Optional `searchTerms`
+in the catalog extend both the bilingual app search and shared navigation.
+
 ## Navigation and application language
 
 The primary navigation contains Home, Applications and About. Home is the entry
-page and links to the full 41-application catalog. Application entry URLs are
+page and links to the full 42-application catalog. Application entry URLs are
 centralized in `tools/application-links.mjs`, using each app’s supported locale
 path or query parameter. CLD supports both Turkish and English.

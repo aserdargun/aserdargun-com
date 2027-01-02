@@ -350,6 +350,21 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "tsf": {
+    "title": {
+      "en": "TSF — Time Series Foundation Models Lab",
+      "tr": "TSF — Zaman Serisi Temel Modelleri Laboratuvarı"
+    },
+    "searchTerms": [
+      "P-101",
+      "Chronos",
+      "Chronos-Bolt Tiny"
+    ],
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "pdt": {
     "title": {
       "en": "P-101 Interactive Digital Twin",

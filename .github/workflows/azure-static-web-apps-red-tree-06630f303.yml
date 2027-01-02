@@ -31,7 +31,7 @@ jobs:
       matrix:
         codes:
           - 'aia adp ant arl cul rtx'
-          - 'bee agr aos dtr mem vis prh rsi dgm'
+          - 'bee agr aos dtr mem vis prh rsi dgm tsf'
           - 'itl cld cvl dpl eng hex'
           - 'swi cpu ctx dcl hns llm'
           - 'usl evl gex lcl pdt pol bld'
