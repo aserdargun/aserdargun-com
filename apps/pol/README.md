@@ -53,8 +53,8 @@ filesystem. The only external requirement is a browser.
 | Languages | 16 | profiled on the same twelve axes, in the order C grew up: machine → systems → managed → dynamic → shell → relational → functional → logic |
 | Tasks | 13 | each one isolates a different fundamental and has a prompt in English and Turkish |
 | Code examples | 200 | implementations, including explicitly reduced examples |
-| Executed & output-checked | 101 | run on the machine this was built on, with stdout compared to the documented result |
-| Hand-reviewed | 99 | code without a recorded passing run from the configured verifier |
+| Executed & output-checked | 200 | 191 console outputs and 9 sets of Soufflé output files |
+| Awaiting execution | 0 | every card with source code has a passing result |
 | Scope notes | 8 | omitted implementations or dialect limits, not blanket impossibility claims |
 
 The tasks, in the order the app presents them:
@@ -85,7 +85,8 @@ data/recipes-paradigms.js  tasks 9–10
 data/recipes-errors.js     task 11
 data/recipes-systems.js    tasks 12–13
 data/verification.js       generated: which snippets were executed
-tools/verify.mjs           runs every snippet, compares stdout, writes verification.js
+tools/verify.mjs           executes the programs and records results
+tools/output-check.mjs     compares console lines and Soufflé tables, validates reports
 tools/check-ui.mjs         identity + highlighter invariants + headless-browser render checks
 ```
 
@@ -97,7 +98,7 @@ tools/check-ui.mjs         identity + highlighter invariants + headless-browser 
   effort: 1,                 // 1 trivial … 5 fights you — rendered as a dot meter
   run: 'clang fizzbuzz.c -o fizzbuzz && ./fizzbuzz',
   code: `...`,
-  expect: '1\n2\nFizz\n...', // exact stdout, or null when it is not printable
+  expect: '1\n2\nFizz\n...', // expected stdout, or named Soufflé tables
   note: 'why it looks like this in this language',
   partial: 'scope reduced, and why',   // optional
   na: true                             // optional: omitted from this corpus, with a scope note
@@ -110,36 +111,51 @@ and `takeaway` (what the sixteen versions show collectively). The app renders `t
 
 ## Verifying it
 
-Install Blood 0.0.30 on PATH or set `BLOOD_BIN` to its absolute path. The Blood-only
-check requires that version and leaves the published record untouched. A full
-manifest refresh also requires Blood. The checksum in `window.BLOOD_CHECK` covers
-all thirteen source files, filenames, displayed commands and expected outputs.
-The browser only displays the recorded results.
+Use `npm run check` for lint, tests, the static export and the browser checks.
+It requires no language SDKs beyond Node. It checks each recorded result against the
+current task ID, file name, source, command and expected output. A changed example
+needs a fresh run before the portfolio build will accept its badge.
+
+For execution, put the tools for the requested languages on PATH. Use an absolute
+`BLOOD_BIN` to select Blood 0.0.30 if required. The verifier uses a separate temporary
+directory per example and checks that the command matches the learner's card.
+A missing tool, nonzero exit, timeout or unexpected output fails the check.
 
 ```bash
-npm run verify:blood         # run and compare all thirteen Blood programs
-node tools/verify.mjs        # runs every configured runner available; exits non-zero on any mismatch
-node tools/verify.mjs --only graph
-node tools/verify.mjs --portable --no-write   # what CI runs: skips the arm64-macOS-only
-                                              # assembly, and does not rewrite the manifest
-node tools/check-ui.mjs      # identity + evidence + tokenizer invariants, then renders every navigation, task, language and concept route in headless Chrome
-node tools/check-ui.mjs --shots
-# Optional: POL_CHROME=/absolute/path/to/chrome node tools/check-ui.mjs
+npm run verify:blood
+node tools/verify.mjs --languages prolog,datalog --only graph
+node tools/verify.mjs --languages rust,go,java,csharp
+npm run verify                 # all 15 portable languages, read only
+node tools/verify.mjs          # all 16 on an arm64 Mac, refresh the manifest
 ```
 
-`npm run check` runs the site and UI checks. The [POL workflow](../../.github/workflows/pol-standalone.yml)
-checks the official Linux compiler archive against its pinned SHA-256, verifies
-the examples and stages the static export. The portfolio workflow publishes the combined site.
+For a split run use the same source revision on each host. Copy the reports to
+one directory before merging. Reports with missing, duplicate or stale cases
+are rejected. A single-task run cannot update the published record.
 
-`check-ui.mjs` is part of that gate because the claims the site makes about itself are only worth
-as much as the check behind them. It refuses a `data/verification.js` entry that names a missing
-snippet, a `na` scope note, or a status other than `executed` — without that, a hand-edited
-manifest could put a `✓ runs` badge on a task that was never run, and `npm run check` would stay
-green. Where no browser is available it reports the skip and still runs the data checks.
+```bash
+# macOS on Apple silicon
+node tools/verify.mjs --languages asm,c,cpp,blood,java,csharp,python,js,bash,sql,datalog --report mac.json
+# Linux
+node tools/verify.mjs --languages rust,go,haskell,ocaml,prolog --report linux.json
+# Once both reports are present
+node tools/verify.mjs --merge mac.json --merge linux.json
+npm run check
+```
 
-`verify.mjs` loads the data files in a sandbox, writes each snippet to a temp file, runs the
-command in `run`, and compares stdout to `expect` after trimming boundary newlines and trailing whitespace. On a successful full run it rewrites `data/verification.js`; partial `--only` checks do not rewrite it. This file
-is what the `✓ runs` badge in the UI reads. `check-ui.mjs` checks that the highlighter neither
+Each console check allows one optional final newline and treats CRLF like LF.
+Other spaces and blank lines matter. Soufflé produces tab-separated `.csv` files.
+Each expected block starts with a filename, then one row per line. The check compares
+file names and rows, including repeated rows, and ignores row order. The SQL checks
+pass the saved file to SQLite through standard input.
+
+The [POL workflow](../../.github/workflows/pol-standalone.yml) runs all 200 programs
+independently of the portfolio deployment. Its Apple silicon job covers Assembly,
+OCaml and Datalog. Ubuntu runs the other 13 languages and checks the Blood compiler
+archive against its pinned SHA-256. The portfolio build checks every card against
+the manifest and reruns C, C++, Python, JavaScript, Bash and SQLite on the build host.
+
+`check-ui.mjs` checks that the highlighter neither
 loses text nor leaks markup, and that each route renders content in a real browser (a thrown
 error leaves the app empty, which the DOM check catches). The navigation routes are read from
 `index.html` itself rather than listed by hand, so every entry in the top navigation is rendered
@@ -164,17 +180,18 @@ away from the family palette (`#121310` / `#c8ff36`). The references stay relati
 because the same artifact is also served from a subpath, which an absolute `/icon.png` would
 break — the deploy workflow enforces that too.
 
-Local validation on 2 January 2027 (arm64 macOS):
+## Execution record for 2 January 2027
 
-```
-tasks      : 13   entries: 208   code: 200
-executed   : 101 (output matched)
-failed     : 0
-not run    : 99 (no configured/available runner)
-scope      : 8 (no code)
-highlighter: 200 snippets tokenized, 0 problems
-browser    : every task, language and concept route rendered
-```
+All 200 programs passed. The 8 scope notes contain no source. The six Assembly
+examples with a narrower goal keep their reduced-scope labels.
+
+| Host | Programs | Tools |
+|---|---:|---|
+| macOS arm64 | 136 | Apple Clang 21.0.0 (Assembly, C, C++), Blood 0.0.30, OpenJDK 27.0.1.1, .NET SDK 10.0.405, Python 3.15.3, Node.js 26.15.1, Bash 3.2.57, SQLite 3.54.0, Soufflé 2.5 (64-bit) |
+| Ubuntu arm64 | 64 | rustc 1.75.0, Go 1.22.2, GHC 9.4.7, OCaml 5.3.0, SWI-Prolog 9.0.4 |
+
+The [verification page](https://aserdargun.com/pol/?lang=en#/about) lists the recorded
+version and host for each language. These results cover the supplied inputs only.
 
 ## Adding to it
 
@@ -187,14 +204,12 @@ which snippets disagree with their declared output.
 add a tokenizer spec in `assets/highlight.js` and, if execution is supported, a runner to `tools/verify.mjs`, then
 fill in the snippets, matrix cells and concept positions. Update the scope list, translations and tests.
 
-## What was verified where
+## Running a copied program
 
-Verified by execution on macOS (arm64), with the toolchains that were installed:
-Assembly (`clang`, arm64 macOS ABI), C, C++, Blood 0.0.30, Python 3, JavaScript (Node), Bash, SQL (SQLite).
-
-Reviewed without a configured execution runner: Rust, Go, Java, C#, Haskell, OCaml,
-Prolog, Datalog. Two consequences worth knowing before you copy anything:
-
+- Save each example in its own directory under the filename in its command.
+- Java's pattern switch needs JDK 21 or later. For C# use the [.NET 10 SDK file-based app mode](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps).
+- OCaml domains require OCaml 5. The SWI-Prolog command invokes `main` once.
+- The snippets use [Soufflé file output](https://souffle-lang.github.io/directives). The variables example shows the 64-bit representation of the floating-point input.
 - The assembly examples target **arm64 macOS** specifically: `_main`, `adrp`/`add` address pairs,
   and the Apple ABI rule that variadic arguments travel on the stack. A Linux/x86-64 version of
   the same programs is a different program.
@@ -220,8 +235,7 @@ in code*, with the similarities marked first at every step.
 - Sixteen languages cannot cover every paradigm. Array languages (APL, J), homoiconic Lisp,
   actor runtimes (Erlang), hardware description languages and proof assistants are all absent, and
   their absence means this app cannot claim to show "everything programming has produced".
-- Where a configured runner or toolchain was missing, the code was reviewed rather than run. The badges in the UI say
-  which is which, per snippet.
+- Output checks establish the result for the stated input. They do not prove performance, scheduling or correctness for all inputs.
 - Toolchain behaviour changes between versions. The Bash examples deliberately avoid bash 4+
   features because macOS still ships 3.2; on a modern Linux they could be written more shortly.
 - The highlighter is a small scanner, not a parser. It is configured for the code in this

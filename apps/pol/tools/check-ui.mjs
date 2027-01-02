@@ -158,6 +158,7 @@ let checked = 0;
 for (const task of tasks) {
   for (const [lang, s] of Object.entries(task.snippets)) {
     if (s.na) continue;
+    if (W.VERIFICATION[task.id]?.[lang] !== 'executed') problems.push('Missing pass for ' + task.id + '/' + lang);
     const html = W.highlightCode(s.code, lang);
     checked++;
 
@@ -204,6 +205,8 @@ const routes = [
   { hash: '#/task/hof', expect: ['Outside this example’s scope', 'sum=10'] },
   { hash: '#/languages', expect: ['Datalog', 'Machine'] },
   { hash: '#/language/python', expect: ['The twelve axes', 'average ceremony', 'duck'] },
+  { hash: '#/language/datalog', expect: ['Soufflé', 'rank.csv', 'reachable.csv', 'total.csv'], snippetCards: 13 },
+  { hash: '#/language/prolog', expect: ['SWI-Prolog', 'swipl -q -g main -t halt'], snippetCards: 13 },
   { hash: '#/language/blood', expect: ['Blood', 'blood run --offline graph.blood', 'PoolTasks'], snippetCards: 13 },
   { hash: '#/compare?langs=blood,rust,go', expect: ['Same task, side by side', 'reachable=b,c,d,e'], compareLangs: ['Blood', 'Rust', 'Go'], axisColumns: 4, snippetCards: 39 },
   { hash: '#/compare?langs=blood,rust&task=concurrency', expect: ['PoolTasks', 'total=10'], compareLangs: ['Blood', 'Rust'], axisColumns: 3, snippetCards: 2 },

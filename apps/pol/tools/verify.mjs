@@ -1,75 +1,69 @@
 #!/usr/bin/env node
-/* ---------------------------------------------------------------------------
- * verify.mjs — checks every snippet in the data files.
- *
- *  1. structure: every task has snippets, every snippet has a command
- *  2. escaping: no string literal broken across lines (the classic bug when
- *     code is written inside a JS template literal)
- *  3. behaviour: snippets whose toolchain exists here are actually run and
- *     their stdout compared against the declared `expect`
- *
- * Usage:  node tools/verify.mjs [--blood] [--only <taskId>] [--quiet] [--portable] [--no-write]
- * Writes: data/verification.js  (window.VERIFICATION — used by the app badge)
- *
- *   --blood     require the pinned compiler and run only Blood without rewriting evidence
- *   --portable  skip snippets that are locked to one platform (the assembly
- *               examples are arm64 macOS), so CI on Linux can run everything
- *               else; structural and escaping checks always run
- *   --no-write  do not rewrite data/verification.js (for read-only CI runs)
- * ------------------------------------------------------------------------- */
+// Run the exact displayed examples outside the browser. A complete run, or a
+// complete set of fresh reports from different hosts, may update the badges.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { bloodCheck, bloodVersion } from './blood-check.mjs';
-import { execFileSync, execSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { bloodCheck, bloodVersion, checkOutput, combineReports, fingerprint } from './output-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const argv = process.argv.slice(2);
-const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
-const quiet = argv.includes('--quiet');
-const portable = argv.includes('--portable');
-// A partial check must not erase evidence for every other task.
-const bloodOnly = argv.includes('--blood');
-const writeManifest = !bloodOnly && !argv.includes('--no-write') && !argv.includes('--only');
-const ON_ARM64_MACOS = process.platform === 'darwin' && process.arch === 'arm64';
+const { values: args } = parseArgs({ options: {
+  only: { type: 'string' }, languages: { type: 'string' }, report: { type: 'string' },
+  merge: { type: 'string', multiple: true }, blood: { type: 'boolean' },
+  quiet: { type: 'boolean' }, portable: { type: 'boolean' }, 'no-write': { type: 'boolean' }
+} });
+const { only, quiet } = args;
+const env = {
+  ...process.env, BLOOD_TOOLCHAIN: 'local', BLOOD_NO_VERDICT_CACHE: '1',
+  DOTNET_NOLOGO: '1', DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false',
+  DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+};
+const tools = {
+  asm: 'clang', c: 'clang', cpp: 'clang++', rust: 'rustc', blood: 'blood',
+  go: 'go', java: 'java', csharp: 'dotnet', python: 'python3', js: 'node',
+  bash: 'bash', sql: 'sqlite3', haskell: 'runghc', ocaml: 'ocaml',
+  prolog: 'swipl', datalog: 'souffle'
+};
+const binary = lang => lang === 'blood' && env.BLOOD_BIN ? env.BLOOD_BIN : tools[lang];
+const platform = process.platform + '-' + process.arch;
 
-const bloodBin = process.env.BLOOD_BIN || 'blood';
-const bloodEnv = { ...process.env, BLOOD_TOOLCHAIN: 'local', BLOOD_NO_VERDICT_CACHE: '1' };
-const hasBlood = !!process.env.BLOOD_BIN || which('blood');
-if (hasBlood || bloodOnly || writeManifest) {
-  let version;
-  try {
-    version = execFileSync(bloodBin, ['--version'], { env: bloodEnv, encoding: 'utf8', timeout: 10000 }).trim();
-  } catch {
-    console.error('Cannot run Blood ' + bloodVersion + '. Set BLOOD_BIN or add blood to PATH.');
-    process.exit(1);
-  }
-  if (!version.startsWith('blood ' + bloodVersion + ' ') && version !== 'blood ' + bloodVersion) {
-    console.error('Expected Blood ' + bloodVersion + ', got ' + version);
-    process.exit(1);
-  }
-  if (!quiet) console.log(version);
+function toolVersion(lang) {
+  if (lang === 'asm') assert.equal(platform, 'darwin-arm64', 'Assembly requires arm64 macOS');
+  const flag = lang === 'go' ? 'version' : lang === 'ocaml' ? '-version' : '--version';
+  const info = execFileSync(binary(lang), [flag], { env, encoding: 'utf8', timeout: 15000, stdio: 'pipe' });
+  const version = info.match(/\d+(?:\.\d+)+/)?.[0];
+  assert.ok(version, 'No version from ' + tools[lang]);
+  if (lang === 'blood') assert.equal(version, bloodVersion, 'Wrong Blood compiler');
+  return version;
 }
 
-/* Which toolchains exist on this machine, and how to run a file of each kind. */
-const RUNNERS = {
-  blood: { bin: bloodBin, ext: '.blood', available: () => hasBlood },
-  asm:   { bin: 'clang',        ext: '.s',  available: () => which('clang') },
-  c:     { bin: 'clang',        ext: '.c',  available: () => which('clang') },
-  cpp:   { bin: 'clang++',      ext: '.cpp', available: () => which('clang++') },
-  python:{ bin: 'python3',      ext: '.py', available: () => which('python3') },
-  js:    { bin: 'node',         ext: '.js', available: () => which('node') },
-  bash:  { bin: 'bash',         ext: '.sh', available: () => which('bash') },
-  sql:   { bin: 'sqlite3',      ext: '.sql', available: () => which('sqlite3') }
-  /* rust, go, java, csharp, haskell, ocaml, prolog, datalog: no local
-     toolchain, so these are reviewed by hand and reported as such. */
-};
-
-function which(bin) {
-  try { execSync(`command -v ${bin}`, { stdio: 'pipe' }); return true; }
-  catch { return false; }
+// Use argument arrays, an isolated working directory and explicit redirection.
+// Reject drift between a card's copyable command and what is actually run.
+function execute(lang, taskId, s, cwd) {
+  assert.match(s.file, /^[A-Za-z0-9_]+\.[A-Za-z0-9]+$/);
+  assert.match(taskId, /^[a-z]+$/);
+  const flags = {
+    asm: ['-arch', 'arm64'], cpp: ['-std=c++20'], blood: ['run', '--offline'],
+    go: ['run'], csharp: ['run'], sql: [':memory:'], prolog: ['-q', '-g', 'main', '-t', 'halt']
+  }[lang] || [];
+  if (['cpp', 'c'].includes(lang) && taskId === 'concurrency') flags.push('-pthread');
+  const compile = ['asm', 'c', 'cpp', 'rust'].includes(lang);
+  const sql = lang === 'sql';
+  const argv = sql ? flags : [...flags, s.file];
+  if (compile) argv.push('-o', taskId);
+  const command = [tools[lang], ...argv].join(' ') + (sql ? ' < ' + s.file : '') +
+    (compile ? ' && ./' + taskId : '');
+  assert.equal(s.run, command);
+  const file = path.join(cwd, s.file);
+  fs.writeFileSync(file, s.code);
+  const options = { cwd, env, stdio: 'pipe', timeout: 90000, encoding: 'utf8' };
+  const output = execFileSync(binary(lang), argv, { ...options, input: sql ? fs.readFileSync(file) : undefined });
+  return compile ? execFileSync('./' + taskId, [], options) : output;
 }
 
 /* ---------------------------- load the data ------------------------------ */
@@ -91,43 +85,8 @@ const langIds = W.LANGUAGE_ORDER;
 
 const errors = [];
 const warnings = [];
-const results = { executed: [], failed: [], reviewed: [], skipped: [], platformSkipped: [], outsideScope: [] };
-if (argv.includes('--only') && (!only || !tasks.some(t => t.id === only))) {
-  console.error('Use --only with an existing task id.');
-  process.exit(1);
-}
 
-/* ------------------------- 1. structural checks -------------------------- */
-for (const task of tasks) {
-  const blood = task.snippets?.blood;
-  if (!blood?.code || blood.na || blood.partial || blood.file !== task.id + '.blood' ||
-      blood.run !== 'blood run --offline ' + blood.file || typeof blood.expect !== 'string') {
-    errors.push(task.id + ': expected a complete, runnable Blood example');
-  }
-  if (!task.id) errors.push('task without id');
-  if (!task.prompt) errors.push(`${task.id}: missing prompt`);
-  if (!task.takeaway) errors.push(`${task.id}: missing takeaway`);
-  const langs = Object.keys(task.snippets || {});
-  if (langs.length < 5) errors.push(`${task.id}: only ${langs.length} languages`);
-  for (const id of langs) {
-    if (!langIds.includes(id)) errors.push(`${task.id}/${id}: unknown language id`);
-    const s = task.snippets[id];
-    if (s.na) {
-      if (!s.note) errors.push(`${task.id}/${id}: not-applicable entry without a reason`);
-      continue;
-    }
-    if (!s.code) errors.push(`${task.id}/${id}: no code`);
-    if (!s.run) errors.push(`${task.id}/${id}: no run command`);
-    if (!s.file) errors.push(`${task.id}/${id}: no filename`);
-    if (!s.note) warnings.push(`${task.id}/${id}: no note`);
-    if (s.expect == null && !s.partial && !['datalog'].includes(id))
-      warnings.push(`${task.id}/${id}: no expected output and not marked partial`);
-  }
-  const missing = langIds.filter(l => !langs.includes(l));
-  if (missing.length) warnings.push(`${task.id}: missing ${missing.join(', ')}`);
-}
-
-/* --------------------- 2. broken string literal check -------------------- */
+// Catch broken escapes before invoking any compiler.
 const QUOTE_CHECKED = new Set(['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'haskell']);
 function brokenString(code) {
   // looks for a double-quoted literal that is still open when the line ends
@@ -149,118 +108,115 @@ function brokenString(code) {
   return 0;
 }
 
-/* ---------------------------- 3. run snippets ---------------------------- */
-const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'polyglot-verify-'));
-const norm = s => s.replace(/[ \t]+$/gm, '').replace(/^\n+|\n+$/g, '');
-
+// Check the complete corpus even during a single-language run.
 for (const task of tasks) {
-  if (only && task.id !== only) continue;
-  for (const [lang, s] of Object.entries(task.snippets)) {
-    if (bloodOnly && lang !== 'blood') continue;
-    if (s.na) { results.outsideScope.push(`${task.id}/${lang}`); continue; }
-    if (QUOTE_CHECKED.has(lang)) {
-      const line = brokenString(s.code);
-      if (line) errors.push(`${task.id}/${lang}: string literal left open at line ${line} (escaping bug)`);
-    }
-    const runner = RUNNERS[lang];
-    if (!runner || !runner.available()) {
-      results.reviewed.push(`${task.id}/${lang}`);
+  const blood = task.snippets?.blood;
+  if (!blood?.code || blood.na || blood.partial || blood.file !== task.id + '.blood' ||
+      blood.run !== 'blood run --offline ' + blood.file || typeof blood.expect !== 'string') {
+    errors.push(task.id + ': expected a complete, runnable Blood example');
+  }
+  if (!task.id) errors.push('task without id');
+  if (!task.prompt) errors.push(`${task.id}: missing prompt`);
+  if (!task.takeaway) errors.push(`${task.id}: missing takeaway`);
+  const langs = Object.keys(task.snippets || {});
+  for (const id of langs) {
+    if (!langIds.includes(id)) errors.push(`${task.id}/${id}: unknown language id`);
+    const s = task.snippets[id];
+    if (s.na) {
+      if (!s.note) errors.push(`${task.id}/${id}: not-applicable entry without a reason`);
       continue;
     }
-    /* The assembly snippets are written for arm64 macOS: the symbol names,
-       the addressing and the varargs convention are all platform-specific. */
-    if (portable && lang === 'asm' && !ON_ARM64_MACOS) {
-      results.platformSkipped.push(`${task.id}/${lang}`);
-      continue;
-    }
-    if (s.expect == null) { results.skipped.push(`${task.id}/${lang}`); continue; }
+    if (QUOTE_CHECKED.has(id) && s.code && brokenString(s.code)) errors.push(task.id + '/' + id + ': unterminated string');
+    if (!s.code) errors.push(`${task.id}/${id}: no code`);
+    if (!s.run) errors.push(`${task.id}/${id}: no run command`);
+    if (!s.file) errors.push(`${task.id}/${id}: no filename`);
+    if (!s.note) warnings.push(`${task.id}/${id}: no note`);
+    if (typeof s.expect !== 'string' || !s.expect)
+      errors.push(`${task.id}/${id}: missing expected output`);
+  }
+  const missing = langIds.filter(l => !langs.includes(l));
+  if (missing.length) errors.push(`${task.id}: missing ${missing.join(', ')}`);
+}
 
-    const dir = fs.mkdtempSync(path.join(tmpRoot, `${task.id}-${lang}-`));
-    fs.writeFileSync(path.join(dir, s.file), s.code);
-    try {
-      const opts = { cwd: dir, stdio: 'pipe', timeout: 60000, encoding: 'utf8' };
-      const out = lang === 'blood'
-        ? execFileSync(bloodBin, ['run', '--offline', s.file], { ...opts, env: bloodEnv })
-        : execSync(s.run, { ...opts, shell: '/bin/bash' });
-      if (norm(out) === norm(s.expect)) {
-        if (lang === 'blood' && !quiet) console.log('PASS ' + task.id + '/blood');
-        results.executed.push(`${task.id}/${lang}`);
-      } else {
-        results.failed.push({ where: `${task.id}/${lang}`, got: norm(out), want: norm(s.expect) });
+function run(languages) {
+  const records = {};
+  const failed = [];
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'pol-verify-'));
+  try {
+    for (const lang of languages) {
+      const version = toolVersion(lang);
+      if (!quiet) console.log(tools[lang], version, platform);
+      const passed = [];
+      for (const task of tasks) {
+        const s = task.snippets[lang];
+        if (s.na || (only && task.id !== only)) continue;
+        const label = task.id + '/' + lang;
+        const cwd = fs.mkdtempSync(path.join(tmpRoot, 'case-'));
+        try {
+          const out = execute(lang, task.id, s, cwd);
+          checkOutput(lang, s.expect, out, cwd);
+          if (!quiet) console.log('PASS ' + label);
+          passed.push(task.id);
+        } catch (error) {
+          failed.push(label);
+          console.error('FAIL ' + label, (error.stderr || error.stdout || error.message).toString().slice(0, 1500));
+        }
       }
-    } catch (e) {
-      results.failed.push({
-        where: `${task.id}/${lang}`,
-        got: `<error> ${(e.stderr || e.stdout || String(e)).toString().slice(0, 700)}`,
-        want: norm(s.expect)
-      });
+      records[lang] = { version, platform, ...fingerprint(tasks, lang), passed };
     }
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+  const n = Object.values(records).reduce((total, item) => total + item.passed.length, 0);
+  console.log(n + ' output checks passed, ' + failed.length + ' failed');
+  if (failed.length) throw new Error('Failed checks: ' + failed.join(', '));
+  if (!n) throw new Error('No runnable programs selected');
+  return records;
+}
+
+function writeManifest(reports) {
+  const result = combineReports(tasks, langIds, reports);
+  const rows = entries => '{\n' + Object.entries(entries).map(([id, value]) =>
+    '  ' + JSON.stringify(id) + ': ' + JSON.stringify(value)).join(',\n') + '\n}';
+  const source = [
+    '/* Generated by tools/verify.mjs after all output checks passed. */',
+    'window.BLOOD_CHECK = ' + JSON.stringify(bloodCheck(tasks)) + ';',
+    'window.TOOLCHAINS = ' + rows(result.tools) + ';',
+    'window.VERIFICATION = ' + rows(result.verification) + ';', ''
+  ].join('\n');
+  const file = path.join(ROOT, 'data', 'verification.js');
+  fs.writeFileSync(file, source);
+  console.log('Recorded ' + Object.values(result.tools).reduce((n, t) => n + t.count, 0)
+    + ' passing programs across ' + langIds.length + ' languages.');
+}
+
+function main() {
+  if (errors.length) throw new Error(errors.join('\n'));
+  if (warnings.length && !quiet) console.warn(warnings.join('\n'));
+  if (args.merge) {
+    assert.ok(Object.keys(args).every(k => ['merge', 'quiet'].includes(k)), 'Merge accepts only report files');
+    writeManifest(args.merge.map(file => JSON.parse(fs.readFileSync(file, 'utf8'))));
+    return;
+  }
+  assert.ok([args.portable, args.blood, args.languages].filter(x => x !== undefined).length <= 1,
+    'Select one of --portable, --blood or --languages');
+  if (only !== undefined) assert.ok(tasks.some(t => t.id === only), 'Unknown task');
+  assert.ok(!only || !args.report, 'A single task cannot produce a complete language report');
+  const languages = args.blood ? ['blood'] : args.languages?.split(',') ??
+    langIds.filter(lang => !args.portable || lang !== 'asm');
+  assert.ok(languages.every(lang => langIds.includes(lang)) && new Set(languages).size === languages.length,
+    'Unknown or duplicate language');
+  const records = run(languages);
+  if (args.report) {
+    combineReports(tasks, languages, [records]);
+    fs.writeFileSync(args.report, JSON.stringify(records, null, 2) + '\n');
+  } else if (!args['no-write'] && !args.portable && !args.blood && !args.languages && !only) {
+    writeManifest([records]);
   }
 }
 
-if (bloodOnly || writeManifest) {
-  const wanted = only ? 1 : tasks.length;
-  if (results.executed.filter(id => id.endsWith('/blood')).length !== wanted) {
-    errors.push('Expected ' + wanted + ' passing Blood programs.');
-  }
+try { main(); }
+catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 }
-
-/* ------------------------------- report --------------------------------- */
-if (!quiet) {
-  const total = tasks.reduce((n, t) => n + Object.keys(t.snippets).length, 0);
-  console.log(`\ndata files : ${dataFiles.join(', ')}`);
-  const code = tasks.flatMap(t => Object.values(t.snippets)).filter(s => !s.na).length;
-  if (!bloodOnly) console.log(`tasks      : ${tasks.length}   entries: ${total}   code: ${code}`);
-  console.log(`executed   : ${results.executed.length} (output matched)`);
-  console.log(`failed     : ${results.failed.length}`);
-  console.log(`not run    : ${results.reviewed.length} (no configured/available runner) · ${results.skipped.length} (no expected output)`);
-  console.log(`scope      : ${results.outsideScope.length} (no code)`);
-  if (results.platformSkipped.length)
-    console.log(`platform   : ${results.platformSkipped.length} skipped (assembly targets arm64 macOS)`);
-
-  if (results.failed.length) {
-    console.log('\n--- FAILURES ---');
-    for (const f of results.failed) {
-      console.log(`\n[${f.where}]`);
-      console.log('  expected: ' + JSON.stringify(f.want).slice(0, 400));
-      console.log('  actual  : ' + JSON.stringify(f.got).slice(0, 900));
-    }
-  }
-  if (errors.length) {
-    console.log('\n--- ERRORS ---');
-    for (const e of errors.slice(0, 60)) console.log('  ' + e);
-  }
-  if (warnings.length) {
-    console.log('\n--- WARNINGS ---');
-    for (const w of warnings.slice(0, 60)) console.log('  ' + w);
-  }
-}
-
-/* ------------------- write the verification manifest --------------------- */
-const manifest = {};
-for (const id of results.executed) {
-  const [task, lang] = id.split('/');
-  (manifest[task] ||= {})[lang] = 'executed';
-}
-fs.rmSync(tmpRoot, { recursive: true, force: true });
-if (!writeManifest || results.failed.length || errors.length) {
-  console.log('\nmanifest not written (read-only, partial or failed check)');
-  process.exit(results.failed.length || errors.length ? 1 : 0);
-}
-
-const manifestPath = path.join(ROOT, 'data', 'verification.js');
-const body = Object.entries(manifest).map(([task, langs]) =>
-  `    '${task}': { ${Object.keys(langs).map(l => `'${l}': 'executed'`).join(', ')} }`
-).join(',\n');
-fs.writeFileSync(manifestPath, `/* Generated by tools/verify.mjs — do not edit by hand.
- * 'executed' means this example passed output comparison after trimming
- * boundary newlines and trailing whitespace. Other code is hand-reviewed;
- * entries marked na are scope notes, not code. */
-window.BLOOD_CHECK = ${JSON.stringify(bloodCheck(tasks))};
-window.VERIFICATION = {
-${body}
-};
-`);
-
-console.log(`\nmanifest written: data/verification.js`);
-process.exit(results.failed.length || errors.length ? 1 : 0);

@@ -296,7 +296,7 @@ console.log('odd doubled total=%d', oddDoubled);`,
         note: 'Arrays, Maps and Sets all carry these methods as ordinary properties, and every arrow function closes over its environment — which is why JavaScript feels functional despite being dynamically typed.'
       },
       bash: {
-        file: 'hof.sh', effort: 4, expect: 'doubled=[2,4,6,8]\nevens=[2,4]',
+        file: 'hof.sh', effort: 4, expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
         run: 'bash hof.sh',
         code: `#!/usr/bin/env bash
 # A shell function cannot be "passed" — but its *name* can, and "$f" calls it.
@@ -312,12 +312,14 @@ doubled=()
 for n in "\${nums[@]}"; do doubled+=("$(apply double "$n")"); done
 
 evens=()
+total=0
 for n in "\${nums[@]}"; do
+  total=$((total + n))
   if out=$(apply is_even "$n"); then evens+=("$out"); fi
 done
 
-printf 'doubled=[%s]\\n' "$(IFS=,; echo "\${doubled[*]}")"
-printf 'evens=[%s]\\n'   "$(IFS=,; echo "\${evens[*]}")"`,
+printf 'doubled=[%s] ' "$(IFS=,; echo "\${doubled[*]}")"
+printf 'evens=[%s] sum=%d\\n' "$(IFS=,; echo "\${evens[*]}")" "$total"`,
         note: 'The shell\'s "function value" is its name: `"$f" "$v"` dispatches on a string. It works, but every call is a fresh command substitution with all the quoting and status-code hazards that implies — this is the limit of what strings-and-processes can express.'
       },
       sql: {
@@ -367,8 +369,7 @@ let () =
       prolog: {
         file: 'hof.pl', effort: 3, 
         run: 'swipl -q -g main -t halt hof.pl',
-        code: `:- initialization(main).
-:- use_module(library(apply)).        % maplist/3 and friends
+        code: `:- use_module(library(apply)).        % maplist/3 and friends
 :- use_module(library(aggregate)).
 
 main :-
@@ -635,7 +636,7 @@ func main() {
     }
 
     public static void main(String[] args) {
-        System.out.printf("circle(2)=%.2f rect(3,4)=%.2f unknown=%.2f%n",
+        System.out.printf(java.util.Locale.ROOT, "circle(2)=%.2f rect(3,4)=%.2f unknown=%.2f%n",
                 area(new Circle(2)), area(new Rect(3, 4)), area(new Unknown()));
     }
 }`,
@@ -645,18 +646,19 @@ func main() {
       csharp: {
         file: 'Program.cs', effort: 1, 
         run: 'dotnet run Program.cs',
-        code: `abstract record Shape;
-record Circle(double R) : Shape;
-record Rect(double W, double H) : Shape;
-record Other : Shape;
-
-double Area(Shape s) => s switch {
+        code: `double Area(Shape s) => s switch {
     Circle c => 3.14159 * c.R * c.R,
     Rect r   => r.W * r.H,
     _        => 0.0,            // where the "unknown" case lives
 };
 
-Console.WriteLine($"circle(2)={Area(new Circle(2)):F2} rect(3,4)={Area(new Rect(3, 4)):F2} unknown={Area(new Other()):F2}");`,
+Console.WriteLine(FormattableString.Invariant(
+    $"circle(2)={Area(new Circle(2)):F2} rect(3,4)={Area(new Rect(3, 4)):F2} unknown={Area(new Other()):F2}"));
+
+abstract record Shape;
+record Circle(double R) : Shape;
+record Rect(double W, double H) : Shape;
+record Other : Shape;`,
         expect: 'circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
         note: 'Records give value semantics and deconstruction for free, and the switch expression covers the known patterns. Because the hierarchy is not sealed, the compiler cannot prove totality — hence the `_` arm.'
       },
@@ -778,9 +780,7 @@ let () =
       prolog: {
         file: 'adt.pl', effort: 2, 
         run: 'swipl -q -g main -t halt adt.pl',
-        code: `:- initialization(main).
-
-%% The clauses ARE the pattern match: each head discriminates on shape.
+        code: `%% The clauses ARE the pattern match: each head discriminates on shape.
 area(circle(R), A)  :- A is 3.14159 * R * R.
 area(rect(W, H), A) :- A is W * H.
 area(_, 0).                          % catch-all: the "unknown" shape

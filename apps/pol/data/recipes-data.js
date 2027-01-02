@@ -332,9 +332,7 @@ let () =
       prolog: {
         file: 'factorial.pl', effort: 2,
         run: 'swipl -q -g main -t halt factorial.pl',
-        code: `:- initialization(main).
-
-%% Two clauses: the base case, then the recursive one.
+        code: `%% Two clauses: the base case, then the recursive one.
 fact(0, 1).
 fact(N, F) :-
     N > 0,
@@ -349,7 +347,8 @@ main :-
         note: 'This definition computes F from a known non-negative N. The arithmetic tests and is/2 require instantiated inputs; fact(N, 120) does not run the calculation backwards. Constraint arithmetic would require a different definition.'
       },
       datalog: {
-        file: 'factorial.dl', effort: 3, expect: null,
+        file: 'factorial.dl', effort: 3,
+        expect: 'fact.csv\n0\t1\n1\t1\n2\t2\n3\t6\n4\t24\n5\t120',
         run: 'souffle factorial.dl',
         code: `.decl fact(n: number, value: number)
 fact(0, 1).                                   // the base case
@@ -679,8 +678,7 @@ let () =
       prolog: {
         file: 'collections.pl', effort: 3, 
         run: 'swipl -q -g main -t halt collections.pl',
-        code: `:- initialization(main).
-:- use_module(library(aggregate)).
+        code: `:- use_module(library(aggregate)).
 
 nums([1, 2, 3, 4, 5]).
 
@@ -695,16 +693,17 @@ main :-
         note: 'Aggregation is a library over the search space rather than a language feature: `aggregate_all(sum(N), member(N, Ns), Sum)` says "sum N over every solution of member(N, Ns)". The loop is the backtracking itself.'
       },
       datalog: {
-        file: 'collections.dl', effort: 4, expect: null,
+        file: 'collections.dl', effort: 4,
+        expect: 'total.csv\n15\n\nlargest.csv\n5\n\neven.csv\n2\n4',
         run: 'souffle collections.dl',
         code: `.decl nums(n: number)
 nums(1). nums(2). nums(3). nums(4). nums(5).
 
-.decl total(sum: number)
-total(s) :- s = sum : { nums(_) }.
+.decl total(value: number)
+total(s) :- s = sum n : { nums(n) }.
 
-.decl largest(max: number)
-largest(m) :- m = max : { nums(_) }.
+.decl largest(value: number)
+largest(m) :- m = max n : { nums(n) }.
 
 .decl even(n: number)
 even(n) :- nums(n), n % 2 = 0.
@@ -1062,20 +1061,18 @@ main = putStrLn $ "sorted=[" ++ join "," (map show (insertionSort [5, 3, 8, 1, 9
   | y :: ys when x <= y -> x :: y :: ys
   | y :: ys -> y :: insert x ys
 
-let insertion_sort = List.fold_right insert
+let insertion_sort xs = List.fold_right insert xs []
 
 let () =
   let sorted = insertion_sort [5; 3; 8; 1; 9; 2] in
   Printf.printf "sorted=[%s]\\n" (String.concat "," (List.map string_of_int sorted))`,
         expect: 'sorted=[1,2,3,5,8,9]',
-        note: '`function` gives a one-argument pattern match, and `List.fold_right insert` is the whole outer loop. The compiler warns if the pattern match could miss a case, so `[]` and `y :: ys` are known to be complete.'
+        note: 'Trace `List.fold_right insert xs []` from the right. The empty list holds the initial result. Each step inserts one value into an already sorted list.'
       },
       prolog: {
         file: 'sorting.pl', effort: 3, 
         run: 'swipl -q -g main -t halt sorting.pl',
-        code: `:- initialization(main).
-
-insert(X, [], [X]).
+        code: `insert(X, [], [X]).
 insert(X, [Y | Ys], [X, Y | Ys]) :- X =< Y, !.
 insert(X, [Y | Ys], [Y | Zs])    :- insert(X, Ys, Zs).
 
@@ -1092,7 +1089,8 @@ main :-
         note: 'The final argument carries the resulting list. Arithmetic comparisons require known numeric operands, so this insertion-sort definition is intended for a known input list; arbitrary reverse queries are not guaranteed to work.'
       },
       datalog: {
-        file: 'sorting.dl', effort: 4, expect: null,
+        file: 'sorting.dl', effort: 4,
+        expect: 'rank.csv\n1\t1\n2\t2\n3\t3\n5\t4\n8\t5\n9\t6',
         run: 'souffle sorting.dl',
         code: `.decl nums(n: number)
 nums(5). nums(3). nums(8). nums(1). nums(9). nums(2).
@@ -1100,10 +1098,10 @@ nums(5). nums(3). nums(8). nums(1). nums(9). nums(2).
 // Relations are SETS: there is no order and no "first element" to compare.
 // What Datalog can express is "the rank of n", not "the sorted list".
 .decl rank(n: number, r: number)
-rank(n, r) :- nums(n), r = 1 + count : { nums(m) : m < n }.
+rank(n, r) :- nums(n), r = 1 + count : { nums(m), m < n }.
 
 .output rank`,
-        note: 'No insertion-sort implementation is supplied here. Relations do not have intrinsic row order, but positions and ranks can be represented as explicit data. Consumers can order the resulting tuples.'
+        note: 'Open `rank.csv`. For each number in the first column, the second column gives its position. For example, three values are smaller than 5, so its rank is 4. Row order can vary. This rule calculates ranks without performing insertion sort.'
       }
     }
   },
@@ -1467,8 +1465,7 @@ let () =
       prolog: {
         file: 'wordcount.pl', effort: 3, 
         run: 'swipl -q -g main -t halt wordcount.pl',
-        code: `:- initialization(main).
-:- use_module(library(aggregate)).
+        code: `:- use_module(library(aggregate)).
 
 words([the, cat, sat, on, the, mat, the, cat]).
 
@@ -1484,7 +1481,8 @@ main :-
         note: 'setof and findall *materialise* the search space: the "loop" is the backtracking of member/2, and counting is a library aggregate over its solutions. Nothing was hashed; the words were enumerated.'
       },
       datalog: {
-        file: 'wordcount.dl', effort: 4, expect: null,
+        file: 'wordcount.dl', effort: 4,
+        expect: 'frequency.csv\nthe\t3\ncat\t2\nsat\t1\non\t1\nmat\t1\n\ndistinct_word.csv\nthe\ncat\nsat\non\nmat',
         run: 'souffle wordcount.dl',
         code: `// Relations are sets, so a repeated word would collapse into one fact.
 // Multiplicity has to be encoded as a position.
@@ -1499,7 +1497,7 @@ frequency(w, n) :- token(_, w), n = count : { token(_, w) }.
 distinct_word(w) :- token(_, w).
 
 .output frequency, distinct_word`,
-        note: 'The set semantics show up immediately: you cannot store "the" three times, so you store three positions that mention it. Ordering and "the top two" are left to the output stage — a Datalog program defines the whole frequency relation, not a ranking.'
+        note: 'The position makes repeated words distinct facts. Open `frequency.csv` and compare the counts of the two most frequent words. The file contains all words and their counts. Sort by the second column to see the leaders first.'
       }
     }
   }

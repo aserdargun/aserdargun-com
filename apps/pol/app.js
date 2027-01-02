@@ -13,7 +13,7 @@
   const tr = new URLSearchParams(location.search).get('lang') === 'tr';
   const labelFor = (en, turkish) => tr ? turkish : en;
   const protectedFields = new Set(['id', 'name', 'family', 'code', 'file', 'run', 'expect',
-    'helloCmd', 'creator', 'key', 'langs', 'color', 'verified', 'cells']);
+    'helloCmd', 'creator', 'key', 'langs', 'color', 'cells']);
 
   // Project only explanatory text. The source data, verification states and
   // copyable examples stay identical, even when a command resembles a label.
@@ -50,7 +50,13 @@
   const MATRIX = localize(window.MATRIX) || [];
   const MATRIX_LEGEND = localize(window.MATRIX_LEGEND) || {};
   const VERIF = window.VERIFICATION || {};
-  const bloodCheck = window.BLOOD_CHECK;
+  const tools = window.TOOLCHAINS;
+  const toolNames = {
+    asm: 'Clang', c: 'Clang', cpp: 'Clang++', rust: 'rustc', blood: 'Blood',
+    go: 'Go', java: 'OpenJDK', csharp: '.NET SDK', python: 'Python', js: 'Node.js',
+    bash: 'Bash', sql: 'SQLite', haskell: 'GHC (runghc)', ocaml: 'OCaml',
+    prolog: 'SWI-Prolog', datalog: 'Soufflé'
+  };
   const hl = window.highlightCode || ((code) => window.escapeHtml(code));
   const esc = window.escapeHtml || ((s) => s);
 
@@ -69,7 +75,7 @@
     theme.title = 'Açık ve koyu tema arasında geçiş yap';
     document.querySelector('footer').innerHTML = `
       <p><b>POL · Programlama Dilleri.</b> Aynı görevleri on altı dilde inceleyin.
-      Kod ve belgelenmiş çıktılar yerel olarak gösterilir. Etiketler, çalıştırılarak sınanan örneklerle elle incelenenleri ayırır.</p>
+      Kod ve çıktılar yerel olarak gösterilir. Yeşil onay işareti, programın çalıştırıldığını ve beklenen sonucu verdiğini gösterir.</p>
       <p><a href="https://aserdargun.com/tr/">aserdargun.com</a> · <a href="https://gpu.aserdargun.com/?lang=tr">GPU temelleri</a> · <a href="https://gex.aserdargun.com/gex/anatomy?lang=tr">GEX deneyleri</a> · <a href="https://aserdargun.com/bld/?lang=tr">BLD · Blood laboratuvarı</a> · <a href="#/about">Kapsam ve kaynaklar</a></p>`;
     for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) {
       tag.content = 'On altı programlama dilinde aynı on üç görevi kod, çıktı ve kapsam notlarıyla karşılaştırın.';
@@ -117,12 +123,20 @@
     return `<span class="effort" title="${tr ? `Bu görevde gereken ek işlem miktarı · ${label}` : `How much ceremony this language needs for this task: ${label}`}">${marks}</span>`;
   }
 
+  function toolLabel(id) {
+    const { version, platform } = tools[id];
+    const host = platform.replace('darwin-', 'macOS ').replace('linux-', 'Linux ');
+    return esc(toolNames[id] + ' ' + version + ' · ' + host);
+  }
+
   function verifiedBadge(taskId, lang) {
-    const state = (VERIF[taskId] || {})[lang];
-    if (state === 'executed') {
-      return `<span class="badge ok" title="${tr ? `Derleme makinesinde çalıştırıldı. Boşluklar normalleştirilince çıktı belgelenen sonuçla eşleşti. Denetim yalnızca bu örneğin girdilerini kapsar.` : `This snippet was executed on the machine building this app, and its output matched the documented result after whitespace normalization. This checks the supplied example, not every possible input.`}">${labelFor('✓ runs', '✓ çalıştı')}</span>`;
+    if (VERIF[taskId]?.[lang] !== 'executed') {
+      return `<span class="badge">${labelFor('unchecked', 'sınanmadı')}</span>`;
     }
-    return `<span class="badge" title="${tr ? `Elle incelendi. Doğrulama aracında bu örneğe ait başarılı koşu kaydı yok.` : `Hand-reviewed. No passing execution is recorded by the configured verifier for this snippet.`}">${labelFor('reviewed', 'incelendi')}</span>`;
+    const detail = lang === 'datalog'
+      ? labelFor('All output files and rows matched.', 'Çıktı dosyalarının adları ve tüm satırları eşleşti.')
+      : labelFor('Output matched for these inputs.', 'Bu girdilerle beklenen çıktı elde edildi.');
+    return `<span class="badge ok" title="${toolLabel(lang)} · ${detail}">${labelFor('✓ runs', '✓ çalıştı')}</span>`;
   }
 
   function snippetNote(text) {
@@ -135,7 +149,7 @@
     const l = BY_ID[lang];
     const head = `<div class="card-head">
       ${chip(lang)}
-      ${l ? `<span class="meta">${esc(lang === 'blood' ? 'v' + bloodCheck.version : String(l.year))}</span>` : ''}
+      ${l ? `<span class="meta">${esc(lang === 'blood' ? 'v' + tools.blood.version : String(l.year))}</span>` : ''}
       ${effortMeter(snip.effort)}
       ${snip.na ? '' : verifiedBadge(task.id, lang)}
       ${snip.partial ? `<span class="badge warn" title="${esc(snip.partial)}">${labelFor('reduced', 'kısaltıldı')}</span>` : ''}
@@ -155,8 +169,11 @@
       ? `<div class="runrow"><span class="k">${labelFor('run', 'komut')}</span><code>${esc(snip.run)}</code>
            <button class="btn ghost tiny" data-act="copyrun" data-snip="${key}">${labelFor('copy', 'kopyala')}</button></div>`
       : '';
+    const outputLabel = lang === 'datalog'
+      ? labelFor('output files · tab-separated', 'çıktı dosyaları · sekmeyle ayrılmış')
+      : labelFor('output', 'çıktı');
     const expect = snip.expect
-      ? `<div class="expect"><span class="k">${labelFor('output', 'çıktı')}</span><pre>${esc(snip.expect)}</pre></div>`
+      ? `<div class="expect"><span class="k">${outputLabel}</span><pre>${esc(snip.expect)}</pre></div>`
       : '';
     const partial = snip.partial ? `<p class="partial">${tr ? `Daraltılmış kapsam · ${esc(snip.partial)}` : `Reduced scope: ${esc(snip.partial)}`}</p>` : '';
 
@@ -167,6 +184,7 @@
       ${partial}
       ${run}
       ${expect}
+      <p class="tested-with">${labelFor('Tested with', 'Sınama ortamı')} · ${toolLabel(lang)}</p>
     </article>`;
   }
 
@@ -205,16 +223,20 @@
         <div class="hero-links"><a class="btn ghost" href="https://aserdargun.com/${tr ? 'tr/' : ''}">${labelFor('Portfolio &amp; learning map', 'Portföy ve öğrenme haritası')}</a><a class="btn ghost" href="https://aserdargun.com/bld/?lang=${tr ? 'tr' : 'en'}#ownership">${labelFor('BLD · Ownership in Blood', 'BLD · Blood’da sahiplik')}</a><a class="btn ghost" href="https://gpu.aserdargun.com/${tr ? '?lang=tr' : 'en/'}">${labelFor('GPU · compute foundations', 'GPU · Hesaplamanın temelleri')}</a><a class="btn ghost" href="https://gex.aserdargun.com/gex/anatomy?lang=${tr ? 'tr' : 'en'}">${labelFor('GEX · kernel experiments', 'GEX · Çekirdek deneyleri')}</a></div>
         <p class="small muted">${labelFor('These links describe a learning path. POL displays code and documented output; it does not execute programs or GPU kernels in your browser.', 'Bağlantılar bir öğrenme yolu sunar. POL, kodu ve belgelenmiş çıktıları gösterir. Tarayıcınızda program ya da GPU çekirdeği çalıştırmaz.')}</p></section>
       <section class="panel"><h2>${labelFor('Scope &amp; verification', 'Kapsam ve doğrulama')}</h2>
-        <p>${tr ? `${stats.tasks} görev ve ${stats.languages} dilde ${stats.snippets} kod örneği ve ${stats.outsideScope} kapsam notu var. ${stats.executed} örneğin çıktı denetimi başarılı. Kalan ${stats.snippets - stats.executed} örnek elle incelendi.` : `${stats.tasks} tasks × ${stats.languages} languages contain ${stats.snippets} code examples and ${stats.outsideScope} scope notes. ${stats.executed} examples have a recorded passing output check; ${stats.snippets - stats.executed} are reviewed without a recorded passing run.`}</p>
         <p>${tr
-          ? `Blood ${esc(bloodCheck.version)} ile ${bloodCheck.count} program derlendi ve çalıştırıldı. Her birinin çıktısı görevdeki beklenen sonuçla eşleşti. Aynı örnekleri denemek için kodu komutta belirtilen dosya adıyla kaydedin.`
-          : `Blood ${esc(bloodCheck.version)} compiled and ran ${bloodCheck.count} programs. Each output matched the expected result for its task. To try an example, save it under the filename in the command.`}</p>
-        <p>${labelFor('Assembly targets arm64 macOS, SQL targets SQLite, logic examples use SWI-Prolog and Soufflé conventions. Standard libraries, runtime versions and dialects affect the comparisons. A scope note marks an omitted implementation, not necessarily an impossible task.', 'Assembly için arm64 macOS, SQL için SQLite, mantıksal programlama için SWI-Prolog ve Soufflé esas alınır. Standart kütüphaneler, çalışma ortamının sürümü ve lehçeler karşılaştırmayı etkiler. Bir örneğin atlanması dilin o görevi yapamayacağını göstermez.')}</p>
-        <p>${labelFor('Execution checks compare the supplied inputs and expected output after trimming boundary newlines and trailing spaces. They do not establish general correctness, portability or performance. Effort scores are editorial estimates of ceremony in these examples.', 'Çıktı denetimi, verilen girdiler için baştaki ve sondaki boş satırlarla satır sonu boşluklarını temizleyip sonucu karşılaştırır. Genel doğruluk, taşınabilirlik veya performans ölçülmez. Ek işlem düzeyleri editoryal tahminlerdir.')}</p>
+          ? `${stats.languages} dilde ${stats.executed} program çalıştırıldı ve beklenen sonucu verdi. ${stats.outsideScope} kapsam notu, bazı görevlerde neden kod sunulmadığını açıklar.`
+          : `${stats.executed} of ${stats.snippets} programs across ${stats.languages} languages ran and produced the expected results. The ${stats.outsideScope} scope notes explain why certain tasks have no code.`}</p>
+        <p>${labelFor('To repeat a check, save the code in an empty folder under the filename in the command. Use the tool and version listed below the output.', 'Bir örneği sınamak için kodu boş bir klasöre, komutta geçen dosya adıyla kaydedin. Çıktının altında belirtilen araç ve sürümle komutu çalıştırın.')}</p>
+        <div class="tool-list">${LANGUAGES.map(({ id, name }) =>
+          `<a href="#/language/${id}"><strong>${esc(name)}</strong><span class="badge ok">✓ ${tools[id].count}/${TASKS.filter(t => !t.snippets[id].na).length}</span><small>${toolLabel(id)}</small></a>`
+        ).join('')}</div>
+        <p>${labelFor('For console output we compare every line, allowing a final newline. For Soufflé we compare each file name and every tab-separated row, in any order. The checks cover the supplied inputs. Effort scores are editorial estimates.', 'Konsol çıktısında her satırı karşılaştırıyoruz. Son satırın sonunda bir satır sonu karakteri olabilir. Soufflé için dosya adlarını ve sekmeyle ayrılan tüm satırları sıra gözetmeden karşılaştırıyoruz. Sonuçlar verilen girdiler için geçerli. Ek işlem puanları editoryal değerlendirmedir.')}</p>
         <p>${labelFor('The corpus is available offline. External portfolio links and official documentation require a connection.', 'Örnekler çevrimdışı okunabilir. Diğer uygulamalar ve resmî belgeler için bağlantı gerekir.')}</p></section>
-      <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Original review on 21 September 2026. Blood examples checked on 2 January 2027. Consult the matching runtime version when running an example.', 'İlk inceleme 21 Eylül 2026 tarihinde yapıldı. Blood örnekleri 2 Ocak 2027 tarihinde sınandı. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
+      <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Original review on 21 September 2026. All code examples checked on 2 January 2027. Consult the matching runtime version when running an example.', 'İlk inceleme 21 Eylül 2026 tarihinde yapıldı. Tüm kod örnekleri 2 Ocak 2027 tarihinde sınandı. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
         <ul>${[
           ['https://www.swi-prolog.org/pldoc/doc_for?object=(is)/2', labelFor('SWI-Prolog · arithmetic evaluation and input modes', 'SWI-Prolog · Aritmetik değerlendirme ve girdi kipleri')],
+          ['https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps', labelFor('.NET 10 SDK · running a single C# file', '.NET 10 SDK · Tek bir C# dosyası çalıştırma')],
+          ['https://souffle-lang.github.io/directives', labelFor('Soufflé · output files and delimiters', 'Soufflé · Çıktı dosyaları ve ayraçlar')],
           ['https://souffle-lang.github.io/tutorial', labelFor('Soufflé · arithmetic extensions and termination', 'Soufflé · Aritmetik uzantılar ve sonlanma')],
           ['https://ocaml.org/manual/5.3/lablexamples.html', labelFor('OCaml · optional and labelled arguments', 'OCaml · İsteğe bağlı ve etiketli argümanlar')],
           ['https://downloads.haskell.org/ghc/latest/docs/users_guide/using-warnings.html', labelFor('GHC · incomplete-pattern warnings', 'GHC · Eksik örüntü uyarıları')],
@@ -298,9 +320,10 @@
         </div>
         <div>
           <h3>${labelFor('The code is real', 'Gerçek kod örnekleri')}</h3>
-          <p>${tr ? `${stats.snippets} örneğin ${stats.executed} tanesi derleme sırasında çalıştırıldı ve çıktıları beklenen sonuçlarla karşılaştırıldı. Kalan ${stats.snippets - stats.executed} örnek elle incelendi. Ayrıca ${stats.outsideScope} kapsam notu var. <span class="badge ok">✓ çalıştı</span> işareti çıktı denetiminden geçen örnekleri gösterir.` : `${stats.executed} of ${stats.snippets} examples were executed where this app was built and
-          their output compared against the stated result; the remaining ${stats.snippets - stats.executed} code examples are hand-reviewed. ${stats.outsideScope} additional entries explain scope limits. A snippet
-          marked <span class="badge ok">${labelFor('✓ runs', '✓ çalıştı')}</span> was machine-checked.`}</p>
+          <p>${tr
+            ? `<span class="badge ok">✓ çalıştı</span> işaretli ${stats.executed} program, verilen girdilerle beklenen çıktıyı üretti. ${stats.outsideScope} kapsam notunda kod sunulmamasının gerekçesi yer alıyor.`
+            : `The ${stats.executed} programs marked <span class="badge ok">✓ runs</span> produced the expected output for the supplied inputs. The ${stats.outsideScope} scope notes explain omitted implementations.`}</p>
+          <a href="#/about">${labelFor('See tools and versions', 'Araçları ve sürümleri gör')} →</a>
         </div>
       </div>
     </section>
@@ -416,7 +439,7 @@
       <div><b>${esc(String(l.year))}</b><span>${labelFor('first appeared', 'ilk kez')}</span></div>
       <div><b>${esc(l.creator)}</b><span>${labelFor('origin', 'geliştiren')}</span></div>
       <div><b>${avg.toFixed(1)} / 5</b><span>${labelFor('average ceremony in this app', 'ortalama ek işlem düzeyi')}</span></div>
-      <div><b>${tasksWith.length - asNa.length}</b><span>${labelFor('tasks attempted', 'kodlu görev')}</span></div>
+      <div><b>${tools[l.id].count}/${tasksWith.length - asNa.length}</b><span>${labelFor('output checks passed', 'çıktısı doğrulandı')}</span></div>
       <div><b>${asNa.length}</b><span>${labelFor('scope notes', 'kapsam notu')}</span></div>
     </div>
     <div class="hero-links">

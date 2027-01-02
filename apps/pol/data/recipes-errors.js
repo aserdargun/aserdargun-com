@@ -376,9 +376,7 @@ let () =
       prolog: {
         file: 'errors.pl', effort: 3, 
         run: 'swipl -q -g main -t halt errors.pl',
-        code: `:- initialization(main).
-
-%% Failure is the primary mechanism: if B is 0 the first clause fails, the
+        code: `%% Failure is the primary mechanism: if B is 0 the first clause fails, the
 %% engine backtracks, and the second clause describes that same case.
 divide(A, B, R) :- B =\\= 0, !, R is A / B.
 divide(_, 0, 'division by zero').

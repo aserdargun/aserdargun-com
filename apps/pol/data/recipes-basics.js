@@ -122,7 +122,7 @@ func main() {
 //     static void Main() => Console.WriteLine("Hello, World!");
 // }`,
         expect: 'Hello, World!',
-        note: 'Top-level statements (C# 9+) let the file itself be the program body, which brings C# close to a scripting language. The class-and-Main form below it is what the compiler generates for you.'
+        note: 'Save the code as `Program.cs` in an empty folder. The .NET 10 SDK can run a single file. Top-level statements supply the entry point. Place any type declarations after those statements.'
       },
       python: {
         file: 'hello.py', effort: 1,
@@ -148,7 +148,7 @@ printf 'Hello, World!\\n'`,
       },
       sql: {
         file: 'hello.sql', effort: 1,
-        run: `sqlite3 :memory: "SELECT 'Hello, World!';"`,
+        run: 'sqlite3 :memory: < hello.sql',
         code: `SELECT 'Hello, World!' AS greeting;`,
         expect: 'Hello, World!',
         note: 'A query, not a program: "printing" means returning a one-row, one-column result set. There is no exit code and no standard output in the language itself.'
@@ -171,21 +171,20 @@ main = putStrLn "Hello, World!"`,
       prolog: {
         file: 'hello.pl', effort: 2,
         run: 'swipl -q -g main -t halt hello.pl',
-        code: `:- initialization(main).
-
-main :-
+        code: `main :-
     write('Hello, World!'), nl.`,
         expect: 'Hello, World!',
-        note: 'A Prolog program is a set of predicates, not a sequence of statements. This predicate succeeds once and prints as a side effect; `nl` writes the newline.'
+        note: 'The command calls `main` once when the file has loaded. Adding a second call with an initialization directive would print the greeting twice.'
       },
       datalog: {
-        file: 'hello.dl', effort: 2, expect: null,
+        file: 'hello.dl', effort: 2,
+        expect: 'greeting.csv\nHello, World!',
         run: 'souffle hello.dl',
         code: `.decl greeting(text: symbol)
 greeting("Hello, World!").
 
 .output greeting`,
-        note: 'There is no print statement: you declare a relation and ask for it to be output. Soufflé writes the relation as tab-separated tuples, so "hello world" arrives as a table, not as text.'
+        note: 'The fact supplies one row. The `.output` directive writes it to `greeting.csv` in the working folder. Open that file to read the greeting.'
       }
     }
   },
@@ -397,7 +396,7 @@ public class Variables {
             if (text.length() > 0) text.append(",");
             text.append(e.getKey()).append(":").append(e.getValue());
         }
-        System.out.printf("age=%d pi=%.2f name=%s tags=[%s] scores={%s}%n",
+        System.out.printf(Locale.ROOT, "age=%d pi=%.2f name=%s tags=[%s] scores={%s}%n",
                 age, pi, name, String.join(",", tags), text);
     }
 }`,
@@ -418,9 +417,10 @@ var scores = new SortedDictionary<string, int> { ["alice"] = 1, ["bob"] = 2 };
 
 age += 1;
 var scoresText = string.Join(",", scores.Select(kv => kv.Key + ":" + kv.Value));
-Console.WriteLine($"age={age} pi={pi} name={name} tags=[{string.Join(",", tags)}] scores={{{scoresText}}}");`,
+Console.WriteLine(FormattableString.Invariant(
+    $"age={age} pi={pi} name={name} tags=[{string.Join(",", tags)}] scores={{{scoresText}}}"));`,
         expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
-        note: '`var` infers the type, `int` and `double` are value types while the collections are objects, and LINQ\'s Select replaces the loop Java still writes.'
+        note: 'A sorted dictionary keeps the keys in order. `FormattableString.Invariant` uses a decimal point even on a machine configured for a decimal comma.'
       },
       python: {
         file: 'variables.py', effort: 1,
@@ -507,9 +507,9 @@ FROM data;`,
         code: `import qualified Data.Map.Strict as M
 
 age :: Int            -- a name for a value, not a box
-age = 43              -- 43 is what it means, forever
-pi :: Double
-pi = 3.14
+age = 42 + 1          -- bind a new value
+approxPi :: Double
+approxPi = 3.14
 name :: String
 name = "Ada"
 tags :: [String]
@@ -521,11 +521,11 @@ joinWith :: String -> [String] -> String
 joinWith sep = foldr (\\a b -> if null b then a else a ++ sep ++ b) ""
 
 main :: IO ()
-main = putStrLn $ "age=" ++ show age ++ " pi=" ++ show pi ++ " name=" ++ name
+main = putStrLn $ "age=" ++ show age ++ " pi=" ++ show approxPi ++ " name=" ++ name
   ++ " tags=[" ++ joinWith "," tags ++ "] scores={"
   ++ joinWith "," [k ++ ":" ++ show v | (k, v) <- M.toList scores] ++ "}"`,
         expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
-        note: 'There is no assignment anywhere: these are equations. "Increment" is expressed as a new binding — the value is written as 43 rather than computed in place.'
+        note: 'The binding `age = 42 + 1` names the result of an expression. `approxPi` keeps our rounded value distinct from the standard `pi` constant.'
       },
       ocaml: {
         file: 'variables.ml', effort: 2,
@@ -549,43 +549,44 @@ let () =
       prolog: {
         file: 'variables.pl', effort: 3,
         run: 'swipl -q -g main -t halt variables.pl',
-        code: `:- initialization(main).
-
-main :-
+        code: `main :-
     Age0 = 42,
     Age is Age0 + 1,          % is/2 evaluates, =/2 unifies
     Pi = 3.14,
     Name = "Ada",
     Tags = [c, rust],
     Scores = [alice-1, bob-2],
+    Tags = [T1, T2],
+    Scores = [K1-V1, K2-V2],
     format("age=~w pi=~w name=~w tags=[~w,~w] scores={~w:~w,~w:~w}~n",
-           [Age, Pi, Name, c, rust, alice, 1, bob, 2]),
-    length(Tags, _),
-    length(Scores, _).`,
+           [Age, Pi, Name, T1, T2, K1, V1, K2, V2]).`,
         expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
         note: 'Variables are logic variables, written with a capital letter, and may be unbound. `=` unifies, which can bind; `is` evaluates arithmetic. Other languages spell both with one symbol.'
       },
       datalog: {
-        file: 'variables.dl', effort: 3, expect: null,
+        file: 'variables.dl', effort: 3,
+        expect: 'person.csv\nAda\t43\t3.1400000000000001\n\ntags_of.csv\nAda\tc\nAda\trust\n\ntag_count.csv\nAda\t2\n\nscore.csv\nalice\t1\nbob\t2',
         run: 'souffle variables.dl',
         code: `// Facts are the data. A "variable" in Datalog is a placeholder inside a
 // rule, not storage: nothing here can be assigned to.
-.decl person(name: symbol, age: number)
+.decl initial_person(name: symbol, age: number, pi: float)
+.decl person(name: symbol, age: number, pi: float)
 .decl tags_of(name: symbol, tag: symbol)
 .decl score(name: symbol, points: number)
 
-person("Ada", 43).
+initial_person("Ada", 42, 3.14).
+person(n, age + 1, pi) :- initial_person(n, age, pi).
 tags_of("Ada", "c").
 tags_of("Ada", "rust").
 score("alice", 1).
 score("bob", 2).
 
 // Derived relations play the role of computed variables.
-.decl tag_count(name: symbol, count: number)
-tag_count(n, c) :- person(n, _), c = count : { tags_of(n, _) }.
+.decl tag_count(name: symbol, amount: number)
+tag_count(n, c) :- person(n, _, _), c = count : { tags_of(n, _) }.
 
-.output person, tag_count, score`,
-        note: 'There is no assignment and no mutable state anywhere in the language. Data is asserted as facts, and a rule can only define a new relation in terms of existing ones.'
+.output person, tags_of, tag_count, score`,
+        note: 'The rule adds one to the original age and derives a new row. The 64-bit output for `3.14` shows the small rounding difference of a binary floating-point value.'
       }
     }
   },
@@ -885,11 +886,9 @@ let () =
       prolog: {
         file: 'fizzbuzz.pl', effort: 3,
         run: 'swipl -q -g main -t halt fizzbuzz.pl',
-        code: `:- initialization(main).
-
-fizzbuzz(N, fizzbuzz) :- 0 is N mod 15, !.
-fizzbuzz(N, fizz)     :- 0 is N mod 3,  !.
-fizzbuzz(N, buzz)     :- 0 is N mod 5,  !.
+        code: `fizzbuzz(N, 'FizzBuzz') :- 0 is N mod 15, !.
+fizzbuzz(N, 'Fizz')     :- 0 is N mod 3,  !.
+fizzbuzz(N, 'Buzz')     :- 0 is N mod 5,  !.
 fizzbuzz(N, N).                       % otherwise the number itself
 
 main :-
@@ -899,7 +898,8 @@ main :-
         note: 'Clauses are tried in order and `!` (the cut) commits to the first match — Prolog\'s version of "stop looking". `forall/2` drives the enumeration where other languages write a loop.'
       },
       datalog: {
-        file: 'fizzbuzz.dl', effort: 4, expect: null,
+        file: 'fizzbuzz.dl', effort: 4,
+        expect: 'word.csv\n3\tFizz\n5\tBuzz\n6\tFizz\n9\tFizz\n10\tBuzz\n12\tFizz\n15\tFizzBuzz\n\nplain.csv\n1\n2\n4\n7\n8\n11\n13\n14',
         run: 'souffle fizzbuzz.dl',
         code: `.decl n(i: number)
 n(1).
@@ -1229,9 +1229,7 @@ let () =
       prolog: {
         file: 'functions.pl', effort: 3,
         run: 'swipl -q -g main -t halt functions.pl',
-        code: `:- initialization(main).
-
-add(A, B, R)      :- R is A + B.
+        code: `add(A, B, R)      :- R is A + B.
 square(X, R)      :- R is X * X.
 clamp(X, Lo, Hi, R) :- R is max(Lo, min(X, Hi)).
 
@@ -1244,20 +1242,21 @@ main :-
         note: 'The output is another argument, but this predicate uses is/2: both numeric inputs must already be known. add(A, B, 7) does not enumerate pairs. Relational arithmetic requires constraints such as CLP(FD) or an explicit generator.'
       },
       datalog: {
-        file: 'functions.dl', effort: 4, expect: null,
+        file: 'functions.dl', effort: 4,
+        expect: 'result.csv\nadd\t7\nsquare\t9\nclamp\t100',
         run: 'souffle functions.dl',
-        code: `.decl input(a: number, b: number, x: number, lo: number, hi: number)
-input(3, 4, 3, 0, 100).
+        code: `.decl args(a: number, b: number, x: number, lo: number, hi: number)
+args(3, 4, 150, 0, 100).
 
 // There are no functions: a result is a relation whose arguments are bound
 // by the values of the inputs.
 .decl result(operation: symbol, value: number)
-result("add", a + b)     :- input(a, b, _, _, _).
-result("square", x * x)  :- input(_, _, x, _, _).
-result("clamp", v)       :- input(_, _, x, lo, hi), v = max(lo, min(x, hi)).
+result("add", a + b)     :- args(a, b, _, _, _).
+result("square", x * x)  :- args(x, _, _, _, _).
+result("clamp", v)       :- args(_, _, x, lo, hi), v = max(lo, min(x, hi)).
 
 .output result`,
-        note: 'You cannot call anything. Each rule states a relation between inputs and an output, and the engine computes the whole set of solutions at once.'
+        note: 'Each rule derives a result row. Compare the square of 3 with the value of 150 clamped to the interval from 0 to 100.'
       }
     }
   }

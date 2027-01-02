@@ -314,10 +314,7 @@ main = do
     when (finished < 2) retry
 
   result <- readTVarIO total
-  putStrLn $ "total=" ++ show result
-
-threadDelay-ish :: IO ()
-threadDelay-ish = replicateM_ 1000 (return ())`,
+  putStrLn $ "total=" ++ show result`,
         expect: 'total=10',
         note: 'STM is the distinctive part: you write the atomic block without naming a lock, and the runtime retries it if another thread interferes. Composition — two atomic blocks combined into one — is not something a mutex can do.'
       },
@@ -832,9 +829,7 @@ let () =
       prolog: {
         file: 'graph.pl', effort: 1, 
         run: 'swipl -q -g main -t halt graph.pl',
-        code: `:- initialization(main).
-
-edge(a, b).
+        code: `edge(a, b).
 edge(b, c).
 edge(a, d).
 edge(d, e).
@@ -852,7 +847,8 @@ main :-
         note: 'Two clauses describe reachability; SWI-Prolog normally explores them depth first. findall plus sort collects and deduplicates results for this acyclic graph. Cyclic input needs tabling or an explicit visited set.'
       },
       datalog: {
-        file: 'graph.dl', effort: 1, expect: null,
+        file: 'graph.dl', effort: 1,
+        expect: 'reachable.csv\nb\nc\nd\ne',
         run: 'souffle graph.dl',
         code: `.decl edge(src: symbol, dst: symbol)
 edge("a", "b"). edge("b", "c"). edge("a", "d"). edge("d", "e").

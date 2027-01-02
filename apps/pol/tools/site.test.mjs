@@ -9,7 +9,8 @@
  * ------------------------------------------------------------------------- */
 
 import test from 'node:test';
-import { bloodCheck } from './blood-check.mjs';
+import os from 'node:os';
+import { bloodCheck, checkOutput, combineReports, fingerprint } from './output-check.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -130,6 +131,65 @@ test('the loaded corpus is the one the README describes: 16 languages, 13 tasks'
     assert.ok(t.prompt, `${t.id}: no prompt`);
     assert.ok(t.takeaway, `${t.id}: no takeaway`);
   }
+});
+
+test('every runnable card has current execution evidence, no scope note has a badge', () => {
+  const { W } = loadData();
+  const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
+  const report = {};
+  for (const lang of W.LANGUAGE_ORDER) {
+    const passed = tasks.filter(t => !t.snippets[lang].na).map(t => t.id);
+    report[lang] = { ...W.TOOLCHAINS[lang], passed };
+  }
+  const { verification, tools } = combineReports(tasks, W.LANGUAGE_ORDER, [report]);
+  assert.deepEqual(JSON.parse(JSON.stringify(W.TOOLCHAINS)), tools);
+  assert.deepEqual(JSON.parse(JSON.stringify(W.VERIFICATION)), verification);
+  assert.equal(Object.values(tools).reduce((total, t) => total + t.count, 0), 200);
+  assert.equal(tools.datalog.count, 9);
+  assert.equal(tools.prolog.count, 12);
+  assert.equal(tasks.flatMap(t => Object.values(t.snippets)).filter(s => s.na).length, 8);
+  for (const t of tasks) for (const s of Object.values(t.snippets)) {
+    if (!s.na) assert.ok(s.expect && s.run.includes(s.file), s.file);
+  }
+});
+
+test('incomplete, duplicate and stale language results cannot refresh badges', () => {
+  const { W } = loadData();
+  const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
+  const lang = 'prolog';
+  const passed = tasks.filter(t => !t.snippets[lang].na).map(t => t.id);
+  const result = { ...W.TOOLCHAINS[lang], passed };
+  const report = { [lang]: result };
+  assert.throws(() => combineReports(tasks, [lang, 'asm'], [report]), /Incomplete/);
+  assert.throws(() => combineReports(tasks, [lang], [report, report]), /duplicate language/);
+  assert.throws(() => combineReports(tasks, [lang], [{ [lang]: { ...result, passed: passed.slice(1) } }]), /passes/);
+  for (const key of ['file', 'run', 'code', 'expect']) {
+    const copy = structuredClone(tasks);
+    copy[0].snippets[lang][key] += 'x';
+    assert.notEqual(fingerprint(copy, lang).sha256, result.sha256);
+    assert.throws(() => combineReports(copy, [lang], [report]), /Stale/);
+  }
+});
+
+test('the output check rejects duplicate calls, trailing spaces and wrong or missing Soufflé data', t => {
+  checkOutput('prolog', 'once', 'once\n');
+  assert.throws(() => checkOutput('prolog', 'once', 'once\nonce\n'));
+  assert.throws(() => checkOutput('go', 'a', 'a \n'));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'pol-outputs-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const check = () => checkOutput('datalog', 'score.csv\na\t1\nb\t2\n\nsize.csv\n2', '', cwd);
+  const write = (name, body) => fs.writeFileSync(path.join(cwd, name + '.csv'), body + '\n');
+  write('score', 'b\t2\na\t1');
+  assert.throws(check, /missing output/);
+  write('size', '2');
+  check();
+  for (const wrong of ['a\t1', 'a\t1\nb\t2\nb\t2', 'a\t2\nb\t1', 'a 1\nb 2']) {
+    write('score', wrong);
+    assert.throws(check, /score\.csv/);
+  }
+  write('score', 'a\t1\nb\t2');
+  write('extra', 'x');
+  assert.throws(check, /Unexpected/);
 });
 
 test('Blood has a full example and matching compiler evidence for every task', () => {
@@ -346,7 +406,7 @@ test('Turkish copy covers every lesson and keeps inline code intact', () => {
   const translations = sandbox.window.POL_TR;
   const untouched = new Set(['id', 'name', 'family', 'code', 'file', 'run', 'expect',
     'helloCmd', 'url', 'langs', 'creator', 'key', 'COVERED_LANGUAGES', 'color',
-    'LANGUAGE_ORDER', 'verified', 'related', 'references', 'href', 'VERIFICATION', 'BLOOD_CHECK', 'LANGUAGE_BY_ID']);
+    'LANGUAGE_ORDER', 'related', 'references', 'href', 'VERIFICATION', 'TOOLCHAINS', 'BLOOD_CHECK', 'LANGUAGE_BY_ID']);
   const source = new Set();
   const inlineCode = s => s.match(/`[^`]+`/g) || [];
   function collect(data, field) {

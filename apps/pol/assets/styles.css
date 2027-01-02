@@ -356,8 +356,26 @@ pre.code > code { font-size: .93em; }
   max-width: 100%;
 }
 
+.tested-with { font-size: .75rem; margin: .55rem 0 0; color: var(--fg-soft); }
+.tool-list {
+  display: grid;
+  gap: .4rem 1.3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 1rem 0;
+}
+.tool-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem;
+  border-top: 1px solid var(--line-soft);
+  padding: .65rem .1rem;
+  align-items: center;
+}
+.tool-list small { grid-column: 1 / -1; color: var(--fg-soft); }
 .expect { margin-top: .6rem; }
 .expect pre {
+  tab-size: 6;
+  overflow-wrap: anywhere;
   margin: .2rem 0 0;
   padding: .45rem .6rem;
   background: var(--bg-code);

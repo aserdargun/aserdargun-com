@@ -29,8 +29,7 @@ window.LANGUAGES = [
     strengths: ['Total control over every byte and cycle', 'Shows what all other languages compile down to', 'The calling convention and ABI become visible rather than magical'],
     limits: ['Not portable: one dialect per CPU architecture, plus assembler syntax flavours', 'Low-level code needs explicit conventions for types, layout and structure; symbolic labels still provide names.', 'Even a bug as small as a wrong register makes the program silently incorrect'],
     notice: 'There is no `if` and no `while`. Control flow is a compare followed by a conditional branch to a label. Every language below is, at bottom, this.',
-    lineage: 'The oldest layer. Every other language in this list ends up here (or in a bytecode VM that ends up here).',
-    verified: 'native'
+    lineage: 'The oldest layer. Every other language in this list ends up here (or in a bytecode VM that ends up here).'
   },
   {
     id: 'c',
@@ -53,8 +52,7 @@ window.LANGUAGES = [
     strengths: ['The smallest mental model that still scales to real systems', 'Every other language has a way to call into C', 'Undefined behaviour teaches you what the machine actually guarantees'],
     limits: ['Unchecked pointer access and manual lifetime management can cause memory-safety bugs.', 'No namespaces, no generics, no modules worth the name', 'String handling is a pointer and a hope'],
     notice: 'C exposes addresses and object layout with few automatic safety checks. Performance still depends on the algorithm, compiler, platform and workload.',
-    lineage: 'Descends from BCPL/B; the direct ancestor of C++, Java, C#, Go, Rust and JavaScript syntax.',
-    verified: 'native'
+    lineage: 'Descends from BCPL/B; the direct ancestor of C++, Java, C#, Go, Rust and JavaScript syntax.'
   },
   {
     id: 'cpp',
@@ -77,8 +75,7 @@ window.LANGUAGES = [
     strengths: ['Abstraction with no runtime cost: a template costs what hand-written code costs', 'Deterministic destruction — the resource story is in the type system', 'Thirty-five years of libraries and total control over layout and performance'],
     limits: ['The largest surface area of any language here; nobody knows all of it', 'Undefined behaviour is still available everywhere, including in the standard library', 'Template error messages are a genre of horror'],
     notice: 'The central idea is not objects — it is that a user-defined type can behave exactly like a built-in one, at the same speed. std::vector and std::string are the proof.',
-    lineage: 'C + Simula 67. Influenced Java, C#, Rust (which deliberately went the other way on memory safety).',
-    verified: 'native'
+    lineage: 'C + Simula 67. Influenced Java, C#, Rust (which deliberately went the other way on memory safety).'
   },
   {
     id: 'rust',
@@ -101,8 +98,7 @@ window.LANGUAGES = [
     strengths: ['Safe ownership and borrowing prevent many use-after-free errors and data races', 'Cargo is arguably the best toolchain in this list', 'Zero-cost abstractions without a garbage collector'],
     limits: ['The borrow checker front-loads design cost and has a genuine learning cliff', 'Async Rust is complex and still evolving', 'Compile times and binary size are worse than C'],
     notice: 'The novelty is not syntax, it is that the compiler tracks who owns each value and when it dies. That single rule replaces the garbage collector and the malloc/free pair at once.',
-    lineage: 'C++ and ML family (pattern matching, sum types, traits ≈ type classes).',
-    verified: 'reviewed'
+    lineage: 'C++ and ML family (pattern matching, sum types, traits ≈ type classes).'
   },
   {
     id: 'blood',
@@ -125,8 +121,7 @@ window.LANGUAGES = [
     strengths: ['Read access is the default for parameters.', 'Service requirements and failure types are visible at the call boundary.', 'The compiler checks ownership and exhaustive matches.'],
     limits: ['Pre-alpha syntax and library APIs can change between releases.', 'A move can make later uses of a value invalid.', 'Even a short output program must account for I/O and possible failures.'],
     notice: 'Start with Hello World. Stdio names the service the function needs. IoError names a possible failure. In insertion sort, mut tells you that the caller’s vector will change.',
-    lineage: 'Compare Blood with Rust for ownership and with Go for concurrency. Check the actual argument markers and task lifetimes in each example.',
-    verified: 'native'
+    lineage: 'Compare Blood with Rust for ownership and with Go for concurrency. Check the actual argument markers and task lifetimes in each example.'
   },
   {
     id: 'go',
@@ -149,8 +144,7 @@ window.LANGUAGES = [
     strengths: ['A language small enough to learn completely in a week', 'Fast compiles and first-class cross-compilation', 'Goroutines make concurrent servers trivial to write and read'],
     limits: ['The type system is deliberately unsophisticated', 'Error handling is verbose by design', 'Nil pointer panics remain possible; the GC cannot always be tuned out'],
     notice: '`go f()` launches a goroutine scheduled by the runtime. Other languages also have concurrency syntax, including async/await in C#, Python, JavaScript and Rust.',
-    lineage: 'C syntax, CSP concepts from Hoare via Occam/Newsqueak, garbage collection from the managed camp.',
-    verified: 'reviewed'
+    lineage: 'C syntax, CSP concepts from Hoare via Occam/Newsqueak, garbage collection from the managed camp.'
   },
   {
     id: 'java',
@@ -173,8 +167,7 @@ window.LANGUAGES = [
     strengths: ['The JVM: a portable, heavily optimised runtime that hosts many other languages', 'Backwards compatibility taken more seriously than anywhere else', 'Virtual threads make blocking-style concurrent code scale'],
     limits: ['Verbose, and ceremony-heavy compared to Go or Python', 'Type erasure means generics are compile-time only', 'The GC and warm-up JIT make latency less predictable than C++ or Rust'],
     notice: 'Interfaces are the organising idea, and they are nominal: a class joins a type by declaring it. Go\'s interfaces are the same tool with the opposite rule — a deliberate split in design philosophy.',
-    lineage: 'C++ and Objective-C syntax with Simula\'s OO model; inspired C# and Kotlin.',
-    verified: 'reviewed'
+    lineage: 'C++ and Objective-C syntax with Simula\'s OO model; inspired C# and Kotlin.'
   },
   {
     id: 'csharp',
@@ -192,13 +185,12 @@ window.LANGUAGES = [
     concurrency: 'async / await over Task, the TPL for parallelism, channels, lock/Monitor, and PLINQ.',
     tooling: 'dotnet CLI, MSBuild, NuGet, Roslyn analyzers, Visual Studio, dotnet test',
     pkgManager: 'NuGet',
-    helloCmd: 'dotnet run',
+    helloCmd: 'dotnet run Program.cs',
     uses: '.NET web services, Windows and cross-platform desktop apps, Unity games, enterprise business software, Azure services.',
     strengths: ['LINQ brings functional composition into a mainstream OO language', 'Value types plus generics plus Span<T> let you control allocation', 'async/await is a language feature, not a library'],
     limits: ['Historically Windows-first; the modern story is portable but history lingers', 'Larger conceptual surface than Java', 'Startup and memory profile can be poor without care'],
     notice: '`var`-style inference, LINQ, async/await, pattern matching and records all live in one language, which is why it is the best single example of a *multi-paradigm managed* language.',
-    lineage: 'Java and C++ with ideas borrowed from ML, Haskell (LINQ queries are monad-ish) and Delphi (Hejlsberg\'s previous language).',
-    verified: 'reviewed'
+    lineage: 'Java and C++ with ideas borrowed from ML, Haskell (LINQ queries are monad-ish) and Delphi (Hejlsberg\'s previous language).'
   },
   {
     id: 'python',
@@ -221,8 +213,7 @@ window.LANGUAGES = [
     strengths: ['The largest ecosystem of any language in this list, especially for AI and data', 'Reads almost like pseudocode, which makes it a great notation for ideas', 'Easy to embed, extend and interface with C and Fortran'],
     limits: ['Slow compared to the compiled languages; heavy lifting happens in libraries written in C', 'Dynamic typing requires tests and, where useful, static analysis to catch errors before execution.', 'Packaging and dependency management have historically been painful'],
     notice: 'Indentation *is* the block structure. Whitespace is syntax, and readability is enforced by grammar rather than by convention.',
-    lineage: 'ABC, Modula-3 and C. Massive influence on the design of Julia, Mojo and modern teaching languages.',
-    verified: 'native'
+    lineage: 'ABC, Modula-3 and C. Massive influence on the design of Julia, Mojo and modern teaching languages.'
   },
   {
     id: 'js',
@@ -245,8 +236,7 @@ window.LANGUAGES = [
     strengths: ['Runs literally everywhere, with no installation and no compile step', 'Closures and first-class functions make callback-style and functional code natural', 'Enormous, fast-moving ecosystem'],
     limits: ['Weak typing and equality rules produce an endless supply of surprising behaviour', 'npm dependency trees are a security and maintenance hazard', 'Asynchronous code is easy to write and easy to lose track of'],
     notice: 'There is no class-based hierarchy at the bottom: objects inherit from other objects. `class` syntax, added in 2015, is a friendly wrapper over prototypes.',
-    lineage: 'Syntax from Java and C, functions-as-values from Scheme and Self\'s prototypes. TypeScript is its typed dialect.',
-    verified: 'native'
+    lineage: 'Syntax from Java and C, functions-as-values from Scheme and Self\'s prototypes. TypeScript is its typed dialect.'
   },
   {
     id: 'bash',
@@ -269,8 +259,7 @@ window.LANGUAGES = [
     strengths: ['Composes existing programs: a one-line pipeline can replace a page of Python', 'Always present on Unix-like systems; no build step, no runtime to install', 'Files, pipes, exit codes and signals are the native interfaces'],
     limits: ['Word splitting and quoting rules are a trap for the unwary; everything is a string', 'No data structures worth the name, no real type checking', 'Past a few hundred lines it becomes unmaintainable — the standard advice is to switch to Python'],
     notice: 'This is a *program that launches other programs*. `sort | uniq -c | sort -rn` is not a library call; the operating system is doing the work in separate processes.',
-    lineage: 'Bourne shell, with csh and ksh ideas. The reference for the whole "small tools composed by pipes" philosophy.',
-    verified: 'native'
+    lineage: 'Bourne shell, with csh and ksh ideas. The reference for the whole "small tools composed by pipes" philosophy.'
   },
   {
     id: 'sql',
@@ -293,8 +282,7 @@ window.LANGUAGES = [
     strengths: ['The same query works against rows, millions of rows or billions — only the plan changes', 'The optimiser does work for you that you would never do by hand', 'Set semantics: whole-table operations instead of loops'],
     limits: ['Not a general-purpose language; complex logic becomes awkward and dialect-specific', 'NULL three-valued logic surprises almost everyone at least once', 'Performance depends on the planner, so you must read EXPLAIN to understand your own program'],
     notice: 'There is no loop, no variable and no order in the base language. `SELECT` is a definition of a set, and the database is free to compute it any way it likes — which is exactly how Prolog and Datalog work too.',
-    lineage: 'Relational calculus and algebra; the practical sibling of Datalog and Prolog. Every query language since borrows from it.',
-    verified: 'native'
+    lineage: 'Relational calculus and algebra; the practical sibling of Datalog and Prolog. Every query language since borrows from it.'
   },
   {
     id: 'haskell',
@@ -317,8 +305,7 @@ window.LANGUAGES = [
     strengths: ['Effects are visible in the type: `f :: Int -> IO Int` cannot silently do I/O', 'Composability that imperative languages rarely reach — you build tiny transformations and combine them', 'The type system catches classes of bugs that other languages cannot express'],
     limits: ['Lazy evaluation makes memory and performance reasoning non-obvious', 'A small community and a steep learning curve around monads and type-level machinery', 'Compiler error messages can be long, though they have improved'],
     notice: 'Bindings are immutable. Writing x = x + 1 is legal recursive syntax, but demanding that value does not compute an increment; it fails to produce a value. Mutation requires an explicit effectful abstraction.',
-    lineage: 'Miranda and ML, with lazy evaluation theory and type classes. Influenced Rust traits, C# LINQ, Swift, and every mainstream language that added generics later.',
-    verified: 'reviewed'
+    lineage: 'Miranda and ML, with lazy evaluation theory and type classes. Influenced Rust traits, C# LINQ, Swift, and every mainstream language that added generics later.'
   },
   {
     id: 'ocaml',
@@ -341,8 +328,7 @@ window.LANGUAGES = [
     strengths: ['Sum types and pattern matching make data modelling precise and total', 'Native compilation without a VM: fast programs, fast builds', 'The module system (functors) is the most powerful abstraction tool in this list'],
     limits: ['Smaller ecosystem and community than the mainstream; opam is good but not cargo', 'Syntax and error messages take adjustment', 'Parallelism only became real in OCaml 5'],
     notice: 'Strict, not lazy: this is the pragmatic functional language. You get algebraic data types and inference without committing to purity or laziness.',
-    lineage: 'ML (Edinburgh LCF), with modules from Modula. Sibling of Standard ML, ancestor of F#, and an influence on Rust and Swift.',
-    verified: 'reviewed'
+    lineage: 'ML (Edinburgh LCF), with modules from Modula. Sibling of Standard ML, ancestor of F#, and an influence on Rust and Swift.'
   },
   {
     id: 'prolog',
@@ -365,8 +351,7 @@ window.LANGUAGES = [
     strengths: ['You state constraints and ask questions instead of writing search loops', 'Unification handles pattern matching, binding and search in one mechanism', 'Backtracking makes combinatorial search feel free'],
     limits: ['Performance and termination are hard to reason about — depth-first search can loop forever', 'Small ecosystem; tooling is modest compared to the mainstream', 'Debugging a non-terminating proof is unglamorous work'],
     notice: 'A predicate can be used in several directions: `append(A, B, [1,2,3])` splits a list just as happily as it concatenates one. Try that in C.',
-    lineage: 'First-order logic plus Kowalski\'s "Algorithm = Logic + Control". Ancestor of Datalog, Mercury, and constraint programming languages.',
-    verified: 'reviewed'
+    lineage: 'First-order logic plus Kowalski\'s "Algorithm = Logic + Control". Ancestor of Datalog, Mercury, and constraint programming languages.'
   },
   {
     id: 'datalog',
@@ -389,8 +374,7 @@ window.LANGUAGES = [
     strengths: ['Classical finite-domain rules give a terminating model for recursive queries', 'The whole program is a set of declarative rules — no loops, no state, no order', 'Engines can parallelise and incrementally maintain results for you'],
     limits: ['The relational core differs from general-purpose control flow; Soufflé extends it with arithmetic, records and functors.', 'Writing large programs is unusual; you usually generate Datalog from something else', 'Multiple syntaxes, and no single dominant implementation'],
     notice: 'Separate the relational core from the dialect: this app uses Soufflé, whose extensions go beyond classical function-free Datalog.',
-    lineage: 'Prolog minus function symbols, plus bottom-up evaluation and set semantics. Cousin of SQL: recursive CTEs in SQL are Datalog in disguise.',
-    verified: 'reviewed'
+    lineage: 'Prolog minus function symbols, plus bottom-up evaluation and set semantics. Cousin of SQL: recursive CTEs in SQL are Datalog in disguise.'
   }
 ];
 
