@@ -414,6 +414,7 @@ function validateLearningSystem(locale, html) {
       "dgm:practice-lab",
       "lha:practice-lab",
       "pdt:practice-lab",
+      "vla:practice-lab",
       "hex:practice-lab",
       "tfl:practice-lab",
       "arl:practice-lab",

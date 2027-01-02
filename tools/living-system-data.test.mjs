@@ -597,6 +597,7 @@ test("loads and validates the committed canonical manifest", async () => {
     prh: ["lab", "Platonic Representation Theorem", "https://aserdargun.com/prh/"],
     tsf: ["lab", "TSF — Time Series Foundation Models Lab", "https://aserdargun.com/tsf/"],
     dgm: ["lab", "Darwin Gödel Machine", "https://aserdargun.com/dgm/"],
+    vla: ["lab", "VLA — Vision-Language-Action Lab", "https://aserdargun.com/vla/"],
     lha: ["lab", "LHA — Long-Horizon Agents Lab", "https://aserdargun.com/lha/"],
     rlv: ["lab", "RLV — Reinforcement Learning with Verifiable Rewards Lab", "https://aserdargun.com/rlv/"],
     rsi: ["lab", "Recursive Self-Improvement", "https://aserdargun.com/rsi/"],

@@ -22,7 +22,7 @@ test("the public application contract keeps verification, research, and release 
   const data = await readData();
 
   // Educational and design applications assert no research cutoff of their own.
-  for (const application of data.applications.filter(({ code }) => !["cpu", "rtx", "swi", "ant", "bee", "gex", "wml", "pdt", "hex", "tfl", "arl", "lha", "adp", "dcl", "pol", "dtr", "tsf", "dpl", "cul", "aos", "mem", "agr", "vis", "cvl", "ilm"].includes(code))) {
+  for (const application of data.applications.filter(({ code }) => !["cpu", "rtx", "swi", "ant", "bee", "gex", "wml", "pdt", "vla", "hex", "tfl", "arl", "lha", "adp", "dcl", "pol", "dtr", "tsf", "dpl", "cul", "aos", "mem", "agr", "vis", "cvl", "ilm"].includes(code))) {
     assert.match(application.researchCutoff, /^\d{4}-\d{2}-\d{2}$/, `${application.code} research cutoff`);
     assert.match(application.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${application.code} verification date`);
     assert.ok(new Date(application.lastVerified) <= today, `${application.code} verification must not be in the future`);
@@ -215,7 +215,7 @@ test("companion learning apps connect to their research parents across both loca
   const data = await readData();
   const { renderPracticeLabs } = await import("./render-living-system.mjs");
   const { renderLearningDiagram } = await import("./learning-diagram.mjs");
-  for (const [parentCode, code, layer] of [["gpu", "gex", "foundation"], ["wfm", "wml", "physical-ai"], ["itl", "pdt", "physical-ai"], ["eng", "hex", "physical-ai"]]) {
+  for (const [parentCode, code, layer] of [["gpu", "gex", "foundation"], ["wfm", "wml", "physical-ai"], ["itl", "pdt", "physical-ai"], ["eng", "vla", "physical-ai"], ["eng", "hex", "physical-ai"]]) {
     const app = data.applications.find((app) => app.code === code);
     const parent = data.applications.find((app) => app.code === parentCode);
     // Ownership is the first upstream link; a knowledge bank in another lane may

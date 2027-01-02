@@ -15,7 +15,7 @@ supports pinch zoom. The site footer follows the selected view directly.
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,
   credentials, and future direction.
-- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / ARL / LHA / WML / PDT / DTR / TSF / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
+- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / ARL / LHA / WML / PDT / DTR / TSF / VLA / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
 - `/applications/` and `/tr/applications/` contain the complete application map,
   localized search, layer filters, and expandable evidence and knowledge links.
 - `/now/` and `/tr/now/` retain dated current work; the historical snapshots keep
@@ -324,6 +324,11 @@ and the DTR twin. Switch the target to rescore the same forecasts or open
 to see a change in the lowest-error method. WFM and EVL connect the
 experiment to model assumptions and evaluation. Optional `searchTerms`
 in the catalog extend both the bilingual app search and shared navigation.
+
+[VLA](apps/vla/) connects CVL and WML to HEX under ENG. The virtual robot
+inspects two P-101 gauges in [Turkish](https://aserdargun.com/vla/?lang=tr)
+or [English](https://aserdargun.com/vla/?lang=en). Its synthetic observations,
+decision rules and separate target and pressure scores run in the browser.
 
 ## Navigation and application language
 

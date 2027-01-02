@@ -14,7 +14,7 @@ APPLE = {'price-'+m+'-mac-studio-base': 'https://www.apple.com/'+prefix+'shop/bu
          for m,prefix in [('us',''),('de','de/'),('tr','tr/')]}
 ROUTER = 'https://openrouter.ai/api/v1/models'
 
-FIXED = set('cpu aos pol ant bee pdt cvl ilm lha'.split())
+FIXED = set('cpu aos pol ant bee pdt cvl ilm lha vla'.split())
 REPOS = {
     'llm':'ollama/ollama mlc-ai/mlc-llm openvinotoolkit/openvino.genai triton-inference-server/server pytorch/executorch InternLM/lmdeploy',
     'usl':'unslothai/unsloth', 'cul':'microsoft/playwright',

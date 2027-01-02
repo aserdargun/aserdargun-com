@@ -32,7 +32,7 @@ jobs:
         codes:
           - 'aia adp ant arl cul rtx rlv lha'
           - 'bee agr aos dtr mem vis prh rsi dgm tsf'
-          - 'itl cld cvl dpl eng hex'
+          - 'itl cld cvl dpl eng hex vla'
           - 'swi cpu ctx dcl hns llm'
           - 'usl evl gex lcl pdt pol bld'
           - 'gpu tfl wml ilm sec wfm'

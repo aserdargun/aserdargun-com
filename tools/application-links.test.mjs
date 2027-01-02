@@ -13,7 +13,7 @@ test('every diagram and catalog application has an explicit language route', () 
 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/?lang=tr'],
-    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'tsf', 'lha', 'rlv'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
+    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'tsf', 'lha', 'rlv', 'vla'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {
@@ -81,5 +81,39 @@ test('LHA connects both agent views, the catalog and the handover path in both l
     assert.ok(row?.includes(href) && row.includes('data-app-parent="hns"'));
     for (const phrase of ['vardiya','uzun süreli görev','long horizon','shift handover']) assert.ok(row.includes(phrase));
     for (const path of ['journey/', 'memory/']) assert.ok((await load(path)).includes(href));
+  }
+});
+
+test('VLA connects both robotics views, the vision chain and the bilingual directory without an EVL hit', async () => {
+  const byCode = code => applications.find(app => app.code === code);
+  const lab = byCode('vla');
+  assert.equal(lab.parentApp, 'eng');
+  assert.equal(lab.portfolioLayer, 'physical-ai');
+  for (const [from, to] of [['cvl','wml'], ['wml','vla'], ['cvl','vla'], ['pdt','vla'], ['vla','hex']]) {
+    assert.ok(byCode(from).downstreamApps.includes(to));
+    assert.ok(byCode(to).upstreamApps.includes(from));
+  }
+  for (const locale of ['en', 'tr']) {
+    const prefix = locale === 'tr' ? 'tr/' : '';
+    const load = folder => readFile(new URL('../'+prefix+folder+'index.html', import.meta.url), 'utf8');
+    const href = 'href="' + applicationUrl(lab, locale) + '"';
+    const home = await load('');
+    for (const view of ['learning', 'flow']) {
+      const links = home.match(new RegExp('<a [^>]*data-'+view+'-app="vla"[^>]*>', 'g'));
+      assert.equal(links?.length, 1);
+      assert.ok(links[0].includes(href) && links[0].includes('data-learning-parent="eng"'));
+    }
+    assert.match(home, /data-topic="twins"(?:(?!data-topic=)[\s\S])*data-learning-app="vla"/);
+    const table = await load('applications/');
+    const rows = [...table.matchAll(/<tr [^>]*data-app-code="(\w+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+    // Match textContent semantics, including hidden search aliases and no implicit
+    // space at cell boundaries. "evl" followed directly by "AI" used to match.
+    const hits = rows.filter(([, , markup]) => /vla/i.test(markup.replace(/<[^>]+>/g, '')));
+    assert.deepEqual(hits.map(([, code]) => code), ['vla']);
+    assert.ok(hits[0][2].includes(href));
+    for (const term of ['vision language action','görme dil eylem','manometre','sanal robot']) {
+      assert.ok(hits[0][2].includes(term));
+    }
+    for (const folder of ['journey/', 'memory/']) assert.ok((await load(folder)).includes(href));
   }
 });

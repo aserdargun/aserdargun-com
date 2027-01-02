@@ -1,12 +1,12 @@
 # AI Learning System — Serdar Gündoğdu
 
-> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 44 applications, including a learning game below the last lane.
+> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 45 applications, including a learning game below the last lane.
 
 ## Start here
 - [System overview](https://aserdargun.com/): Selected engineering projects, an eight-branch mind map and the nine-stage learning flow.
 - [About Serdar](https://aserdargun.com/about/): From steel pipe production to power generation and local AI. The interactive bearing-temperature example uses synthetic data and is not a plant result.
 - [Journey](https://aserdargun.com/journey/): Learning path, six detailed stages, and the physical AI horizon with colony, world-model, pump-twin, digital-triplet, and humanoid learning laboratories.
-- [Application Map](https://aserdargun.com/applications/): Search 44 applications by topic and layer; inspect research, verification and release evidence.
+- [Application Map](https://aserdargun.com/applications/): Search 45 applications by topic and layer; inspect research, verification and release evidence.
 - [Now](https://aserdargun.com/now/): Dated work and planned direction. Read its date before describing an item as current.
 - [Knowledge](https://aserdargun.com/memory/): Authored public research notes and decisions with sources.
 - [Portfolio registry](https://aserdargun.com/portfolio.json): Structured public application identities and relationships.
@@ -69,6 +69,7 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 - [DTR — Digital Triplet Laboratory](https://aserdargun.com/dtr/): ITL companion with six synthetic pumping scenarios, independent twin experiments, human approval, prediction–outcome comparison and JSON records. Browser-only rules; no LLM, field telemetry or machine control.
 - [TSF — Time Series Foundation Models Lab](https://aserdargun.com/tsf/): ITL companion comparing stored Chronos-Bolt Tiny medians, persistence and a DTR digital twin on 400 synthetic P-101 runs. Switch between sensor and process targets and recompute MAE in the browser.
 - [ENG — Open Humanoid Engineering](https://aserdargun.com/eng/): Bilingual manifesto for the long-term humanoid engineering direction.
+- [VLA — Vision-Language-Action Lab](https://aserdargun.com/vla/?lang=en) · [Türkçe](https://aserdargun.com/vla/?lang=tr) — Compare two rule-based robot strategies on the same synthetic P-101 image. Grade gauge identity, dial reading and extra observations independently.
 - [HEX — Humanoid Engineering Explorer](https://aserdargun.com/hex/): ENG companion for humanoid anatomy, joints, sensors, and illustrative kinematics.
 - [VIS — Computer Vision Knowledge Bank](https://aserdargun.com/vis/): the computer-vision knowledge bank in the foundation lane, beside GPU and LLM and derived by the AIA architect lane. Seven perception layers, each naming what it is not for and each bound to a primary source, beside a deterministic laboratory that measures the same ideas against a per-pixel answer key. The knowledge bank explains and cites; the laboratory measures. Classical operators, a CNN trained at runtime on a pool that excludes the evaluated scene, monocular depth cues and optical flow, on a CPU path by default and an honestly probed WebGPU path when available. Fully synthetic; no real camera, pretrained model, backend or account.
 

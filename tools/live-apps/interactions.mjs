@@ -190,6 +190,29 @@ export const actions = {
   rtx: lesson("02 Grace CPU", "02 Grace CPU", /Yirmi çekirdek|Twenty cores/i),
   sec: route("/sec/:lang/threats"),
   swi: route("/swi/:lang/atlas/"),
+  vla: async (page, lang) => {
+    const nav = page.locator("aserdargun-nav");
+    await nav.locator("button").click();
+    const query = nav.getByRole("searchbox");
+    for (const term of ["VLA", "vision language action", "görme dil eylem", "manometre", "sanal robot"]) {
+      await query.fill(term);
+      await expect(nav.locator('.list a[href="/vla/?lang=' + lang + '"]')).toBeVisible();
+      if (term === "VLA") await expect(nav.locator(".list a:visible")).toHaveCount(1);
+    }
+    await query.press("Escape");
+    await page.getByRole("switch").click();
+    const next = page.locator(".console .primary");
+    await next.click();
+    await expect(page.locator(".viewer .camera")).toHaveAttribute("data-camera", "side");
+    await next.click();
+    await next.click();
+    await expect(page.locator(".viewer .camera")).toHaveAttribute("data-focus", "B");
+    await next.click();
+    await next.click();
+    await expect(page.locator("[data-run=you] td")).toHaveText(lang === "tr"
+      ? ["B · doğru", "2,8 bar · doğru", "1", "1"]
+      : ["B · correct", "2.8 bar · correct", "1", "1"]);
+  },
   tsf: async (page, lang) => {
     const nav = page.locator("aserdargun-nav");
     await nav.locator("button").click();

@@ -137,6 +137,7 @@ async function createSiteFixture() {
   await mkdir(path.join(fixtureDir, "now"));
   // Reuse the historical fixture normalization, including evidence and relationships.
   const fixtureData = await readFixtureData();
+  await writeFile(path.join(fixtureDir, "llms.txt"), "Search 0 applications");
   await writeFile(path.join(fixtureDir, "data", "living-system.json"), JSON.stringify(fixtureData));
   await writeFile(path.join(fixtureDir, "index.html"), homeDocument());
   await writeFile(path.join(fixtureDir, "tr", "index.html"), homeDocument());
@@ -1540,6 +1541,8 @@ test("check mode reports stale files without writing the fixture", async () => {
   });
   assert.equal(generate.status, 0, generate.stderr);
 
+  const count = (await readFixtureData()).applications.length;
+  assert.equal(await readFile(path.join(fixtureDir, "llms.txt"), "utf8"), "Search " + count + " applications");
   const stalePath = path.join(fixtureDir, "index.html");
   await writeFile(stalePath, (await readFile(stalePath, "utf8")).replace("AI Ecosystem Atlas", "XI Ecosystem Atlas"));
   const paths = ["index.html", "tr/index.html", "now/index.html", "tr/now/index.html", "memory/index.html", "tr/memory/index.html"];

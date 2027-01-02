@@ -411,6 +411,25 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "vla": {
+    "title": {
+      "en": "VLA — Vision-Language-Action Lab",
+      "tr": "VLA — Görme, Dil ve Eylem Laboratuvarı"
+    },
+    "searchTerms": [
+      "vision language action",
+      "görme dil eylem",
+      "manometre",
+      "sanal robot",
+      "pressure gauge",
+      "virtual robot",
+      "P-101"
+    ],
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "hex": {
     "title": {
       "en": "Humanoid Engineering Explorer",

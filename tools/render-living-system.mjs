@@ -402,7 +402,8 @@ export function renderApplicationMap({ locale, data, today, page }) {
         : `${application.claimCount} ${label(locale, application.claimCount === 1 ? "claim" : "claims", application.claimCount === 1 ? "iddia" : "iddia")}`,
     ].filter(Boolean);
     const evidenceScale = evidenceCounts.length === 0 ? "" : `                  <div><dt>${label(locale, "Evidence", "Kanıt")}</dt><dd>${evidenceCounts.join(" · ")}</dd></div>`;
-    // The catalog search indexes row text, including hidden aliases in either language.
+    // textContent joins adjacent tags. Keep spaces between searchable fields,
+    // otherwise the EVL code and its “AI …” title accidentally contain “VLA”.
     const searchTerms = sourceApplication.searchTerms;
     const applicationDetails = [
       searchTerms ? `                <span hidden>${escapeHtml([application.name[locale === "en" ? "tr" : "en"], ...searchTerms].join(" "))}</span>` : "",
@@ -416,7 +417,7 @@ export function renderApplicationMap({ locale, data, today, page }) {
       nextDirection,
       relatedMemory,
     ].filter(Boolean).join("\n");
-    return `              <tr${rowClass}><th scope="row">${application.code === "dcl" ? '<span class="app-child-marker" aria-hidden="true">|-</span>' : ""}<img class="app-symbol" src="/icons/apps/${escapeHtml(application.code)}.svg" width="26" height="26" loading="lazy" alt=""><code>${escapeHtml(application.code)}</code></th><td>${ownership}<strong>${title}</strong><span>${applicationSummary}</span>${status}\n<details class="app-evidence"><summary>${label(locale, "Evidence & related knowledge", "Kanıt ve ilgili bilgi")}</summary>${applicationDetails}</details></td><td><a href="${repository}" target="_blank" rel="noreferrer">${applicationLinkIcon("github")}<code>${repositoryName}</code> <span aria-hidden="true">↗</span></a></td><td><a href="${address}" target="_blank" rel="noreferrer">${applicationLinkIcon("web")}${domain} <span aria-hidden="true">↗</span></a></td></tr>`;
+    return `              <tr${rowClass}><th scope="row">${application.code === "dcl" ? '<span class="app-child-marker" aria-hidden="true">|-</span>' : ""}<img class="app-symbol" src="/icons/apps/${escapeHtml(application.code)}.svg" width="26" height="26" loading="lazy" alt=""><code>${escapeHtml(application.code)}</code></th> <td>${ownership} <strong>${title}</strong> <span>${applicationSummary}</span> ${status}\n<details class="app-evidence"><summary>${label(locale, "Evidence & related knowledge", "Kanıt ve ilgili bilgi")}</summary>${applicationDetails}</details></td> <td><a href="${repository}" target="_blank" rel="noreferrer">${applicationLinkIcon("github")}<code>${repositoryName}</code> <span aria-hidden="true">↗</span></a></td> <td><a href="${address}" target="_blank" rel="noreferrer">${applicationLinkIcon("web")}${domain} <span aria-hidden="true">↗</span></a></td></tr>`;
   });
 
   return [
@@ -849,6 +850,12 @@ async function runCli() {
   const rootDir = process.cwd();
   const data = await loadLivingSystemData(path.join(rootDir, "data", "living-system.json"));
   const documents = await renderSite({ rootDir, data, today });
+  const guide = await readFile(path.join(rootDir, "llms.txt"), "utf8");
+  documents.push({
+    relativePath: "llms.txt",
+    html: guide,
+    output: guide.replace(/(learning map with |Search )\d+(?= applications\b)/g, (_, prefix) => prefix + data.applications.length),
+  });
   const stale = documents.filter((document) => document.html !== document.output);
 
   if (check) {
