@@ -327,7 +327,7 @@ const LANE_CONTENT = [
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],
   ["PHYSICAL AI", ["wfm", "wml", "jpa", "prh", "swi", "ant", "bee"], ["wfm", "swi"]],
-  ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr"], ["itl"]],
+  ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr", "tsf"], ["itl"]],
   ["EMBODIED AI", ["eng", "hex"], ["eng"]],
   ["LEARNING GAME", ["ilm"], []],
 ];

@@ -30,7 +30,7 @@ const APPLICATION_KEYS = new Set([
   "guidingQuestion", "repository", "address", "updatedAt", "relatedMemoryIds", "nextDirection",
   "statusLabel", "languages", "researchCutoff", "lastVerified", "lastReleased", "releaseSha",
   "sourceCount", "claimCount", "evidencePolicy", "upstreamApps", "downstreamApps", "tracks",
-  "entityIds", "portfolioLayer", "focusState", "parentApp", "sharedParentApps", "diagramLabel",
+  "entityIds", "portfolioLayer", "focusState", "parentApp", "sharedParentApps", "diagramLabel", "searchTerms",
 ]);
 const NOW_KEYS = new Set(["updatedAt", "week", "items"]);
 const NOW_ITEM_KEYS = new Set(["id", "timeframe", "title", "summary", "tags"]);
@@ -233,6 +233,7 @@ function isStructurallyValidPrivateApplication(application, today) {
     && (application.sourceCount === undefined || application.sourceCount === null || (Number.isInteger(application.sourceCount) && application.sourceCount >= 0))
     && (application.claimCount === undefined || application.claimCount === null || (Number.isInteger(application.claimCount) && application.claimCount >= 0))
     && (application.evidencePolicy === undefined || (typeof application.evidencePolicy === "string" && application.evidencePolicy.trim() !== ""))
+    && (application.searchTerms === undefined || isUniqueArrayOf(application.searchTerms, (term) => typeof term === "string" && term.trim() !== ""))
     && (application.tracks === undefined || isUniqueArrayOf(application.tracks, (track) => typeof track === "string" && track.trim() !== ""))
     && (application.entityIds === undefined || isUniqueArrayOf(application.entityIds, (id) => typeof id === "string" && /^entity:[a-z0-9-]+$/.test(id))
       && application.entityIds.every((id) => !id.endsWith("-public") && !id.endsWith("-public-snapshot"))
@@ -391,6 +392,7 @@ function isStructurallyValidPublicApplication(application, today) {
     && (application.evidencePolicy === undefined || (typeof application.evidencePolicy === "string" && application.evidencePolicy.trim() !== ""))
     && (application.upstreamApps === undefined || isUniqueArrayOf(application.upstreamApps, (code) => typeof code === "string" && APPLICATION_CODE_PATTERN.test(code)))
     && (application.downstreamApps === undefined || isUniqueArrayOf(application.downstreamApps, (code) => typeof code === "string" && APPLICATION_CODE_PATTERN.test(code)))
+    && (application.searchTerms === undefined || isUniqueArrayOf(application.searchTerms, (term) => typeof term === "string" && term.trim() !== ""))
     && (application.tracks === undefined || isUniqueArrayOf(application.tracks, (track) => typeof track === "string" && track.trim() !== ""))
     && (application.entityIds === undefined || isUniqueArrayOf(application.entityIds, (id) => typeof id === "string" && /^entity:[a-z0-9-]+$/.test(id)))
     && (application.portfolioLayer === undefined || PORTFOLIO_LAYERS.has(application.portfolioLayer))
@@ -545,6 +547,7 @@ function validateApplications(applications, errors, today, trustedApplicationCod
         }
       }
     }
+    if (application.searchTerms !== undefined) validateUniqueStringArray(application.searchTerms, `${label}.searchTerms`, errors);
     if (application.tracks !== undefined) validateUniqueStringArray(application.tracks, `${label}.tracks`, errors);
     if (application.entityIds !== undefined) {
       validateUniqueStringArray(application.entityIds, `${label}.entityIds`, errors, (id) => /^entity:[a-z0-9-]+$/.test(id));

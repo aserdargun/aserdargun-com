@@ -653,6 +653,7 @@ for (const document of routes.filter(({ route }) => route === "/" || route === "
       ["https://aserdargun.com/aos/", "AOS"],
       ["https://aserdargun.com/mem/", "MEM"],
       ["https://aserdargun.com/dtr/", "DTR"],
+      ["https://aserdargun.com/tsf/", "TSF"],
       ["https://aserdargun.com/agr/", "AGR"],
       ["https://aserdargun.com/vis/", "VIS"],
       ["https://aserdargun.com/cvl/", "CVL"],

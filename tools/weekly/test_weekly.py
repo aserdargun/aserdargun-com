@@ -26,6 +26,7 @@ class WeeklyTests(unittest.TestCase):
         self.assertIn('https://arxiv.org/abs/2308.00352',urls('swi','paper'))
         self.assertIn('https://api.github.com/repos/mitre-atlas/atlas-data/releases/latest',urls('sec','release'))
         self.assertEqual(urls('bld','release'),{'https://api.github.com/repos/anomalyco/blood/releases/latest'})
+        self.assertEqual(urls('tsf','model'),{'https://huggingface.co/api/models/amazon/chronos-bolt-tiny'})
         self.assertIn('https://blood-lang.org/',urls('bld','document'))
         self.assertNotIn('https://github.com/facebookresearch/',rules)
 

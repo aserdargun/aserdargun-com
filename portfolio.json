@@ -593,6 +593,7 @@
       ],
       "downstreamApps": [
         "cld",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -949,6 +950,7 @@
         "wml",
         "jpa",
         "prh",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1155,6 +1157,7 @@
         "eng",
         "pdt",
         "dtr",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1389,7 +1392,7 @@
       "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/lha",
       "lastVerified": "2027-01-02",
       "lastReleased": "2027-01-02",
-      "releaseSha": "c309c1f3a668e1a67ec643b597576860b1d99a2d",
+      "releaseSha": "c50764fa3be7c5e7524c7b61c73faeeed5b9706e",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "deterministic-synthetic-simulation",
@@ -1779,6 +1782,7 @@
         "itl"
       ],
       "downstreamApps": [
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1786,6 +1790,55 @@
         "pumps",
         "synthetic-experiments",
         "human-approval"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active"
+    },
+    {
+      "code": "tsf",
+      "parentApp": "itl",
+      "name": {
+        "en": "TSF — Time Series Foundation Models Lab",
+        "tr": "TSF — Zaman Serisi Temel Modelleri Laboratuvarı"
+      },
+      "shortName": "TSF",
+      "description": {
+        "en": "Score stored Chronos-Bolt Tiny forecasts, the last reading and the DTR twin on 400 synthetic P-101 runs. Switch between sensor readings and simulated flow to see when the best method changes.",
+        "tr": "400 sentetik P-101 koşusunda kayıtlı Chronos-Bolt Tiny tahminlerini, son ölçümü ve DTR ikizini karşılaştır. Hedefi sensör okumasından simüle edilen debiye çevir ve en iyi yöntemin ne zaman değiştiğini gör."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic experiment",
+        "tr": "Yayında · Sentetik deney"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/tsf/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/tsf",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "8e9307d1bda6ccbf35faf2cb655371846ce70f76",
+      "sourceCount": 2,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "itl",
+        "pdt",
+        "dtr",
+        "wfm",
+        "evl"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "time-series",
+        "foundation-models",
+        "forecasting",
+        "digital-twins",
+        "evaluation"
       ],
       "entityIds": [],
       "portfolioLayer": "physical-ai",
@@ -1825,6 +1878,7 @@
         "itl"
       ],
       "downstreamApps": [
+        "tsf",
         "ilm"
       ],
       "tracks": [

@@ -15,7 +15,7 @@ supports pinch zoom. The site footer follows the selected view directly.
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,
   credentials, and future direction.
-- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / TFL / ARL / WML / PDT / DTR / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
+- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / TFL / ARL / LHA / WML / PDT / DTR / TSF / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
 - `/applications/` and `/tr/applications/` contain the complete application map,
   localized search, layer filters, and expandable evidence and knowledge links.
 - `/now/` and `/tr/now/` retain dated current work; the historical snapshots keep
@@ -109,7 +109,7 @@ layer and keep research, verification, and release dates separate.
 the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
-MEM under CTX, POL under GPU, and DTR under ITL alongside PDT. The registered
+MEM under CTX, POL under GPU, and PDT, DTR and TSF under ITL. The registered
 catalog and the diagram must contain the same applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
@@ -315,6 +315,14 @@ Its six synthetic scenarios, independent twin, explicit human approval and JSON
 records are browser-only learning tools. ITL ownership and the PDT relationship
 describe learning context, not shared state, field connectivity or ILS adoption.
 The release catalog records the monorepo source revision for DTR and links to its public source under `apps/dtr`.
+
+[TSF](apps/tsf/) follows PDT and DTR on the twins path. Its 400 synthetic
+P-101 runs pair stored Chronos-Bolt Tiny forecasts with a simple baseline
+and the DTR twin. Switch the target to rescore the same forecasts or open
+[run 45](https://aserdargun.com/tsf/?lang=en&scenario=mismatch&seed=45)
+to see a change in the lowest-error method. WFM and EVL connect the
+experiment to model assumptions and evaluation. Optional `searchTerms`
+in the catalog extend both the bilingual app search and shared navigation.
 
 ## Navigation and application language
 

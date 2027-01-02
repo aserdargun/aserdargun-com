@@ -595,6 +595,7 @@ test("loads and validates the committed canonical manifest", async () => {
   const expectedCanonicalApplications = {
     bld: ["lab", "Blood Programming Language", "https://aserdargun.com/bld/"],
     prh: ["lab", "Platonic Representation Theorem", "https://aserdargun.com/prh/"],
+    tsf: ["lab", "TSF — Time Series Foundation Models Lab", "https://aserdargun.com/tsf/"],
     dgm: ["lab", "Darwin Gödel Machine", "https://aserdargun.com/dgm/"],
     lha: ["lab", "LHA — Long-Horizon Agents Lab", "https://aserdargun.com/lha/"],
     rsi: ["lab", "Recursive Self-Improvement", "https://aserdargun.com/rsi/"],

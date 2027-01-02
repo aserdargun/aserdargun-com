@@ -122,11 +122,11 @@ function setup(code) {
       Number(b === code) - Number(a === code) || a.localeCompare(b));
     list.replaceChildren();
     for (const id of ids) {
-      const { title, entry } = directory[id];
+      const { title, entry, searchTerms = [] } = directory[id];
       const link = document.createElement("a");
       link.href = "/" + id + entry[language];
       if (id === code) link.setAttribute("aria-current", "page");
-      link.dataset.search = fold([id, title.en, title.tr, directory[id].aliases ?? ""].join(" "));
+      link.dataset.search = fold([id, title.en, title.tr, ...searchTerms].join(" "));
       link.innerHTML = '<img width="34" height="34" alt=""><span><strong></strong><span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
       link.querySelector("img").src = icon(id);
       link.querySelector("strong").textContent = id.toUpperCase();

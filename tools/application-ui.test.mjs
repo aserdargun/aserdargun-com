@@ -36,6 +36,7 @@ test("the directory, glyphs and home-screen icons cover exactly the public catal
 
 test("changing language preserves lesson routes, selections and fragments", () => {
   for (const [code, en, tr] of [
+    ["tsf", "/tsf/?lang=en&seed=45&scenario=mismatch", "/tsf/?lang=tr&seed=45&scenario=mismatch"],
     ["dgm", "/dgm/?lang=en#archive", "/dgm/?lang=tr#archive"],
     ["lha", "/lha/?lang=en#log", "/lha/?lang=tr#log"],
     ["bld", "/bld/?lang=en#ownership", "/bld/?lang=tr#ownership"],

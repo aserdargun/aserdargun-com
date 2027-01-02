@@ -22,7 +22,7 @@ test("the public application contract keeps verification, research, and release 
   const data = await readData();
 
   // Educational and design applications assert no research cutoff of their own.
-  for (const application of data.applications.filter(({ code }) => !["cpu", "rtx", "swi", "ant", "bee", "gex", "wml", "pdt", "hex", "tfl", "arl", "lha", "adp", "dcl", "pol", "dtr", "dpl", "cul", "aos", "mem", "agr", "vis", "cvl", "ilm"].includes(code))) {
+  for (const application of data.applications.filter(({ code }) => !["cpu", "rtx", "swi", "ant", "bee", "gex", "wml", "pdt", "hex", "tfl", "arl", "lha", "adp", "dcl", "pol", "dtr", "tsf", "dpl", "cul", "aos", "mem", "agr", "vis", "cvl", "ilm"].includes(code))) {
     assert.match(application.researchCutoff, /^\d{4}-\d{2}-\d{2}$/, `${application.code} research cutoff`);
     assert.match(application.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${application.code} verification date`);
     assert.ok(new Date(application.lastVerified) <= today, `${application.code} verification must not be in the future`);
@@ -299,6 +299,31 @@ test("DTR is registered once under ITL across the registry, catalog and learning
     assert.ok(row.includes(app.summary[locale]));
     const journey = await readFile(path.join(rootDir, prefix, "journey/index.html"), "utf8");
     assert.match(journey, /data-practice-lab="dtr" data-learning-parent="itl"/);
+    assert.ok(journey.includes(app.guidingQuestion[locale]));
+  }
+});
+
+test("TSF links the P-101 family to forecasting and evaluation on both paths", async () => {
+  const data = await readData();
+  const app = data.applications.find(({ code }) => code === "tsf");
+  assert.equal(app.parentApp, "itl");
+  assert.equal(app.portfolioLayer, "physical-ai");
+  assert.equal(app.researchCutoff, undefined);
+  assert.deepEqual(app.upstreamApps, ["itl", "pdt", "dtr", "wfm", "evl"]);
+  for (const locale of ["en", "tr"]) {
+    const prefix = locale === "tr" ? "tr/" : "";
+    const url = applicationUrl(app, locale);
+    const [home, catalog, journey] = await Promise.all(["", "applications/", "journey/"].map(section =>
+      readFile(path.join(rootDir, prefix, section, "index.html"), "utf8")));
+    assert.match(home, /data-trail="pdt dtr tsf"/);
+    for (const attribute of ["data-learning-app", "data-flow-app"]) {
+      const link = home.match(new RegExp('<a [^>]*' + attribute + '="tsf"[^>]*>'))?.[0];
+      assert.ok(link?.includes('href="' + url + '"') && link.includes('data-learning-parent="itl"'));
+    }
+    const row = catalog.match(/<tr[^>]*data-app-code="tsf"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? "";
+    for (const term of ["TSF", "P-101", "Zaman Serisi", "Time Series", "Chronos"]) assert.ok(row.includes(term));
+    assert.ok(row.includes('href="' + url + '"'));
+    assert.match(journey, /data-practice-lab="tsf" data-learning-parent="itl"/);
     assert.ok(journey.includes(app.guidingQuestion[locale]));
   }
 });

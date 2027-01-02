@@ -275,11 +275,16 @@ export const directory = {
       "en": "LHA — Long-Horizon Agents Lab",
       "tr": "LHA — Uzun Süreli Ajan Görevleri Laboratuvarı"
     },
+    "searchTerms": [
+      "vardiya",
+      "uzun süreli görev",
+      "long horizon",
+      "shift handover"
+    ],
     "entry": {
       "en": "/?lang=en",
       "tr": "/?lang=tr"
-    },
-    "aliases": "vardiya devri uzun süreli görev long horizon shift handover"
+    }
   },
   "agr": {
     "title": {
@@ -356,6 +361,21 @@ export const directory = {
       "en": "DTR — Digital Triplet Laboratory",
       "tr": "DTR — Dijital Üçüz Laboratuvarı"
     },
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
+  "tsf": {
+    "title": {
+      "en": "TSF — Time Series Foundation Models Lab",
+      "tr": "TSF — Zaman Serisi Temel Modelleri Laboratuvarı"
+    },
+    "searchTerms": [
+      "P-101",
+      "Chronos",
+      "Chronos-Bolt Tiny"
+    ],
     "entry": {
       "en": "/?lang=en",
       "tr": "/?lang=tr"

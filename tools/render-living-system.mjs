@@ -1,4 +1,4 @@
-import { applicationUrl, searchAliases } from "./application-links.mjs";
+import { applicationUrl } from "./application-links.mjs";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -364,8 +364,7 @@ export function renderApplicationMap({ locale, data, today, page }) {
       ? renderFreshness({ locale, dateOnly: freshnessDate, today })
       : `<span class="app-updated app-updated-horizon"><span class="app-horizon-dot" aria-hidden="true"></span>${escapeHtml(application.statusLabel?.[locale] ?? statusLabels[application.status])}</span>`;
     const rowClasses = [sourceApplication.systemRole === "horizon" ? "app-row-horizon" : "", depth ? "app-row-child" : ""].filter(Boolean).join(" ");
-    const aliases = searchAliases[application.code];
-    const rowClass = ` data-app-row data-app-code="${escapeHtml(application.code)}" data-app-layer="${escapeHtml(application.portfolioLayer ?? "")}" data-app-depth="${depth}"${application.sharedParentApps ? ` data-app-parents="${application.sharedParentApps.join(" ")}"` : ""}${application.parentApp ? ` data-app-parent="${escapeHtml(application.parentApp)}"` : ""}${aliases ? ` data-app-aliases="${escapeHtml(aliases)}"` : ""} style="--app-depth: ${depth}"${rowClasses ? ` class="${rowClasses}"` : ""}`;
+    const rowClass = ` data-app-row data-app-code="${escapeHtml(application.code)}" data-app-layer="${escapeHtml(application.portfolioLayer ?? "")}" data-app-depth="${depth}"${application.sharedParentApps ? ` data-app-parents="${application.sharedParentApps.join(" ")}"` : ""}${application.parentApp ? ` data-app-parent="${escapeHtml(application.parentApp)}"` : ""} style="--app-depth: ${depth}"${rowClasses ? ` class="${rowClasses}"` : ""}`;
     const ownership = applicationParents(application).length ? `<small class="app-parent-label">${escapeHtml(applicationOwnership(application, locale))}</small>` : "";
     const title = escapeHtml(application.name[locale]);
     const applicationSummary = escapeHtml(application.description[locale]);
@@ -403,7 +402,10 @@ export function renderApplicationMap({ locale, data, today, page }) {
         : `${application.claimCount} ${label(locale, application.claimCount === 1 ? "claim" : "claims", application.claimCount === 1 ? "iddia" : "iddia")}`,
     ].filter(Boolean);
     const evidenceScale = evidenceCounts.length === 0 ? "" : `                  <div><dt>${label(locale, "Evidence", "Kanıt")}</dt><dd>${evidenceCounts.join(" · ")}</dd></div>`;
+    // The catalog search indexes row text, including hidden aliases in either language.
+    const searchTerms = sourceApplication.searchTerms;
     const applicationDetails = [
+      searchTerms ? `                <span hidden>${escapeHtml([application.name[locale === "en" ? "tr" : "en"], ...searchTerms].join(" "))}</span>` : "",
       '                <dl class="app-record-meta">',
       `                  <div><dt>${label(locale, "Kind", "Tür")}</dt><dd>${kindLabels[application.type]}</dd></div>`,
       `                  <div><dt>${label(locale, "Status", "Durum")}</dt><dd>${escapeHtml(application.statusLabel?.[locale] ?? statusLabels[application.status])}</dd></div>`,

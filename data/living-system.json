@@ -724,6 +724,7 @@
       ],
       "downstreamApps": [
         "cld",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1158,6 +1159,7 @@
         "wml",
         "jpa",
         "prh",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1408,6 +1410,7 @@
         "eng",
         "pdt",
         "dtr",
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -1709,7 +1712,7 @@
       "updatedAt": "2027-01-02",
       "lastVerified": "2027-01-02",
       "lastReleased": "2027-01-02",
-      "releaseSha": "c309c1f3a668e1a67ec643b597576860b1d99a2d",
+      "releaseSha": "c50764fa3be7c5e7524c7b61c73faeeed5b9706e",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "deterministic-synthetic-simulation",
@@ -1737,6 +1740,12 @@
       "focusState": "active",
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
+      ],
+      "searchTerms": [
+        "vardiya",
+        "uzun süreli görev",
+        "long horizon",
+        "shift handover"
       ]
     },
     {
@@ -2203,6 +2212,7 @@
         "itl"
       ],
       "downstreamApps": [
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -2221,6 +2231,74 @@
         "en": "Compare model assumptions with computed outcomes; a better fit and browser approval do not establish field validation or control authority.",
         "tr": "Model varsayımlarını hesaplanmış sonuçlarla karşılaştır; daha iyi uyum ve tarayıcı onayı saha geçerlemesi veya kontrol yetkisi oluşturmaz."
       }
+    },
+    {
+      "code": "tsf",
+      "parentApp": "itl",
+      "diagramLabel": {
+        "en": "Time series forecasting",
+        "tr": "Zaman serisi tahmini"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic experiment",
+        "tr": "Yayında · Sentetik deney"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "TSF — Time Series Foundation Models Lab",
+        "tr": "TSF — Zaman Serisi Temel Modelleri Laboratuvarı"
+      },
+      "summary": {
+        "en": "Score stored Chronos-Bolt Tiny forecasts, the last reading and the DTR twin on 400 synthetic P-101 runs. Switch between sensor readings and simulated flow to see when the best method changes.",
+        "tr": "400 sentetik P-101 koşusunda kayıtlı Chronos-Bolt Tiny tahminlerini, son ölçümü ve DTR ikizini karşılaştır. Hedefi sensör okumasından simüle edilen debiye çevir ve en iyi yöntemin ne zaman değiştiğini gör."
+      },
+      "guidingQuestion": {
+        "en": "Are you forecasting pump flow or the sensor reading?",
+        "tr": "Pompanın debisini mi, sensörün okumasını mı tahmin ediyorsun?"
+      },
+      "searchTerms": [
+        "P-101",
+        "Chronos",
+        "Chronos-Bolt Tiny"
+      ],
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/tsf",
+      "address": "https://aserdargun.com/tsf/",
+      "updatedAt": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "8e9307d1bda6ccbf35faf2cb655371846ce70f76",
+      "sourceCount": 2,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "itl",
+        "pdt",
+        "dtr",
+        "wfm",
+        "evl"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "time-series",
+        "foundation-models",
+        "forecasting",
+        "digital-twins",
+        "evaluation"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary",
+        "twins-and-deployment-choices"
+      ]
     },
     {
       "code": "pdt",
@@ -2265,6 +2343,7 @@
         "itl"
       ],
       "downstreamApps": [
+        "tsf",
         "ilm"
       ],
       "tracks": [
@@ -3233,7 +3312,8 @@
         "prh",
         "rsi",
         "dgm",
-        "bld"
+        "bld",
+        "tsf"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",
@@ -3297,7 +3377,8 @@
       "relatedApplicationCodes": [
         "pdt",
         "dtr",
-        "dcl"
+        "dcl",
+        "tsf"
       ],
       "relatedEntityIds": [
         "entity:digital-twin"

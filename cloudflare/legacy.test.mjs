@@ -32,6 +32,6 @@ test("legacy pages preserve the requested path, query and fragment for exactly 3
         assert.equal(result,"https://aserdargun.com"+prefix+path+location.search+location.hash);
       }
     }
-    for(const code of ["inf","nxt","stk","ctm","jpa","bld","prh","rsi","dgm","lha","www","../"]) assert.throws(()=>build(code));
+    for(const code of ["inf","nxt","stk","ctm","jpa","bld","prh","rsi","dgm","tsf","lha","www","../"]) assert.throws(()=>build(code));
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
