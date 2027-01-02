@@ -1,0 +1,249 @@
+.stage .picture {
+  aspect-ratio: 1672/941;
+}
+.exp-nav.rail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.lab-block h3,
+.minutes {
+  margin-top: 1.2em;
+}
+.lab-block h3 + .segments {
+  margin-top: 0.5em;
+}
+.guide-content p,
+.lab-study p,
+.terms dd,
+.terms dt {
+  overflow-wrap: anywhere;
+}
+.lab-block > div:first-child {
+  min-width: 0;
+}
+.lab-block button,
+.lab-block .segments button {
+  min-height: 44px;
+}
+.lab-block code,
+.more pre {
+  font:
+    500 0.91em/1.55 ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+  letter-spacing: -0.02em;
+}
+.more pre {
+  padding: 0.8em 1em;
+  border-radius: var(--r);
+  color: var(--pine);
+  background: var(--wash);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ticket {
+  margin-top: 1.3em;
+  padding: 0.85em 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.32em;
+  background: #fff4df;
+  color: #483723;
+  border-block: 1px solid #d1b98d;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.43vw, 23px);
+  mask:
+    radial-gradient(circle 8px at left, transparent 98%, black),
+    radial-gradient(circle 8px at right, transparent 98%, black);
+  mask-composite: intersect;
+}
+.ticket > svg:first-child {
+  color: #90251d;
+  width: 1.6em;
+  height: 1.6em;
+}
+.ticket strong {
+  font-size: 1.4em;
+}
+.ticket b {
+  border-left: 2px dashed #c7af87;
+  padding: 0.5em 0 0.5em 0.65em;
+  color: #92290b;
+}
+.ticket[data-open='true'] b {
+  color: var(--pine);
+}
+.access .segments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.access .segments button::before {
+  display: none;
+}
+.trace {
+  margin: 1.2em 0;
+}
+.trace div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0.6em 0;
+  border-bottom: 1px solid var(--rule);
+}
+.trace dt {
+  color: var(--muted);
+}
+.trace dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.minutes {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.minutes legend {
+  font-weight: 680;
+  padding: 0;
+}
+.minutes label {
+  min-height: 44px;
+  cursor: pointer;
+  gap: 0.4em;
+  display: flex;
+  align-items: center;
+}
+.minutes input {
+  margin: 0;
+  accent-color: var(--pine);
+  width: 1.24em;
+  height: 1.24em;
+}
+.explanation strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--pine);
+  flex-wrap: wrap;
+  margin-bottom: 0.4em;
+  font-size: 1.12em;
+}
+.explanation strong code {
+  font-size: 0.8em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.explanation:not([data-verdict='passed']) strong,
+.explanation .lucide-x {
+  color: #942e10;
+}
+.explanation p + p {
+  margin-top: 0.4em;
+}
+.explanation th,
+.explanation td {
+  padding-inline: 0;
+}
+.source {
+  margin-top: 1em;
+  border: 1px solid #adcac2;
+  background: white;
+  border-radius: var(--r);
+  overflow: hidden;
+  font-size: clamp(14px, 1.23vw, 19px);
+}
+.code-tools,
+.code-tools > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.code-tools {
+  padding: 0 1em;
+  gap: 0 1em;
+  border-bottom: 1px solid var(--rule);
+}
+.code-tools > * {
+  gap: 0.36em;
+  min-height: 44px;
+  color: var(--pine);
+}
+.code-tools > span {
+  margin-right: auto;
+  color: var(--muted);
+  font-weight: 550;
+}
+.code-tools button:hover {
+  text-decoration: underline;
+}
+.source pre {
+  counter-reset: line;
+  margin: 0;
+  padding: 1em 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.62;
+}
+.source code {
+  font-size: 1em;
+}
+.line {
+  position: relative;
+  display: block;
+  padding: 0 0.6em 0 3.2em;
+}
+.line::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0.3em;
+  width: 1.8em;
+  color: #536469;
+  text-align: right;
+  user-select: none;
+}
+.line.active {
+  background: #fdf4df;
+  box-shadow: inset 3px 0 #dc8d26;
+}
+.keyword {
+  color: #7033a2;
+  font-weight: 650;
+}
+.type {
+  color: #005849;
+}
+.value {
+  color: #99320a;
+}
+@media (max-width: 760px) {
+  .exp-nav.rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .source {
+    font-size: 14px;
+  }
+  .source pre {
+    line-height: 1.55;
+  }
+  .ticket {
+    padding-inline: 0.72em;
+  }
+  .line {
+    padding-left: 2.6em;
+  }
+  .code-tools {
+    gap: 0 1.3em;
+  }
+  .code-tools > span {
+    width: 100%;
+    min-height: 34px;
+    padding-top: 0.4em;
+  }
+}

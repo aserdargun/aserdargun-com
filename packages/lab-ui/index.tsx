@@ -36,6 +36,8 @@ export type Study = {
 }
 export type Lesson = {
   name: string
+  subject?: string
+  documentation?: boolean
   headline: [string, string]
   alt: string
   questions: Question[]
@@ -206,11 +208,12 @@ function Lab({
   )
   const t: T = (tr, en) => (lang === 'en' ? en : tr)
   const d = lesson(t)
+  const subject = d.subject ?? code.toUpperCase()
   const tabs = [
     ['explore', t('Keşfet', 'Explore')],
     ['guide', t('Nasıl çalışır?', 'How it works')],
     [d.experiments[0][0], t('Deneyler', 'Experiments')],
-    ['research', t('Araştırmalar', 'Research')],
+    ['research', d.documentation ? t('Kaynaklar', 'Sources') : t('Araştırmalar', 'Research')],
     ['glossary', t('Sözlük', 'Glossary')],
   ]
   const paths = [...tabs, ...d.experiments]
@@ -287,7 +290,9 @@ function Lab({
         value={term}
         placeholder={
           section === 'research'
-            ? t('Makale, konu veya yazar ara', 'Search papers, topics or authors')
+            ? d.documentation
+              ? t('Kaynak veya konu ara', 'Search sources or topics')
+              : t('Makale, konu veya yazar ara', 'Search papers, topics or authors')
             : t('Terim veya tanım ara', 'Find a term or definition')
         }
         onChange={(e) => search(e.target.value)}
@@ -435,7 +440,7 @@ function Lab({
             </section>
             <section className="definition">
               <div className="sectionTitle">
-                <h2>{t(code.toUpperCase() + ' nedir?', 'What is ' + code.toUpperCase() + '?')}</h2>
+                <h2>{t(subject + ' nedir?', 'What is ' + subject + '?')}</h2>
                 {levels}
               </div>
               <div className="lessonRow">
@@ -539,10 +544,12 @@ function Lab({
             </div>
             <p className="note" role="status">
               {studies.length} / {d.papers.length} ·{' '}
-              {t(
-                'Birincil kaynaklar. Ön baskılar hakem değerlendirmesinden geçmemiş olabilir.',
-                'Primary sources. Preprints may not have been peer reviewed.',
-              )}
+              {d.documentation
+                ? t('Resmî belgeler ve sürüm notları.', 'Official documentation and release notes.')
+                : t(
+                    'Birincil kaynaklar. Ön baskılar hakem değerlendirmesinden geçmemiş olabilir.',
+                    'Primary sources. Preprints may not have been peer reviewed.',
+                  )}
             </p>
             {!studies.length && empty}
             {studies.map((p) => (

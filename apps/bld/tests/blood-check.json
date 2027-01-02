@@ -1,0 +1,11 @@
+{
+  "version": "blood 0.0.30 (#76630ce8, store vintage #0a10e4f8)",
+  "count": 140,
+  "counts": {
+    "passed": 131,
+    "failed": 4,
+    "use_after_move": 1,
+    "service_wiring": 4
+  },
+  "sha256": "bf09950cbea6b527bf3798638a4d2f372eda1de8fc8bfee9a43cafaec896d894"
+}
