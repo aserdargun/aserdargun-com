@@ -422,7 +422,11 @@ export const directory = {
     "searchTerms": [
       "P-101",
       "Chronos",
-      "Chronos-Bolt Tiny"
+      "Chronos-Bolt Tiny",
+      "TimesFM",
+      "Google TimesFM 2.5 200M",
+      "Moirai",
+      "Salesforce Moirai 2.0 R-Small"
     ],
     "entry": {
       "en": "/?lang=en",

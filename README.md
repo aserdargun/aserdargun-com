@@ -319,10 +319,11 @@ describe learning context, not shared state, field connectivity or ILS adoption.
 The release catalog records the monorepo source revision for DTR and links to its public source under `apps/dtr`.
 
 [TSF](apps/tsf/) follows PDT and DTR on the twins path. Its 400 synthetic
-P-101 runs pair stored Chronos-Bolt Tiny forecasts with a simple baseline
-and the DTR twin. Switch the target to rescore the same forecasts or open
-[run 45](https://aserdargun.com/tsf/?lang=en&scenario=mismatch&seed=45)
-to see a change in the lowest-error method. WFM and EVL connect the
+P-101 runs compare [Chronos-Bolt Tiny, TimesFM 2.5 and Moirai 2.0](https://aserdargun.com/tsf/?lang=en&scope=models)
+against the last reading and the DTR twin. Switch the target to rescore
+the same forecasts. Under model mismatch, the lowest-error method changes
+on [run 59 among the three models](https://aserdargun.com/tsf/?lang=en&scope=models&scenario=mismatch&seed=59)
+and [run 45 in the original experiment](https://aserdargun.com/tsf/?lang=en&scope=original&scenario=mismatch&seed=45). WFM and EVL connect the
 experiment to model assumptions and evaluation. Optional `searchTerms`
 in the catalog extend both the bilingual app search and shared navigation.
 

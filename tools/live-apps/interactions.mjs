@@ -236,7 +236,7 @@ export const actions = {
     const nav = page.locator("aserdargun-nav");
     await nav.locator("button").click();
     const query = nav.getByRole("searchbox");
-    for (const term of ["P-101", "Chronos", "zaman serisi", "time series"]) {
+    for (const term of ["P-101", "Chronos", "TimesFM", "Moirai", "zaman serisi", "time series"]) {
       await query.fill(term);
       await expect(nav.locator('.list a[href^="/tsf/"]')).toBeVisible();
     }
@@ -244,7 +244,17 @@ export const actions = {
     await expect(nav.locator(".list")).toBeHidden();
     const result = page.locator("[data-best]");
     await expect(result).toHaveAttribute("data-best", "last");
+    await expect(page.locator("[data-method]")).toHaveCount(5);
+    await expect(page.locator(".bars b")).toHaveText(["100 / 100", "0 / 100", "1 / 100", "32 / 100"]);
+    await page.locator("[data-scope=models]").click();
+    await expect(result).toHaveAttribute("data-best", "moirai");
+    await expect(page.locator(".bars b")).toHaveText(["100 / 100", "0 / 100", "1 / 100", "27 / 100"]);
+    await page.locator("[data-method=timesfm] .show-win").click();
+    await expect(result).toHaveAttribute("data-best", "timesfm");
+    await page.locator("#seed").selectOption("1");
     await button(name("Süreç debisi", "Process flow")(lang))(page).click();
+    await expect(result).toHaveAttribute("data-best", "chronos");
+    await page.locator("[data-scope=original]").click();
     await expect(result).toHaveAttribute("data-best", "twin");
     await expect(page.locator(".bars b")).toHaveText(["100 / 100", "0 / 100", "1 / 100", "22 / 100"]);
     await page.locator("[data-scenario=mismatch]").click();

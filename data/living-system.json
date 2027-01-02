@@ -2422,8 +2422,8 @@
         "tr": "TSF — Zaman Serisi Temel Modelleri Laboratuvarı"
       },
       "summary": {
-        "en": "Score stored Chronos-Bolt Tiny forecasts, the last reading and the DTR twin on 400 synthetic P-101 runs. Switch between sensor readings and simulated flow to see when the best method changes.",
-        "tr": "400 sentetik P-101 koşusunda kayıtlı Chronos-Bolt Tiny tahminlerini, son ölçümü ve DTR ikizini karşılaştır. Hedefi sensör okumasından simüle edilen debiye çevir ve en iyi yöntemin ne zaman değiştiğini gör."
+        "en": "Compare Chronos-Bolt Tiny, TimesFM and Moirai on 400 synthetic P-101 runs. Add the last reading and DTR twin as baselines. Switch between sensor readings and simulated flow to see when the ranking changes.",
+        "tr": "400 sentetik P-101 koşusunda Chronos-Bolt Tiny, TimesFM ve Moirai tahminlerini karşılaştır. Son ölçümü ve DTR ikizini referans olarak ekle. Hedefi sensör okumasından simüle edilen debiye çevir ve sıralamayı izle."
       },
       "guidingQuestion": {
         "en": "Are you forecasting pump flow or the sensor reading?",
@@ -2432,15 +2432,19 @@
       "searchTerms": [
         "P-101",
         "Chronos",
-        "Chronos-Bolt Tiny"
+        "Chronos-Bolt Tiny",
+        "TimesFM",
+        "Google TimesFM 2.5 200M",
+        "Moirai",
+        "Salesforce Moirai 2.0 R-Small"
       ],
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/tsf",
       "address": "https://aserdargun.com/tsf/",
       "updatedAt": "2027-01-02",
       "lastVerified": "2027-01-02",
       "lastReleased": "2027-01-02",
-      "releaseSha": "8e9307d1bda6ccbf35faf2cb655371846ce70f76",
-      "sourceCount": 2,
+      "releaseSha": "bcda7bcd1eb2e337ff97b9dcb1e0c3bc6c664428",
+      "sourceCount": 5,
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [

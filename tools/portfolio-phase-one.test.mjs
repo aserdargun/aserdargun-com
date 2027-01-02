@@ -321,7 +321,7 @@ test("TSF links the P-101 family to forecasting and evaluation on both paths", a
       assert.ok(link?.includes('href="' + url + '"') && link.includes('data-learning-parent="itl"'));
     }
     const row = catalog.match(/<tr[^>]*data-app-code="tsf"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? "";
-    for (const term of ["TSF", "P-101", "Zaman Serisi", "Time Series", "Chronos"]) assert.ok(row.includes(term));
+    for (const term of ["TSF", "P-101", "Zaman Serisi", "Time Series", "Chronos", "TimesFM", "Moirai"]) assert.ok(row.includes(term));
     assert.ok(row.includes('href="' + url + '"'));
     assert.match(journey, /data-practice-lab="tsf" data-learning-parent="itl"/);
     assert.ok(journey.includes(app.guidingQuestion[locale]));
