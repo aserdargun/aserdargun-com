@@ -42,6 +42,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | wml | src/lessons/sources.ts | Makaleler ve Nature | arXiv revizyonları | Dünya modeli deneyleri ve adaptörler |
 | jpa | src/sources.ts, src/Research.tsx | JEPA makaleleri, OpenReview ve Meta depoları | Makale ve depo revizyonları | Sabitlenmiş yayın, temsil deneyi ve kaynak yorumu |
 | prh | src/lesson.ts | Teorem makalesi ve hipotezin özgün yayını | Makale revizyonları | Teorem varsayımları, hizalama ve örnekler |
+| aud | src/notes.tsx, src/pump.ts, src/transcripts.json | Whisper, Supertonic 3, Moshi, Audio-JEPA, DCASE 2026 | Makale ve model revizyonları, görev tanımı | Kurgusal operatör metinleri ve sentetik P-101 sinyalleri |
 | tsf | src/guide.tsx, src/experiment.ts, public/p101/traces.json, public/p101/predictions.json, experiment/summary.json | Amazon Chronos-Bolt Tiny model kartı, DTR motoru | Model kartının güncel revizyonu | Sabit P-101 izleri, medyan tahminler ve MAE sonuçları yalnızca yeniden üretimle değişir |
 | dtr | src/sources.ts | Pompa, NIST ve araştırma belgeleri | Belge farkı raporu | Dijital üçüzdeki fizik ve örnek saha sinyalleri |
 | pdt | src/modelState.ts, docs/ASSET-SPEC.md | KSB, ifm ve SKF referans varlık belgeleri | Sabit | Sunum geometrisi ve simüle edilen sinyaller |

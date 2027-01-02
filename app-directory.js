@@ -401,6 +401,42 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "aud": {
+    "title": {
+      "en": "AUD — Audio Intelligence Lab",
+      "tr": "AUD — Ses Zekâsı Laboratuvarı"
+    },
+    "searchTerms": [
+      "P-101",
+      "insan sesi",
+      "human voice",
+      "makine sesi",
+      "machine sound",
+      "konuşmadan metne",
+      "speech to text",
+      "metinden sese",
+      "text to speech",
+      "STT",
+      "TTS",
+      "sesli ajan",
+      "voice agent",
+      "Whisper",
+      "Supertonic",
+      "Audio-JEPA",
+      "akustik anomali",
+      "acoustic anomaly",
+      "titreşim",
+      "vibration",
+      "spektrogram",
+      "spectrogram",
+      "FFT",
+      "DCASE"
+    ],
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "pdt": {
     "title": {
       "en": "P-101 Interactive Digital Twin",

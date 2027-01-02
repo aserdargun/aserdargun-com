@@ -163,15 +163,18 @@ function initializeApplicationDiscovery() {
     element,
     text: normalizeApplicationSearch(element.textContent),
     layer: element.dataset.appLayer,
+    code: element.dataset.appCode,
   }));
   if (!search || !layer || !count || !empty) return;
   const turkish = document.documentElement.lang === "tr";
   function update() {
     const terms = normalizeApplicationSearch(search.value.trim()).split(/\s+/).filter(Boolean);
+    // An exact app code should take precedence over fragments such as AUD in “audit”.
+    const code = terms.length === 1 && rows.some(row => row.code === terms[0]) ? terms[0] : null;
     let visible = 0;
     for (const row of rows) {
       const matches = (layer.value === "all" || row.layer === layer.value)
-        && terms.every((term) => row.text.includes(term));
+        && (code ? row.code === code : terms.every((term) => row.text.includes(term)));
       row.element.hidden = !matches;
       if (matches) visible += 1;
     }

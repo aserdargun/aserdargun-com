@@ -36,7 +36,7 @@ const branches = [
   },
   {
     id: "twins", name: ["Twins & robotics", "İkizler ve robotik"],
-    apps: ["itl", "pdt", "dtr", "tsf", "eng", "vla", "hex"],
+    apps: ["itl", "pdt", "dtr", "tsf", "aud", "eng", "vla", "hex"],
     question: ["Does a lower sensor reading always mean less pump flow?", "Sensör daha düşük bir değer gösterirse pompanın debisi de düşmüş müdür?"],
     trail: ["pdt", "dtr", "tsf"],
     icon: '<path d="m3 18 14-8 14 8v17l-14 8-14-8Zm0 0 14 8 14-8M17 26v17m0-33 14-8 14 8v17l-14 8m0-17 14-8"/>',
@@ -77,7 +77,7 @@ const names = {
   usl: ["Fine-tuning", "İnce ayar"], adp: ["Adaptation", "Uyarlama"], rlv: ["RLVR rewards", "RLVR ödülleri"],
   swi: ["Swarms", "Sürüler"], ant: ["Ant colony", "Karıncalar"], bee: ["Honey bees", "Bal arıları"],
   itl: ["Digital twins", "Dijital ikiz"], pdt: ["P-101 pump", "P-101 pompa"], dtr: ["Digital triplet", "Dijital üçüz"],
-  tsf: ["Time series", "Zaman serisi"],
+  tsf: ["Time series", "Zaman serisi"], aud: ["Sound & speech", "Ses ve konuşma"],
   eng: ["Humanoids", "İnsansı robot"], vla: ["Virtual robot", "Sanal robot"], hex: ["3D explorer", "3B keşif"],
   hns: ["Harness", "Ajan altyapısı"], arl: ["Agent runtime", "Ajan yürütme"], dpl: ["Decisions", "Karar düzlemi"],
   cul: ["Computer use", "Ekran kullanımı"], agr: ["Agora", "Agora"], aos: ["Agent OS", "İşletim sistemi"],

@@ -595,6 +595,7 @@
       "downstreamApps": [
         "cld",
         "tsf",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -1160,6 +1161,7 @@
         "pdt",
         "dtr",
         "tsf",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -1356,6 +1358,7 @@
       ],
       "downstreamApps": [
         "lha",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -1742,7 +1745,9 @@
       "upstreamApps": [
         "wfm"
       ],
-      "downstreamApps": [],
+      "downstreamApps": [
+        "aud"
+      ],
       "tracks": [
         "JEPA",
         "I-JEPA",
@@ -1890,12 +1895,65 @@
         "wfm",
         "evl"
       ],
-      "downstreamApps": [],
+      "downstreamApps": [
+        "aud"
+      ],
       "tracks": [
         "time-series",
         "foundation-models",
         "forecasting",
         "digital-twins",
+        "evaluation"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active"
+    },
+    {
+      "code": "aud",
+      "parentApp": "itl",
+      "name": {
+        "en": "AUD — Audio Intelligence Lab",
+        "tr": "AUD — Ses Zekâsı Laboratuvarı"
+      },
+      "shortName": "AUD",
+      "description": {
+        "en": "Listen to an operator and pump P-101 in the same fictional shift. Check a speech transcript, interrupt a voice agent and compare sound with vibration across 48 synthetic trials in each noise condition.",
+        "tr": "Aynı kurgusal vardiyada operatörü ve P-101 pompasını dinle. Konuşma dökümünü denetle, sesli ajanın sözünü kes ve her gürültü koşulunda 48 sentetik denemede ses ile titreşimi karşılaştır."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic experiment",
+        "tr": "Yayında · Sentetik deney"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/aud/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/aud",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "7020e57762d5989f0c86afe0c7f1c52ee003dba5",
+      "sourceCount": 6,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "itl",
+        "pdt",
+        "tsf",
+        "jpa",
+        "arl",
+        "evl"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "audio-intelligence",
+        "speech",
+        "voice-agents",
+        "industrial-ai",
+        "anomaly-detection",
         "evaluation"
       ],
       "entityIds": [],
@@ -1938,6 +1996,7 @@
       "downstreamApps": [
         "tsf",
         "vla",
+        "aud",
         "ilm"
       ],
       "tracks": [

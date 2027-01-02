@@ -80,7 +80,7 @@ const expectedTurkishBridges = [
   "Madde ve mekanik",
 ];
 const expectedAnchors = ["top", "learning"];
-const expectedAssetVersion = "20270101-apps";
+const expectedAssetVersion = "20270102-discovery";
 const expectedStylesheetHref = `/styles.css?v=${expectedAssetVersion}`;
 const expectedScriptSrc = `/scripts.js?v=${expectedAssetVersion}`;
 const expectedApplicationRows = expectedPublicApplicationCodes.map((code) => ({
@@ -427,6 +427,7 @@ function validateLearningSystem(locale, html) {
       "mem:practice-lab",
       "dtr:practice-lab",
       "tsf:practice-lab",
+      "aud:practice-lab",
       "agr:decision-lab",
       "vis:atlas",
       "cvl:practice-lab",

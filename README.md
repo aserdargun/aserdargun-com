@@ -15,7 +15,7 @@ supports pinch zoom. The site footer follows the selected view directly.
 - `/about/` and `/tr/about/` contain the personal introduction, interactive
   ASCII/pixel portraits, eight-stage career journey, working principles,
   credentials, and future direction.
-- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / ARL / LHA / WML / PDT / DTR / TSF / VLA / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
+- `/journey/` and `/tr/journey/` contain the learning path, six detailed learning stages, and the physical AI horizon, colony labs, and companion GEX / ADP / RLV / TFL / ARL / LHA / WML / PDT / DTR / TSF / AUD / VLA / HEX / DPL / CUL / AOS / MEM learning experiences. DCL follows the LCL / CLD deployment choices with explicit workload assumptions.
 - `/applications/` and `/tr/applications/` contain the complete application map,
   localized search, layer filters, and expandable evidence and knowledge links.
 - `/now/` and `/tr/now/` retain dated current work; the historical snapshots keep
@@ -109,7 +109,7 @@ layer and keep research, verification, and release dates separate.
 the canonical catalog. `tools/system-focus.mjs` merges them into the homepage
 diagram with bilingual subtitles, and a canonical record always takes precedence.
 That staged list is currently **empty**: DPL, CUL and AOS are registered under HNS,
-MEM under CTX, POL under GPU, and PDT, DTR and TSF under ITL. The registered
+MEM under CTX, POL under GPU, and PDT, DTR, TSF and AUD under ITL. The registered
 catalog and the diagram must contain the same applications.
 
 Every application explicitly declares `parentApp`: `null` for a top-level
@@ -324,6 +324,11 @@ and the DTR twin. Switch the target to rescore the same forecasts or open
 to see a change in the lowest-error method. WFM and EVL connect the
 experiment to model assumptions and evaluation. Optional `searchTerms`
 in the catalog extend both the bilingual app search and shared navigation.
+
+[AUD](apps/aud/) pairs a fictional operator report with synthetic pump sound
+and vibration. Compare stored speech recognition results and listen to a
+[false alarm](https://aserdargun.com/aud/?lang=en&step=errors) under unfamiliar
+noise. All signals and controls work without a microphone or an external API.
 
 [VLA](apps/vla/) connects CVL and WML to HEX under ENG. The virtual robot
 inspects two P-101 gauges in [Turkish](https://aserdargun.com/vla/?lang=tr)

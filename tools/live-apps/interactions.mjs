@@ -77,6 +77,25 @@ export const actions = {
     await expect(page.locator(".explanation")).toHaveAttribute("data-verdict", "failed");
     await expect(page.locator(".source pre")).toContainText("assert valid(30) == false");
   },
+  aud: async (page, lang) => {
+    const bar = page.locator("aserdargun-nav");
+    await bar.locator("button").click();
+    for (const term of ["AUD", "ses zekası", "machine sound", "STT", "titreşim"]) {
+      await bar.getByRole("searchbox").fill(term);
+      await expect(bar.locator('.list a[href="/aud/?lang=' + lang + '"]')).toBeVisible();
+    }
+    await bar.getByRole("searchbox").press("Escape");
+    await button(name("Gürültülü", "Noisy")(lang))(page).click();
+    await page.locator(".play:visible").click();
+    await expect.poll(() => page.locator("audio").evaluate(audio => audio.currentTime)).toBeGreaterThan(0.1);
+    await button("P-110")(page).click();
+    await expect(page.locator(".transcripts .active")).toContainText("1500");
+    await page.locator("#tab-pump").click();
+    await expect(page.locator(".trace:visible")).toHaveCount(3);
+    await button(name("Sabit", "Steady")(lang))(page).click();
+    await button(name("Havalı alet", "Air tool")(lang))(page).click();
+    await expect(page.locator(".scores .bad:visible")).toHaveText(name("Yanlış alarm", "False alarm")(lang));
+  },
   cld: anchor("kur-deneyi"),
   cpu: lesson("Derslerle öğren", "Learn with lessons", /Bitlerden sayılara|From bits to numbers/i),
   ctx: anchor("method-comparison"),

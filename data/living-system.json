@@ -726,6 +726,7 @@
       "downstreamApps": [
         "cld",
         "tsf",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -1413,6 +1414,7 @@
         "pdt",
         "dtr",
         "tsf",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -1663,6 +1665,7 @@
       ],
       "downstreamApps": [
         "lha",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -2169,7 +2172,9 @@
       "upstreamApps": [
         "wfm"
       ],
-      "downstreamApps": [],
+      "downstreamApps": [
+        "aud"
+      ],
       "tracks": [
         "JEPA",
         "I-JEPA",
@@ -2365,12 +2370,105 @@
         "wfm",
         "evl"
       ],
-      "downstreamApps": [],
+      "downstreamApps": [
+        "aud"
+      ],
       "tracks": [
         "time-series",
         "foundation-models",
         "forecasting",
         "digital-twins",
+        "evaluation"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary",
+        "twins-and-deployment-choices"
+      ]
+    },
+    {
+      "code": "aud",
+      "parentApp": "itl",
+      "diagramLabel": {
+        "en": "Audio intelligence",
+        "tr": "Ses zekâsı"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic experiment",
+        "tr": "Yayında · Sentetik deney"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "AUD — Audio Intelligence Lab",
+        "tr": "AUD — Ses Zekâsı Laboratuvarı"
+      },
+      "summary": {
+        "en": "Listen to an operator and pump P-101 in the same fictional shift. Check a speech transcript, interrupt a voice agent and compare sound with vibration across 48 synthetic trials in each noise condition.",
+        "tr": "Aynı kurgusal vardiyada operatörü ve P-101 pompasını dinle. Konuşma dökümünü denetle, sesli ajanın sözünü kes ve her gürültü koşulunda 48 sentetik denemede ses ile titreşimi karşılaştır."
+      },
+      "guidingQuestion": {
+        "en": "The P-101 pump sounds different. Has the vibration signal changed too?",
+        "tr": "P-101 pompasında yeni bir ses var. Titreşim kaydı da değişti mi?"
+      },
+      "searchTerms": [
+        "P-101",
+        "insan sesi",
+        "human voice",
+        "makine sesi",
+        "machine sound",
+        "konuşmadan metne",
+        "speech to text",
+        "metinden sese",
+        "text to speech",
+        "STT",
+        "TTS",
+        "sesli ajan",
+        "voice agent",
+        "Whisper",
+        "Supertonic",
+        "Audio-JEPA",
+        "akustik anomali",
+        "acoustic anomaly",
+        "titreşim",
+        "vibration",
+        "spektrogram",
+        "spectrogram",
+        "FFT",
+        "DCASE"
+      ],
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/aud",
+      "address": "https://aserdargun.com/aud/",
+      "updatedAt": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "7020e57762d5989f0c86afe0c7f1c52ee003dba5",
+      "sourceCount": 6,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "itl",
+        "pdt",
+        "tsf",
+        "jpa",
+        "arl",
+        "evl"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "audio-intelligence",
+        "speech",
+        "voice-agents",
+        "industrial-ai",
+        "anomaly-detection",
         "evaluation"
       ],
       "entityIds": [],
@@ -2426,6 +2524,7 @@
       "downstreamApps": [
         "tsf",
         "vla",
+        "aud",
         "ilm"
       ],
       "tracks": [
@@ -3472,6 +3571,7 @@
         "dgm",
         "bld",
         "tsf",
+        "aud",
         "rlv",
         "vla"
       ],
@@ -3538,7 +3638,8 @@
         "pdt",
         "dtr",
         "dcl",
-        "tsf"
+        "tsf",
+        "aud"
       ],
       "relatedEntityIds": [
         "entity:digital-twin"

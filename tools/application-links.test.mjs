@@ -13,7 +13,7 @@ test('every diagram and catalog application has an explicit language route', () 
 
 test('English and Turkish entry routes bypass the destination default language', () => {
   const paths = { llm: ['/en/', '/tr/'], aos: ['/en/', '/tr/'], lcl: ['/en/', '/tr/'], gpu: ['/en/', '/?lang=tr'],
-    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'tsf', 'lha', 'rlv', 'vla'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
+    ...Object.fromEntries(['aia', 'cpu', 'vis', 'cvl', 'ilm', 'tsf', 'aud', 'lha', 'rlv', 'vla'].map(code => [code, ['/?lang=en', '/?lang=tr']])),
     cld: ['/?lang=en', '/?lang=tr'], dpl: ['/?lang=en', '/?lang=tr'], cul: ['/?lang=en', '/?lang=tr'], mem: ['/?lang=en', '/?lang=tr'],
     bee: ['/?lang=en', '/?lang=tr'], dtr: ['/?lang=en', '/?lang=tr'], gex: ['/anatomy?lang=en', '/anatomy?lang=tr'] };
   for (const [code, [en, tr]] of Object.entries(paths)) {
@@ -115,5 +115,33 @@ test('VLA connects both robotics views, the vision chain and the bilingual direc
       assert.ok(hits[0][2].includes(term));
     }
     for (const folder of ['journey/', 'memory/']) assert.ok((await load(folder)).includes(href));
+  }
+});
+
+test('AUD connects the twin, speech and evaluation lessons in the two site languages', async () => {
+  const byCode = code => applications.find(app => app.code === code);
+  const lab = byCode('aud');
+  assert.equal(lab.parentApp, 'itl');
+  assert.equal(lab.portfolioLayer, 'physical-ai');
+  assert.deepEqual(lab.upstreamApps, ['itl','pdt','tsf','jpa','arl','evl']);
+  for (const code of lab.upstreamApps) assert.ok(byCode(code).downstreamApps.includes('aud'));
+  const { directory } = await import('../app-directory.js');
+  for (const locale of ['tr','en']) {
+    const prefix = locale === 'tr' ? 'tr/' : '';
+    const load = folder => readFile(new URL('../'+prefix+folder+'index.html',import.meta.url),'utf8');
+    const href = 'href="' + applicationUrl(lab, locale) + '"';
+    const home = await load('');
+    for (const view of ['learning','flow']) {
+      const links = home.match(new RegExp('<a [^>]*data-'+view+'-app="aud"[^>]*>', 'g'));
+      assert.equal(links?.length, 1);
+      assert.ok(links[0].includes(href) && links[0].includes('data-learning-parent="itl"'));
+    }
+    assert.match(home, /data-topic="twins"(?:(?!data-topic=)[\s\S])*data-learning-app="aud"/);
+    const row = (await load('applications/')).match(/<tr [^>]*data-app-code="aud"[\s\S]*?<\/tr>/)?.[0];
+    assert.ok(row?.includes(href));
+    for (const term of ['P-101','insan sesi','machine sound','STT','TTS','vibration','titreşim','Audio-JEPA']) {
+      assert.ok(row.includes(term) && directory.aud.searchTerms.includes(term));
+    }
+    for (const folder of ['journey/','memory/']) assert.ok((await load(folder)).includes(href));
   }
 });
