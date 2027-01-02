@@ -133,23 +133,26 @@ test('the loaded corpus is the one the README describes: 16 languages, 13 tasks'
   }
 });
 
-test('every runnable card has current execution evidence, no scope note has a badge', () => {
+test('all 208 cards have current execution evidence for the displayed source and output', () => {
   const { W } = loadData();
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
   const report = {};
   for (const lang of W.LANGUAGE_ORDER) {
-    const passed = tasks.filter(t => !t.snippets[lang].na).map(t => t.id);
+    const passed = tasks.map(t => t.id);
     report[lang] = { ...W.TOOLCHAINS[lang], passed };
   }
   const { verification, tools } = combineReports(tasks, W.LANGUAGE_ORDER, [report]);
   assert.deepEqual(JSON.parse(JSON.stringify(W.TOOLCHAINS)), tools);
   assert.deepEqual(JSON.parse(JSON.stringify(W.VERIFICATION)), verification);
-  assert.equal(Object.values(tools).reduce((total, t) => total + t.count, 0), 200);
-  assert.equal(tools.datalog.count, 9);
-  assert.equal(tools.prolog.count, 12);
-  assert.equal(tasks.flatMap(t => Object.values(t.snippets)).filter(s => s.na).length, 8);
-  for (const t of tasks) for (const s of Object.values(t.snippets)) {
-    if (!s.na) assert.ok(s.expect && s.run.includes(s.file), s.file);
+  assert.equal(Object.values(tools).reduce((total, t) => total + t.count, 0), 208);
+  for (const lang of W.LANGUAGE_ORDER) assert.equal(tools[lang].count, 13, lang);
+  for (const task of tasks) {
+    assert.equal(Object.keys(verification[task.id]).length, 16, task.id);
+    for (const lang of W.LANGUAGE_ORDER) {
+      assert.equal(verification[task.id][lang], 'executed');
+      const s = task.snippets[lang];
+      assert.ok(s.expect && s.run.includes(s.file), s.file);
+    }
   }
 });
 
@@ -157,7 +160,12 @@ test('incomplete, duplicate and stale language results cannot refresh badges', (
   const { W } = loadData();
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
   const lang = 'prolog';
-  const passed = tasks.filter(t => !t.snippets[lang].na).map(t => t.id);
+  const passed = tasks.map(t => t.id);
+  for (const flag of ['partial', 'na']) {
+    const copy = structuredClone(tasks);
+    copy[0].snippets[lang][flag] = true;
+    assert.throws(() => fingerprint(copy, lang), /Incomplete program/);
+  }
   const result = { ...W.TOOLCHAINS[lang], passed };
   const report = { [lang]: result };
   assert.throws(() => combineReports(tasks, [lang, 'asm'], [report]), /Incomplete/);
@@ -220,45 +228,21 @@ test('Blood has a profile on all axes, an explanation in each matrix row and a p
   }
 });
 
-/* The corpus is a 13x16 rectangle, and the page's headline claim ("Sixteen ways
- * to write the same program", "the same thirteen tasks, with code or explicit
- * scope notes for each language") is only true while it is full. Every hole is
- * invisible from the outside: app.js renders whichever languages it finds, so a
- * dropped entry quietly shortens a task page instead of failing. Worse, a
- * misspelled language id is never rendered at all, and a scope note stripped
- * from an `na` entry contradicts AGENTS.md ("a language that cannot express a
- * task says so rather than faking a translation"). The floor of five languages
- * this assertion used to carry could not see any of it.
- */
-test('every task resolves to every language, and every gap states itself', () => {
-  const { W, error } = loadData();
-  assert.equal(error, null, error && `the corpus could not be loaded: ${error.message}`);
+test('each task has a complete program and a teaching note for each registered language', () => {
+  const { W } = loadData();
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
-  const known = new Set(W.LANGUAGES.map(l => l.id));
-
   for (const t of tasks) {
-    const snippets = t.snippets || {};
-    /* A key the language registry does not know is dead weight: visibleLangs()
-     * walks the registry, so the snippet is never rendered and never counted. */
-    for (const lang of Object.keys(snippets)) {
-      assert.ok(known.has(lang),
-        `${t.id}: snippet is keyed "${lang}", which is not one of the ${known.size} registered languages`);
+    assert.deepEqual(Object.keys(t.snippets).sort(), [...W.LANGUAGE_ORDER].sort(), t.id);
+    for (const [lang, s] of Object.entries(t.snippets)) {
+      assert.ok(!s.na && !s.partial && s.code.trim() && s.note.trim(), t.id + '/' + lang);
     }
-    /* The rectangle itself: a language that cannot express the task must say so
-     * with an `na` note, not vanish from the row. */
-    for (const lang of known) {
-      assert.ok(Object.hasOwn(snippets, lang),
-        `${t.id}: no entry for ${lang} — every task needs code or an explicit scope note for every language`);
-    }
-    for (const [lang, s] of Object.entries(snippets)) {
-      if (s.na) {
-        assert.ok(String(s.note || '').trim(),
-          `${t.id}/${lang}: marked outside scope with an empty note — an omission must state the reason`);
-      } else {
-        assert.ok(String(s.code || '').trim(), `${t.id}/${lang}: no code and no scope note`);
-        assert.ok(String(s.note || '').trim(), `${t.id}/${lang}: no note explaining the example`);
-      }
-    }
+    assert.equal(t.snippets.asm.expect, t.snippets.blood.expect, t.id);
+  }
+  const workers = tasks.find(t => t.id === 'concurrency').snippets;
+  for (const lang of ['sql', 'datalog']) {
+    const { run } = workers[lang];
+    assert.match(run, /^bash -c '/);
+    assert.match(run, /& left=\$![\s\S]*& right=\$![\s\S]*wait "\$left"[\s\S]*wait "\$right"/);
   }
 });
 

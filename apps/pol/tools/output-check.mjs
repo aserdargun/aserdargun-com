@@ -8,8 +8,9 @@ export const bloodVersion = '0.0.30';
 // A digest covers exactly what can be copied from the cards. Identical
 // programs presented in a different order have the same digest.
 export function fingerprint(tasks, lang) {
-  const cases = tasks.filter(t => !t.snippets[lang].na).map(t => {
+  const cases = tasks.map(t => {
     const s = t.snippets[lang];
+    assert.ok(s?.code?.trim() && !s.na && !s.partial, 'Incomplete program ' + t.id + '/' + lang);
     return [t.id, s.file, s.run, s.code, s.expect];
   });
   cases.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
@@ -67,7 +68,7 @@ export function combineReports(tasks, languages, reports) {
       if (lang === 'asm') assert.equal(platform, 'darwin-arm64');
       if (lang === 'blood') assert.equal(version, bloodVersion);
       assert.deepEqual({ count, sha256 }, fingerprint(tasks, lang), 'Stale verification for ' + lang);
-      const ids = tasks.filter(t => !t.snippets[lang].na).map(t => t.id);
+      const ids = tasks.map(t => t.id);
       assert.deepEqual([...passed].sort(), ids.sort(), 'Missing or duplicate passes for ' + lang);
       for (const id of ids) verification[id][lang] = 'executed';
       tools[lang] = { version, platform, count, sha256 };

@@ -48,7 +48,7 @@ test("POL localized titles and summaries describe the bilingual corpus", async (
   assert.match(pol.summary.tr, /13 görevi 16 programlama dilinde/);
   for (const text of Object.values(pol.summary)) {
     assert.ok(text.includes("Blood 0.0.30"));
-    assert.ok(text.includes("200 program"));
+    assert.ok(text.includes("208 program"));
   }
   assert.match(pol.summary.en, /English or Turkish/i, "POL English summary must mention both languages");
   assert.match(pol.summary.en, /not limited to GPU/i, "POL English summary must clarify it is not limited to GPU");

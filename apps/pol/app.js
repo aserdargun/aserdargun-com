@@ -78,7 +78,7 @@
       Kod ve çıktılar yerel olarak gösterilir. Yeşil onay işareti, programın çalıştırıldığını ve beklenen sonucu verdiğini gösterir.</p>
       <p><a href="https://aserdargun.com/tr/">aserdargun.com</a> · <a href="https://gpu.aserdargun.com/?lang=tr">GPU temelleri</a> · <a href="https://gex.aserdargun.com/gex/anatomy?lang=tr">GEX deneyleri</a> · <a href="https://aserdargun.com/bld/?lang=tr">BLD · Blood laboratuvarı</a> · <a href="#/about">Kapsam ve kaynaklar</a></p>`;
     for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) {
-      tag.content = 'On altı programlama dilinde aynı on üç görevi kod, çıktı ve kapsam notlarıyla karşılaştırın.';
+      tag.content = 'Aynı 13 görevi 16 programlama dilinde karşılaştırın. Her örneğin kodunu, çalıştırma komutunu ve doğrulanmış çıktısını inceleyin.';
     }
     for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) tag.content = 'POL - Programlama Dilleri';
   }
@@ -97,9 +97,8 @@
   const stats = {
     languages: LANGUAGES.length,
     tasks: TASKS.length,
-    snippets: Object.values(SNIPPETS).filter((s) => !s.na).length,
-    executed: Object.entries(SNIPPETS).filter(([key, s]) => !s.na && (VERIF[key.split(':')[0]] || {})[key.split(':')[1]] === 'executed').length,
-    outsideScope: Object.values(SNIPPETS).filter((s) => s.na).length
+    snippets: Object.keys(SNIPPETS).length,
+    executed: TASKS.reduce((sum, t) => sum + LANGUAGES.filter(l => VERIF[t.id]?.[l.id] === 'executed').length, 0)
   };
 
   /* ------------------------------ helpers -------------------------------- */
@@ -151,40 +150,29 @@
       ${chip(lang)}
       ${l ? `<span class="meta">${esc(lang === 'blood' ? 'v' + tools.blood.version : String(l.year))}</span>` : ''}
       ${effortMeter(snip.effort)}
-      ${snip.na ? '' : verifiedBadge(task.id, lang)}
-      ${snip.partial ? `<span class="badge warn" title="${esc(snip.partial)}">${labelFor('reduced', 'kısaltıldı')}</span>` : ''}
+      ${verifiedBadge(task.id, lang)}
       <span class="spacer"></span>
-      ${snip.na ? '' : `<button class="btn ghost" data-act="copy" data-snip="${key}">${labelFor('copy', 'kopyala')}</button>`}
+      <button class="btn ghost" data-act="copy" data-snip="${key}">${labelFor('copy', 'kopyala')}</button>
     </div>`;
 
-    if (snip.na) {
-      return `<article class="snippet na" id="s-${task.id}-${lang}">
-        ${head}
-        <p class="na-title">${labelFor('Outside this example’s scope', 'Bu örneğin kapsamı dışında')}</p>
-        <p class="note">${snippetNote(snip.note)}</p>
-      </article>`;
-    }
-
-    const run = snip.run
-      ? `<div class="runrow"><span class="k">${labelFor('run', 'komut')}</span><code>${esc(snip.run)}</code>
-           <button class="btn ghost tiny" data-act="copyrun" data-snip="${key}">${labelFor('copy', 'kopyala')}</button></div>`
-      : '';
+    const bashLauncher = snip.run.startsWith("bash -c '");
+    const runLabel = bashLauncher ? labelFor('Bash command', 'Bash komutu') : labelFor('run', 'komut');
+    const run = `<div class="runrow${bashLauncher ? ' multiline' : ''}"><span class="k">${runLabel}</span>
+        <code>${esc(snip.run)}</code>
+        <button class="btn ghost tiny" data-act="copyrun" data-snip="${key}">${labelFor('copy', 'kopyala')}</button></div>`;
     const outputLabel = lang === 'datalog'
       ? labelFor('output files · tab-separated', 'çıktı dosyaları · sekmeyle ayrılmış')
       : labelFor('output', 'çıktı');
-    const expect = snip.expect
-      ? `<div class="expect"><span class="k">${outputLabel}</span><pre>${esc(snip.expect)}</pre></div>`
-      : '';
-    const partial = snip.partial ? `<p class="partial">${tr ? `Daraltılmış kapsam · ${esc(snip.partial)}` : `Reduced scope: ${esc(snip.partial)}`}</p>` : '';
+    const expect = `<div class="expect"><span class="k">${outputLabel}</span><pre>${esc(snip.expect)}</pre></div>`;
+    const tested = bashLauncher ? toolLabel(lang) + ' + ' + toolLabel('bash') : toolLabel(lang);
 
     return `<article class="snippet" id="s-${task.id}-${lang}">
       ${head}
       <div class="code-wrap"><pre class="code"><code>${hl(snip.code, lang)}</code></pre></div>
       <p class="note">${snippetNote(snip.note)}</p>
-      ${partial}
       ${run}
       ${expect}
-      <p class="tested-with">${labelFor('Tested with', 'Sınama ortamı')} · ${toolLabel(lang)}</p>
+      <p class="tested-with">${labelFor('Tested with', 'Sınama ortamı')} · ${tested}</p>
     </article>`;
   }
 
@@ -224,16 +212,20 @@
         <p class="small muted">${labelFor('These links describe a learning path. POL displays code and documented output; it does not execute programs or GPU kernels in your browser.', 'Bağlantılar bir öğrenme yolu sunar. POL, kodu ve belgelenmiş çıktıları gösterir. Tarayıcınızda program ya da GPU çekirdeği çalıştırmaz.')}</p></section>
       <section class="panel"><h2>${labelFor('Scope &amp; verification', 'Kapsam ve doğrulama')}</h2>
         <p>${tr
-          ? `${stats.languages} dilde ${stats.executed} program çalıştırıldı ve beklenen sonucu verdi. ${stats.outsideScope} kapsam notu, bazı görevlerde neden kod sunulmadığını açıklar.`
-          : `${stats.executed} of ${stats.snippets} programs across ${stats.languages} languages ran and produced the expected results. The ${stats.outsideScope} scope notes explain why certain tasks have no code.`}</p>
+          ? `${stats.languages} dilde ${stats.tasks} görevi sınadık. ${stats.snippets} programın ${stats.executed} tanesi verilen girdilerle beklenen çıktıyı üretti.`
+          : `We tested ${stats.tasks} tasks in ${stats.languages} languages. ${stats.executed} of ${stats.snippets} programs produced the expected output for the supplied inputs.`}</p>
         <p>${labelFor('To repeat a check, save the code in an empty folder under the filename in the command. Use the tool and version listed below the output.', 'Bir örneği sınamak için kodu boş bir klasöre, komutta geçen dosya adıyla kaydedin. Çıktının altında belirtilen araç ve sürümle komutu çalıştırın.')}</p>
         <div class="tool-list">${LANGUAGES.map(({ id, name }) =>
-          `<a href="#/language/${id}"><strong>${esc(name)}</strong><span class="badge ok">✓ ${tools[id].count}/${TASKS.filter(t => !t.snippets[id].na).length}</span><small>${toolLabel(id)}</small></a>`
+          `<a href="#/language/${id}"><strong>${esc(name)}</strong><span class="badge ok">✓ ${tools[id].count}/${TASKS.length}</span><small>${toolLabel(id)}</small></a>`
         ).join('')}</div>
         <p>${labelFor('For console output we compare every line, allowing a final newline. For Soufflé we compare each file name and every tab-separated row, in any order. The checks cover the supplied inputs. Effort scores are editorial estimates.', 'Konsol çıktısında her satırı karşılaştırıyoruz. Son satırın sonunda bir satır sonu karakteri olabilir. Soufflé için dosya adlarını ve sekmeyle ayrılan tüm satırları sıra gözetmeden karşılaştırıyoruz. Sonuçlar verilen girdiler için geçerli. Ek işlem puanları editoryal değerlendirmedir.')}</p>
         <p>${labelFor('The corpus is available offline. External portfolio links and official documentation require a connection.', 'Örnekler çevrimdışı okunabilir. Diğer uygulamalar ve resmî belgeler için bağlantı gerekir.')}</p></section>
       <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Original review on 21 September 2026. All code examples checked on 2 January 2027. Consult the matching runtime version when running an example.', 'İlk inceleme 21 Eylül 2026 tarihinde yapıldı. Tüm kod örnekleri 2 Ocak 2027 tarihinde sınandı. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
         <ul>${[
+          ['https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms', labelFor('Apple · ARM64 calling conventions', 'Apple · ARM64 çağrı kuralları')],
+          ['https://www.swi-prolog.org/pldoc/man?predicate=thread_join/2', labelFor('SWI-Prolog · waiting for a thread', 'SWI-Prolog · İş parçacığını bekleme')],
+          ['https://www.sqlite.org/cli.html', labelFor('SQLite · command-line parameters', 'SQLite · Komut satırı parametreleri')],
+          ['https://souffle-lang.github.io/execute', labelFor('Soufflé · running a program', 'Soufflé · Program çalıştırma')],
           ['https://www.swi-prolog.org/pldoc/doc_for?object=(is)/2', labelFor('SWI-Prolog · arithmetic evaluation and input modes', 'SWI-Prolog · Aritmetik değerlendirme ve girdi kipleri')],
           ['https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps', labelFor('.NET 10 SDK · running a single C# file', '.NET 10 SDK · Tek bir C# dosyası çalıştırma')],
           ['https://souffle-lang.github.io/directives', labelFor('Soufflé · output files and delimiters', 'Soufflé · Çıktı dosyaları ve ayraçlar')],
@@ -291,13 +283,12 @@
     return `
     <section class="hero">
       <h1>${labelFor('Sixteen ways to write the same program', 'Aynı programı yazmanın 16 yolu')}</h1>
-      <p class="lede">${labelFor('Assembly, C, C++, Rust, Blood, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog and Datalog — the same thirteen tasks, with code or explicit scope notes for each language and the similarities and the real differences pointed at.', 'Assembly, C, C++, Rust, Blood, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog ve Datalog ile aynı 13 görevi karşılaştırın. Her dilde kod örneğini veya kapsam notunu okuyup ortak noktaları ve farkları inceleyin.')}</p>
+      <p class="lede">${labelFor('Pick a task and compare how sixteen languages solve it. Each example includes the code, the command to run it and the output we checked.', 'Bir görev seçin ve 16 dilin o görevi nasıl çözdüğünü karşılaştırın. Her örnekte kodu, çalıştırma komutunu ve doğruladığımız çıktıyı bulabilirsiniz.')}</p>
       <div class="stats">
         <div><b>${stats.languages}</b><span>${labelFor('languages', 'dil')}</span></div>
         <div><b>${stats.tasks}</b><span>${labelFor('tasks', 'görev')}</span></div>
         <div><b>${stats.snippets}</b><span>${labelFor('code examples', 'kod örneği')}</span></div>
         <div><b>${stats.executed}</b><span>${labelFor('run &amp; output-checked', 'çıktısı sınandı')}</span></div>
-        <div><b>${stats.outsideScope}</b><span>${labelFor('scope notes', 'kapsam notu')}</span></div>
       </div>
       <div class="hero-links">
         <a class="btn" href="#/tasks">${labelFor('Start with the tasks', 'Görevlerle başla')}</a>
@@ -315,14 +306,15 @@
           <p>${labelFor('All sixteen languages have the same eight fundamentals: names, groupings, choices, repetition, abstraction, failure, I/O, and a translation step. Every task page states what the examples have in common before it shows what differs.', 'On altı dil sekiz temeli paylaşır. Adlandırma, gruplama, seçim, tekrar, soyutlama, hata, girdi ve çıktı ile çeviri adımlarını her görevde inceleyin. Önce ortak yönleri, ardından ayrıntılardaki farkları göreceksiniz.')}</p>
         </div>
         <div>
-          <h3>${labelFor('Differences are design, not quality', 'Farklar tasarım tercihlerinden doğar')}</h3>
-          <p>${labelFor('Rust does not have a garbage collector and Python does not have a borrow checker because they are solving different problems. When the selected dialect or example omits a task, the scope note explains why. An omission is not proof that the language cannot express it.', 'Rust çöp toplayıcı, Python ise ödünç alma denetleyicisi kullanmaz. İki dil farklı sorunlara odaklanır. Seçili lehçede veya örnekte bir görev atlanmışsa kapsam notu nedenini açıklar. Bu, dilin o işi yapamadığı anlamına gelmez.')}</p>
+          <h3>${labelFor('Look for the design choices', 'Tasarım tercihlerini inceleyin')}</h3>
+          <p>${labelFor('How do two workers add four numbers? Assembly uses shared memory. SQL and Datalog use Bash to start two processes and collect their subtotals.', 'İki işçi dört sayıyı nasıl toplar? Assembly ortak bellek kullanır. SQL ve Datalog örneklerinde ise iki süreci Bash başlatır. Ara toplamları sorgu veya kural birleştirir.')}</p>
+          <a href="#/compare?langs=asm,sql,datalog&amp;task=concurrency">${labelFor('Compare the two workers', 'İki işçili çözümleri karşılaştır')} →</a>
         </div>
         <div>
           <h3>${labelFor('The code is real', 'Gerçek kod örnekleri')}</h3>
           <p>${tr
-            ? `<span class="badge ok">✓ çalıştı</span> işaretli ${stats.executed} program, verilen girdilerle beklenen çıktıyı üretti. ${stats.outsideScope} kapsam notunda kod sunulmamasının gerekçesi yer alıyor.`
-            : `The ${stats.executed} programs marked <span class="badge ok">✓ runs</span> produced the expected output for the supplied inputs. The ${stats.outsideScope} scope notes explain omitted implementations.`}</p>
+            ? `<span class="badge ok">✓ çalıştı</span> işaretli ${stats.executed} program, verilen girdilerle beklenen çıktıyı üretti.`
+            : `The ${stats.executed} programs marked <span class="badge ok">✓ runs</span> produced the expected output for the supplied inputs.`}</p>
           <a href="#/about">${labelFor('See tools and versions', 'Araçları ve sürümleri gör')} →</a>
         </div>
       </div>
@@ -360,7 +352,7 @@
     const byGroup = {};
     TASKS.forEach((t) => { (byGroup[t.group] = byGroup[t.group] || []).push(t); });
     return `<h1>${labelFor('Tasks', 'Görevler')}</h1>
-      <p class="lede">${labelFor('Thirteen tasks, chosen so that each one isolates a different fundamental. Every task has an entry for each language; scope notes identify omitted implementations.', 'Her biri farklı bir temel kavramı ele alan on üç görev var. Her dil için bir örnek ya da kodun neden verilmediğini açıklayan bir kapsam notu bulunur.')}</p>
+      <p class="lede">${labelFor('Each of the thirteen tasks introduces one idea. Pick a task to see its solution in all sixteen languages.', 'On üç görevin her biri bir kavramı tanıtır. Bir görev seçerek on altı dildeki çözümünü inceleyin.')}</p>
       ${Object.entries(byGroup).map(([group, list]) => `
         <section class="panel">
           <h3 class="group-title">${esc(group)}</h3>
@@ -395,8 +387,7 @@
       ${idx > 0 ? `<a class="btn ghost" href="#/task/${siblings[idx - 1].id}">← ${esc(siblings[idx - 1].title)}</a>` : ''}
       ${idx < siblings.length - 1 ? `<a class="btn ghost" href="#/task/${siblings[idx + 1].id}">${esc(siblings[idx + 1].title)} →</a>` : ''}
     </nav>
-    <p class="muted small">${tr ? `${langs.length} dilin ${langs.length - Object.values(task.snippets).filter(s => s.na).length} tanesinde kod var. İşaretler sınanan örnekleri gösterir.` : `${langs.length} languages attempted this task; ${langs.length -
-      Object.keys(task.snippets).filter((l) => task.snippets[l].na).length} include code; execution badges identify the checked examples.`}</p>`;
+    <p class="muted small">${tr ? `Bu görevin ${langs.length} dildeki çözümlerini yukarıdaki dil süzgeciyle karşılaştırabilirsiniz.` : `Use the language filter above to compare solutions in ${langs.length} languages.`}</p>`;
   }
 
   function viewLanguages() {
@@ -427,7 +418,6 @@
     const peers = l.id === 'blood' ? ['rust', 'go'] : [l.id === 'python' ? 'rust' : 'python'];
     const peerNames = peers.map(id => BY_ID[id].name).join(tr ? ' ve ' : ' and ');
     const tasksWith = TASKS.filter((t) => t.snippets[l.id]);
-    const asNa = tasksWith.filter((t) => t.snippets[l.id].na);
     const efforts = tasksWith.map((t) => t.snippets[l.id].effort).filter(Boolean);
     const avg = efforts.length ? (efforts.reduce((a, b) => a + b, 0) / efforts.length) : 0;
 
@@ -439,8 +429,7 @@
       <div><b>${esc(String(l.year))}</b><span>${labelFor('first appeared', 'ilk kez')}</span></div>
       <div><b>${esc(l.creator)}</b><span>${labelFor('origin', 'geliştiren')}</span></div>
       <div><b>${avg.toFixed(1)} / 5</b><span>${labelFor('average ceremony in this app', 'ortalama ek işlem düzeyi')}</span></div>
-      <div><b>${tools[l.id].count}/${tasksWith.length - asNa.length}</b><span>${labelFor('output checks passed', 'çıktısı doğrulandı')}</span></div>
-      <div><b>${asNa.length}</b><span>${labelFor('scope notes', 'kapsam notu')}</span></div>
+      <div><b>${tools[l.id].count}/${TASKS.length}</b><span>${labelFor('output checks passed', 'çıktısı doğrulandı')}</span></div>
     </div>
     <div class="hero-links">
       <a class="btn ghost" href="#/compare?langs=${[l.id, ...peers].join(',')}">${tr ? `${esc(peerNames)} ile karşılaştır` : `Compare with ${esc(peerNames)}`}</a>
@@ -552,7 +541,7 @@
       </section>`;
     const examples = `<section class="panel">
         <h2>${labelFor('Same task, side by side', 'Aynı görevin farklı çözümleri')}</h2>
-        ${selected ? '' : `<p class="muted">${tr ? `${shared.length} görevin her biri için ${picks.length} dilde kayıt var. Kod sunulmayan yerlerde gerekçeyi kapsam notunda bulabilirsiniz.` : `${shared.length} tasks have entries for all ${picks.length} languages; scope notes identify omitted code.`}</p>`}
+        ${selected ? '' : `<p class="muted">${tr ? `${shared.length} görevin çözümlerini seçtiğiniz ${picks.length} dilde karşılaştırın.` : `Compare ${shared.length} tasks across the ${picks.length} selected languages.`}</p>`}
         ${(selected ? [selected] : shared).map((t) => `
           <div class="compare-task">
             <h3><a href="#/task/${t.id}?langs=${picks.join(',')}">${esc(t.title)}</a></h3>
@@ -586,7 +575,7 @@
 
     // Keep English terms and bookmarked searches usable in the Turkish view.
     const searchable = item => fold(JSON.stringify(item) + (tr ? JSON.stringify(original.get(item)) : ''));
-    const snippetText = (t, s) => [s.code, s.note, s.run, s.expect, s.partial, t.title, t.prompt, t.why, t.takeaway].join('\n');
+    const snippetText = (t, s) => [s.code, s.note, s.run, s.expect, t.title, t.prompt, t.why, t.takeaway].join('\n');
     TASKS.forEach((t) => {
       Object.entries(t.snippets).forEach(([lang, s]) => {
         const haystack = fold(snippetText(t, s) + (tr ? '\n' + snippetText(original.get(t), original.get(s)) : ''));
@@ -749,7 +738,6 @@
       const text = langs.map((id) => {
         const s = task.snippets[id];
         const name = BY_ID[id] ? BY_ID[id].name : id;
-        if (s.na) return `/* ${name}: ${labelFor('outside this example’s scope', 'örnek kapsamı dışında')} — ${s.note} */`;
         return `/* ${name} — ${s.file} */\n${s.code}`;
       }).join('\n\n');
       copyText(text).then((ok) => toast(ok ? (tr ? `${langs.length} örnek kopyalandı` : `copied ${langs.length} examples`) : labelFor('copy failed', 'Kopyalama başarısız')));

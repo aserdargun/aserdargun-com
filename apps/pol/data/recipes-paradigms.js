@@ -9,50 +9,104 @@ window.RECIPES_PARADIGMS = [
     group: 'Paradigms',
     title: 'Higher-order functions',
     prompt: 'Given the numbers 1, 2, 3, 4 produce the list with every value doubled, the sublist of even values, and the total sum. Print: doubled=[2,4,6,8] evens=[2,4] sum=10',
-    why: 'Passing a function to a function is the single idea that separates the two halves of this list. Where it is native, whole libraries become one-liners. Where it is missing, the same work is a loop with a branch inside — and the language usually grows a workaround (interfaces, delegates, predicates, macros) to get the capability back.',
-    takeaway: 'In Haskell, OCaml, Python, JavaScript, Rust, C#, C++ and Java a function is an ordinary value: it can be stored, passed, returned and composed. In C it is a pointer you must still call correctly; in Assembly it is an address you branch to, and the CPU has no idea it is a function at all. Go has the feature without the culture of chaining, so the plain loop stays more idiomatic. Prolog has the most general version of the idea: maplist takes a *predicate*, not a function, and will apply it to every solution of a goal. SQL and Datalog have nothing to pass — the closest SQL gets is a CASE expression, and Datalog has no functions at all.',
+    why: 'The same list can be doubled, filtered or summed. Can we keep the traversal and change just the operation? Look for the value, code address or rule that makes each pass different.',
+    takeaway: 'Compare what the caller can supply. A function, a predicate in Prolog or a code address in Assembly can change the operation performed at each step. The relational examples describe the transformation in expressions and rules. A tag in Soufflé selects one of the rules written in advance.',
     snippets: {
       asm: {
-        file: 'hof.s', effort: 5, expect: 'doubled=[2,4,6,8]',
+        file: 'hof.s', effort: 5,
         run: 'clang -arch arm64 hof.s -o hof && ./hof',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #32                // four variadic slots
-    adrp  x19, nums@PAGE
-    add   x19, x19, nums@PAGEOFF
-    adrp  x21, _double@PAGE          // the function, as a value in a register
-    add   x21, x21, _double@PAGEOFF
-    mov   w20, #0                    // index
-map_loop:
-    cmp   w20, #4
-    b.ge  map_done
-    ldr   w0, [x19, w20, SXTW #2]    // the argument
-    blr   x21                        // indirect call — this is the whole idea
-    str   x0, [sp, x20, LSL #3]      // result straight into the printf slots
-    add   w20, w20, #1
-    b     map_loop
-map_done:
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #32
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    sub  sp, sp, #16
+    adrp x0, first@PAGE
+    add  x0, x0, first@PAGEOFF
+    bl   _printf
+    adrp x0, twice@PAGE
+    add  x0, x0, twice@PAGEOFF
+    bl   fold
+    adrp x0, second@PAGE
+    add  x0, x0, second@PAGEOFF
+    bl   _printf
+    adrp x0, even@PAGE
+    add  x0, x0, even@PAGEOFF
+    bl   fold
+    adrp x0, plus@PAGE
+    add  x0, x0, plus@PAGEOFF
+    bl   fold
+    str  x0, [sp]
+    adrp x0, last@PAGE
+    add  x0, x0, last@PAGEOFF
+    bl   _printf
+    mov  w0, #0
+    mov  sp, x29
+    ldp  x29, x30, [sp], #16
     ret
 
-// The "function value" is simply its address.
-_double:
-    add   w0, w0, w0
+// fold(step) starts at zero and calls step(acc, value) for each item.
+fold:
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    stp  x19, x20, [sp, #-16]!
+    stp  x21, x22, [sp, #-16]!
+    mov  x21, x0
+    adrp x19, nums@PAGE
+    add  x19, x19, nums@PAGEOFF
+    adrp x20, numsEnd@PAGE
+    add  x20, x20, numsEnd@PAGEOFF
+    mov  x0, #0
+Lstep:
+    cmp  x19, x20
+    b.hs Lreturn
+    ldrsw x1, [x19], #4
+    blr  x21                     // next accumulator returned in x0
+    b    Lstep
+Lreturn:
+    ldp  x21, x22, [sp], #16
+    ldp  x19, x20, [sp], #16
+    ldp  x29, x30, [sp], #16
     ret
 
-    .section __DATA,__data
-fmt:  .asciz "doubled=[%d,%d,%d,%d]\\n"
+plus:
+    add  x0, x0, x1
+    ret
+twice:
+    lsl  x1, x1, #1
+    b    emit
+even:
+    tbz  w1, #0, emit
+    ret                          // skip odd values without changing x0
+
+// For streaming map and filter, x0 records whether a comma is due.
+emit:
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    sub  sp, sp, #16
+    str  x1, [sp]
+    mov  x8, x0
+    adrp x0, item@PAGE
+    add  x0, x0, item@PAGEOFF
+    cbnz x8, Lprint
+    add  x0, x0, #1
+Lprint:
+    bl   _printf
+    mov  x0, #1
+    mov  sp, x29
+    ldp  x29, x30, [sp], #16
+    ret
+
+    .data
     .p2align 2
-nums: .word 1, 2, 3, 4`,
-        note: 'x21 holds the address of the code to run, and `blr x21` calls whatever is there. Function pointers, virtual methods, callbacks and delegates are all this one instruction; everything else is bookkeeping about types.',
-        partial: 'Maps one function over the array; the filter and the fold are left as an exercise.'
+nums:    .long 1, 2, 3, 4
+numsEnd:
+first:   .asciz "doubled=["
+second:  .asciz "] evens=["
+last:    .asciz "] sum=%ld\\n"
+item:    .asciz ",%ld"`,
+        expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
+        note: 'The same `fold` loop calls three different routines through `blr x21`. Doubling and filtering stream the list as they go. Their accumulator tracks commas. For addition it holds the running sum.'
       },
       c: {
         file: 'hof.c', effort: 3, 
@@ -387,8 +441,39 @@ even(X) :- 0 is X mod 2.`,
         note: 'maplist takes a *goal* and applies it, so the same call works with any predicate that has the right arity — including one assembled at runtime with =.. (univ). This is the most general form of the idea in the whole list.'
       },
       datalog: {
-        file: 'hof.dl', effort: 4, na: true,
-        note: 'Classical relational Datalog does not treat behavior as a first-class value. Soufflé has arithmetic and user-defined functors, but they are not the same abstraction as passing a closure in this task.'
+        file: 'hof.dl', effort: 4,
+        run: 'souffle hof.dl',
+        code: `// Keep positions so repeated input values have separate rows.
+.decl item(pos:number, n:number)
+item(1, 1). item(2, 2). item(3, 3). item(4, 4).
+
+// An operation tag selects a rule. Guard the filter by parity.
+.type Op = Twice {} | Even {}
+.decl apply(op:Op, pos:number, value:number)
+apply($Twice(), i, 2 * n) :- item(i, n).
+apply($Even(), i, n) :- item(i, n), n % 2 = 0.
+
+.decl total(value:number)
+total(s) :- s = sum n : { item(_, n) }.
+
+// Gather retained rows in input order, skipping filtered positions.
+.decl prefix(op:Op, pos:number, text:symbol)
+prefix($Twice(), 0, "").
+prefix($Even(), 0, "").
+prefix(op, i, to_string(n)) :-
+    prefix(op, j, ""), i = j + 1, apply(op, i, n).
+prefix(op, i, cat(s, ",", to_string(n))) :-
+    prefix(op, j, s), s != "", i = j + 1, apply(op, i, n).
+prefix(op, i, s) :-
+    prefix(op, j, s), i = j + 1, item(i, _), !apply(op, i, _).
+
+.decl result(line:symbol)
+result(cat("doubled=[", a, "] evens=[", b, "] sum=", to_string(s))) :-
+    endPos = max i : { item(i, _) },
+    prefix($Twice(), endPos, a), prefix($Even(), endPos, b), total(s).
+.output result`,
+        expect: 'result.csv\ndoubled=[2,4,6,8] evens=[2,4] sum=10',
+        note: 'An operation tag selects the doubling or filtering rule. Positions preserve order and duplicates. The `sum` aggregate folds the original numbers. Tags select from a fixed set of rules here, so the caller cannot pass an arbitrary closure.'
       }
     }
   },
@@ -399,59 +484,68 @@ even(X) :- 0 is X mod 2.`,
     title: 'Sum types and pattern matching',
     prompt: 'Model a shape that is either a circle with a radius or a rectangle with a width and a height. Compute the area of circle(2) and rectangle(3,4), and treat an unrecognised shape as 0. Use 3.14159 for pi. Print: circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
     why: 'Data modelling is the decision that ages worst. A shape is exactly one of two things, and the way a language expresses "exactly one of" determines whether the compiler can help you: whether you can forget a case, whether you can construct an impossible value, and whether adding a third shape breaks your program at build time or at three in the morning.',
-    takeaway: 'Rust enums require exhaustive matches. GHC and OCaml can diagnose missing patterns, but whether warnings stop a build depends on compiler options. Java sealed hierarchies support exhaustive switch checks; C# abstract records do not automatically close a hierarchy. C++ std::visit requires a visitor callable for every alternative. Dynamic tags, SQL columns and logic relations can encode shapes with different enforcement. The scope notes explain omitted representations.',
+    takeaway: 'Which shape supplies which fields, and who checks that every case is covered? Rust checks exhaustive matches. GHC and OCaml can warn about missing patterns. Soufflé carries dimensions in typed variants. In Bash and Assembly the programmer must keep the tag and the dimensions consistent.',
     snippets: {
       asm: {
-        file: 'adt.s', effort: 5, expect: 'circle(2)=12.57 rect(3,4)=12.00',
+        file: 'adt.s', effort: 5,
         run: 'clang -arch arm64 adt.s -o adt && ./adt',
-        code: `    .section __TEXT,__text
+        code: `.text
     .globl _main
 _main:
-    stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #32                // two variadic slots (doubles)
-    adrp  x19, shape@PAGE
-    add   x19, x19, shape@PAGEOFF
-    ldr   w20, [x19]                 // the discriminant: 0 = circle, 1 = rect
-    fmov  d0, #0.0                   // default area: the "unknown" case
-    cbz   w20, circle
-    cmp   w20, #1
-    b.ne  area_done
-    ldr   w21, [x19, #4]             // the rectangle's two integers
-    ldr   w22, [x19, #8]
-    mul   w23, w21, w22
-    scvtf d0, w23                    // integer area → double for printf
-    b     area_done
-circle:
-    ldr   d1, [x19, #8]              // the circle's radius, a double
-    fmul  d1, d1, d1                 // r²
-    adrp  x0, pic@PAGE
-    add   x0, x0, pic@PAGEOFF
-    ldr   d2, [x0]
-    fmul  d0, d1, d2                 // π r²
-area_done:
-    str   d0, [sp]                   // vararg 1: the circle's area
-    mov   w21, #3                    // the rectangle, computed in line
-    mov   w22, #4
-    mul   w23, w21, w22
-    scvtf d0, w23
-    str   d0, [sp, #8]               // vararg 2: 3 × 4
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
-    bl    _printf
-    add   sp, sp, #32
-    mov   w0, #0
-    ldp   x29, x30, [sp], #16
+    stp  x29, x30, [sp, #-16]!
+    mov  x29, sp
+    sub  sp, sp, #32
+    adrp x0, circle@PAGE
+    add  x0, x0, circle@PAGEOFF
+    bl   area
+    str  d0, [sp]
+    adrp x0, rectangle@PAGE
+    add  x0, x0, rectangle@PAGEOFF
+    bl   area
+    str  d0, [sp, #8]
+    adrp x0, unknown@PAGE
+    add  x0, x0, unknown@PAGEOFF
+    bl   area
+    str  d0, [sp, #16]
+    adrp x0, fmt@PAGE
+    add  x0, x0, fmt@PAGEOFF
+    bl   _printf
+    mov  w0, #0
+    mov  sp, x29
+    ldp  x29, x30, [sp], #16
     ret
 
-    .section __DATA,__data
-fmt:   .asciz "circle(2)=%.2f rect(3,4)=%.2f\\n"
+// Read the tag before accessing any payload.
+area:
+    ldr  x8, [x0]
+    cbz  x8, Lcircle
+    cmp  x8, #1
+    b.eq Lrect
+    fmov d0, #0.0
+    ret
+Lcircle:
+    ldr  d0, [x0, #8]
+    fmul d0, d0, d0
+    adrp x8, pi@PAGE
+    ldr  d1, [x8, pi@PAGEOFF]
+    fmul d0, d0, d1
+    ret
+Lrect:
+    ldp  d0, d1, [x0, #8]
+    fmul d0, d0, d1
+    ret
+
+    .data
     .p2align 3
-shape: .word 0                        // the tag
-       .word 0                        // padding
-       .double 2.0                    // radius — or, for a rect, w and h
-pic:   .double 3.14159`,
-        note: 'This is what a sum type *is*: a tag plus a payload whose meaning depends on the tag. The machine has no idea which is which, so a forgotten case here is a silently wrong answer rather than an error.',
-        partial: 'Two shapes are computed inline; the unknown case is the fmov default but is not exercised.'
+circle:    .quad 0
+           .double 2.0
+rectangle: .quad 1
+           .double 3.0, 4.0
+unknown:   .quad 99
+pi:        .double 3.14159
+fmt:       .asciz "circle(2)=%.2f rect(3,4)=%.2f unknown=%.2f\\n"`,
+        expect: 'circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
+        note: 'The first word in each record selects the meaning of the following dimensions. All three calls enter `area`. Tag 99 takes the unknown branch, which returns zero without reading a radius or width.'
       },
       c: {
         file: 'adt.c', effort: 3, 
@@ -715,8 +809,28 @@ console.log('circle(2)=%s rect(3,4)=%s unknown=%s',
         note: 'A tag plus a switch is the C idiom again, with one difference: the object can carry anything in any branch, so there is no shape of data for a checker to compare against.'
       },
       bash: {
-        file: 'adt.sh', effort: 4, na: true,
-        note: 'This corpus omits a shell encoding of shapes. Bash can represent a tag and payload with strings or arrays and dispatch with case, but it has no built-in algebraic data type or exhaustiveness checker.'
+        file: 'adt.sh', effort: 4,
+        run: 'bash adt.sh',
+        code: `#!/usr/bin/env bash
+set -eu
+
+# The first argument selects a shape. The rest are its dimensions.
+area() {
+  local units cents
+  case "$1" in
+    circle) units=$((314159 * $2 * $2)) ;;
+    rect)   units=$((100000 * $2 * $3)) ;;
+    *)      units=0 ;;
+  esac
+  # All dimensions here are nonnegative integers.
+  cents=$(((units + 500) / 1000))
+  printf '%d.%02d' "$((cents / 100))" "$((cents % 100))"
+}
+
+printf 'circle(2)=%s rect(3,4)=%s unknown=%s\\n' \\
+  "$(area circle 2)" "$(area rect 3 4)" "$(area other)"`,
+        expect: 'circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
+        note: 'The first argument is a tag. The `case` branches interpret the remaining arguments as dimensions. For these small whole numbers, Bash can keep five decimal places by scaling by 100000 and rounding once to cents.'
       },
       sql: {
         file: 'adt.sql', effort: 2, 
@@ -794,8 +908,31 @@ main :-
         note: 'Matching is not a statement here, it is the definition of the predicate: Prolog tries each clause head in order and the first that unifies wins. `hexagon` matches the third clause because a variable matches anything.'
       },
       datalog: {
-        file: 'adt.dl', effort: 4, na: true,
-        note: 'This corpus omits a relational shape example. Soufflé can compute areas with arithmetic and represent structured data using records or algebraic data types; the omission is not a language impossibility.'
+        file: 'adt.dl', effort: 4,
+        run: 'souffle adt.dl',
+        code: `.type Shape = Circle {r:float} | Rect {w:float, h:float} | Unknown {}
+.decl shape(id:number, data:Shape)
+shape(1, $Circle(2.0)).
+shape(2, $Rect(3.0, 4.0)).
+shape(3, $Unknown()).
+
+.decl area(id:number, value:float)
+area(i, 3.14159 * r * r) :- shape(i, $Circle(r)).
+area(i, w * h)            :- shape(i, $Rect(w, h)).
+area(i, 0.0)              :- shape(i, $Unknown()).
+
+// Round once and retain two decimal places, including 0.00.
+.decl display(id:number, text:symbol)
+display(i, cat(to_string(c / 100), ".", digits)) :-
+    area(i, a), c = to_number(a * 100.0 + 0.5),
+    digits = substr(to_string(100 + c % 100), 1, 2).
+
+.decl result(line:symbol)
+result(cat("circle(2)=", a, " rect(3,4)=", b, " unknown=", c)) :-
+    display(1, a), display(2, b), display(3, c).
+.output result`,
+        expect: 'result.csv\ncircle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
+        note: 'A Soufflé algebraic data type carries the dimensions with each shape. A matching rule extracts only the fields it needs. The third variant, `$Unknown()`, has no fields and yields zero.'
       }
     }
   }

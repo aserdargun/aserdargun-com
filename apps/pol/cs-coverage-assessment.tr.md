@@ -2,7 +2,7 @@
 
 **Kapsam güncellemesi, 2 Ocak 2027.** Bu yazı ilk on dilin öğretim açısından sunduğu olanakları değerlendirir. 2–7. bölümler bu ilk grubu ele alır. SQL, Haskell, OCaml, Prolog, Datalog ve Blood eklendiğinde POL toplam **16 dile** ulaştı. [POL](index.html#/about) sayfasında örneklerin nasıl sınandığını okuyabilirsiniz.
 
-**Veri kontrolü.** `window.LANGUAGES` 16 dil, `window.CONCEPTS` 12 kavram içeriyor. On üç görevdeki 208 kaydın 200’ü kod, sekizi kapsam notu. Blood 0.0.30 ile 13 Blood programının çıktısı doğrulandı. Aşağıdaki değerlendirme bir öğrenme başarısı ölçümü sunmuyor.
+**Veri kontrolü.** `window.LANGUAGES` 16 dil, `window.CONCEPTS` 12 kavram içeriyor. 16 dilin her birinde 13 görevin tamamı için çalışan bir çözüm var. Blood 0.0.30 ile çalıştırılan 13 örnek dahil 208 program, verilen girdilerle beklenen sonucu üretti. Aşağıdaki değerlendirme bir öğrenme başarısı ölçümü sunmuyor.
 
 **İlk on dil** — Assembly · C · C++ · Bash · Rust · Go · Java · C# · Python · JavaScript
 
