@@ -69,6 +69,7 @@ Run `compose` again after root deployment tests regenerate the portal output.
 | [RSI · Recursive Self-Improvement](rsi/) | [aserdargun.com/rsi](https://aserdargun.com/rsi/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [DGM · Darwin Gödel Machine](dgm/) | [aserdargun.com/dgm](https://aserdargun.com/dgm/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [AUD · Audio Intelligence Lab](aud/) | [aserdargun.com/aud](https://aserdargun.com/aud/) | [Validate](../.github/workflows/learning-labs.yml) |
+| [DLM · Diffusion Language Models Lab](dlm/) | [aserdargun.com/dlm](https://aserdargun.com/dlm/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [TSF · Time Series Foundation Models Lab](tsf/) | [aserdargun.com/tsf](https://aserdargun.com/tsf/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [VLA · Vision-Language-Action Lab](vla/) | [aserdargun.com/vla](https://aserdargun.com/vla/) | [Validate](../.github/workflows/learning-labs.yml) |
 | [LHA · Long-Horizon Agents Lab](lha/) | [aserdargun.com/lha](https://aserdargun.com/lha/) | [Validate](../.github/workflows/learning-labs.yml) |

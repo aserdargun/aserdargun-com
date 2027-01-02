@@ -31,6 +31,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | itl | lib/data/field-update.ts | EUR-Lex, DTC ve Modelica yayınları | Belge farkı raporu | Standartlar, mevzuat, olgunluk sınıflaması |
 | eng | index.html, src/versions.json | DeepMind ve NVIDIA araştırma sayfaları | Belge farkı raporu | Manifesto, ders yolu ve davranış sürümü |
 | gex | src/data/lessons.ts | NVIDIA CUDA belgeleri | Belge farkı raporu | İş parçacığı deneyleri ve model sözleşmesi |
+| dlm | src/research.ts | MDLM, LLaDA ve CAPDEC makaleleri | Makale revizyonları | Sentetik P-101 kayıtları, puanlar ve örnekleme kuralları |
 | tfl | src/lessons/provenance.ts | vLLM, Hugging Face ve USENIX | vLLM ve Transformers sürümü | Belirteç akışı ve sabit simülasyon değerleri |
 | arl | src/lessons/evidence.ts | NIST, OWASP ve OpenAI Agents SDK | SDK sürümü ve belge farkı | Güven sınırları ve senaryo kararları |
 | agr | src/core/roster.ts, src/core/openrouter.ts | OpenRouter herkese açık model kataloğu | Sıfır giriş ve çıkış ücretli model kimlikleri gözlemi | Oturumdaki canlı seçim süreci, anahtar, kullanım hakkı, arşiv ve öğretici örnek |

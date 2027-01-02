@@ -207,8 +207,8 @@
       "updatedAt": "2026-10-28",
       "researchCutoff": "2026-10-22",
       "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "e7dd274ea9cd53a747215272be56c2e8b4a74856",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "5a42df52f3b6b38592b0f09595c021d59ef65947",
       "sourceCount": 31,
       "claimCount": null,
       "evidencePolicy": "primary-source-backed",
@@ -220,6 +220,7 @@
       ],
       "downstreamApps": [
         "tfl",
+        "dlm",
         "usl",
         "hns",
         "ilm"
@@ -1594,8 +1595,8 @@
       "address": "https://aserdargun.com/tfl/",
       "updatedAt": "2026-11-02",
       "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "dc9b3d49eb52eded94c06238aab9659b600f2e5b",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "5a42df52f3b6b38592b0f09595c021d59ef65947",
       "sourceCount": null,
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
@@ -1604,6 +1605,7 @@
         "gex"
       ],
       "downstreamApps": [
+        "dlm",
         "ilm"
       ],
       "tracks": [
@@ -1618,6 +1620,84 @@
       "focusState": "active",
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
+      ]
+    },
+    {
+      "code": "dlm",
+      "parentApp": "llm",
+      "diagramLabel": {
+        "en": "Diffusion",
+        "tr": "Difüzyon"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "DLM — Diffusion Language Models Lab",
+        "tr": "DLM — Difüzyon Dil Modelleri Laboratuvarı"
+      },
+      "summary": {
+        "en": "Fill the equipment code and unit in a synthetic P-101 shift note. Compare autoregressive generation with masked diffusion, remask a conflicting field and check the pair against the record. This simulation counts prediction steps without measuring speed.",
+        "tr": "Sentetik P-101 vardiya notundaki ekipman kodunu ve birimi doldur. Otoregresif üretimle maskeli difüzyonu karşılaştır. Çelişen bir alanı yeniden maskele ve çifti kayıttan doğrula. Simülasyon üretim adımlarını sayar, hız ölçmez."
+      },
+      "guidingQuestion": {
+        "en": "What if a language model could build a sentence in several places at once?",
+        "tr": "Bir dil modeli cümleyi aynı anda birçok noktadan oluştursaydı ne değişirdi?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dlm",
+      "address": "https://aserdargun.com/dlm/",
+      "updatedAt": "2027-01-02",
+      "researchCutoff": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "2f687487bfc25d8af91a7106a54be00cfff9c2c2",
+      "sourceCount": 3,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "llm",
+        "tfl"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "diffusion-language-models",
+        "masked-diffusion",
+        "inference",
+        "parallel-decoding",
+        "p-101"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "foundation",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ],
+      "searchTerms": [
+        "difüzyon dil modelleri",
+        "diffusion language models",
+        "maskeli difüzyon",
+        "masked diffusion",
+        "ayrık difüzyon",
+        "discrete diffusion",
+        "otoregresif",
+        "autoregressive",
+        "paralel token",
+        "parallel decoding",
+        "yeniden maskeleme",
+        "remasking",
+        "MDLM",
+        "LLaDA",
+        "CAPDEC",
+        "P-101"
       ]
     },
     {
@@ -2610,7 +2690,7 @@
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
       ],
-      "releaseSha": "a077324715e4ab6cb75dec9042f75297e5660096",
+      "releaseSha": "2ba5ffb613ad47a52dcb863c689e30e469ccee92",
       "lastReleased": "2027-01-02"
     },
     {
@@ -3564,6 +3644,7 @@
         "jpa",
         "mem",
         "tfl",
+        "dlm",
         "vis",
         "wml",
         "prh",

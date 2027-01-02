@@ -1,12 +1,12 @@
 # AI Learning System — Serdar Gündoğdu
 
-> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 46 applications, including a learning game below the last lane.
+> Serdar Gündoğdu is a Forward-deployed AI Engineer (FDE) working with manufacturing and power generation teams on local AI and engineering decisions. This is his public learning system connecting AI research, working applications, reproducible experiments, and an engineering journey. English and Turkish editions share the same projects and evidence. The overview is one nine-stage learning map with 47 applications, including a learning game below the last lane.
 
 ## Start here
 - [System overview](https://aserdargun.com/): Selected engineering projects, an eight-branch mind map and the nine-stage learning flow.
 - [About Serdar](https://aserdargun.com/about/): From steel pipe production to power generation and local AI. The interactive bearing-temperature example uses synthetic data and is not a plant result.
 - [Journey](https://aserdargun.com/journey/): Learning path, six detailed stages, and the physical AI horizon with colony, world-model, pump-twin, digital-triplet, and humanoid learning laboratories.
-- [Application Map](https://aserdargun.com/applications/): Search 46 applications by topic and layer; inspect research, verification and release evidence.
+- [Application Map](https://aserdargun.com/applications/): Search 47 applications by topic and layer; inspect research, verification and release evidence.
 - [Now](https://aserdargun.com/now/): Dated work and planned direction. Read its date before describing an item as current.
 - [Knowledge](https://aserdargun.com/memory/): Authored public research notes and decisions with sources.
 - [Portfolio registry](https://aserdargun.com/portfolio.json): Structured public application identities and relationships.
@@ -35,6 +35,7 @@ Research cutoffs, verification dates, release dates, and release SHAs describe d
 - [CPU Atlas — RISC-V Processor Architecture](https://aserdargun.com/cpu/): A visual knowledge and learning guide to how processors work. Twelve English/Turkish lessons connect RISC-V instructions, registers, datapaths, pipelines and caches with logic gates, transistors and physical layouts; interactive RTL/WASM examples illustrate the concepts step by step. English is the default language. CPU sits to the left of GPU inside their shared compute frame in the foundation lane. CPU and GPU remain peer applications.
 - [LLM — LLM Runtime & Serving Atlas](https://aserdargun.com/llm/): Source-backed guide to model runtimes and serving engines.
 - [TFL — Token Flow Laboratory](https://aserdargun.com/tfl/): LLM companion for simulated queueing, prefill, KV cache, decode and scheduling; metrics are educational, not benchmarks.
+- [DLM — Diffusion Language Models Lab](https://aserdargun.com/dlm/?lang=en) · [Türkçe](https://aserdargun.com/dlm/?lang=tr) — Fill the code and unit in a synthetic shift note. Compare next-token generation with parallel masked predictions, then repair the pair. Step counts describe scoring passes. No latency is measured.
 - [HNS — Harness Engineering Observatory](https://aserdargun.com/hns/): Comparison of the layers that turn model capability into a reliable agent system.
 - [AGR — Agora](https://aserdargun.com/agr/): A deliberation panel of OpenRouter’s free models. Every seat answers alone, then answers the others by name, and the dissenters are invited back once more. Status: design, not yet deployed; no live session has been run.
 - [RSI — Recursive Self-Improvement](https://aserdargun.com/rsi/?lang=en) · [Türkçe](https://aserdargun.com/rsi/?lang=tr) — Change a search method and compare development and holdout results with a simulated marble sorter.

@@ -109,13 +109,16 @@ for (const lang of ['tr', 'en'] as const)
 
 test('keyboard only, ambiguous instruction, new answer, no evidence, abstention, undo and retry', async ({
   page,
+  browserName,
 }) => {
   await page.goto('./?lang=en')
+  // WebKit on macOS includes buttons and links in traversal with Option+Tab.
+  const nextControl = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
   const tabTo = async (selector: string) => {
     const control = page.locator(selector)
     for (let i = 0; i < 35; i++) {
       if (await control.evaluate((el) => el.matches(':focus-visible'))) return
-      await page.keyboard.press('Tab')
+      await page.keyboard.press(nextControl)
     }
     throw new Error('No keyboard access to ' + selector)
   }

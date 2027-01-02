@@ -29,6 +29,7 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(urls('aud','paper'),{'https://arxiv.org/abs/'+v for v in ['2212.04356','2410.00037','2507.02915']})
         self.assertEqual(urls('aud','model'),{'https://huggingface.co/api/models/'+v for v in ['Supertone/supertonic-3','Systran/faster-whisper-small']})
         self.assertEqual(urls('tsf','model'),{'https://huggingface.co/api/models/amazon/chronos-bolt-tiny'})
+        self.assertEqual(urls('dlm','paper'),{'https://arxiv.org/abs/'+v for v in ['2406.07524','2502.09992','2612.08309']})
         self.assertEqual(urls('rlv','paper'),{'https://arxiv.org/abs/'+v for v in ['2411.15124','2402.03300','2209.13085','2210.10760']})
         self.assertIn('https://blood-lang.org/',urls('bld','document'))
         self.assertNotIn('https://github.com/facebookresearch/',rules)

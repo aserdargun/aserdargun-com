@@ -1,7 +1,7 @@
 /** Learning links; never runtime integration or matching inputs. */
 export const portfolio = {
   "schemaVersion": 1,
-  "revision": "2026-09-21",
+  "revision": "2027-01-02",
   "source": "https://aserdargun.com/",
   "systemRole": "core-learning",
   "routes": [
@@ -71,10 +71,22 @@ export const portfolio = {
         "en": "TFL — Token Flow Laboratory",
         "tr": "TFL — Token Akışı Laboratuvarı"
       },
-      "href": "https://tfl.aserdargun.com/",
+      "href": "https://aserdargun.com/tfl/",
       "description": {
         "tr": "Kuyruk, prefill, KV ve decode akışını simülasyonda izle; süreler gerçek çıkarım ölçümü değildir.",
         "en": "Explore queueing, prefill, KV and decode in a simulation; timings are not measured inference."
+      }
+    },
+    {
+      "code": "dlm",
+      "title": {
+        "en": "DLM — Diffusion Language Models Lab",
+        "tr": "DLM — Difüzyon Dil Modelleri Laboratuvarı"
+      },
+      "href": "https://aserdargun.com/dlm/",
+      "description": {
+        "en": "Fill two gaps in a shift note. Compare the next token with parallel predictions and repair a conflicting pair.",
+        "tr": "Vardiya notundaki iki boşluğu doldur. Sıradaki tokenı paralel tahminlerle karşılaştır ve çelişen çifti düzelt."
       }
     }
   ]

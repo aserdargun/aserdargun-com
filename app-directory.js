@@ -260,6 +260,34 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "dlm": {
+    "title": {
+      "en": "DLM — Diffusion Language Models Lab",
+      "tr": "DLM — Difüzyon Dil Modelleri Laboratuvarı"
+    },
+    "searchTerms": [
+      "difüzyon dil modelleri",
+      "diffusion language models",
+      "maskeli difüzyon",
+      "masked diffusion",
+      "ayrık difüzyon",
+      "discrete diffusion",
+      "otoregresif",
+      "autoregressive",
+      "paralel token",
+      "parallel decoding",
+      "yeniden maskeleme",
+      "remasking",
+      "MDLM",
+      "LLaDA",
+      "CAPDEC",
+      "P-101"
+    ],
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "arl": {
     "title": {
       "en": "ARL — Agent Runtime Laboratory",
