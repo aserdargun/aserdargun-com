@@ -569,6 +569,11 @@ th:nth-child(2) {
   height: 34px;
   accent-color: var(--teal);
 }
+@media (min-width: 1051px) {
+  :lang(tr) h1 {
+    font-size: clamp(2rem, 3.26vw, 2.74rem);
+  }
+}
 @media (max-width: 1050px) {
   .meta div {
     flex-direction: column;

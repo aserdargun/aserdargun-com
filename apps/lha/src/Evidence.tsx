@@ -4,7 +4,8 @@ import { day, shiftLabel, type Translate } from './copy'
 
 export function Shifts({ shift, time, t }: { shift: number; time: string; t: Translate }) {
   const [hour, minute] = time.split(':').map(Number)
-  const elapsed = ((hour + 18) % 8) * 60 + minute
+  const start = 6 + (shift - 1) * 8
+  const elapsed = ((hour + 24 - start) % 24) * 60 + minute
   return (
     <ol className="shifts" aria-label={t('Vardiya çizelgesi', 'Shift schedule')}>
       {[Sun, Sunset, Moon].map((Icon, i) => (
@@ -180,7 +181,7 @@ export function Evidence({ log, step, t }: { log: Log; step: Step; t: Translate 
         ) : (
           <>
             <div>
-              <dt>{t('21.55 · Devralınan iş', '21:55 · Inherited work')}</dt>
+              <dt>{t('12 Mayıs 21.55 · Devralınan iş', '12 May 21:55 · Inherited work')}</dt>
               <dd>
                 {queue} ·{' '}
                 {log.filter((e) => e.name === 'register').length > 1

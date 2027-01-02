@@ -149,3 +149,31 @@ for (const lang of ['tr', 'en'] as const) {
     await audit(page)
   })
 }
+
+test('blocked storage preserves the live session, including a fallback restart and a changed decision', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('storage disabled')
+      },
+    }),
+  )
+  await page.goto('./?lang=en')
+  await expect(page.getByRole('status')).toContainText('Storage unavailable')
+  await submit(page)
+  await radio(page, 'status').check()
+  await submit(page)
+  await submit(page)
+  await expect(page.locator('[data-event=fallback]')).toBeVisible()
+  await expect(page.locator('[data-event=register]')).toHaveCount(2)
+  await switchLanguage(page, 'tr')
+  await expect(page.getByRole('status')).toContainText('Depolama kapalı')
+  await page.locator('.back').click()
+  await radio(page, 'skip').check()
+  await submit(page)
+  await expect(page.locator('[data-event=register]')).toHaveCount(1)
+  await expect(page.locator('[data-event=lost]')).toBeVisible()
+  await expect(page.locator('[data-event=fallback]')).toHaveCount(0)
+})

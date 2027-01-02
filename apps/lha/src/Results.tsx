@@ -126,7 +126,14 @@ export function Results({ log, t, reset }: Props & { reset: () => void }) {
           <p className="verdict">{messages[log[log.length - 1].name]}</p>
           <p>{messages.insufficient}</p>
           <ul>
-            <li>{outcome.lost ? messages.lost : messages.forward}</li>
+            <li>
+              {outcome.lost
+                ? messages.lost
+                : t(
+                    'F17 karşılaştırması üçüncü vardiyaya ulaştı. M24 tek başına yeterli değil.',
+                    'Comparison F17 reached the third shift. M24 alone is insufficient.',
+                  )}
+            </li>
             {outcome.duplicates > 0 && (
               <li>{t('İş defterinde aynı B24 fişi iki kez var.', 'The work log contains B24 twice.')}</li>
             )}
@@ -136,8 +143,9 @@ export function Results({ log, t, reset }: Props & { reset: () => void }) {
                     'Ölçüm kimliği ve prosedür yeniden doğrulandı.',
                     'Both the measurement identity and the procedure were rechecked.',
                   )
-                : [messages.oldSensor, messages.oldRule]
-                    .filter((_, i) => log.some((e) => e.name === (i === 0 ? 'oldSensor' : 'oldRule')))
+                : log
+                    .filter((e) => e.name === 'oldSensor' || e.name === 'oldRule')
+                    .map((e) => messages[e.name])
                     .join(' ')}
             </li>
           </ul>
@@ -146,8 +154,8 @@ export function Results({ log, t, reset }: Props & { reset: () => void }) {
           <h2>{t('Aynı olay, farklı kararlar', 'Same incident, different decisions')}</h2>
           <p>
             {t(
-              'İki örnek ajan da aynı kayıtları aldı. Biri kısa notu kullandı ve başa döndü. Diğeri açık işi devretti, kayıttan döndü ve kaynakları kontrol etti.',
-              'Both reference agents received the same events. One reused the short note and restarted. The other preserved the task, resumed and checked both sources.',
+              'İki ajan aynı olayı izledi. Biri kısa notla başa döndü ve eski kayıtlara güvendi. Diğeri açık işi devretti, kaldığı yerden devam etti ve iki kaynağı da kontrol etti.',
+              'Both reference agents received the same events. One restarted with a short note and trusted old records. The other preserved the task, resumed and checked both sources.',
             )}
           </p>
           <table>

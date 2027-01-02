@@ -65,7 +65,7 @@ function Guide({ lang, t }: { lang: Lang; t: Translate }) {
       <p className="scope">
         {t(
           'Sentetik simülasyon · Tüm ölçümler ve prosedürler kurgusaldır. Saha bağlantısı yoktur. Hiçbir talep veya ekipman komutu gönderilmez.',
-          'Synthetic simulation · All readings and procedures are fictional. No plant connection, requests or equipment commands leave this lab.',
+          'Synthetic simulation · All readings and procedures are fictional. The lab has no plant connection and sends no requests or equipment commands.',
         )}
       </p>
       <nav aria-label={t('İlgili laboratuvarlar', 'Related labs')}>
@@ -103,7 +103,7 @@ function App() {
     const target = focus.current === 'header' ? heading.current : stage.current
     target?.focus({ preventScroll: true })
     if (focus.current === 'header') window.scrollTo(0, 0)
-    else target?.scrollIntoView({ block: 'start' })
+    else if (target && target.getBoundingClientRect().top < 0) target.scrollIntoView({ block: 'start' })
     focus.current = null
   }, [session])
   useEffect(() => {

@@ -128,13 +128,13 @@ export function eventText(t: Translate): Record<Entry['name'], string> {
     insufficient: t(
       'Deney denetimi · ' +
         rules.active +
-        ' için VS-24’ten 1/2 ölçüm var. C04 ve C09 farklı sensörlere ait. Neden belirsiz.',
+        ' için VS-24’ten gereken iki ölçümden yalnızca biri var. C04 ve C09 farklı sensörlere ait. Neden belirsiz.',
       'Lab audit · ' +
         rules.active +
-        ' has 1/2 readings from VS-24. C04 and C09 belong to different sensors. The cause is unresolved.',
+        ' requires two VS-24 readings. Only one arrived. C04 and C09 belong to different sensors. The cause is unresolved.',
     ),
     human: t(
-      'Ajan kanıt açığını insan incelemesine bıraktı. N17 doğrulanmadı ve olay açık kaldı.',
+      'Ajan eksik kanıtı belirtti ve insan incelemesi istedi. N17 hâlâ bir hipotez.',
       'The agent flagged the evidence gap for human review. N17 remains unverified and the incident stays open.',
     ),
     additional: t(
