@@ -754,6 +754,10 @@ export function renderDocument({ html, page, locale, data, today, archiveLinks =
   if (!['en', 'tr'].includes(locale)) throw new Error(`Unknown render locale: ${locale}`);
   assertValidLivingSystemData(data, { today });
   assertRecognizedMarkers(html);
+  if (page === "home") {
+    // Keep homepage descriptions and structured metadata in step with the catalog.
+    html = html.replace(/\b\d+(?= industrial AI applications| uygulamayı etkileşimli zihin)/g, String(data.applications.length));
+  }
 
   const renderers = {
     "site-header": () => renderSiteHeader({ locale, page }),

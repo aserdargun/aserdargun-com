@@ -31,6 +31,7 @@ export const symbols = {
   itl: "M12 7 7 4 2 7v10l5 3 5-3 5 3 5-3V7l-5-3-5 3v10M2 7l5 3 5-3 5 3 5-3M7 10v10m10-10v10",
   jpa: "M3 3h7v7H3Zm0 11h7v7H3Zm11 0h7v7h-7Zm0-11h1m5 0h1v1m0 5v1h-1m-6-1v1h1",
   lcl: "M3 3h18v7H3Zm0 11h18v7H3ZM7 6.5h1m-1 11h1",
+  lha: "M3 9a9 9 0 1 1 1 8M1 13h5l2-4 3 8 3-5h4M12 3v2",
   llm: "M3 4h18v13h-9l-5 4v-4H3ZM7 9h10m-10 4h6",
   mem: "M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0",
   pdt: "M2 10h4a8 8 0 0 1 8-6h7v5h-3a8 8 0 1 1-12 7H2ZM10 13a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM5 22h14",

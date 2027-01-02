@@ -291,6 +291,7 @@
         "agr",
         "rsi",
         "dgm",
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -353,6 +354,7 @@
         "hns"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -661,6 +663,7 @@
         "ctx"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -716,7 +719,8 @@
       "claimCount": null,
       "evidencePolicy": "primary-source-backed",
       "upstreamApps": [
-        "hns"
+        "hns",
+        "lha"
       ],
       "downstreamApps": [
         "cld",
@@ -1655,6 +1659,7 @@
         "hns"
       ],
       "downstreamApps": [
+        "lha",
         "ilm"
       ],
       "tracks": [
@@ -1669,6 +1674,78 @@
       "focusState": "active",
       "relatedMemoryIds": [
         "learning-labs-evidence-boundary"
+      ]
+    },
+    {
+      "code": "lha",
+      "parentApp": "hns",
+      "diagramLabel": {
+        "en": "Shift handover",
+        "tr": "Vardiya devri"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic simulation",
+        "tr": "Yayında · Sentetik simülasyon"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "LHA — Long-Horizon Agents Lab",
+        "tr": "LHA — Uzun Süreli Ajan Görevleri Laboratuvarı"
+      },
+      "summary": {
+        "en": "Carry one synthetic power plant incident across three shifts. Compare shift handover strategies, resume an interrupted task and recheck sensor identity and procedure versions.",
+        "tr": "Sentetik bir santral olayını üç vardiya boyunca izle. Devir kararlarını karşılaştır, kesilen göreve dön ve sensör kimliğiyle prosedür sürümünü yeniden doğrula."
+      },
+      "guidingQuestion": {
+        "en": "Can we still rely on what was true yesterday?",
+        "tr": "Dün doğru olan bilgi, bugün hâlâ kullanılabilir mi?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/lha",
+      "address": "https://aserdargun.com/lha/",
+      "updatedAt": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "c50764fa3be7c5e7524c7b61c73faeeed5b9706e",
+      "sourceCount": null,
+      "claimCount": null,
+      "evidencePolicy": "deterministic-synthetic-simulation",
+      "upstreamApps": [
+        "hns",
+        "arl",
+        "mem",
+        "dpl"
+      ],
+      "downstreamApps": [
+        "evl"
+      ],
+      "tracks": [
+        "agent",
+        "long-horizon",
+        "shift-handover",
+        "memory",
+        "verification"
+      ],
+      "entityIds": [
+        "entity:agent-harness",
+        "entity:agent-memory"
+      ],
+      "portfolioLayer": "agent-system",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ],
+      "searchTerms": [
+        "vardiya",
+        "uzun süreli görev",
+        "long horizon",
+        "shift handover"
       ]
     },
     {
@@ -3221,6 +3298,7 @@
         "agr",
         "aos",
         "arl",
+        "lha",
         "cul",
         "cvl",
         "dpl",

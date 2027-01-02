@@ -117,4 +117,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aserdargun.com/tsf/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aserdargun.com/tsf/" />
   </url>
+  <url>
+    <loc>https://aserdargun.com/lha/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aserdargun.com/lha/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://aserdargun.com/lha/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aserdargun.com/lha/" />
+  </url>
 </urlset>
