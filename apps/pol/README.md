@@ -54,6 +54,7 @@ filesystem. The only external requirement is a browser.
 | Tasks | 13 | each one isolates a different fundamental and has a prompt in English and Turkish |
 | Code examples | 208 | a complete solution for every task in every language |
 | Executed & output-checked | 208 | 195 console outputs and 13 sets of Soufflé output files |
+| Additional inputs | 672 | 42 per language, at least two per program |
 | Awaiting execution | 0 | every card with source code has a passing result |
 
 The tasks, in the order the app presents them:
@@ -85,6 +86,8 @@ data/recipes-errors.js     task 11
 data/recipes-systems.js    tasks 12–13
 data/verification.js       generated: which snippets were executed
 tools/verify.mjs           executes the programs and records results
+tools/cases.mjs            named inputs and independent expected results
+tools/variant-inputs.mjs   substitutions for the input syntax of each card
 tools/output-check.mjs     compares console lines and Soufflé tables, validates reports
 tools/check-ui.mjs         identity + highlighter invariants + headless-browser render checks
 ```
@@ -117,6 +120,21 @@ For execution, put the tools for the requested languages on PATH. Use an absolut
 `BLOOD_BIN` to select Blood 0.0.30 if required. The verifier uses a separate temporary
 directory per example and checks that the command matches the learner's card.
 A missing tool, nonzero exit, timeout or unexpected output fails the check.
+
+Each check runs the original card first. It then runs a temporary copy for each
+named input in `tools/cases.mjs`. The adapters replace the example data and any
+echoed input labels, keeping the file name, command and algorithm. They check
+the number of matches and reject unchanged or repeated sources. Each language
+runs 13 original inputs and 42 variants. The same 42 inputs apply across languages.
+The separate calculation in `expected()` accounts for each output format.
+
+Examples include an empty greeting, zero factorial, negative values, repeated
+items, a tied word count with extra spaces, integer division with a remainder,
+zero-sized shapes, overlapping work and a graph with a cycle. The card's
+**Additional checks** panel shows the verified inputs and outputs in both locales.
+A blank line differs from no output, and an empty relation still requires a file.
+For the three empty C arrays the harness uses Clang’s empty initializer extension.
+Run the listed Clang command for those cases.
 
 ```bash
 npm run verify:blood
@@ -154,8 +172,11 @@ subtotals to the final query or rule. The verifier uses that same command.
 A passing output check establishes the total for these inputs. It cannot tell
 whether both workers ran on different cores at the same instant.
 
-The [POL workflow](../../.github/workflows/pol-standalone.yml) runs all 208 programs
-independently of the portfolio deployment. Its Apple silicon job covers Assembly,
+The [POL workflow](../../.github/workflows/pol-standalone.yml) runs all 880 checks
+on pushes and pull requests touching apps/pol or the workflow, and on manual runs.
+It runs independently of the portfolio deployment. Jobs upload the two JSON reports
+for 14 days. The final job checks every case ID and the fingerprint of the generated
+sources and expected outputs against the checked-out revision. Its Apple silicon job covers Assembly,
 OCaml and Datalog. Ubuntu runs the other 13 languages and checks the Blood compiler
 archive against its pinned SHA-256. The portfolio build checks every card against
 the manifest and reruns C, C++, Python, JavaScript, Bash and SQLite on the build host.
@@ -187,7 +208,8 @@ break — the deploy workflow enforces that too.
 
 ## Execution record for 2 January 2027
 
-All 208 programs passed the output checks for their task inputs.
+All 208 original examples and 672 additional inputs passed, for 880 checks in total.
+The local split was 605 checks on macOS and 275 on Ubuntu.
 Both report generation and merging reject missing or reduced programs.
 
 | Host | Programs | Tools |

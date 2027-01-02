@@ -509,7 +509,7 @@ result(cat("total=", to_string(a + b))) :- part(1, a), part(2, b).
     title: 'Graph reachability — imperative versus declarative',
     prompt: 'Given the directed graph a→b, b→c, a→d, d→e, find every node reachable from node a, excluding a itself, and print them in alphabetical order: reachable=b,c,d,e',
     why: 'This is the same question as the transitive closure of a relation, and it is the task where the paradigms stop being a matter of taste. In an imperative language you choose a traversal, manage a frontier and a visited set, and then argue with yourself about duplicates and ordering. In the declarative three, reachability *is* the recursive definition, and the engine is responsible for computing it.',
-    takeaway: 'Assembly uses a queue for breadth-first search. SQL UNION and Datalog set semantics discard duplicates during derivation. The Prolog version uses depth-first search on this acyclic input. Sorting the answers afterward would not stop its recursion on a cycle.',
+    takeaway: 'Assembly uses a queue for breadth-first search. A recursive CTE with UNION, Datalog rules and Prolog tabling all reuse known results to handle cycles. A path may lead back to the starting node. We exclude that node from the answer.',
     snippets: {
       asm: {
         file: 'graph.s', effort: 5,
@@ -646,7 +646,7 @@ item:   .asciz ",%s"`,
 
 int main(void) {
     /* adjacency matrix: a→b, b→c, a→d, d→e */
-    int adj[N][N] = {{0, 1, 0, 1, 0},   /* a → b and a → d */
+    int adj[N][N] = {{0, 1, 0, 1, 0},
                      {0, 0, 1, 0, 0},
                      {0, 0, 0, 0, 0},
                      {0, 0, 0, 0, 1},
@@ -693,7 +693,7 @@ int main() {
     };
 
     std::queue<std::string> frontier;
-    std::set<std::string> seen;                     // sorted and unique
+    std::set<std::string> seen{"a"};                     // sorted and unique
     frontier.push("a");
 
     while (!frontier.empty()) {
@@ -704,6 +704,7 @@ int main() {
                 frontier.push(next);
     }
 
+    seen.erase("a");
     std::cout << "reachable=";
     for (auto it = seen.begin(); it != seen.end(); ++it)
         std::cout << (it == seen.begin() ? "" : ",") << *it;
@@ -725,7 +726,7 @@ fn main() {
         graph.entry(from).or_default().push(to);
     }
 
-    let mut seen: HashSet<&str> = HashSet::new();
+    let mut seen: HashSet<&str> = HashSet::from(["a"]);
     let mut frontier: VecDeque<&str> = VecDeque::from(["a"]);
 
     while let Some(node) = frontier.pop_front() {
@@ -736,6 +737,7 @@ fn main() {
         }
     }
 
+    seen.remove("a");
     let mut sorted: Vec<&str> = seen.into_iter().collect();
     sorted.sort_unstable();
     println!("reachable={}", sorted.join(","));
@@ -830,7 +832,7 @@ public class Graph {
                 "b", List.of("c"),
                 "d", List.of("e"));
 
-        Set<String> seen = new TreeSet<>();          // sorted + unique
+        Set<String> seen = new TreeSet<>(List.of("a"));          // sorted + unique
         Deque<String> frontier = new ArrayDeque<>();
         frontier.add("a");
 
@@ -841,6 +843,7 @@ public class Graph {
                     frontier.add(next);
         }
 
+        seen.remove("a");
         System.out.println("reachable=" + String.join(",", seen));
     }
 }`,
@@ -857,7 +860,7 @@ public class Graph {
     ["d"] = new[] { "e" },
 };
 
-var seen = new SortedSet<string>();
+var seen = new SortedSet<string> { "a" };
 var frontier = new Queue<string>();
 frontier.Enqueue("a");
 
@@ -869,6 +872,7 @@ while (frontier.Count > 0)
             frontier.Enqueue(next);
 }
 
+seen.Remove("a");
 Console.WriteLine($"reachable={string.Join(",", seen)}");`,
         expect: 'reachable=b,c,d,e',
         note: 'The same shape as Java with shorter ceremony: SortedSet for uniqueness plus order, Queue for the frontier, and string.Join to format. This is the task where managed languages show their strength — none of the code is about memory.'
@@ -880,7 +884,7 @@ Console.WriteLine($"reachable={string.Join(",", seen)}");`,
 
 graph = {"a": ["b", "d"], "b": ["c"], "d": ["e"]}
 
-seen = set()
+seen = {"a"}
 frontier = deque(["a"])
 
 while frontier:
@@ -890,16 +894,17 @@ while frontier:
             seen.add(next_node)
             frontier.append(next_node)
 
+seen.remove("a")
 print(f"reachable={','.join(sorted(seen))}")`,
         expect: 'reachable=b,c,d,e',
-        note: 'deque supplies the frontier and a set tracks discovered nodes. The given graph is acyclic; for cyclic graphs, mark the start as visited before traversal and exclude it from the final output.'
+        note: 'Mark the start as seen before adding its neighbours to the queue. A cycle can then lead back to the start without adding it again. Remove it before printing the result.'
       },
       js: {
         file: 'graph.js', effort: 1, 
         run: 'node graph.js',
         code: `const graph = { a: ['b', 'd'], b: ['c'], d: ['e'] };
 
-const seen = new Set();
+const seen = new Set(['a']);
 const frontier = ['a'];
 
 while (frontier.length > 0) {
@@ -912,6 +917,7 @@ while (frontier.length > 0) {
   }
 }
 
+seen.delete('a');
 console.log('reachable=%s', [...seen].sort().join(','));`,
         expect: 'reachable=b,c,d,e',
         note: 'Set and Array do the job, and `shift` pops the front. The spread into an array is needed because Set has no sort method — iteration order for sets is insertion order, which here happens to be wrong, so sorting is not optional.'
@@ -959,8 +965,8 @@ reachable(node) AS (
   SELECT e.dst                                   -- recursive case
   FROM edges e JOIN reachable r ON e.src = r.node
 )
-SELECT 'reachable=' || group_concat(node, ',') AS result
-FROM (SELECT node FROM reachable ORDER BY node);`,
+SELECT 'reachable=' || coalesce(group_concat(node, ','), '') AS result
+FROM (SELECT node FROM reachable WHERE node <> 'a' ORDER BY node);`,
         expect: 'reachable=b,c,d,e',
         note: 'No queue, no visited set, no traversal order: the CTE says "b is reachable because a→b, and anything reachable from a reachable node is reachable", and the engine iterates it to a fixpoint. The ORDER BY is needed only for presentation, because SQL results are unordered sets.'
       },
@@ -1011,7 +1017,9 @@ let () =
       prolog: {
         file: 'graph.pl', effort: 1, 
         run: 'swipl -q -g main -t halt graph.pl',
-        code: `edge(a, b).
+        code: `:- table reachable/2.
+
+edge(a, b).
 edge(b, c).
 edge(a, d).
 edge(d, e).
@@ -1021,12 +1029,12 @@ reachable(X, Y) :- edge(X, Y).
 reachable(X, Y) :- edge(X, Z), reachable(Z, Y).
 
 main :-
-    findall(Y, reachable(a, Y), Nodes),
+    findall(Y, (reachable(a, Y), Y \\= a), Nodes),
     sort(Nodes, Sorted),               % sort/2 also removes duplicates
     atomic_list_concat(Sorted, ',', Text),
     format("reachable=~w~n", [Text]).`,
         expect: 'reachable=b,c,d,e',
-        note: 'Two clauses describe reachability; SWI-Prolog normally explores them depth first. findall plus sort collects and deduplicates results for this acyclic graph. Cyclic input needs tabling or an explicit visited set.'
+        note: 'With `table reachable/2`, SWI-Prolog stores answers and reuses them when a cycle reaches the same call again. The query excludes the start even when a path returns to it.'
       },
       datalog: {
         file: 'graph.dl', effort: 1,
@@ -1037,11 +1045,11 @@ edge("a", "b"). edge("b", "c"). edge("a", "d"). edge("d", "e").
 
 // Transitive closure: the canonical Datalog program, in two rules.
 .decl reachable(node: symbol)
-reachable(d) :- edge("a", d).                      // base case
-reachable(d) :- reachable(m), edge(m, d).          // recursive case
+reachable(d) :- edge("a", d), d != "a".                      // base case
+reachable(d) :- reachable(m), edge(m, d), d != "a".          // recursive case
 
 .output reachable`,
-        note: 'This is the program Datalog exists for, and it is four lines. The engine evaluates it to a fixpoint, in parallel if it likes, and the answer is a set — no order, no duplicates, no traversal you have to get right. The same two rules appear inside SQL (as a recursive CTE), inside Prolog (as clauses) and inside the Rust compiler (polonius, for borrow checking).'
+        note: 'The rules add paths until no new facts can be derived. Multiple paths to the same node give a single answer. Both rules exclude the start, even on a cycle.'
       }
     }
   }

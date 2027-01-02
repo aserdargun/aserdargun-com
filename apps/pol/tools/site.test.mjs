@@ -10,7 +10,7 @@
 
 import test from 'node:test';
 import os from 'node:os';
-import { bloodCheck, checkOutput, combineReports, fingerprint } from './output-check.mjs';
+import { bloodCheck, checksFor, checkOutput, combineReports, fingerprint, variantChecks } from './output-check.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -138,7 +138,7 @@ test('all 208 cards have current execution evidence for the displayed source and
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
   const report = {};
   for (const lang of W.LANGUAGE_ORDER) {
-    const passed = tasks.map(t => t.id);
+    const passed = tasks.flatMap(t => checksFor(t, lang).map(c => c.label));
     report[lang] = { ...W.TOOLCHAINS[lang], passed };
   }
   const { verification, tools } = combineReports(tasks, W.LANGUAGE_ORDER, [report]);
@@ -156,11 +156,64 @@ test('all 208 cards have current execution evidence for the displayed source and
   }
 });
 
+test('the 672 extra checks change the inputs of all 208 original programs', () => {
+  const { W } = loadData();
+  const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
+  assert.deepEqual(JSON.parse(JSON.stringify(W.VARIANT_CHECKS)), variantChecks(tasks, W.LANGUAGE_ORDER));
+  const ids = new Set();
+  for (const lang of W.LANGUAGE_ORDER) {
+    assert.equal(W.TOOLCHAINS[lang].variants, 42, lang);
+    for (const task of tasks) {
+      const checks = checksFor(task, lang);
+      assert.ok(checks.length >= 3, task.id + '/' + lang);
+      assert.equal(new Set(checks.map(c => c.card.code)).size, checks.length);
+      assert.equal(checks[0].card, task.snippets[lang]);
+      for (const { label, card } of checks) {
+        assert.equal(card.file, checks[0].card.file);
+        assert.equal(card.run, checks[0].card.run);
+        assert.ok(!ids.has(label), label);
+        ids.add(label);
+      }
+    }
+  }
+  assert.equal(ids.size, 880);
+  const output = (id, lang, name) => checksFor(tasks.find(t => t.id === id), lang)
+    .find(c => c.label.endsWith('/' + name)).card.expect;
+  assert.equal(output('graph', 'prolog', 'cycle'), 'reachable=b,c');
+  assert.equal(output('wordcount', 'blood', 'ties'), 'ant=2\napple=2');
+  assert.equal(output('errors', 'js', 'remainder'), 'ok=2 err=division by zero');
+  assert.equal(output('collections', 'c', 'empty'), 'sum=0 evens=[] max=none');
+  assert.deepEqual(output('collections', 'datalog', 'mixed')['even.csv'],
+    ['1\t8', '3\t8', '4\t2', '5\t0', '6\t-2']);
+  const copy = structuredClone(tasks.find(t => t.id === 'hello'));
+  for (const code of ['print("missing")', copy.snippets.python.code.repeat(2)]) {
+    copy.snippets.python.code = code;
+    assert.throws(() => checksFor(copy, 'python'), /hello\/python\/unicode.*input literal/);
+  }
+});
+
+test('a blank line, no output and a missing relation are distinct', t => {
+  checkOutput('js', '', '');
+  checkOutput('js', '\n', '\n');
+  assert.throws(() => checkOutput('js', '', '\n'));
+  assert.throws(() => checkOutput('js', '\n', ''));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'pol-empty-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const check = rows => checkOutput('datalog', { 'largest.csv': rows }, '', cwd);
+  assert.throws(() => check([]), /missing output/);
+  fs.writeFileSync(path.join(cwd, 'largest.csv'), '');
+  check([]);
+  assert.throws(() => check(['']));
+  fs.writeFileSync(path.join(cwd, 'largest.csv'), '\n');
+  check(['']);
+  assert.throws(() => check([]));
+});
+
 test('incomplete, duplicate and stale language results cannot refresh badges', () => {
   const { W } = loadData();
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
   const lang = 'prolog';
-  const passed = tasks.map(t => t.id);
+  const passed = tasks.flatMap(t => checksFor(t, lang).map(c => c.label));
   for (const flag of ['partial', 'na']) {
     const copy = structuredClone(tasks);
     copy[0].snippets[lang][flag] = true;
@@ -168,6 +221,9 @@ test('incomplete, duplicate and stale language results cannot refresh badges', (
   }
   const result = { ...W.TOOLCHAINS[lang], passed };
   const report = { [lang]: result };
+  for (const changed of [passed.slice(0, -1), [...passed.slice(0, -1), passed[1]]]) {
+    assert.throws(() => combineReports(tasks, [lang], [{ [lang]: { ...result, passed: changed } }]), /passes/);
+  }
   assert.throws(() => combineReports(tasks, [lang, 'asm'], [report]), /Incomplete/);
   assert.throws(() => combineReports(tasks, [lang], [report, report]), /duplicate language/);
   assert.throws(() => combineReports(tasks, [lang], [{ [lang]: { ...result, passed: passed.slice(1) } }]), /passes/);
@@ -390,7 +446,7 @@ test('Turkish copy covers every lesson and keeps inline code intact', () => {
   const translations = sandbox.window.POL_TR;
   const untouched = new Set(['id', 'name', 'family', 'code', 'file', 'run', 'expect',
     'helloCmd', 'url', 'langs', 'creator', 'key', 'COVERED_LANGUAGES', 'color',
-    'LANGUAGE_ORDER', 'related', 'references', 'href', 'VERIFICATION', 'TOOLCHAINS', 'BLOOD_CHECK', 'LANGUAGE_BY_ID']);
+    'LANGUAGE_ORDER', 'related', 'references', 'href', 'VERIFICATION', 'VARIANT_CHECKS', 'TOOLCHAINS', 'BLOOD_CHECK', 'LANGUAGE_BY_ID']);
   const source = new Set();
   const inlineCode = s => s.match(/`[^`]+`/g) || [];
   function collect(data, field) {

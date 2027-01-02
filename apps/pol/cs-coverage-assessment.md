@@ -2,7 +2,7 @@
 
 **Scope update, 2 January 2027.** This editorial assessment started with ten languages. Sections 2–7 still refer to that original set. Adding SQL, Haskell, OCaml, Prolog, Datalog and Blood brought POL to **16 languages**. See [POL](index.html#/about) for how the examples were checked.
 
-**Data check.** `window.LANGUAGES` contains 16 languages and `window.CONCEPTS` contains 12 concepts. Each of the 16 languages has a working solution for all 13 tasks. All 208 programs produced the expected results for the supplied inputs, including 13 run with Blood 0.0.30. The assessment below makes no claim about measured learning outcomes.
+**Data check.** `window.LANGUAGES` contains 16 languages and `window.CONCEPTS` contains 12 concepts. Each of the 16 languages has a working solution for all 13 tasks. All 208 programs produced the expected results for the supplied inputs, including 13 run with Blood 0.0.30. The 672 additional checks included empty inputs, ties and cycles. All 880 checks passed. The assessment below makes no claim about measured learning outcomes.
 
 **The original set:** Assembly · C · C++ · Bash · Rust · Go · Java · C# · Python · JavaScript
 

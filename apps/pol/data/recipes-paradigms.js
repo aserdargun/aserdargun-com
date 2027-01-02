@@ -131,20 +131,29 @@ int fold(const int *xs, int n, int (*f)(int, int), int init) {
     return acc;
 }
 
+void print_list(const int *xs, int n) {
+    printf("[");
+    for (int i = 0; i < n; i++) printf("%s%d", i ? "," : "", xs[i]);
+    printf("]");
+}
+
 int main(void) {
-    int xs[4] = {1, 2, 3, 4}, doubled[4], evens[4], n_evens;
+    int xs[] = {1, 2, 3, 4};
+    int n = sizeof xs / sizeof xs[0];
+    int doubled[n ? n : 1], evens[n ? n : 1], n_evens;
+    for (int i = 0; i < n; i++) doubled[i] = xs[i];
+    map(doubled, n, dbl);
+    filter(xs, n, is_even, evens, &n_evens);
 
-    for (int i = 0; i < 4; i++) doubled[i] = xs[i];   /* keep the original */
-    map(doubled, 4, dbl);
-    filter(xs, 4, is_even, evens, &n_evens);
-
-    printf("doubled=[%d,%d,%d,%d] evens=[%d,%d] sum=%d\\n",
-           doubled[0], doubled[1], doubled[2], doubled[3],
-           evens[0], evens[1], fold(xs, 4, add, 0));
+    printf("doubled=");
+    print_list(doubled, n);
+    printf(" evens=");
+    print_list(evens, n_evens);
+    printf(" sum=%d\\n", fold(xs, n, add, 0));
     return 0;
 }`,
         expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
-        note: 'You can absolutely do this in C — but you write the map, the filter and the fold yourself, and generic enough to be worth having. That is exactly what the C++ standard library went and did.'
+        note: 'Each loop takes a function pointer. Filtering can produce fewer values than it reads, so `out_n` records how many slots to print. A fold over an empty list returns its starting value.'
       },
       cpp: {
         file: 'hof.cpp', effort: 1, 
@@ -197,17 +206,17 @@ int main() {
         run: 'blood run --offline hof.blood',
         code: `namespace hof
 
-fn display(nums: Vec<u64>) -> str {
+fn display(nums: Vec<i64>) -> str {
     std.text.join(nums.map { n => "$n" }, ",")
 }
 
 pub fn main()
     needs { std.sys.Stdio }
     fails { std.sys.IoError } {
-    let nums: Vec<u64> = [1, 2, 3, 4]
+    let nums: Vec<i64> = [1, 2, 3, 4]
     let doubled = nums.map { n => n * 2 }
     let evens = nums.filter { n => n % 2 == 0 }
-    let total = nums.fold(0u64) { acc, n => acc + n }
+    let total = nums.fold(0i64) { acc, n => acc + n }
     let a = display(doubled)
     let b = display(evens)
     let line = "doubled=[$a] evens=[$b] sum=$total\\n"
@@ -344,7 +353,7 @@ const sum = xs.reduce((a, b) => a + b, 0);
 console.log('doubled=[%s] evens=[%s] sum=%d', doubled.join(','), evens.join(','), sum);
 
 // Chains read left to right, and closures keep the surrounding variables alive:
-const oddDoubled = xs.filter(n => n % 2 === 1).map(n => n * 2).reduce((a, b) => a + b, 0);
+const oddDoubled = xs.filter(n => n % 2 !== 0).map(n => n * 2).reduce((a, b) => a + b, 0);
 console.log('odd doubled total=%d', oddDoubled);`,
         expect: ['doubled=[2,4,6,8] evens=[2,4] sum=10', 'odd doubled total=8'].join('\n'),
         note: 'Arrays, Maps and Sets all carry these methods as ordinary properties, and every arrow function closes over its environment — which is why JavaScript feels functional despite being dynamically typed.'
@@ -379,14 +388,12 @@ printf 'evens=[%s] sum=%d\\n' "$(IFS=,; echo "\${evens[*]}")" "$total"`,
       sql: {
         file: 'hof.sql', effort: 3, 
         run: `sqlite3 :memory: < hof.sql`,
-        code: `-- There is no way to pass a function to a function. What SQL gives you
--- instead: expressions evaluated per row, and aggregates over the set.
-WITH xs(n) AS (VALUES (1), (2), (3), (4)),
-     doubled AS (SELECT n * 2 AS n FROM xs ORDER BY n),
-     evens   AS (SELECT n FROM xs WHERE n % 2 = 0 ORDER BY n)
-SELECT 'doubled=[' || (SELECT group_concat(n, ',') FROM doubled)
-    || '] evens=[' || (SELECT group_concat(n, ',') FROM evens)
-    || '] sum=' || (SELECT SUM(n) FROM xs) AS result;`,
+        code: `WITH xs(pos, n) AS (VALUES (1,1), (2,2), (3,3), (4,4)),
+     doubled AS (SELECT n * 2 AS n FROM xs ORDER BY pos),
+     evens AS (SELECT n FROM xs WHERE n % 2 = 0 ORDER BY pos)
+SELECT 'doubled=[' || coalesce((SELECT group_concat(n, ',') FROM doubled), '')
+    || '] evens=[' || coalesce((SELECT group_concat(n, ',') FROM evens), '')
+    || '] sum=' || coalesce((SELECT sum(n) FROM xs), 0);`,
         expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
         note: 'Map is a projection, filter is a WHERE clause and fold is an aggregate — the three verbs exist, but they are syntax rather than values, so you cannot store one in a variable or build a new one at runtime.'
       },
@@ -469,7 +476,7 @@ prefix(op, i, s) :-
 
 .decl result(line:symbol)
 result(cat("doubled=[", a, "] evens=[", b, "] sum=", to_string(s))) :-
-    endPos = max i : { item(i, _) },
+    endPos = count : { item(_, _) },
     prefix($Twice(), endPos, a), prefix($Even(), endPos, b), total(s).
 .output result`,
         expect: 'result.csv\ndoubled=[2,4,6,8] evens=[2,4] sum=10',

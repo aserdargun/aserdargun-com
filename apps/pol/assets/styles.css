@@ -378,6 +378,13 @@ pre.code > code { font-size: .93em; }
 }
 .tool-list small { grid-column: 1 / -1; color: var(--fg-soft); }
 .expect { margin-top: .6rem; }
+.variants { margin-top: .65rem; border-top: 1px solid var(--line-soft); }
+.variants summary { padding: .6rem 0 .15rem; cursor: pointer; color: var(--fg-soft); font-size: .83rem; }
+.variants summary:hover, .variants[open] summary { color: var(--fg); }
+.variant { margin-top: .6rem; padding: .4rem 0; border-top: 1px solid var(--line-soft); }
+.variant code { display: block; margin: .2rem 0 .35rem; font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.verification-total strong { font-variant-numeric: tabular-nums; }
+.variant pre,
 .expect pre {
   tab-size: 6;
   overflow-wrap: anywhere;

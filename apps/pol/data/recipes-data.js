@@ -348,11 +348,20 @@ fact(N, F) :-
     fact(N1, F1),
     F is N * F1.
 
+% A tail-recursive loop carries the running product.
+product(0, Acc, Acc).
+product(N, Acc, Result) :-
+    N > 0,
+    Next is N - 1,
+    Updated is N * Acc,
+    product(Next, Updated, Result).
+
 main :-
     fact(5, F),
-    format("factorial(5)=~w iterative(5)=~w~n", [F, F]).`,
+    product(5, 1, Iter),
+    format("factorial(5)=~w iterative(5)=~w~n", [F, Iter]).`,
         expect: 'factorial(5)=120 iterative(5)=120',
-        note: 'This definition computes F from a known non-negative N. The arithmetic tests and is/2 require instantiated inputs; fact(N, 120) does not run the calculation backwards. Constraint arithmetic would require a different definition.'
+        note: '`fact/2` multiplies as calls return. `product/3` passes the running product to the next call. Both start from a known nonnegative integer and give 1 for zero.'
       },
       datalog: {
         file: 'factorial.dl', effort: 3,
@@ -382,7 +391,7 @@ result(cat("factorial(5)=", to_string(f), " iterative(5)=", to_string(a))) :-
     title: 'Collections: sum, filter, maximum',
     prompt: 'Given the numbers 1, 2, 3, 4, 5 find their total, the subset that is even, and the largest value. Print exactly: sum=15 evens=[2,4] max=5',
     why: 'Containers are where the difference between a library and a language becomes visible. Some languages ship lists and maps as syntax; others expect you to build them or import them; two of the sixteen have no container in the language at all and expect you to model the data relationally.',
-    takeaway: 'The same total, filter and maximum can be expressed by explicit loops, library operations or relational queries. Go uses a loop here; Prolog also supports ordered lists. SQL generally uses bag semantics, while Datalog relations are sets. Output order needs an explicit convention in relational examples.',
+    takeaway: 'The empty list has sum 0 and no maximum. Console examples print `max=none` and Soufflé leaves the largest relation empty. With repeated values, positions help SQL and Datalog keep each occurrence distinct.',
     snippets: {
       asm: {
         file: 'collections.s', effort: 5,
@@ -466,11 +475,16 @@ empty:   .asciz "sum=0 evens=[] max=none"`,
         code: `#include <stdio.h>
 
 int main(void) {
-    int nums[5] = {1, 2, 3, 4, 5};
-    int evens[5], even_count = 0;
+    int nums[] = {1, 2, 3, 4, 5};
+    int n = sizeof nums / sizeof nums[0];
+    if (!n) {
+        puts("sum=0 evens=[] max=none");
+        return 0;
+    }
+    int evens[n], even_count = 0;
     int sum = 0, max = nums[0];
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < n; i++) {
         sum += nums[i];
         if (nums[i] > max) max = nums[i];
         if (nums[i] % 2 == 0) evens[even_count++] = nums[i];
@@ -497,6 +511,10 @@ int main() {
     std::vector<int> nums = {1, 2, 3, 4, 5};
 
     int sum = std::accumulate(nums.begin(), nums.end(), 0);
+    if (nums.empty()) {
+        std::cout << "sum=0 evens=[] max=none" << std::endl;
+        return 0;
+    }
     int max = *std::max_element(nums.begin(), nums.end());
 
     std::vector<int> evens;
@@ -515,17 +533,17 @@ int main() {
         file: 'collections.rs', effort: 2, 
         run: 'rustc collections.rs -o collections && ./collections',
         code: `fn main() {
-    let nums = vec![1, 2, 3, 4, 5];
+    let nums: Vec<i32> = vec![1, 2, 3, 4, 5];
 
     let sum: i32 = nums.iter().sum();
-    let max = *nums.iter().max().unwrap();
+    let max = nums.iter().max().map_or("none".to_string(), |n| n.to_string());
     let evens: Vec<i32> = nums.iter().copied().filter(|n| n % 2 == 0).collect();
 
     let evens_text = evens.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(",");
     println!("sum={} evens=[{}] max={}", sum, evens_text, max);
 }`,
         expect: 'sum=15 evens=[2,4] max=5',
-        note: 'Iterator adapters defer work until consumed. Separate sum, filter and maximum operations may make separate passes; optimization depends on the compiler. unwrap acknowledges that a maximum may be absent for empty input.'
+        note: 'The iterator returns an option from `max`. With no elements, `map_or` gives the text `none`. A negative maximum is still a value.'
       },
       blood: {
         file: 'collections.blood', effort: 2,
@@ -535,8 +553,12 @@ int main() {
 pub fn main()
     needs { std.sys.Stdio }
     fails { std.sys.IoError } {
-    let nums: Vec<u64> = [1, 2, 3, 4, 5]
-    let total: u64 = 0
+    let nums: Vec<i64> = [1, 2, 3, 4, 5]
+    let total: i64 = 0
+    if nums.len() == 0 {
+        std.sys.Stdio.write_out("sum=0 evens=[] max=none\\n")?
+        return
+    }
     let largest = nums[0]
     let evens = Vec.new<str>()
     for n in nums {
@@ -549,7 +571,7 @@ pub fn main()
     std.sys.Stdio.write_out(line)?
 }`,
         expect: 'sum=15 evens=[2,4] max=5',
-        note: 'Borrow the vector for one pass. The maximum starts at `nums[0]`, so this version assumes a nonempty input. Only the even numbers are converted to text for printing.'
+        note: 'Check the length before reading `nums[0]`. Starting with the first element gives the right maximum even if every number is negative. The signed type `i64` can represent those inputs.'
       },
       go: {
         file: 'collections.go', effort: 2, 
@@ -565,6 +587,10 @@ import (
 func main() {
 	nums := []int{1, 2, 3, 4, 5}
 
+	if len(nums) == 0 {
+		fmt.Println("sum=0 evens=[] max=none")
+		return
+	}
 	sum, max := 0, nums[0]
 	var evens []int
 	for _, n := range nums {
@@ -597,24 +623,26 @@ public class Collections {
         List<Integer> nums = List.of(1, 2, 3, 4, 5);
 
         int sum = nums.stream().mapToInt(Integer::intValue).sum();
-        int max = nums.stream().mapToInt(Integer::intValue).max().orElseThrow();
+        String max = nums.stream().max(Integer::compareTo)
+            .map(String::valueOf).orElse("none");
         String evens = nums.stream()
                 .filter(n -> n % 2 == 0)
                 .map(String::valueOf)
                 .collect(Collectors.joining(","));
 
-        System.out.printf("sum=%d evens=[%s] max=%d%n", sum, evens, max);
+        System.out.printf("sum=%d evens=[%s] max=%s%n", sum, evens, max);
     }
 }`,
         expect: 'sum=15 evens=[2,4] max=5',
-        note: 'Streams are the Java answer to "who writes the loop": the same pipeline as the Rust iterator chain. Note `orElseThrow` — an empty list is not allowed to silently become 0.'
+        note: '`max` returns an optional value. `map` converts a present number to text and `orElse` supplies `none` for an empty stream.'
       },
       csharp: {
         file: 'Program.cs', effort: 1, 
         run: 'dotnet run Program.cs',
         code: `var nums = new List<int> { 1, 2, 3, 4, 5 };
 
-Console.WriteLine($"sum={nums.Sum()} evens=[{string.Join(",", nums.Where(n => n % 2 == 0))}] max={nums.Max()}");`,
+var max = nums.Count == 0 ? "none" : nums.Max().ToString();
+Console.WriteLine($"sum={nums.Sum()} evens=[{string.Join(",", nums.Where(n => n % 2 == 0))}] max={max}");`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: 'LINQ expresses filtering and aggregation with standard-library operations. Each enumeration has a cost; concise syntax does not itself establish the number of passes or runtime speed.'
       },
@@ -624,7 +652,7 @@ Console.WriteLine($"sum={nums.Sum()} evens=[{string.Join(",", nums.Where(n => n 
         code: `nums = [1, 2, 3, 4, 5]
 
 evens = [n for n in nums if n % 2 == 0]      # list comprehension
-print(f"sum={sum(nums)} evens=[{','.join(map(str, evens))}] max={max(nums)}")`,
+print(f"sum={sum(nums)} evens=[{','.join(map(str, evens))}] max={max(nums, default='none')}")`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: 'The comprehension is the language\'s signature construction: one expression that builds a list, replacing the loop and the append. sum and max are ordinary built-in functions over any iterable.'
       },
@@ -634,10 +662,10 @@ print(f"sum={sum(nums)} evens=[{','.join(map(str, evens))}] max={max(nums)}")`,
         code: `const nums = [1, 2, 3, 4, 5];
 
 const sum = nums.reduce((a, b) => a + b, 0);
-const max = Math.max(...nums);
+const max = nums.length ? Math.max(...nums) : 'none';
 const evens = nums.filter(n => n % 2 === 0);
 
-console.log('sum=%d evens=[%s] max=%d', sum, evens.join(','), max);`,
+console.log('sum=%d evens=[%s] max=%s', sum, evens.join(','), max);`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: 'Arrays carry higher-order methods as properties, so the operations are available without an import. `Math.max(...nums)` spreads the array into arguments — a neat trick that breaks on very large arrays.'
       },
@@ -647,7 +675,7 @@ console.log('sum=%d evens=[%s] max=%d', sum, evens.join(','), max);`,
         code: `#!/usr/bin/env bash
 nums=(1 2 3 4 5)
 sum=0
-max=\${nums[0]}
+max=\${nums[0]:-none}
 evens=()
 for n in "\${nums[@]}"; do
   sum=$(( sum + n ))
@@ -661,12 +689,12 @@ printf 'sum=%s evens=[%s] max=%s\\n' "$sum" "$(IFS=,; echo "\${evens[*]}")" "$ma
       sql: {
         file: 'collections.sql', effort: 2, 
         run: `sqlite3 :memory: < collections.sql`,
-        code: `-- A list is a table of rows. "Filter" is a WHERE clause; there is no loop.
-WITH nums(n) AS (VALUES (1), (2), (3), (4), (5)),
-     evens AS (SELECT group_concat(n, ',') AS list FROM (SELECT n FROM nums WHERE n % 2 = 0 ORDER BY n))
-SELECT 'sum=' || (SELECT SUM(n) FROM nums)
-    || ' evens=[' || (SELECT list FROM evens)
-    || '] max=' || (SELECT MAX(n) FROM nums) AS result;`,
+        code: `WITH nums(pos, n) AS (VALUES (1,1), (2,2), (3,3), (4,4), (5,5)),
+     evens AS (SELECT n FROM nums WHERE n % 2 = 0 ORDER BY pos)
+SELECT 'sum=' || coalesce(sum(n), 0)
+    || ' evens=[' || coalesce((SELECT group_concat(n, ',') FROM evens), '')
+    || '] max=' || coalesce(max(n), 'none')
+FROM nums;`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: 'SUM, MAX and WHERE are built into the language, so the "algorithm" is implicit. Note that group_concat needs an explicit ORDER BY to be predictable — sets have no inherent order.'
       },
@@ -679,7 +707,7 @@ nums = [1, 2, 3, 4, 5]
 main :: IO ()
 main = putStrLn $ "sum=" ++ show (sum nums)
                 ++ " evens=[" ++ intercalate "," (map show (filter even nums))
-                ++ "] max=" ++ show (maximum nums)
+                ++ "] max=" ++ (if null nums then "none" else show (maximum nums))
 
 intercalate :: String -> [String] -> String
 intercalate sep = foldr (\\a b -> if null b then a else a ++ sep ++ b) ""`,
@@ -692,14 +720,16 @@ intercalate sep = foldr (\\a b -> if null b then a else a ++ sep ++ b) ""`,
         code: `let nums = [1; 2; 3; 4; 5]
 
 let sum = List.fold_left ( + ) 0 nums
-let max = List.fold_left max min_int nums
+let largest = match nums with
+  | [] -> "none"
+  | first :: rest -> string_of_int (List.fold_left max first rest)
 let evens = List.filter (fun n -> n mod 2 = 0) nums
 
 let () =
-  Printf.printf "sum=%d evens=[%s] max=%d\\n"
+  Printf.printf "sum=%d evens=[%s] max=%s\\n"
     sum
     (String.concat "," (List.map string_of_int evens))
-    max`,
+    largest`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: '`List.fold_left` and `List.filter` are the equivalents, and `( + )` is a function like any other — that is what makes it legal to pass the operator into the fold.'
       },
@@ -713,7 +743,7 @@ nums([1, 2, 3, 4, 5]).
 main :-
     nums(Ns),
     aggregate_all(sum(N), member(N, Ns), Sum),
-    aggregate_all(max(N), member(N, Ns), Max),
+    ( Ns = [] -> Max = none ; aggregate_all(max(N), member(N, Ns), Max) ),
     findall(N, (member(N, Ns), 0 is N mod 2), Evens),
     atomic_list_concat(Evens, ',', EvenText),
     format("sum=~w evens=[~w] max=~w~n", [Sum, EvenText, Max]).`,
@@ -722,22 +752,20 @@ main :-
       },
       datalog: {
         file: 'collections.dl', effort: 4,
-        expect: 'total.csv\n15\n\nlargest.csv\n5\n\neven.csv\n2\n4',
+        expect: 'total.csv\n15\n\nlargest.csv\n5\n\neven.csv\n2\t2\n4\t4',
         run: 'souffle collections.dl',
-        code: `.decl nums(n: number)
-nums(1). nums(2). nums(3). nums(4). nums(5).
+        code: `.decl item(pos:number, n:number)
+item(1, 1). item(2, 2). item(3, 3). item(4, 4). item(5, 5).
 
-.decl total(value: number)
-total(s) :- s = sum n : { nums(n) }.
-
-.decl largest(value: number)
-largest(m) :- m = max n : { nums(n) }.
-
-.decl even(n: number)
-even(n) :- nums(n), n % 2 = 0.
-
+// Positions distinguish repeated values and preserve the input order.
+.decl total(s:number)
+.decl largest(m:number)
+.decl even(pos:number, n:number)
+total(s) :- s = sum n : { item(_, n) }.
+largest(m) :- m = max n : { item(_, n) }.
+even(i, n) :- item(i, n), n % 2 = 0.
 .output total, largest, even`,
-        note: 'Aggregates are written as expressions over a sub-query, and "the evens" is simply a relation — no list is built and no order is implied. This is why Datalog engines can parallelise freely.'
+        note: 'In `even.csv` each row pairs the original position with the value. Two equal numbers at different positions survive as distinct facts. For empty input `largest.csv` has no rows.'
       }
     }
   },
@@ -753,17 +781,26 @@ even(n) :- nums(n), n % 2 = 0.
       asm: {
         file: 'sorting.s', effort: 5, expect: 'sorted=[1,2,3,5,8,9]',
         run: 'clang -arch arm64 sorting.s -o sorting && ./sorting',
-        code: `    .section __TEXT,__text
+        code: `.section __TEXT,__text
     .globl _main
 _main:
     stp   x29, x30, [sp, #-16]!
-    sub   sp, sp, #48                // six variadic slots
+    mov   x29, sp
+    stp   x19, x20, [sp, #-16]!
+    stp   x21, x22, [sp, #-16]!
+    stp   x23, x24, [sp, #-16]!
+    stp   x25, x26, [sp, #-16]!
+    sub   sp, sp, #16                // one printf argument, with stack alignment
     adrp  x19, data@PAGE
     add   x19, x19, data@PAGEOFF
 
+    adrp  x25, dataEnd@PAGE
+    add   x25, x25, dataEnd@PAGEOFF
+    sub   x25, x25, x19
+    lsr   x25, x25, #2            // number of 4-byte integers
     mov   w20, #1                    // i = 1
 outer:
-    cmp   w20, #6
+    cmp   w20, w25
     b.ge  print
     ldr   w21, [x19, w20, SXTW #2]   // key = a[i]
     sub   w22, w20, #1               // j = i - 1
@@ -784,28 +821,44 @@ place:
     b     outer
 
 print:
-    mov   w20, #0
-copy_out:
-    cmp   w20, #6
-    b.ge  print_now
-    ldr   w1, [x19, w20, SXTW #2]
-    str   x1, [sp, x20, LSL #3]      // pack the values for printf
-    add   w20, w20, #1
-    b     copy_out
-print_now:
-    adrp  x0, fmt@PAGE
-    add   x0, x0, fmt@PAGEOFF
+    adrp  x0, header@PAGE
+    add   x0, x0, header@PAGEOFF
     bl    _printf
-    add   sp, sp, #48
-    mov   w0, #0
+    mov   w20, #0
+nextItem:
+    cmp   w20, w25
+    b.ge  done
+    ldrsw x8, [x19, w20, SXTW #2]
+    str   x8, [sp]
+    adrp  x0, item@PAGE
+    add   x0, x0, item@PAGEOFF
+    cbnz  w20, emitItem
+    add   x0, x0, #1             // no comma before the first item
+emitItem:
+    bl    _printf
+    add   w20, w20, #1
+    b     nextItem
+done:
+    adrp  x0, endList@PAGE
+    add   x0, x0, endList@PAGEOFF
+    bl    _puts
+    add   sp, sp, #16
+    ldp   x25, x26, [sp], #16
+    ldp   x23, x24, [sp], #16
+    ldp   x21, x22, [sp], #16
+    ldp   x19, x20, [sp], #16
     ldp   x29, x30, [sp], #16
+    mov   w0, #0
     ret
 
-    .section __DATA,__data
-fmt:  .asciz "sorted=[%d,%d,%d,%d,%d,%d]\\n"
+    .data
     .p2align 2
-data: .word 5, 3, 8, 1, 9, 2`,
-        note: 'Everything the algorithm needs is explicit: the element size (4 bytes, scaled into the address), the index arithmetic, the compare-and-branch, and six registers used as loop variables. There is no array bounds check and no sort function to call.'
+data: .long 5, 3, 8, 1, 9, 2
+dataEnd:
+header:  .asciz "sorted=["
+item:    .asciz ",%d"
+endList: .asciz "]"`,
+        note: 'Subtract the address of `data` from `dataEnd` to get the length in bytes. Shifting right by two divides by four, the size of each integer. An empty input skips the insertion steps.'
       },
       c: {
         file: 'sorting.c', effort: 2, 
@@ -890,7 +943,7 @@ fn main() {
         run: 'blood run --offline sorting.blood',
         code: `namespace sorting
 
-fn insertion_sort(mut nums: Vec<u64>) {
+fn insertion_sort(mut nums: Vec<i64>) {
     for i in 1..nums.len() {
         let key = nums[i]
         let j = i
@@ -905,7 +958,7 @@ fn insertion_sort(mut nums: Vec<u64>) {
 pub fn main()
     needs { std.sys.Stdio }
     fails { std.sys.IoError } {
-    let nums: Vec<u64> = [5, 3, 8, 1, 9, 2]
+    let nums: Vec<i64> = [5, 3, 8, 1, 9, 2]
     insertion_sort(mut nums)
     let values = std.text.join(nums.map { n => "$n" }, ",")
     std.sys.Stdio.write_out("sorted=[$values]\\n")?
@@ -1073,7 +1126,7 @@ printf 'sorted=[%s]\\n' "$(IFS=,; echo "\${a[*]}")"
   final AS (
     SELECT n FROM step WHERE i = (SELECT max(i) FROM input) ORDER BY pos
   )
-SELECT 'sorted=[' || group_concat(n, ',') || ']' FROM final;`,
+SELECT 'sorted=[' || coalesce(group_concat(n, ','), '') || ']' FROM final;`,
         expect: 'sorted=[1,2,3,5,8,9]',
         note: 'For each new value, count earlier values no larger than it to find its insertion position. Each step shifts the suffix one place to the right. The last `ORDER BY` reads the computed positions, so it never compares the original values.'
       },
@@ -1135,8 +1188,7 @@ main :-
         run: 'souffle sorting.dl',
         code: `// Keep the insertion order, including repeated values.
 .decl item(i:number, n:number)
-item(1, 5). item(2, 3). item(3, 8).
-item(4, 1). item(5, 9). item(6, 2).
+item(1, 5). item(2, 3). item(3, 8). item(4, 1). item(5, 9). item(6, 2).
 
 // Insert just after all earlier values less than or equal to n.
 .decl slot(i:number, pos:number)
@@ -1163,7 +1215,7 @@ rank(n, p) :- last = max i : { item(i, _) }, step(last, p, n).
     title: 'Text processing (word frequency)',
     prompt: 'Take the sentence "the cat sat on the mat the cat", count how often each word appears, and print the two most frequent words as word=count, most frequent first: the=3 then cat=2',
     why: 'Text is where programming languages meet the real world of messy input and formatted output. This task needs iteration, a lookup structure, comparison and formatting — so it exposes the difference between languages that make strings first-class and those that treat them as byte arrays.',
-    takeaway: 'The key question is how to remember repeated words. Assembly updates a count in a table. SQL groups rows. In Datalog, recording the position of each word keeps repeated occurrences distinct. Ranking then selects the two most frequent words.',
+    takeaway: 'Count words separated by one or more spaces. Print up to two distinct words, highest count first. Break ties alphabetically for these lowercase English words. An empty sentence yields no rows. In Datalog, positions keep repeated occurrences distinct.',
     snippets: {
       asm: {
         file: 'wordcount.s', effort: 5,
@@ -1278,8 +1330,8 @@ fmt:      .asciz "%s=%ld\\n"`,
 
 int main(void) {
     char text[] = "the cat sat on the mat the cat";
-    char *words[16];
-    int counts[16];
+    char *words[sizeof text];
+    int counts[sizeof text];
     int n = 0;
 
     for (char *w = strtok(text, " "); w != NULL; w = strtok(NULL, " ")) {
@@ -1290,11 +1342,13 @@ int main(void) {
         else counts[found]++;
     }
 
-    for (int rank = 0; rank < 2; rank++) {          /* top two, by hand */
+    for (int rank = 0; rank < 2 && rank < n; rank++) {          /* top two, by hand */
         int best = -1;
         for (int i = 0; i < n; i++) {
             if (counts[i] < 0) continue;
-            if (best < 0 || counts[i] > counts[best]) best = i;
+            if (best < 0 || counts[i] > counts[best] ||
+                (counts[i] == counts[best] && strcmp(words[i], words[best]) < 0))
+                best = i;
         }
         printf("%s=%d\\n", words[best], counts[best]);
         counts[best] = -1;                          /* mark as used */
@@ -1302,7 +1356,7 @@ int main(void) {
     return 0;
 }`,
         expect: 'the=3\ncat=2',
-        note: 'strtok destroys the string it splits, the linear search stands in for a hash table, and the "top two" is a selection loop. Forty lines for what Counter does in one in Python.'
+        note: '`strtok` splits the sentence in place. A linear search finds the count for each word. The selection loop compares counts first and spelling second.'
       },
       cpp: {
         file: 'wordcount.cpp', effort: 2, 
@@ -1365,18 +1419,22 @@ pub fn main()
     let sentence = "the cat sat on the mat the cat"
     let counts = Map.new<str, u64>()
     for word in sentence.split(" ") {
+        if word == "" { continue }
         let count = counts.lookup(word) ?? 0
         counts.insert(word.clone(), count + 1)
     }
     let ranked = counts.entries()
-    ranked.sort_by { a, b => b.1.cmp(a.1) }
-    for i in 0..2 {
+    ranked.sort_by { a, b =>
+        if a.1 == b.1 { a.0.cmp(b.0) } else { b.1.cmp(a.1) }
+    }
+    for i in 0..ranked.len() {
+        if i == 2 { break }
         let (word, count) = ranked[i]
         std.sys.Stdio.write_out("$word=$count\\n")?
     }
 }`,
         expect: 'the=3\ncat=2',
-        note: 'A missing word starts at zero through `??`. The map owns each cloned key. Sorting entries by descending count puts the two winners first. Neither winning count is tied in this sentence.'
+        note: 'Skip empty pieces between spaces. `??` starts each new count at zero. Compare the words when counts tie and stop after at most two entries.'
       },
       go: {
         file: 'wordcount.go', effort: 2, 
@@ -1412,7 +1470,7 @@ func main() {
 		return pairs[i].word < pairs[j].word
 	})
 
-	for _, p := range pairs[:2] {
+	for _, p := range pairs[:min(2, len(pairs))] {
 		fmt.Printf("%s=%d\\n", p.word, p.count)
 	}
 }`,
@@ -1430,6 +1488,7 @@ public class WordCount {
         String text = "the cat sat on the mat the cat";
 
         Map<String, Long> counts = Arrays.stream(text.split(" "))
+            .filter(w -> !w.isEmpty())
                 .collect(Collectors.groupingBy(w -> w, Collectors.counting()));
 
         counts.entrySet().stream()
@@ -1448,7 +1507,7 @@ public class WordCount {
         run: 'dotnet run Program.cs',
         code: `var text = "the cat sat on the mat the cat";
 
-var top = text.Split(' ')
+var top = text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
               .GroupBy(w => w)
               .Select(g => new { Word = g.Key, Count = g.Count() })
               .OrderByDescending(x => x.Count)
@@ -1468,20 +1527,20 @@ foreach (var item in top)
 text = "the cat sat on the mat the cat"
 
 counts = Counter(text.split())
-for word, n in counts.most_common(2):
+for word, n in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:2]:
     print(f"{word}={n}")`,
         expect: 'the=3\ncat=2',
-        note: 'Four lines, because the counting data structure ships with the standard library. Counter is a dict subclass, so it still supports every ordinary dict operation.'
+        note: '`Counter` records each frequency. Sorting by negative count and then by word puts the most frequent word first and resolves ties alphabetically. Slicing works even with fewer than two words.'
       },
       js: {
         file: 'wordcount.js', effort: 1, 
         run: 'node wordcount.js',
         code: `const text = 'the cat sat on the mat the cat';
 
-const counts = text.split(' ').reduce((acc, word) => {
+const counts = text.split(' ').filter(Boolean).reduce((acc, word) => {
   acc[word] = (acc[word] || 0) + 1;
   return acc;
-}, {});
+}, Object.create(null));
 
 Object.entries(counts)
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -1494,15 +1553,17 @@ Object.entries(counts)
         file: 'wordcount.sh', effort: 2, 
         run: 'bash wordcount.sh',
         code: `#!/usr/bin/env bash
-echo "the cat sat on the mat the cat" |
+export LC_ALL=C
+printf '%s\\n' "the cat sat on the mat the cat" |
   tr ' ' '\\n' |        # one word per line
+  awk 'NF' |           # discard empty fields
   sort |               # group identical words
   uniq -c |            # count each group
-  sort -rn |           # most frequent first
+  sort -k1,1nr -k2,2 | # most frequent first, then alphabetical
   head -2 |            # the top two
   awk '{ print $2 "=" $1 }'   # printf "%s=%d"
 
-# Four small programs, one pipe. No data structure was declared.`,
+# Each stage reads the stream from the previous one.`,
         expect: 'the=3\ncat=2',
         note: 'This is the whole idea of the shell: tr splits, sort groups, uniq counts, sort ranks, awk formats. Each stage is a separate process, and the "data structure" is the stream between them.'
       },
@@ -1554,7 +1615,7 @@ let () =
     (fun w ->
        let previous = try Hashtbl.find counts w with Not_found -> 0 in
        Hashtbl.replace counts w (previous + 1))
-    (String.split_on_char ' ' text);
+    (String.split_on_char ' ' text |> List.filter (fun w -> w <> ""));
 
   (* take is written out here: no dependency on a newer stdlib version. *)
   let rec take n = function
@@ -1573,18 +1634,18 @@ let () =
         run: 'swipl -q -g main -t halt wordcount.pl',
         code: `:- use_module(library(aggregate)).
 
-words([the, cat, sat, on, the, mat, the, cat]).
-
 main :-
-    words(Ws),
-    setof(W, member(W, Ws), Distinct),            % every distinct word
-    findall(N-W,                                     % count each one
-            (member(W, Distinct), aggregate_all(count, member(W, Ws), N)),
-            Pairs),
-    sort(1, @>=, Pairs, [N1-W1, N2-W2 | _]),        % by count, descending
-    format("~w=~w~n~w=~w~n", [W1, N1, W2, N2]).`,
+    split_string("the cat sat on the mat the cat", " ", " ", Raw),
+    exclude(=(""), Raw, Words),
+    sort(Words, Distinct),
+    findall(Key-W, (member(W, Distinct),
+                    aggregate_all(count, member(W, Words), N),
+                    Key is -N), Pairs),
+    keysort(Pairs, Ranked),    % stable, so ties keep alphabetical order
+    forall((nth1(I, Ranked, Key-W), I =< 2),
+           (N is -Key, format("~s=~d~n", [W, N]))).`,
         expect: 'the=3\ncat=2',
-        note: 'setof and findall *materialise* the search space: the "loop" is the backtracking of member/2, and counting is a library aggregate over its solutions. Nothing was hashed; the words were enumerated.'
+        note: '`split_string` separates words. During backtracking, `member/2` finds each occurrence for the count. Stable `keysort` preserves alphabetical order when counts tie.'
       },
       datalog: {
         file: 'wordcount.dl', effort: 5,
@@ -1606,18 +1667,16 @@ token(a, substr(s, a, i - a)) :-
 .decl frequency(word:symbol, n:number)
 frequency(w, n) :- token(_, w), n = count : { token(_, w) }.
 
-// Rank by count, breaking ties by first occurrence.
-.decl first(word:symbol, pos:number)
-first(w, p) :- token(_, w), p = min i : { token(i, w) }.
+// Count the words ahead of each candidate, breaking ties alphabetically.
 .decl ahead(w:symbol, v:symbol)
 ahead(w, v) :- frequency(w, n), frequency(v, m), m > n.
-ahead(w, v) :- frequency(w, n), frequency(v, n), first(w, i), first(v, j), j < i.
+ahead(w, v) :- frequency(w, n), frequency(v, n), v < w.
 .decl top(rank:number, line:symbol)
 top(k, cat(w, "=", to_string(n))) :-
     frequency(w, n), k = 1 + count : { ahead(w, _) }, k <= 2.
 .output top`,
         expect: 'top.csv\n1\tthe=3\n2\tcat=2',
-        note: 'A word and its starting position form a unique fact. Counting positions preserves repeated words. A word ranks first if no other word is ahead of it. The first column of `top.csv` gives the rank, with ties decided by first appearance.'
+        note: 'Each word position is a distinct fact. A word’s rank is one plus the number of words ahead of it by count, then alphabetically. The first column of `top.csv` holds the rank.'
       }
     }
   }

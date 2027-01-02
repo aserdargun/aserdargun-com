@@ -98,6 +98,7 @@
     languages: LANGUAGES.length,
     tasks: TASKS.length,
     snippets: Object.keys(SNIPPETS).length,
+    variants: Object.values(tools).reduce((sum, tool) => sum + tool.variants, 0),
     executed: TASKS.reduce((sum, t) => sum + LANGUAGES.filter(l => VERIF[t.id]?.[l.id] === 'executed').length, 0)
   };
 
@@ -142,6 +143,47 @@
     return esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
   }
 
+  // A disclosure shows the comparison data from the verified build. No
+  // example code or oracle is evaluated in the visitor's browser.
+  function caseInput(task, input) {
+    switch (task) {
+      case 'functions': return `add(${input[0]}, ${input[1]}) · square(${input[0]}) · clamp(${input[2]})`;
+      case 'errors': return `divide(${input.join(', ')}) · divide(${input[0]}, 0)`;
+      case 'adt': return `circle(${input[0]}) · rect(${input[1]}, ${input[2]}) · unknown`;
+      case 'concurrency': return `[${input.slice(0, 2)}] + [${input.slice(2)}]`;
+      case 'graph': return input.map(edge => edge[0] + '→' + edge[1]).join(', ');
+      default: return JSON.stringify(input);
+    }
+  }
+
+  function caseOutput(output) {
+    if (typeof output === 'string') {
+      if (output === '') return labelFor('(no output)', '(çıktı yok)');
+      if (output === '\n') return labelFor('(blank line)', '(boş satır)');
+      return output.replace(/\n$/, '');
+    }
+    return Object.entries(output).map(([file, rows]) => {
+      const text = rows.length
+        ? rows.map(row => row === '' ? '""' : row).join('\n')
+        : labelFor('(no rows)', '(satır yok)');
+      return file + '\n' + text;
+    }).join('\n\n');
+  }
+
+  function caseDetails(task, lang) {
+    const rows = window.VARIANT_CHECKS[task.id];
+    if (VERIF[task.id]?.[lang] !== 'executed' || !rows?.length) return '';
+    return `<details class="variants">
+      <summary>${labelFor('Additional checks', 'Ek sınamalar')} (${rows.length})</summary>
+      ${rows.map(({ input, outputs }) => `<div class="variant">
+        <span class="k">${labelFor('input', 'girdi')}</span>
+        <code>${esc(caseInput(task.id, input))}</code>
+        <span class="k">${labelFor('matched output', 'doğrulanan çıktı')}</span>
+        <pre>${esc(caseOutput(outputs[lang] ?? outputs.default))}</pre>
+      </div>`).join('')}
+    </details>`;
+  }
+
   function snippetCard(task, lang, _opts) {
     const snip = task.snippets[lang];
     const key = task.id + ':' + lang;
@@ -172,6 +214,7 @@
       <p class="note">${snippetNote(snip.note)}</p>
       ${run}
       ${expect}
+      ${caseDetails(task, lang)}
       <p class="tested-with">${labelFor('Tested with', 'Sınama ortamı')} · ${tested}</p>
     </article>`;
   }
@@ -214,15 +257,18 @@
         <p>${tr
           ? `${stats.languages} dilde ${stats.tasks} görevi sınadık. ${stats.snippets} programın ${stats.executed} tanesi verilen girdilerle beklenen çıktıyı üretti.`
           : `We tested ${stats.tasks} tasks in ${stats.languages} languages. ${stats.executed} of ${stats.snippets} programs produced the expected output for the supplied inputs.`}</p>
+        <p class="verification-total"><strong>${stats.executed} + ${stats.variants} = ${stats.executed + stats.variants}</strong> · ${labelFor('Published examples and additional input checks', 'Yayımlanan örnekler ve ek girdi sınamaları')}</p>
+        <p>${labelFor('Open Additional checks on a card to see how the output changes. For each test, we change the input in a temporary copy, run it with the listed tool and compare the result with a separate calculation. The checks cover the inputs shown.', 'Çıktının nasıl değiştiğini görmek için karttaki Ek sınamalar bölümünü açın. Her sınamada geçici bir kopyadaki girdiyi değiştiriyor, programı belirtilen araçla çalıştırıyor ve sonucu ayrı bir hesaplamayla karşılaştırıyoruz. Doğrulama gösterilen girdileri kapsıyor.')}</p>
         <p>${labelFor('To repeat a check, save the code in an empty folder under the filename in the command. Use the tool and version listed below the output.', 'Bir örneği sınamak için kodu boş bir klasöre, komutta geçen dosya adıyla kaydedin. Çıktının altında belirtilen araç ve sürümle komutu çalıştırın.')}</p>
         <div class="tool-list">${LANGUAGES.map(({ id, name }) =>
           `<a href="#/language/${id}"><strong>${esc(name)}</strong><span class="badge ok">✓ ${tools[id].count}/${TASKS.length}</span><small>${toolLabel(id)}</small></a>`
         ).join('')}</div>
-        <p>${labelFor('For console output we compare every line, allowing a final newline. For Soufflé we compare each file name and every tab-separated row, in any order. The checks cover the supplied inputs. Effort scores are editorial estimates.', 'Konsol çıktısında her satırı karşılaştırıyoruz. Son satırın sonunda bir satır sonu karakteri olabilir. Soufflé için dosya adlarını ve sekmeyle ayrılan tüm satırları sıra gözetmeden karşılaştırıyoruz. Sonuçlar verilen girdiler için geçerli. Ek işlem puanları editoryal değerlendirmedir.')}</p>
+        <p>${labelFor('For console output we compare every line, allowing a final newline. For Soufflé we compare each file name and every tab-separated row, in any order. Effort scores are editorial estimates.', 'Konsol çıktısında her satırı karşılaştırıyoruz. Son satırın sonunda bir satır sonu karakteri olabilir. Soufflé için dosya adlarını ve sekmeyle ayrılan tüm satırları sıra gözetmeden karşılaştırıyoruz. Ek işlem puanları editoryal değerlendirmedir.')}</p>
         <p>${labelFor('The corpus is available offline. External portfolio links and official documentation require a connection.', 'Örnekler çevrimdışı okunabilir. Diğer uygulamalar ve resmî belgeler için bağlantı gerekir.')}</p></section>
       <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Original review on 21 September 2026. All code examples checked on 2 January 2027. Consult the matching runtime version when running an example.', 'İlk inceleme 21 Eylül 2026 tarihinde yapıldı. Tüm kod örnekleri 2 Ocak 2027 tarihinde sınandı. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
         <ul>${[
           ['https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms', labelFor('Apple · ARM64 calling conventions', 'Apple · ARM64 çağrı kuralları')],
+          ['https://www.swi-prolog.org/pldoc/man?section=tabling', labelFor('SWI-Prolog · tabling on cyclic graphs', 'SWI-Prolog · Çevrimli graflarda sonuçları tabloya kaydetme')],
           ['https://www.swi-prolog.org/pldoc/man?predicate=thread_join/2', labelFor('SWI-Prolog · waiting for a thread', 'SWI-Prolog · İş parçacığını bekleme')],
           ['https://www.sqlite.org/cli.html', labelFor('SQLite · command-line parameters', 'SQLite · Komut satırı parametreleri')],
           ['https://souffle-lang.github.io/execute', labelFor('Soufflé · running a program', 'Soufflé · Program çalıştırma')],

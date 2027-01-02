@@ -8,7 +8,7 @@ window.RECIPES_ERRORS = [
     id: 'errors',
     group: 'Paradigms',
     title: 'Error handling',
-    prompt: 'Write a division that reports failure instead of crashing when the divisor is zero. Compute divide(10,2) and divide(10,0), and print: ok=5 err=division by zero',
+    prompt: 'Divide nonnegative integers and keep the integer quotient. For example, divide(7,3) gives 2. Report failure for a zero divisor. Compute divide(10,2) and divide(10,0) and print the line "ok=5 err=division by zero".',
     why: 'The difference is not syntactic. It decides whether failure travels in the type, in the control flow, in a return value, in a global flag, or in the operating system — and therefore whether it is possible to ignore it by accident.',
     takeaway: 'The examples report division failure using result values, exceptions, status codes or relations. Rust warns about unused Result values; a type does not make ignoring failure impossible. SQLite returns NULL for division by zero, but other SQL engines can raise errors. Logic programs can model unsuccessful cases as missing answers or explicit error facts, while their runtimes can still report execution errors.',
     snippets: {
@@ -284,7 +284,7 @@ print(f"ok={ok} err={err}")`,
         run: 'node errors.js',
         code: `function divide(a, b) {
   if (b === 0) throw new Error('division by zero');
-  return a / b;
+  return Math.trunc(a / b);
 }
 
 const ok = divide(10, 2);
@@ -300,7 +300,7 @@ try {
 console.log('ok=%d err=%s', ok, err);
 // Note: without the guard, 10 / 0 would be Infinity — not an error.`,
         expect: 'ok=5 err=division by zero',
-        note: 'The guard is doing real work: JavaScript arithmetic does not raise on division by zero, it returns Infinity or NaN and carries on. A silently wrong number is exactly the hazard exceptions are meant to prevent.'
+        note: 'Check the divisor before dividing. JavaScript would otherwise return infinity or NaN for a zero divisor. `Math.trunc` discards the fractional part of a valid result.'
       },
       bash: {
         file: 'errors.sh', effort: 3, 
@@ -329,10 +329,10 @@ printf 'ok=%s err=%s\\n' "$ok" "$err"`,
       sql: {
         file: 'errors.sql', effort: 2, 
         run: `sqlite3 :memory: < errors.sql`,
-        code: `-- Dividing by zero is not an error in SQL: it is NULL.
--- NULL is a third truth value, and COALESCE turns it into a message.
+        code: `-- SQLite returns NULL for division by zero.
+-- COALESCE supplies the message when the result is missing.
 WITH attempts(a, b) AS (VALUES (10, 2), (10, 0))
-SELECT 'ok=' || (SELECT CAST(a / b AS TEXT) FROM attempts WHERE b = 2)
+SELECT 'ok=' || (SELECT CAST(a / b AS TEXT) FROM attempts WHERE b <> 0)
     || ' err=' || COALESCE((SELECT CAST(a / b AS TEXT) FROM attempts WHERE b = 0),
                            'division by zero')
     AS result;`,
@@ -378,15 +378,15 @@ let () =
         run: 'swipl -q -g main -t halt errors.pl',
         code: `%% Failure is the primary mechanism: if B is 0 the first clause fails, the
 %% engine backtracks, and the second clause describes that same case.
-divide(A, B, R) :- B =\\= 0, !, R is A / B.
+divide(A, B, R) :- B =\\= 0, !, R is A // B.
 divide(_, 0, 'division by zero').
 
 main :-
     divide(10, 2, Ok),
     divide(10, 0, Err),
-    format("ok=~g err=~w~n", [Ok, Err]).`,
+    format("ok=~d err=~w~n", [Ok, Err]).`,
         expect: 'ok=5 err=division by zero',
-        note: 'There is no exception here: the second clause also *describes* the failing case, and the cut stops the engine looking for further options. Prolog has exceptions too, but "no proof found" is the paradigm\'s native answer to a bad question.'
+        note: 'The first clause checks the divisor before using `//` for integer division. With a zero divisor that check fails and the second clause supplies the error message.'
       },
       datalog: {
         file: 'errors.dl', effort: 3,
