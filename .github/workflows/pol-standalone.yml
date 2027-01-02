@@ -1,19 +1,17 @@
 name: Validate POL standalone export
 
-# The portfolio workflow publishes POL. This workflow reproduces all output checks.
+# Validate the programs on every POL push and PR, independently of publishing.
+# Each revision gets its own reports, including successive pushes.
 
 on:
   push:
-    branches: [main]
+    paths: ['apps/pol/**', '.github/workflows/pol-standalone.yml']
+  pull_request:
     paths: ['apps/pol/**', '.github/workflows/pol-standalone.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: swa-pol-aserdargun-com-production
-  cancel-in-progress: false
 
 defaults:
   run:
@@ -22,9 +20,8 @@ defaults:
 jobs:
   macos:
     name: Check Assembly, OCaml and Datalog on Apple silicon
-    if: github.ref == 'refs/heads/main'
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,18 +29,24 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: '22'
-      - name: Check the Apple ABI, OCaml domains and Soufflé relation files
+      - name: Check samples and boundary cases for Assembly, OCaml and Soufflé
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
           brew install ocaml souffle
-          node tools/verify.mjs --languages asm,ocaml,datalog --no-write
+          node tools/verify.mjs --languages asm,ocaml,datalog --report "$RUNNER_TEMP/macos.json"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pol-checks-macos
+          path: ${{ runner.temp }}/macos.json
+          if-no-files-found: error
+          retention-days: 14
 
   linux:
     name: Check the other thirteen languages and the public export
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -61,7 +64,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends swi-prolog-nox
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
 
-      - name: Verify the Blood 0.0.30 archive and run the Linux examples
+      - name: Verify Blood 0.0.30 and check Linux samples and boundary cases
         shell: bash
         run: |
           set -euo pipefail
@@ -72,8 +75,15 @@ jobs:
             --output "$dest/compiler.tar.gz"
           echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $dest/compiler.tar.gz" | sha256sum --check
           tar -xzf "$dest/compiler.tar.gz" -C "$dest"
-          BLOOD_BIN="$dest/blood" node tools/verify.mjs --no-write \
+          BLOOD_BIN="$dest/blood" node tools/verify.mjs --report "$RUNNER_TEMP/linux.json" \
             --languages c,cpp,rust,blood,go,java,csharp,python,js,bash,sql,haskell,prolog
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pol-checks-linux
+          path: ${{ runner.temp }}/linux.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Assert the artifact is complete and relocatable
         run: |
@@ -100,3 +110,26 @@ jobs:
           cp -R index.html app.js favicon.svg icon.png apple-icon.png assets data \
             programming-languages.md programming-languages.tr.md \
             cs-coverage-assessment.md cs-coverage-assessment.tr.md staticwebapp.config.json dist/
+
+  coverage:
+    name: Require complete POL results across both hosts
+    needs: [macos, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: pol-checks-*
+          path: ${{ runner.temp }}/reports
+          merge-multiple: true
+      - name: Check every task, language, input and output against this commit
+        run: |
+          set -euo pipefail
+          node tools/verify.mjs --no-write --merge "$RUNNER_TEMP/reports/macos.json" \
+            --merge "$RUNNER_TEMP/reports/linux.json" | tee -a "$GITHUB_STEP_SUMMARY"

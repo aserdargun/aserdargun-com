@@ -149,6 +149,7 @@ export const actions = {
     await expect(page.locator('footer a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}`);
     await page.locator('a[href="#/about"]:visible').first().click();
     await expect(page.locator(".tool-list a")).toHaveCount(16);
+    await expect(page.locator(".verification-total strong")).toHaveText("208 + 672 = 880");
     await expect(page.locator(".tool-list .badge.ok").filter({ hasText: "13/13" })).toHaveCount(16);
     await page.locator('.tool-list [href="#/language/datalog"]').click();
     await expect(page.locator("article.snippet .badge.ok")).toHaveCount(13);
@@ -156,6 +157,13 @@ export const actions = {
     await expect(page.locator("#s-concurrency-datalog .runrow code")).toContainText("WORKER=2");
     await expect(page.locator("#s-concurrency-datalog .expect pre")).toContainText("total=10");
     await expect(page.locator("#s-sorting-datalog .expect pre")).toContainText("rank.csv");
+    const cases = page.locator("#s-collections-datalog details.variants");
+    await cases.locator("summary").click();
+    await expect(cases.locator(".variant")).toHaveCount(4);
+    const empty = cases.locator(".variant").last();
+    await expect(empty.locator("code")).toHaveText("[]");
+    await expect(empty.locator("pre")).toContainText("largest.csv");
+    await expect(empty.locator("pre")).toContainText(lang === "tr" ? "(satır yok)" : "(no rows)");
     await page.locator('a[href="#/about"]:visible').first().click();
     await expect(page.locator('main a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}#ownership`);
     await page.locator('a[href="#/scope"]:visible').first().click();

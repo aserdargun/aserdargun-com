@@ -896,8 +896,8 @@
         "tr": "POL — Programlama Dilleri"
       },
       "summary": {
-        "en": "Compare 13 tasks across 16 programming languages in English or Turkish. Explore types, ownership and concurrency. All 208 programs passed output checks, including 13 with Blood 0.0.30. The lessons support GPU study and are not limited to GPU.",
-        "tr": "Aynı 13 görevi 16 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, sahipliği ve eşzamanlılığı incele. Blood 0.0.30 ile sınanan 13 örnek dahil 208 program beklenen çıktıyı verdi. Kapsam GPU ile sınırlı değil."
+        "en": "Compare 13 tasks across 16 programming languages in English or Turkish. Explore types, ownership and concurrency. All 208 programs passed 880 checks, including 55 with Blood 0.0.30. The lessons support GPU study and are not limited to GPU.",
+        "tr": "Aynı 13 görevi 16 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, sahipliği ve eşzamanlılığı incele. 208 program, 55’i Blood 0.0.30 ile yapılan 880 sınamanın tümünü geçti. Kapsam GPU ile sınırlı değil."
       },
       "guidingQuestion": {
         "en": "How do languages express the same program differently?",
@@ -930,7 +930,7 @@
         "tr": "GPU kernel çalışmasından önce programlama temellerini kullan; bu bir GPU yürütme simülatörü değildir."
       },
       "lastVerified": "2027-01-02",
-      "releaseSha": "0752dda3ca06ac466d286e486c6afa392fff77ed",
+      "releaseSha": "22dde353ba06313fd8b31d66d604d09348732d88",
       "lastReleased": "2027-01-02"
     },
     {

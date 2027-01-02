@@ -49,6 +49,7 @@ test("POL localized titles and summaries describe the bilingual corpus", async (
   for (const text of Object.values(pol.summary)) {
     assert.ok(text.includes("Blood 0.0.30"));
     assert.ok(text.includes("208 program"));
+    assert.ok(text.includes("880"));
   }
   assert.match(pol.summary.en, /English or Turkish/i, "POL English summary must mention both languages");
   assert.match(pol.summary.en, /not limited to GPU/i, "POL English summary must clarify it is not limited to GPU");
@@ -157,4 +158,18 @@ test("POL compiler jobs cover every language exactly once", async () => {
   assert.equal(languages.length, 16);
   assert.deepEqual(groups.flat().sort(), languages.sort());
   assert.match(workflow, /runs-on: macos-15[\s\S]*--languages asm,/);
+});
+
+test("POL tests every changed revision and combines both execution reports", async () => {
+  const workflow = await readFile(path.join(rootDir, ".github/workflows/pol-standalone.yml"), "utf8");
+  for (const event of ["push", "pull_request"]) {
+    assert.ok(workflow.includes(event + ":\n    paths: ['apps/pol/**', '.github/workflows/pol-standalone.yml']"));
+  }
+  assert.doesNotMatch(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /needs: \[macos, linux\]/);
+  for (const host of ["linux", "macos"]) {
+    assert.ok(workflow.includes('--report "$RUNNER_TEMP/' + host + '.json"'));
+    assert.ok(workflow.includes('--merge "$RUNNER_TEMP/reports/' + host + '.json"'));
+  }
+  assert.match(workflow, /verify\.mjs --no-write --merge/);
 });
