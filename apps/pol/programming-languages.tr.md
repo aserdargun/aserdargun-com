@@ -2,7 +2,9 @@
 
 Bu katalog, POL ve aserdargun.com öğrenme sistemi için dilleri, lehçeleri, alana özgü dilleri (DSL) ve ilişkili araçları bir araya getirir. Bir aracın listede yer alması, kurulumunun sınandığını ya da bakımının sürdüğünü göstermez.
 
-**İnceleme tarihi 21 Eylül 2026.** Eylül ayının TIOBE tabloları [yayıncının dizininden](https://www.tiobe.com/tiobe-index/) kontrol edildi. Sıralamalar, belirli bir tarihteki popülerliği gösterir. Dil kalitesini ya da pazar payını ölçmez. Tarihsel ve deneysel projelerin platformlarını, lisanslarını ve sürümlerini ayrı ayrı incelemek gerekir. POL bu katalogdaki 15 dili ele alır.
+**İnceleme tarihi 21 Eylül 2026.** Eylül ayının TIOBE tabloları [yayıncının dizininden](https://www.tiobe.com/tiobe-index/) kontrol edildi. Sıralamalar, belirli bir tarihteki popülerliği gösterir. Dil kalitesini ya da pazar payını ölçmez. Tarihsel ve deneysel projelerin platformlarını, lisanslarını ve sürümlerini ayrı ayrı incelemek gerekir.
+
+**2 Ocak 2027 tarihli POL güncellemesi.** POL, 16 dilde aynı 13 görevi karşılaştırır. [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30) örnekleri sahiplik, hizmetler ve hata bildirimlerini gösterir. Bu ekleme aşağıdaki tarihsel sıralamaları değiştirmez.
 
 ---
 

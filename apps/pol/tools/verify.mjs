@@ -8,9 +8,10 @@
  *  3. behaviour: snippets whose toolchain exists here are actually run and
  *     their stdout compared against the declared `expect`
  *
- * Usage:  node tools/verify.mjs [--only <taskId>] [--quiet] [--portable] [--no-write]
+ * Usage:  node tools/verify.mjs [--blood] [--only <taskId>] [--quiet] [--portable] [--no-write]
  * Writes: data/verification.js  (window.VERIFICATION — used by the app badge)
  *
+ *   --blood     require the pinned compiler and run only Blood without rewriting evidence
  *   --portable  skip snippets that are locked to one platform (the assembly
  *               examples are arm64 macOS), so CI on Linux can run everything
  *               else; structural and escaping checks always run
@@ -20,7 +21,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { execSync } from 'node:child_process';
+import { bloodCheck, bloodVersion } from './blood-check.mjs';
+import { execFileSync, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,11 +31,31 @@ const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
 const quiet = argv.includes('--quiet');
 const portable = argv.includes('--portable');
 // A partial check must not erase evidence for every other task.
-const writeManifest = !argv.includes('--no-write') && !argv.includes('--only');
+const bloodOnly = argv.includes('--blood');
+const writeManifest = !bloodOnly && !argv.includes('--no-write') && !argv.includes('--only');
 const ON_ARM64_MACOS = process.platform === 'darwin' && process.arch === 'arm64';
+
+const bloodBin = process.env.BLOOD_BIN || 'blood';
+const bloodEnv = { ...process.env, BLOOD_TOOLCHAIN: 'local', BLOOD_NO_VERDICT_CACHE: '1' };
+const hasBlood = !!process.env.BLOOD_BIN || which('blood');
+if (hasBlood || bloodOnly || writeManifest) {
+  let version;
+  try {
+    version = execFileSync(bloodBin, ['--version'], { env: bloodEnv, encoding: 'utf8', timeout: 10000 }).trim();
+  } catch {
+    console.error('Cannot run Blood ' + bloodVersion + '. Set BLOOD_BIN or add blood to PATH.');
+    process.exit(1);
+  }
+  if (!version.startsWith('blood ' + bloodVersion + ' ') && version !== 'blood ' + bloodVersion) {
+    console.error('Expected Blood ' + bloodVersion + ', got ' + version);
+    process.exit(1);
+  }
+  if (!quiet) console.log(version);
+}
 
 /* Which toolchains exist on this machine, and how to run a file of each kind. */
 const RUNNERS = {
+  blood: { bin: bloodBin, ext: '.blood', available: () => hasBlood },
   asm:   { bin: 'clang',        ext: '.s',  available: () => which('clang') },
   c:     { bin: 'clang',        ext: '.c',  available: () => which('clang') },
   cpp:   { bin: 'clang++',      ext: '.cpp', available: () => which('clang++') },
@@ -77,6 +99,11 @@ if (argv.includes('--only') && (!only || !tasks.some(t => t.id === only))) {
 
 /* ------------------------- 1. structural checks -------------------------- */
 for (const task of tasks) {
+  const blood = task.snippets?.blood;
+  if (!blood?.code || blood.na || blood.partial || blood.file !== task.id + '.blood' ||
+      blood.run !== 'blood run --offline ' + blood.file || typeof blood.expect !== 'string') {
+    errors.push(task.id + ': expected a complete, runnable Blood example');
+  }
   if (!task.id) errors.push('task without id');
   if (!task.prompt) errors.push(`${task.id}: missing prompt`);
   if (!task.takeaway) errors.push(`${task.id}: missing takeaway`);
@@ -101,7 +128,7 @@ for (const task of tasks) {
 }
 
 /* --------------------- 2. broken string literal check -------------------- */
-const QUOTE_CHECKED = new Set(['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'haskell']);
+const QUOTE_CHECKED = new Set(['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'haskell']);
 function brokenString(code) {
   // looks for a double-quoted literal that is still open when the line ends
   let inStr = false, inChar = false;
@@ -129,6 +156,7 @@ const norm = s => s.replace(/[ \t]+$/gm, '').replace(/^\n+|\n+$/g, '');
 for (const task of tasks) {
   if (only && task.id !== only) continue;
   for (const [lang, s] of Object.entries(task.snippets)) {
+    if (bloodOnly && lang !== 'blood') continue;
     if (s.na) { results.outsideScope.push(`${task.id}/${lang}`); continue; }
     if (QUOTE_CHECKED.has(lang)) {
       const line = brokenString(s.code);
@@ -150,8 +178,12 @@ for (const task of tasks) {
     const dir = fs.mkdtempSync(path.join(tmpRoot, `${task.id}-${lang}-`));
     fs.writeFileSync(path.join(dir, s.file), s.code);
     try {
-      const out = execSync(s.run, { cwd: dir, stdio: 'pipe', timeout: 60000, shell: '/bin/bash' }).toString();
+      const opts = { cwd: dir, stdio: 'pipe', timeout: 60000, encoding: 'utf8' };
+      const out = lang === 'blood'
+        ? execFileSync(bloodBin, ['run', '--offline', s.file], { ...opts, env: bloodEnv })
+        : execSync(s.run, { ...opts, shell: '/bin/bash' });
       if (norm(out) === norm(s.expect)) {
+        if (lang === 'blood' && !quiet) console.log('PASS ' + task.id + '/blood');
         results.executed.push(`${task.id}/${lang}`);
       } else {
         results.failed.push({ where: `${task.id}/${lang}`, got: norm(out), want: norm(s.expect) });
@@ -166,12 +198,19 @@ for (const task of tasks) {
   }
 }
 
+if (bloodOnly || writeManifest) {
+  const wanted = only ? 1 : tasks.length;
+  if (results.executed.filter(id => id.endsWith('/blood')).length !== wanted) {
+    errors.push('Expected ' + wanted + ' passing Blood programs.');
+  }
+}
+
 /* ------------------------------- report --------------------------------- */
 if (!quiet) {
   const total = tasks.reduce((n, t) => n + Object.keys(t.snippets).length, 0);
   console.log(`\ndata files : ${dataFiles.join(', ')}`);
   const code = tasks.flatMap(t => Object.values(t.snippets)).filter(s => !s.na).length;
-  console.log(`tasks      : ${tasks.length}   entries: ${total}   code: ${code}`);
+  if (!bloodOnly) console.log(`tasks      : ${tasks.length}   entries: ${total}   code: ${code}`);
   console.log(`executed   : ${results.executed.length} (output matched)`);
   console.log(`failed     : ${results.failed.length}`);
   console.log(`not run    : ${results.reviewed.length} (no configured/available runner) · ${results.skipped.length} (no expected output)`);
@@ -217,6 +256,7 @@ fs.writeFileSync(manifestPath, `/* Generated by tools/verify.mjs — do not edit
  * 'executed' means this example passed output comparison after trimming
  * boundary newlines and trailing whitespace. Other code is hand-reviewed;
  * entries marked na are scope notes, not code. */
+window.BLOOD_CHECK = ${JSON.stringify(bloodCheck(tasks))};
 window.VERIFICATION = {
 ${body}
 };

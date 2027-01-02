@@ -148,6 +148,36 @@ fn main() {
         expect: 'ok=5 err=division by zero',
         note: 'Failure is in the type, and Result is #[must_use], so ignoring it produces a compiler warning. `?` propagates it upward in one character. Panic exists, but it is for bugs rather than for expected failure.'
       },
+      blood: {
+        file: 'errors.blood', effort: 2,
+        run: 'blood run --offline errors.blood',
+        code: `namespace errors
+
+struct ZeroDivisor {}
+
+fn divide(a: u64, b: u64) -> u64 fails { ZeroDivisor } {
+    if b == 0 { fail ZeroDivisor {} }
+    a / b
+}
+
+fn report(a: u64, b: u64) -> str {
+    let result = try divide(a, b)
+    match result {
+        .Ok(n) => "ok=$n",
+        .Err(_) => "err=division by zero"
+    }
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let a = report(10, 2)
+    let b = report(10, 0)
+    std.sys.Stdio.write_out("$a $b\\n")?
+}`,
+        expect: 'ok=5 err=division by zero',
+        note: 'The divisor is checked before division. `fails` makes the failure part of the signature. `try` turns this one possible failure into a result that `match` can inspect.'
+      },
       go: {
         file: 'errors.go', effort: 2, 
         run: 'go run errors.go',

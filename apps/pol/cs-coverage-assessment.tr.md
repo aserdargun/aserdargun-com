@@ -1,8 +1,8 @@
 # Bilgisayar bilimini öğretmek için seçilen diller neleri kapsıyor?
 
-**Kapsam güncellemesi, 3 Ekim 2026.** Bu yazı ilk on dilin öğretim açısından sunduğu olanakları değerlendiren bir görüş yazısıdır. Müfredat başarısı ölçülmedi. POL'de bugün **15 dil** yer alıyor. İlk on dile SQL, Haskell, OCaml, Prolog ve Datalog eklendi. 2–7. bölümler ilk on dili değerlendiriyor. Eklenen örneklerle kapsam genişlese de tam bir bilgisayar bilimi dersi için hâlâ eksikler var. Lisp makroları, aktör ve dizi tabanlı diller, donanım tanımlama dilleri ve ispat yardımcıları çalıştırılabilir örneklere dahil değil. Uygulamanın portföydeki yerini ve doğrulama sınırlarını [POL hakkında](index.html?lang=tr#/about) sayfasında bulabilirsiniz.
+**Kapsam güncellemesi, 2 Ocak 2027.** Bu yazı ilk on dilin öğretim açısından sunduğu olanakları değerlendirir. 2–7. bölümler bu ilk grubu ele alır. SQL, Haskell, OCaml, Prolog, Datalog ve Blood eklendiğinde POL toplam **16 dile** ulaştı. [POL](index.html#/about) sayfasında örneklerin nasıl sınandığını okuyabilirsiniz.
 
-**Sayıların kontrolü, 3 Ekim 2026.** Uygulamayla dağıtılan veride `window.LANGUAGES` 15, `window.CONCEPTS` 12 kayıt içeriyor. Belgede 15 dil ve 25 alanın 12'si için kullanılan sayılarla uyumlu. Aynı cümledeki 15 dil sonucuyla çelişen `10 → 13` ifadesi ve son bölümdeki “on üç dil” ifadesi düzeltildi. Kapsam yüzdesi ölçülmedi. Kıyaslama, puan veya öğrenme sonucu yeniden hesaplanmadı.
+**Veri kontrolü.** `window.LANGUAGES` 16 dil, `window.CONCEPTS` 12 kavram içeriyor. On üç görevdeki 208 kaydın 200’ü kod, sekizi kapsam notu. Blood 0.0.30 ile 13 Blood programının çıktısı doğrulandı. Aşağıdaki değerlendirme bir öğrenme başarısı ölçümü sunmuyor.
 
 **İlk on dil** — Assembly · C · C++ · Bash · Rust · Go · Java · C# · Python · JavaScript
 
@@ -197,7 +197,7 @@ Programlama dilleri kuramı · tip sistemleri · bir disiplin olarak işlevsel p
 | **2** | **Haskell** veya **OCaml** | Saflık, tip çıkarımı, tembel değerlendirme, kuyruk çağrısı eniyilemesi, monadlar, cebirsel veri tipleri, tip sınıfları |
 | **3** | **Prolog** veya **Datalog** | Mantıksal programlama, birleştirme, geri izleme, bildirimsel arama |
 
-**10 dilden 15 dile geçmek** örneklenen yaklaşımları çoğalttı. POL'e SQL ile birlikte iki işlevsel ve iki mantıksal dilin tamamı eklendi. Kodla veriyi aynı yapıda işleyen makrolar, aktörler, dizi programlama ve biçimsel doğrulama hâlâ kapsam dışında.
+**10 dilden 16 dile geçiş.** SQL, iki işlevsel dil ve iki mantıksal dil farklı yaklaşımları karşılaştırmayı sağladı. Blood ile sahiplik ve açıkça bildirilen hizmet gereksinimleri de incelenebilir. Kodla veriyi aynı yapıda işleyen makrolar, aktörler, dizi programlama ve biçimsel doğrulama hâlâ kapsam dışında.
 
 ### Daha kısa bir liste gerekiyorsa
 
@@ -227,7 +227,7 @@ Programlama dilleri kuramı · tip sistemleri · bir disiplin olarak işlevsel p
 
 ## 8. Dil seçiminin tek başına çözemediği konular
 
-**Bilgisayar bilimi öğrenmek için dil bilgisi tek başına yetmez.** Otomatlar ve hesaplanabilirlik, karmaşıklık kuramı, algoritmalar ve ispat teknikleri, olasılık, doğrusal cebir, ayrık matematik, bilgi kuramı ve tip kuramı matematiksel temellere dayanır. On beş dilin tamamını iyi bilen biri de asimptotik davranışı çözümlemeyi ve bir değişmezi ispatlamayı ayrıca öğrenmelidir.
+**Bilgisayar bilimi öğrenmek için dil bilgisi tek başına yetmez.** Otomatlar ve hesaplanabilirlik, karmaşıklık kuramı, algoritmalar ve ispat teknikleri, olasılık, doğrusal cebir, ayrık matematik, bilgi kuramı ve tip kuramı matematiksel temellere dayanır. On altı dilin tamamını iyi bilen biri de asimptotik davranışı çözümlemeyi ve bir değişmezi ispatlamayı ayrıca öğrenmelidir.
 
 Programlama dilleri soyut kavramların **çalışırken nasıl göründüğünü** gösterir. Assembly ve C ile makineyi, C++ ve Rust ile soyutlama katmanını, Go, Java ve C# ile yönetilen ortamı, Python ve JavaScript ile dinamik katmanı, Bash ile sistem arayüzünü inceleyebilirsiniz. SQL, bir işlevsel dil ve bir mantıksal dil ekleyerek daha fazla yaklaşımı somutlaştırabilirsiniz. Bazı önemli alanlar yine açık kalacaktır.
 

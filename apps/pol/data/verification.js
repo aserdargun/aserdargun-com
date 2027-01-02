@@ -2,18 +2,19 @@
  * 'executed' means this example passed output comparison after trimming
  * boundary newlines and trailing whitespace. Other code is hand-reviewed;
  * entries marked na are scope notes, not code. */
+window.BLOOD_CHECK = {"version":"0.0.30","count":13,"sha256":"e902df84e7a27c5ef81fb006399b9ae04e08b7b78bf53af666d3cfbb7e229d89"};
 window.VERIFICATION = {
-    'hello': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'variables': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'fizzbuzz': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'functions': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'factorial': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'collections': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'sorting': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'wordcount': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'errors': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'hof': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
-    'adt': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'sql': 'executed' },
-    'concurrency': { 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed' },
-    'graph': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' }
+    'hello': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'variables': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'fizzbuzz': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'functions': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'factorial': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'collections': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'sorting': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'wordcount': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'errors': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'hof': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' },
+    'adt': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'sql': 'executed' },
+    'concurrency': { 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed' },
+    'graph': { 'asm': 'executed', 'c': 'executed', 'cpp': 'executed', 'blood': 'executed', 'python': 'executed', 'js': 'executed', 'bash': 'executed', 'sql': 'executed' }
 };

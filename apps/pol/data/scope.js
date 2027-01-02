@@ -1,4 +1,4 @@
-// Kapsam yüzeyi: POL neden bu 15 dili kapsıyor, neler dışarıda?
+// Kapsam yüzeyi: POL neden bu 16 dili kapsıyor, neler dışarıda?
 //
 // Bu görünüm, katalog dosyasındaki (programming-languages.md) 32 alanlık listeyi
 // ve `cs-coverage-assessment.md` dosyasındaki değerlendirmeyi uygulama içine taşır.
@@ -38,7 +38,7 @@ window.SCOPE_RATINGS = [
 ]
 
 window.COVERED_LANGUAGES = [
-  'Assembly', 'C', 'C++', 'Rust', 'Go', 'Java', 'C#', 'Python', 'JavaScript',
+  'Assembly', 'C', 'C++', 'Rust', 'Blood', 'Go', 'Java', 'C#', 'Python', 'JavaScript',
   'Bash', 'SQL', 'Haskell', 'OCaml', 'Prolog', 'Datalog',
 ]
 

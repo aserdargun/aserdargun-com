@@ -131,6 +131,32 @@ fn main() {
         expect: 'factorial(5)=120 iterative(5)=120',
         note: 'Rust will not guarantee tail-call optimisation either — deep recursion can still overflow the stack, so the idiomatic answer is an iterator. The compiler did check that n cannot be negative.'
       },
+      blood: {
+        file: 'factorial.blood', effort: 1,
+        run: 'blood run --offline factorial.blood',
+        code: `namespace factorial
+
+fn factorial(n: u64) -> u64 {
+    if n < 2 { 1 } else { n * factorial(n - 1) }
+}
+
+fn iterative(n: u64) -> u64 {
+    let product: u64 = 1
+    for i in 1..=n { product = product * i }
+    product
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let a = factorial(5)
+    let b = iterative(5)
+    let line = "factorial(5)=$a iterative(5)=$b\\n"
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'factorial(5)=120 iterative(5)=120',
+        note: 'The recursive call waits for the smaller product. The loop keeps one running product. Both return 1 for zero. With `u64` the largest factorial that fits is 20!.'
+      },
       go: {
         file: 'factorial.go', effort: 1,
         run: 'go run factorial.go',
@@ -341,7 +367,7 @@ fact(n + 1, value * (n + 1)) :-               // the recursive case
     group: 'Data & Algorithms',
     title: 'Collections: sum, filter, maximum',
     prompt: 'Given the numbers 1, 2, 3, 4, 5 find their total, the subset that is even, and the largest value. Print exactly: sum=15 evens=[2,4] max=5',
-    why: 'Containers are where the difference between a library and a language becomes visible. Some languages ship lists and maps as syntax; others expect you to build them or import them; two of the fifteen have no container in the language at all and expect you to model the data relationally.',
+    why: 'Containers are where the difference between a library and a language becomes visible. Some languages ship lists and maps as syntax; others expect you to build them or import them; two of the sixteen have no container in the language at all and expect you to model the data relationally.',
     takeaway: 'The same total, filter and maximum can be expressed by explicit loops, library operations or relational queries. Go uses a loop here; Prolog also supports ordered lists. SQL generally uses bag semantics, while Datalog relations are sets. Output order needs an explicit convention in relational examples.',
     snippets: {
       asm: {
@@ -473,6 +499,30 @@ int main() {
 }`,
         expect: 'sum=15 evens=[2,4] max=5',
         note: 'Iterator adapters defer work until consumed. Separate sum, filter and maximum operations may make separate passes; optimization depends on the compiler. unwrap acknowledges that a maximum may be absent for empty input.'
+      },
+      blood: {
+        file: 'collections.blood', effort: 2,
+        run: 'blood run --offline collections.blood',
+        code: `namespace collections
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let nums: Vec<u64> = [1, 2, 3, 4, 5]
+    let total: u64 = 0
+    let largest = nums[0]
+    let evens = Vec.new<str>()
+    for n in nums {
+        total = total + n
+        if n % 2 == 0 { evens.push("$n") }
+        if n > largest { largest = n }
+    }
+    let values = std.text.join(evens, ",")
+    let line = "sum=$total evens=[$values] max=$largest\\n"
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'sum=15 evens=[2,4] max=5',
+        note: 'Borrow the vector for one pass. The maximum starts at `nums[0]`, so this version assumes a nonempty input. Only the even numbers are converted to text for printing.'
       },
       go: {
         file: 'collections.go', effort: 2, 
@@ -807,6 +857,34 @@ fn main() {
 }`,
         expect: 'sorted=[1,2,3,5,8,9]',
         note: 'The mutable borrow `&mut Vec<i32>` is the whole story: the function is allowed to change the caller\'s data, and the compiler proves nothing else is reading it at the same time. Index bounds are checked at runtime.'
+      },
+      blood: {
+        file: 'sorting.blood', effort: 2,
+        run: 'blood run --offline sorting.blood',
+        code: `namespace sorting
+
+fn insertion_sort(mut nums: Vec<u64>) {
+    for i in 1..nums.len() {
+        let key = nums[i]
+        let j = i
+        while j > 0 && nums[j - 1] > key {
+            nums[j] = nums[j - 1]
+            j = j - 1
+        }
+        nums[j] = key
+    }
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let nums: Vec<u64> = [5, 3, 8, 1, 9, 2]
+    insertion_sort(mut nums)
+    let values = std.text.join(nums.map { n => "$n" }, ",")
+    std.sys.Stdio.write_out("sorted=[$values]\\n")?
+}`,
+        expect: 'sorted=[1,2,3,5,8,9]',
+        note: 'Before each step, the first `i` values are sorted. Shift larger values right, then fill the gap. Both the parameter and the call say `mut` because the caller’s vector changes.'
       },
       go: {
         file: 'sorting.go', effort: 2, 
@@ -1171,6 +1249,30 @@ fn main() {
 }`,
         expect: 'the=3\ncat=2',
         note: 'HashMap iteration order is random, so the explicit sort is not cosmetic — without it this program prints a different order on different runs. `entry().or_insert()` is the insert-or-default idiom.'
+      },
+      blood: {
+        file: 'wordcount.blood', effort: 2,
+        run: 'blood run --offline wordcount.blood',
+        code: `namespace wordcount
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let sentence = "the cat sat on the mat the cat"
+    let counts = Map.new<str, u64>()
+    for word in sentence.split(" ") {
+        let count = counts.lookup(word) ?? 0
+        counts.insert(word.clone(), count + 1)
+    }
+    let ranked = counts.entries()
+    ranked.sort_by { a, b => b.1.cmp(a.1) }
+    for i in 0..2 {
+        let (word, count) = ranked[i]
+        std.sys.Stdio.write_out("$word=$count\\n")?
+    }
+}`,
+        expect: 'the=3\ncat=2',
+        note: 'A missing word starts at zero through `??`. The map owns each cloned key. Sorting entries by descending count puts the two winners first. Neither winning count is tied in this sentence.'
       },
       go: {
         file: 'wordcount.go', effort: 2, 

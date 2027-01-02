@@ -193,24 +193,30 @@ const headlessChrome = fs.existsSync(browserCache) ? fs.readdirSync(browserCache
   .find(binary => fs.existsSync(binary)) : null;
 const CHROME = process.env.POL_CHROME || headlessChrome || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const routes = [
-  { hash: '#/', expect: [IDENTITY.title, 'Fifteen ways to write the same program', 'Prolog', 'Capability matrix'] },
+  { hash: '#/', expect: [IDENTITY.title, 'Sixteen ways to write the same program', 'Prolog', 'Capability matrix'] },
   { hash: '#/tasks', expect: ['Conditionals and loops', 'Graph reachability'] },
   { hash: '#/task/graph', expect: ['reachable=b,c,d,e', 'Warshall', 'recursive CTE'] },
   /* The filter is a URL the app itself hands out — every search hit links to
    * "#/task/<id>?langs=<language>" — so it is a route a visitor can land on.
-   * The page must show the one selected language, not all fifteen. */
+   * The page must show the one selected language, not all sixteen. */
   { hash: '#/task/graph?langs=python', expect: ['reachable=b,c,d,e'], snippetCards: 1 },
   { hash: '#/task/factorial', expect: ['factorial(5)=120', 'Datalog'] },
   { hash: '#/task/hof', expect: ['Outside this example’s scope', 'sum=10'] },
   { hash: '#/languages', expect: ['Datalog', 'Machine'] },
   { hash: '#/language/python', expect: ['The twelve axes', 'average ceremony', 'duck'] },
+  { hash: '#/language/blood', expect: ['Blood', 'blood run --offline graph.blood', 'PoolTasks'], snippetCards: 13 },
+  { hash: '#/compare?langs=blood,rust,go', expect: ['Same task, side by side', 'reachable=b,c,d,e'], compareLangs: ['Blood', 'Rust', 'Go'], axisColumns: 4, snippetCards: 39 },
+  { hash: '#/compare?langs=blood,rust&task=concurrency', expect: ['PoolTasks', 'total=10'], compareLangs: ['Blood', 'Rust'], axisColumns: 3, snippetCards: 2 },
   { hash: '#/concepts', expect: ['Fundamentals', 'sum types'] },
   { hash: '#/concept/types', expect: ['How much is inferred', 'Generics'] },
   { hash: '#/concept/universals', expect: ['The eight things every language here has'] },
   { hash: '#/matrix', expect: ['Capability matrix', 'Guaranteed tail calls', 'not applicable by design'] },
   { hash: '#/compare?langs=python,rust', expect: ['Compare', 'Same task, side by side', 'borrow'], compareLangs: ['Python', 'Rust'], axisColumns: 3 },
   { hash: '#/scope', expect: ['Coverage scope', 'Deliberately out of scope', 'programming-languages.md'], expectInView: ['Adequate', 'Absent', 'Assembly', 'Datalog', 'embedded and real-time', 'programming-language theory and type systems', 'Lisp macros and metaprogramming depth'] },
-  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'], searchHits: 21 },
+  // The factorial lesson mentions backtracking, so each new language adds one hit.
+  // Thirteen commands plus the command in the Blood profile.
+  { hash: '#/search?q=blood%20run%20--offline', expect: ['Blood'], searchHits: 14 },
+  { hash: '#/search?q=backtracking', expect: ['matches for', 'backtrack'], searchHits: 22 },
   /* A search that matches nothing still has to say so, and it must not fall
    * back to listing everything. */
   { hash: '#/search?q=zzznotathingmatches', expect: ['matches for'], searchHits: 0, minText: 40 },
@@ -306,7 +312,7 @@ if (!fs.existsSync(CHROME)) {
       if (!dom.includes(needle)) problems.push(`${route.hash}: expected to find ${JSON.stringify(needle)}`);
     }
     /* A needle that has to appear in the rendered view itself, not anywhere in
-     * the document. The head and the footer name the fifteen languages, so a
+     * the document. The head and the footer name the sixteen languages, so a
      * whole-document check would be satisfied by the meta description even
      * when the page lost the data file behind it. */
     for (const needle of route.expectInView || []) {
@@ -325,7 +331,7 @@ if (!fs.existsSync(CHROME)) {
     }
     /* The compare view is reached by a URL that names the languages to compare,
      * and it renders one column per language across twelve axes. A filter that
-     * stopped filtering would leave the page rendering all fifteen languages
+     * stopped filtering would leave the page rendering all sixteen languages
      * side by side, which still looks like a working comparison table — so the
      * gate names the languages it expects and the width of the header. */
     if (route.compareLangs !== undefined) {

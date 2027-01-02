@@ -50,6 +50,7 @@
   const MATRIX = localize(window.MATRIX) || [];
   const MATRIX_LEGEND = localize(window.MATRIX_LEGEND) || {};
   const VERIF = window.VERIFICATION || {};
+  const bloodCheck = window.BLOOD_CHECK;
   const hl = window.highlightCode || ((code) => window.escapeHtml(code));
   const esc = window.escapeHtml || ((s) => s);
 
@@ -67,11 +68,11 @@
     theme.setAttribute('aria-label', 'Renk temasını değiştir');
     theme.title = 'Açık ve koyu tema arasında geçiş yap';
     document.querySelector('footer').innerHTML = `
-      <p><b>POL · Programlama Dilleri.</b> Aynı görevleri on beş dilde inceleyin.
+      <p><b>POL · Programlama Dilleri.</b> Aynı görevleri on altı dilde inceleyin.
       Kod ve belgelenmiş çıktılar yerel olarak gösterilir. Etiketler, çalıştırılarak sınanan örneklerle elle incelenenleri ayırır.</p>
       <p><a href="https://aserdargun.com/tr/">aserdargun.com</a> · <a href="https://gpu.aserdargun.com/?lang=tr">GPU temelleri</a> · <a href="https://gex.aserdargun.com/gex/anatomy?lang=tr">GEX deneyleri</a> · <a href="https://aserdargun.com/bld/?lang=tr">BLD · Blood laboratuvarı</a> · <a href="#/about">Kapsam ve kaynaklar</a></p>`;
     for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) {
-      tag.content = 'On beş programlama dilinde aynı on üç görevi kod, çıktı ve kapsam notlarıyla karşılaştırın.';
+      tag.content = 'On altı programlama dilinde aynı on üç görevi kod, çıktı ve kapsam notlarıyla karşılaştırın.';
     }
     for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) tag.content = 'POL - Programlama Dilleri';
   }
@@ -124,13 +125,17 @@
     return `<span class="badge" title="${tr ? `Elle incelendi. Doğrulama aracında bu örneğe ait başarılı koşu kaydı yok.` : `Hand-reviewed. No passing execution is recorded by the configured verifier for this snippet.`}">${labelFor('reviewed', 'incelendi')}</span>`;
   }
 
+  function snippetNote(text) {
+    return esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
   function snippetCard(task, lang, _opts) {
     const snip = task.snippets[lang];
     const key = task.id + ':' + lang;
     const l = BY_ID[lang];
     const head = `<div class="card-head">
       ${chip(lang)}
-      ${l ? `<span class="meta">${esc(String(l.year))}</span>` : ''}
+      ${l ? `<span class="meta">${esc(lang === 'blood' ? 'v' + bloodCheck.version : String(l.year))}</span>` : ''}
       ${effortMeter(snip.effort)}
       ${snip.na ? '' : verifiedBadge(task.id, lang)}
       ${snip.partial ? `<span class="badge warn" title="${esc(snip.partial)}">${labelFor('reduced', 'kısaltıldı')}</span>` : ''}
@@ -142,7 +147,7 @@
       return `<article class="snippet na" id="s-${task.id}-${lang}">
         ${head}
         <p class="na-title">${labelFor('Outside this example’s scope', 'Bu örneğin kapsamı dışında')}</p>
-        <p class="note">${esc(snip.note)}</p>
+        <p class="note">${snippetNote(snip.note)}</p>
       </article>`;
     }
 
@@ -158,7 +163,7 @@
     return `<article class="snippet" id="s-${task.id}-${lang}">
       ${head}
       <div class="code-wrap"><pre class="code"><code>${hl(snip.code, lang)}</code></pre></div>
-      <p class="note">${esc(snip.note)}</p>
+      <p class="note">${snippetNote(snip.note)}</p>
       ${partial}
       ${run}
       ${expect}
@@ -201,15 +206,23 @@
         <p class="small muted">${labelFor('These links describe a learning path. POL displays code and documented output; it does not execute programs or GPU kernels in your browser.', 'Bağlantılar bir öğrenme yolu sunar. POL, kodu ve belgelenmiş çıktıları gösterir. Tarayıcınızda program ya da GPU çekirdeği çalıştırmaz.')}</p></section>
       <section class="panel"><h2>${labelFor('Scope &amp; verification', 'Kapsam ve doğrulama')}</h2>
         <p>${tr ? `${stats.tasks} görev ve ${stats.languages} dilde ${stats.snippets} kod örneği ve ${stats.outsideScope} kapsam notu var. ${stats.executed} örneğin çıktı denetimi başarılı. Kalan ${stats.snippets - stats.executed} örnek elle incelendi.` : `${stats.tasks} tasks × ${stats.languages} languages contain ${stats.snippets} code examples and ${stats.outsideScope} scope notes. ${stats.executed} examples have a recorded passing output check; ${stats.snippets - stats.executed} are reviewed without a recorded passing run.`}</p>
+        <p>${tr
+          ? `Blood ${esc(bloodCheck.version)} ile ${bloodCheck.count} program derlendi ve çalıştırıldı. Her birinin çıktısı görevdeki beklenen sonuçla eşleşti. Aynı örnekleri denemek için kodu komutta belirtilen dosya adıyla kaydedin.`
+          : `Blood ${esc(bloodCheck.version)} compiled and ran ${bloodCheck.count} programs. Each output matched the expected result for its task. To try an example, save it under the filename in the command.`}</p>
         <p>${labelFor('Assembly targets arm64 macOS, SQL targets SQLite, logic examples use SWI-Prolog and Soufflé conventions. Standard libraries, runtime versions and dialects affect the comparisons. A scope note marks an omitted implementation, not necessarily an impossible task.', 'Assembly için arm64 macOS, SQL için SQLite, mantıksal programlama için SWI-Prolog ve Soufflé esas alınır. Standart kütüphaneler, çalışma ortamının sürümü ve lehçeler karşılaştırmayı etkiler. Bir örneğin atlanması dilin o görevi yapamayacağını göstermez.')}</p>
         <p>${labelFor('Execution checks compare the supplied inputs and expected output after trimming boundary newlines and trailing spaces. They do not establish general correctness, portability or performance. Effort scores are editorial estimates of ceremony in these examples.', 'Çıktı denetimi, verilen girdiler için baştaki ve sondaki boş satırlarla satır sonu boşluklarını temizleyip sonucu karşılaştırır. Genel doğruluk, taşınabilirlik veya performans ölçülmez. Ek işlem düzeyleri editoryal tahminlerdir.')}</p>
         <p>${labelFor('The corpus is available offline. External portfolio links and official documentation require a connection.', 'Örnekler çevrimdışı okunabilir. Diğer uygulamalar ve resmî belgeler için bağlantı gerekir.')}</p></section>
-      <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Technical corrections checked on 21 September 2026. Consult the matching runtime version when running an example.', 'Teknik düzeltmeler 21 Eylül 2026 tarihinde kontrol edildi. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
+      <section class="panel"><h2>${labelFor('Primary references', 'Birincil kaynaklar')}</h2><p>${labelFor('Original review on 21 September 2026. Blood examples checked on 2 January 2027. Consult the matching runtime version when running an example.', 'İlk inceleme 21 Eylül 2026 tarihinde yapıldı. Blood örnekleri 2 Ocak 2027 tarihinde sınandı. Çalıştırırken örneğe uygun sürümün belgelerine bakın.')}</p>
         <ul>${[
           ['https://www.swi-prolog.org/pldoc/doc_for?object=(is)/2', labelFor('SWI-Prolog · arithmetic evaluation and input modes', 'SWI-Prolog · Aritmetik değerlendirme ve girdi kipleri')],
           ['https://souffle-lang.github.io/tutorial', labelFor('Soufflé · arithmetic extensions and termination', 'Soufflé · Aritmetik uzantılar ve sonlanma')],
           ['https://ocaml.org/manual/5.3/lablexamples.html', labelFor('OCaml · optional and labelled arguments', 'OCaml · İsteğe bağlı ve etiketli argümanlar')],
           ['https://downloads.haskell.org/ghc/latest/docs/users_guide/using-warnings.html', labelFor('GHC · incomplete-pattern warnings', 'GHC · Eksik örüntü uyarıları')],
+          ['https://github.com/anomalyco/blood/releases/tag/v0.0.30', labelFor('Blood 0.0.30 · compiler and release notes', 'Blood 0.0.30 · Derleyici ve sürüm notları')],
+          ['https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/language.md', labelFor('Blood · types, functions and pattern matching', 'Blood · Türler, işlevler ve örüntü eşleme')],
+          ['https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/ownership.md', labelFor('Blood · ownership and borrowing', 'Blood · Sahiplik ve ödünç alma')],
+          ['https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/effects.md', labelFor('Blood · services and error handling', 'Blood · Hizmetler ve hata yönetimi')],
+          ['https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/concurrency.md', labelFor('Blood · scoped tasks and scheduling', 'Blood · Görev kapsamı ve zamanlama')],
           ['https://doc.rust-lang.org/nomicon/what-unsafe-does.html', labelFor('Rust · safe and unsafe boundaries', 'Rust · Güvenli ve güvensiz kod sınırları')],
           ['https://docs.python.org/3/c-api/memory.html', labelFor('CPython · memory management', 'CPython · Bellek yönetimi')],
           ['https://www.sqlite.org/lang_expr.html', labelFor('SQLite · expression and NULL semantics', 'SQLite · İfadeler ve NULL anlamı')],
@@ -255,8 +268,8 @@
 
     return `
     <section class="hero">
-      <h1>${labelFor('Fifteen ways to write the same program', 'Aynı programı yazmanın 15 yolu')}</h1>
-      <p class="lede">${labelFor('Assembly, C, C++, Rust, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog and Datalog — the same thirteen tasks, with code or explicit scope notes for each language and the similarities and the real differences pointed at.', 'Assembly, C, C++, Rust, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog ve Datalog ile aynı 13 görevi karşılaştırın. Her dilde kod örneğini veya kapsam notunu okuyup ortak noktaları ve farkları inceleyin.')}</p>
+      <h1>${labelFor('Sixteen ways to write the same program', 'Aynı programı yazmanın 16 yolu')}</h1>
+      <p class="lede">${labelFor('Assembly, C, C++, Rust, Blood, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog and Datalog — the same thirteen tasks, with code or explicit scope notes for each language and the similarities and the real differences pointed at.', 'Assembly, C, C++, Rust, Blood, Go, Java, C#, Python, JavaScript, Bash, SQL, Haskell, OCaml, Prolog ve Datalog ile aynı 13 görevi karşılaştırın. Her dilde kod örneğini veya kapsam notunu okuyup ortak noktaları ve farkları inceleyin.')}</p>
       <div class="stats">
         <div><b>${stats.languages}</b><span>${labelFor('languages', 'dil')}</span></div>
         <div><b>${stats.tasks}</b><span>${labelFor('tasks', 'görev')}</span></div>
@@ -268,7 +281,7 @@
         <a class="btn" href="#/tasks">${labelFor('Start with the tasks', 'Görevlerle başla')}</a>
         <a class="btn ghost" href="#/concepts">${labelFor('The fundamentals', 'Temeller')}</a>
         <a class="btn ghost" href="#/matrix">${labelFor('Capability matrix', 'Özellik matrisi')}</a>
-        <a class="btn ghost" href="#/compare">${labelFor('Compare two languages', 'İki dili karşılaştır')}</a>
+        <a class="btn ghost" href="#/compare">${labelFor('Compare languages', 'Dilleri karşılaştır')}</a>
       </div>
     </section>
 
@@ -277,7 +290,7 @@
       <div class="three">
         <div>
           <h3>${labelFor('Similarities come first', 'Önce ortak noktalar')}</h3>
-          <p>${labelFor('All fifteen languages have the same eight fundamentals: names, groupings, choices, repetition, abstraction, failure, I/O, and a translation step. Every task page states what the examples have in common before it shows what differs.', 'On beş dil sekiz temeli paylaşır. Adlandırma, gruplama, seçim, tekrar, soyutlama, hata, girdi ve çıktı ile çeviri adımlarını her görevde inceleyin. Önce ortak yönleri, ardından ayrıntılardaki farkları göreceksiniz.')}</p>
+          <p>${labelFor('All sixteen languages have the same eight fundamentals: names, groupings, choices, repetition, abstraction, failure, I/O, and a translation step. Every task page states what the examples have in common before it shows what differs.', 'On altı dil sekiz temeli paylaşır. Adlandırma, gruplama, seçim, tekrar, soyutlama, hata, girdi ve çıktı ile çeviri adımlarını her görevde inceleyin. Önce ortak yönleri, ardından ayrıntılardaki farkları göreceksiniz.')}</p>
         </div>
         <div>
           <h3>${labelFor('Differences are design, not quality', 'Farklar tasarım tercihlerinden doğar')}</h3>
@@ -293,7 +306,7 @@
     </section>
 
     <section class="panel">
-      <h2>${labelFor('The fifteen, in the order this app compares them', 'Karşılaştırma sırasıyla 15 dil')}</h2>
+      <h2>${labelFor('The sixteen, in the order this app compares them', 'Karşılaştırma sırasıyla 16 dil')}</h2>
       <div class="lang-grid">
         ${LANGUAGES.map((l) => `
           <a class="lang-card" href="#/language/${l.id}" data-family="${esc(l.family)}">
@@ -365,7 +378,7 @@
 
   function viewLanguages() {
     return `<h1>${labelFor('Languages', 'Diller')}</h1>
-      <p class="lede">${labelFor('Each profile answers the same twelve questions, so that the profiles can be compared rather than just read. The axes are shown in the same order for all fifteen.', 'Her dil profili aynı on iki soruya aynı sırayla yanıt verir. Böylece on beş dili ortak ölçütler üzerinden karşılaştırabilirsiniz.')}</p>
+      <p class="lede">${labelFor('Each profile answers the same twelve questions, so that the profiles can be compared rather than just read. The axes are shown in the same order for all sixteen.', 'Her dil profili aynı on iki soruya aynı sırayla yanıt verir. Böylece on altı dili ortak ölçütler üzerinden karşılaştırabilirsiniz.')}</p>
       <div class="lang-grid">
         ${LANGUAGES.map((l) => `
           <a class="lang-card" href="#/language/${l.id}" data-family="${esc(l.family)}">
@@ -388,6 +401,8 @@
       </div>`;
     }).join('');
 
+    const peers = l.id === 'blood' ? ['rust', 'go'] : [l.id === 'python' ? 'rust' : 'python'];
+    const peerNames = peers.map(id => BY_ID[id].name).join(tr ? ' ve ' : ' and ');
     const tasksWith = TASKS.filter((t) => t.snippets[l.id]);
     const asNa = tasksWith.filter((t) => t.snippets[l.id].na);
     const efforts = tasksWith.map((t) => t.snippets[l.id].effort).filter(Boolean);
@@ -403,6 +418,9 @@
       <div><b>${avg.toFixed(1)} / 5</b><span>${labelFor('average ceremony in this app', 'ortalama ek işlem düzeyi')}</span></div>
       <div><b>${tasksWith.length - asNa.length}</b><span>${labelFor('tasks attempted', 'kodlu görev')}</span></div>
       <div><b>${asNa.length}</b><span>${labelFor('scope notes', 'kapsam notu')}</span></div>
+    </div>
+    <div class="hero-links">
+      <a class="btn ghost" href="#/compare?langs=${[l.id, ...peers].join(',')}">${tr ? `${esc(peerNames)} ile karşılaştır` : `Compare with ${esc(peerNames)}`}</a>
     </div>
     <div class="two">
       <div class="panel"><h3>${labelFor('Notice this first', 'Önce buna dikkat edin')}</h3><p>${esc(l.notice)}</p></div>
@@ -501,31 +519,39 @@
       }).join('')}</tr>`).join('');
 
     const shared = TASKS.filter((t) => picks.every((id) => t.snippets[id]));
-
-    return `<h1>${labelFor('Compare', 'Karşılaştır')}</h1>
-      <p class="lede">${labelFor('Pick two or three languages and see the same tasks side by side, plus their answers to the twelve axes. Anything with the same shape in both columns is a similarity worth noticing; anything that is only in one column is a design decision.', 'İki veya üç dil seçin. Aynı görevlerin çözümlerini ve on iki boyuttaki yanıtlarını yan yana inceleyin. Sütunlarda tekrarlanan örüntüler ortak yönleri, tek sütunda görülenler ise tasarım tercihlerini yansıtır.')}</p>
-      <div class="controls">
-        <label>${labelFor('first', 'ilk dil')} <select data-act="compare-slot" data-slot="0">${options(picks[0])}</select></label>
-        <label>${labelFor('second', 'ikinci dil')} <select data-act="compare-slot" data-slot="1">${options(picks[1])}</select></label>
-        <label>${labelFor('third', 'üçüncü dil')} <select data-act="compare-slot" data-slot="2"><option value="">—</option>${options(picks[2])}</select></label>
-      </div>
-      <section class="panel">
+    const selected = shared.find(t => t.id === params.get('task'));
+    const axes = `<section class="panel">
         <h2>${labelFor('The twelve axes, side by side', 'On iki boyut yan yana')}</h2>
         <div class="matrix-wrap"><table class="axes-table">
           <thead><tr><th>${labelFor('axis', 'boyut')}</th>${picks.map((id) => `<th>${esc(BY_ID[id].name)}</th>`).join('')}</tr></thead>
           <tbody>${rows}</tbody>
         </table></div>
-      </section>
-      <section class="panel">
+      </section>`;
+    const examples = `<section class="panel">
         <h2>${labelFor('Same task, side by side', 'Aynı görevin farklı çözümleri')}</h2>
-        <p class="muted">${tr ? `${shared.length} görevin her biri için ${picks.length} dilde kayıt var. Kod sunulmayan yerlerde gerekçeyi kapsam notunda bulabilirsiniz.` : `${shared.length} tasks have entries for all ${picks.length} languages; scope notes identify omitted code.`}</p>
-        ${shared.map((t) => `
+        ${selected ? '' : `<p class="muted">${tr ? `${shared.length} görevin her biri için ${picks.length} dilde kayıt var. Kod sunulmayan yerlerde gerekçeyi kapsam notunda bulabilirsiniz.` : `${shared.length} tasks have entries for all ${picks.length} languages; scope notes identify omitted code.`}</p>`}
+        ${(selected ? [selected] : shared).map((t) => `
           <div class="compare-task">
-            <h3><a href="#/task/${t.id}">${esc(t.title)}</a></h3>
+            <h3><a href="#/task/${t.id}?langs=${picks.join(',')}">${esc(t.title)}</a></h3>
             <p class="prompt"><span class="k">${labelFor('do this', 'görev')}</span> ${esc(t.prompt)}</p>
             <div class="compare-row">${picks.map((id) => snippetCard(t, id)).join('')}</div>
           </div>`).join('')}
       </section>`;
+
+    return `<h1>${labelFor('Compare', 'Karşılaştır')}</h1>
+      <p class="lede">${labelFor('Choose two or three languages. Pick a task to see its code and output first, or keep all tasks to start with the twelve comparison axes.', 'İki veya üç dil seçin. Bir görev seçerseniz önce o görevin kodunu ve çıktısını görürsünüz. Tüm görevleri seçerseniz karşılaştırma on iki boyutla başlar.')}</p>
+      <div class="controls">
+        <label>${labelFor('first', 'ilk dil')} <select data-act="compare-slot" data-slot="0">${options(picks[0])}</select></label>
+        <label>${labelFor('second', 'ikinci dil')} <select data-act="compare-slot" data-slot="1">${options(picks[1])}</select></label>
+        <label>${labelFor('third', 'üçüncü dil')} <select data-act="compare-slot" data-slot="2"><option value="">—</option>${options(picks[2])}</select></label>
+        <label>${labelFor('task', 'görev')}
+          <select data-act="compare-task">
+            <option value="">${labelFor('All tasks', 'Tüm görevler')}</option>
+            ${shared.map((t, i) => `<option value="${t.id}"${t === selected ? ' selected' : ''}>${i + 1} · ${esc(t.title)}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      ${selected ? examples + axes : axes + examples}`;
   }
 
   function viewSearch(query) {
@@ -618,7 +644,12 @@
     else html = viewNotFound(parts.join('/'));
 
     const app = document.getElementById('app');
+    const active = view === 'compare' && app.querySelector('select:focus');
     app.innerHTML = html;
+    if (active) {
+      const selector = active.hasAttribute('data-slot') ? '[data-slot="' + active.dataset.slot + '"]' : '[data-act="compare-task"]';
+      app.querySelector(selector)?.focus({ preventScroll: true });
+    }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     document.querySelectorAll('.nav a').forEach((a) => {
       const section = { task: 'tasks', language: 'languages', concept: 'concepts' }[view] || view;
@@ -731,12 +762,13 @@
   });
 
   document.addEventListener('change', (event) => {
-    const sel = event.target.closest('[data-act="compare-slot"]');
+    const sel = event.target.closest('[data-act="compare-slot"], [data-act="compare-task"]');
     if (!sel) return;
-    const compareSlots = comparePicks(parseHash().params);
-    compareSlots[Number(sel.dataset.slot)] = sel.value;
-    const picked = compareSlots.filter(Boolean);
-    location.hash = `#/compare?langs=${picked.join(',')}`;
+    const picked = [...document.querySelectorAll('[data-act="compare-slot"]')].map(el => el.value).filter(Boolean);
+    const task = document.querySelector('[data-act="compare-task"]').value;
+    const next = `#/compare?langs=${picked.join(',')}${task ? '&task=' + task : ''}`;
+    if (next !== location.hash) location.hash = next;
+    else render();
   });
 
   document.addEventListener('keydown', (event) => {

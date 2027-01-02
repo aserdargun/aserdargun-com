@@ -75,6 +75,19 @@ int main() {
         expect: 'Hello, World!',
         note: '`println!` looks like a function but is a macro — the exclamation mark is part of the call. The format string is checked at compile time.'
       },
+      blood: {
+        file: 'hello.blood', effort: 2,
+        run: 'blood run --offline hello.blood',
+        code: `namespace hello
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Hello, World!\\n")?
+}`,
+        expect: 'Hello, World!',
+        note: 'A single write can fail. `needs` asks for standard I/O and `fails` names the error. The final `?` passes a write failure back to the caller.'
+      },
       go: {
         file: 'main.go', effort: 1,
         run: 'go run main.go',
@@ -182,7 +195,7 @@ greeting("Hello, World!").
     group: 'Basics',
     title: 'Values, types and mutation',
     prompt: 'Hold an integer (42), a floating-point number (3.14), a string ("Ada"), a list of strings and a small lookup table. Increment the integer by one, then print everything on one line as: age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
-    why: 'Names, types and mutability are the first real design decisions a language makes. This task makes the same five values exist in all fifteen and shows what each language calls a "variable" — a box, a binding, a cell, or nothing at all.',
+    why: 'Names, types and mutability are the first real design decisions a language makes. This task makes the same five values exist in all sixteen and shows what each language calls a "variable" — a box, a binding, a cell, or nothing at all.',
     takeaway: 'The task compares naming, mutation and data representation. Some examples print a reduced result, identified on the card. Collections may be language syntax, library types, parallel arrays or relations; these choices do not determine whether a language can represent the information at all.',
     snippets: {
       asm: {
@@ -301,6 +314,33 @@ fn main() {
 }`,
         expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
         note: 'Mutation is not the default: `let mut` is required to change a value, and the compiler tells you every place a value is moved or borrowed. BTreeMap is a sorted map, so the output order is deterministic.'
+      },
+      blood: {
+        file: 'variables.blood', effort: 2,
+        run: 'blood run --offline variables.blood',
+        code: `namespace variables
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError, std.NotFound } {
+    let age: u64 = 42
+    let pi: f64 = 3.14
+    let name = "Ada"
+    let tags: Vec<str> = ["c", "rust"]
+    let scores = Map.new<str, u64>()
+    scores.insert("alice", 1)
+    scores.insert("bob", 2)
+    age = age + 1
+
+    let labels = std.text.join(tags, ",")
+    let a = scores.get("alice")?
+    let b = scores.get("bob")?
+    let line = "age=$age pi=$pi name=$name"
+    line.push(" tags=[$labels] scores={alice:$a,bob:$b}\\n")
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'age=43 pi=3.14 name=Ada tags=[c,rust] scores={alice:1,bob:2}',
+        note: 'Change `age` and run the program again. A local `let` can be reassigned. The two key lookups keep the printed order independent of the map’s traversal order.'
       },
       go: {
         file: 'variables.go', effort: 2,
@@ -677,6 +717,25 @@ fn main() {
         expect: ['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz'].join('\n'),
         note: 'Pattern matching on the pair of remainders instead of an if-chain: the compiler checks that every combination is covered, so a missing case is a compile error.'
       },
+      blood: {
+        file: 'fizzbuzz.blood', effort: 1,
+        run: 'blood run --offline fizzbuzz.blood',
+        code: `namespace fizzbuzz
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    for n in 1..=15 {
+        let line = if n % 15 == 0 { "FizzBuzz" }
+            else if n % 3 == 0 { "Fizz" }
+            else if n % 5 == 0 { "Buzz" }
+            else { "$n" }
+        std.sys.Stdio.write_out("$line\\n")?
+    }
+}`,
+        expect: '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz',
+        note: 'The range `1..=15` includes 15. Test divisibility by 15 first. If the test for 3 came first, the last line would say Fizz. Each branch supplies the value of `line`.'
+      },
       go: {
         file: 'fizzbuzz.go', effort: 1,
         run: 'go run fizzbuzz.go',
@@ -985,6 +1044,27 @@ fn main() {
 }`,
         expect: 'add=7 square=9 clamp=100',
         note: 'No defaults and no overloading — Rust uses a named constructor or an options struct for that. Note the missing `return`: the final expression is the value.'
+      },
+      blood: {
+        file: 'functions.blood', effort: 1,
+        run: 'blood run --offline functions.blood',
+        code: `namespace functions
+
+fn add(a: i64, b: i64) -> i64 { a + b }
+fn square(x: i64) -> i64 { x * x }
+fn clamp(x: i64) -> i64 { std.num.clamp(x, 0, 100) }
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let a = add(3, 4)
+    let b = square(3)
+    let c = clamp(150)
+    let line = "add=$a square=$b clamp=$c\\n"
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'add=7 square=9 clamp=100',
+        note: 'The last expression supplies the result. The one-argument `clamp` fixes the lower and upper limits for `std.num.clamp`. Try −1 or 50 in place of 150.'
       },
       go: {
         file: 'functions.go', effort: 2,

@@ -9,6 +9,7 @@
  * ------------------------------------------------------------------------- */
 
 import test from 'node:test';
+import { bloodCheck } from './blood-check.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,12 +117,12 @@ test('each data file contributes at least one global to window', () => {
   }
 });
 
-test('the loaded corpus is the one the README describes: 15 languages, 13 tasks', () => {
+test('the loaded corpus is the one the README describes: 16 languages, 13 tasks', () => {
   const { W, error } = loadData();
   assert.equal(error, null, error && `the corpus could not be loaded: ${error.message}`);
-  assert.equal(W.LANGUAGES.length, 15);
-  assert.equal(W.LANGUAGE_ORDER.length, 15);
-  assert.equal(new Set(W.LANGUAGE_ORDER).size, 15, 'language ids must be unique');
+  assert.equal(W.LANGUAGES.length, 16);
+  assert.equal(W.LANGUAGE_ORDER.length, 16);
+  assert.equal(new Set(W.LANGUAGE_ORDER).size, 16, 'language ids must be unique');
   const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
   assert.equal(tasks.length, 13);
   assert.equal(new Set(tasks.map(t => t.id)).size, 13, 'task ids must be unique');
@@ -131,7 +132,35 @@ test('the loaded corpus is the one the README describes: 15 languages, 13 tasks'
   }
 });
 
-/* The corpus is a 13x15 rectangle, and the page's headline claim ("Fifteen ways
+test('Blood has a full example and matching compiler evidence for every task', () => {
+  const { W } = loadData();
+  const tasks = Object.keys(W).filter(k => k.startsWith('RECIPES_')).flatMap(k => W[k]);
+  assert.deepEqual({ ...W.BLOOD_CHECK }, bloodCheck(tasks));
+  for (const task of tasks) {
+    const s = task.snippets.blood;
+    assert.ok(s.code && !s.partial && !s.na, task.id);
+    assert.equal(s.file, task.id + '.blood');
+    assert.equal(s.run, 'blood run --offline ' + s.file);
+    assert.equal(s.expect, task.snippets.rust.expect, task.id);
+    assert.equal(W.VERIFICATION[task.id].blood, 'executed');
+  }
+});
+
+test('Blood has a profile on all axes, an explanation in each matrix row and a place in every concept', () => {
+  const { W } = loadData();
+  assert.equal(W.LANGUAGE_BY_ID.blood.family, 'systems');
+  assert.deepEqual(W.COVERED_LANGUAGES, W.LANGUAGES.map(l => l.name));
+  for (const { key } of W.AXES) assert.ok(W.LANGUAGE_BY_ID.blood[key], key);
+  for (const row of W.MATRIX) {
+    assert.ok(Object.hasOwn(W.MATRIX_LEGEND, row.cells.blood));
+    assert.ok(row.notes.blood, row.capability);
+  }
+  for (const { differs } of W.CONCEPTS) for (const { axis, positions } of differs) {
+    assert.equal(positions.filter(p => p.langs.includes('blood')).length, 1, axis);
+  }
+});
+
+/* The corpus is a 13x16 rectangle, and the page's headline claim ("Sixteen ways
  * to write the same program", "the same thirteen tasks, with code or explicit
  * scope notes for each language") is only true while it is full. Every hole is
  * invisible from the outside: app.js renders whichever languages it finds, so a
@@ -317,7 +346,7 @@ test('Turkish copy covers every lesson and keeps inline code intact', () => {
   const translations = sandbox.window.POL_TR;
   const untouched = new Set(['id', 'name', 'family', 'code', 'file', 'run', 'expect',
     'helloCmd', 'url', 'langs', 'creator', 'key', 'COVERED_LANGUAGES', 'color',
-    'LANGUAGE_ORDER', 'verified', 'related', 'references', 'href', 'VERIFICATION', 'LANGUAGE_BY_ID']);
+    'LANGUAGE_ORDER', 'verified', 'related', 'references', 'href', 'VERIFICATION', 'BLOOD_CHECK', 'LANGUAGE_BY_ID']);
   const source = new Set();
   const inlineCode = s => s.match(/`[^`]+`/g) || [];
   function collect(data, field) {

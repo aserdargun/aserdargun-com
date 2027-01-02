@@ -1,13 +1,33 @@
 # POL — Programming Languages
 
 An app that shows the fundamentals of programming languages by doing the same thirteen
-tasks in fifteen languages — the similarities first, then the real differences.
+tasks in sixteen languages — the similarities first, then the real differences.
 
 POL is the bilingual programming foundations companion in the [aserdargun.com](https://aserdargun.com/) learning system, under [GPU](https://gpu.aserdargun.com/) alongside [GEX](https://gex.aserdargun.com/). These are learning relationships; POL displays examples and does not execute programs in the browser. The About & sources view links the portfolio, dialect boundaries and official references.
 
-**Assembly · C · C++ · Rust · Go · Java · C# · Python · JavaScript · Bash · SQL · Haskell · OCaml · Prolog · Datalog**
+**Assembly · C · C++ · Rust · Blood · Go · Java · C# · Python · JavaScript · Bash · SQL · Haskell · OCaml · Prolog · Datalog**
 
 ---
+
+## Compare Blood
+
+[Blood in Turkish](https://aserdargun.com/pol/?lang=tr#/language/blood) · [English](https://aserdargun.com/pol/?lang=en#/language/blood) · [Blood, Rust and Go](https://aserdargun.com/pol/?lang=tr#/compare?langs=blood,rust,go&task=concurrency)
+
+Choose any two or three languages. Select a task to put its implementations above
+the twelve axes. The URL keeps the chosen languages and task. All thirteen Blood
+programs are standalone files for [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30).
+Save the copied code under the filename in the command, then run it from that directory.
+
+```sh
+blood run --offline concurrency.blood
+# total=10
+```
+
+The examples use the versioned [language](https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/language.md),
+[ownership](https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/ownership.md),
+[effects](https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/effects.md) and
+[concurrency](https://github.com/anomalyco/blood/blob/v0.0.30/docs/guide/concurrency.md) guides.
+The [BLD lab](https://aserdargun.com/bld/) introduces the same ideas with a tram ticket.
 
 ## Running it
 
@@ -30,10 +50,10 @@ filesystem. The only external requirement is a browser.
 
 | | count | what it is |
 |---|---|---|
-| Languages | 15 | profiled on the same twelve axes, in the order C grew up: machine → systems → managed → dynamic → shell → relational → functional → logic |
+| Languages | 16 | profiled on the same twelve axes, in the order C grew up: machine → systems → managed → dynamic → shell → relational → functional → logic |
 | Tasks | 13 | each one isolates a different fundamental and has a prompt in English and Turkish |
-| Code examples | 187 | implementations, including explicitly reduced examples |
-| Executed & output-checked | 88 | run on the machine this was built on, with stdout compared to the documented result |
+| Code examples | 200 | implementations, including explicitly reduced examples |
+| Executed & output-checked | 101 | run on the machine this was built on, with stdout compared to the documented result |
 | Hand-reviewed | 99 | code without a recorded passing run from the configured verifier |
 | Scope notes | 8 | omitted implementations or dialect limits, not blanket impossibility claims |
 
@@ -46,7 +66,7 @@ The tasks, in the order the app presents them:
 
 Plus three reference sections: twelve **fundamentals** pages (each introducing common ideas
 before listing implementation differences), a **capability matrix** of 15 capabilities ×
-15 languages, and a **compare** view that puts any two or three languages side by side.
+16 languages, and a **compare** view that puts any two or three languages side by side.
 
 ## How the content is organised
 
@@ -56,8 +76,8 @@ favicon.svg                the app icon: the portfolio family template, no raste
 icon.png apple-icon.png    the same icon at 180×180, rendered from favicon.svg
 app.js                     router and every view (no framework)
 assets/styles.css          two themes, one column of reading width
-assets/highlight.js        dependency-free tokenizer for all fifteen languages
-data/languages.js          the fifteen profiles, twelve axes each
+assets/highlight.js        dependency-free tokenizer for all sixteen languages
+data/languages.js          the sixteen profiles, twelve axes each
 data/concepts.js           the fundamentals + the capability matrix
 data/recipes-basics.js     tasks 1–4
 data/recipes-data.js       tasks 5–8
@@ -85,12 +105,19 @@ tools/check-ui.mjs         identity + highlighter invariants + headless-browser 
 ```
 
 A task carries `prompt` (the algorithm, stated once), `why` (why this task earns its place)
-and `takeaway` (what the fifteen versions show collectively). The app renders `takeaway` as the
+and `takeaway` (what the sixteen versions show collectively). The app renders `takeaway` as the
 "What it shows" panel and derives everything else — counts, efforts, badges — from the data.
 
 ## Verifying it
 
+Install Blood 0.0.30 on PATH or set `BLOOD_BIN` to its absolute path. The Blood-only
+check requires that version and leaves the published record untouched. A full
+manifest refresh also requires Blood. The checksum in `window.BLOOD_CHECK` covers
+all thirteen source files, filenames, displayed commands and expected outputs.
+The browser only displays the recorded results.
+
 ```bash
+npm run verify:blood         # run and compare all thirteen Blood programs
 node tools/verify.mjs        # runs every configured runner available; exits non-zero on any mismatch
 node tools/verify.mjs --only graph
 node tools/verify.mjs --portable --no-write   # what CI runs: skips the arm64-macOS-only
@@ -100,11 +127,9 @@ node tools/check-ui.mjs --shots
 # Optional: POL_CHROME=/absolute/path/to/chrome node tools/check-ui.mjs
 ```
 
-`npm run check` is the pull-request gate, and it runs `check-ui.mjs` last. The corpus check is
-separate and runs on every push to `main`
-([.github/workflows/deploy-swa-pol-aserdargun-com.yml](.github/workflows/deploy-swa-pol-aserdargun-com.yml)),
-which then uploads the repository as the Azure Static Web Apps artifact — there is no build step
-to run, so the validation *is* the release gate.
+`npm run check` runs the site and UI checks. The [POL workflow](../../.github/workflows/pol-standalone.yml)
+checks the official Linux compiler archive against its pinned SHA-256, verifies
+the examples and stages the static export. The portfolio workflow publishes the combined site.
 
 `check-ui.mjs` is part of that gate because the claims the site makes about itself are only worth
 as much as the check behind them. It refuses a `data/verification.js` entry that names a missing
@@ -139,15 +164,15 @@ away from the family palette (`#121310` / `#c8ff36`). The references stay relati
 because the same artifact is also served from a subpath, which an absolute `/icon.png` would
 break — the deploy workflow enforces that too.
 
-Local validation on 21 September 2026 (arm64 macOS):
+Local validation on 2 January 2027 (arm64 macOS):
 
 ```
-tasks      : 13   entries: 195   code: 187
-executed   : 88 (output matched)
+tasks      : 13   entries: 208   code: 200
+executed   : 101 (output matched)
 failed     : 0
 not run    : 99 (no configured/available runner)
 scope      : 8 (no code)
-highlighter: 187 snippets tokenized, 0 problems
+highlighter: 200 snippets tokenized, 0 problems
 browser    : every task, language and concept route rendered
 ```
 
@@ -160,12 +185,12 @@ which snippets disagree with their declared output.
 
 **A language:** add an object to `window.LANGUAGES` with the twelve axes from `window.AXES`,
 add a tokenizer spec in `assets/highlight.js` and, if execution is supported, a runner to `tools/verify.mjs`, then
-fill in the snippets. The profiles, matrix column, chips and filters all follow automatically.
+fill in the snippets, matrix cells and concept positions. Update the scope list, translations and tests.
 
 ## What was verified where
 
 Verified by execution on macOS (arm64), with the toolchains that were installed:
-Assembly (`clang`, arm64 macOS ABI), C, C++, Python 3, JavaScript (Node), Bash, SQL (SQLite).
+Assembly (`clang`, arm64 macOS ABI), C, C++, Blood 0.0.30, Python 3, JavaScript (Node), Bash, SQL (SQLite).
 
 Reviewed without a configured execution runner: Rust, Go, Java, C#, Haskell, OCaml,
 Prolog, Datalog. Two consequences worth knowing before you copy anything:
@@ -192,7 +217,7 @@ in code*, with the similarities marked first at every step.
 
 ## Known limits, stated plainly
 
-- Fifteen languages cannot cover every paradigm. Array languages (APL, J), homoiconic Lisp,
+- Sixteen languages cannot cover every paradigm. Array languages (APL, J), homoiconic Lisp,
   actor runtimes (Erlang), hardware description languages and proof assistants are all absent, and
   their absence means this app cannot claim to show "everything programming has produced".
 - Where a configured runner or toolchain was missing, the code was reviewed rather than run. The badges in the UI say

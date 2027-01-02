@@ -2,7 +2,9 @@
 
 A discovery catalog for POL and the aserdargun.com learning system. It includes languages, dialects, DSLs and clearly identified adjacent tools; inclusion is not a verified installation or maintenance claim.
 
-**Reviewed 21 September 2026.** The September TIOBE tables were checked against the [publisher’s index](https://www.tiobe.com/tiobe-index/). Rankings are dated popularity indicators, not language quality or market-share measurements. Historical and experimental entries below require individual platform, license and release checks. POL itself covers 15 languages, not this entire catalog.
+**Reviewed 21 September 2026.** The September TIOBE tables were checked against the [publisher’s index](https://www.tiobe.com/tiobe-index/). Rankings are dated popularity indicators, not language quality or market-share measurements. Historical and experimental entries below require individual platform, license and release checks.
+
+**POL update, 2 January 2027.** POL compares 13 tasks in 16 languages. The [Blood 0.0.30](https://github.com/anomalyco/blood/releases/tag/v0.0.30) examples cover ownership, services and typed failures. The historical rankings below are unchanged.
 
 ---
 

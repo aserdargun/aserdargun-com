@@ -108,6 +108,34 @@ fn main() {
         expect: 'total=10',
         note: 'Arc and Mutex are not decoration: without them the closure cannot capture the shared value at all, because the compiler proves no two threads may hold a mutable reference to it. Data races are a compile error, so most of "concurrent programming" here is arguing with the compiler instead of debugging at 3am.'
       },
+      blood: {
+        file: 'concurrency.blood', effort: 3,
+        run: 'blood run --offline concurrency.blood',
+        code: `namespace concurrency
+
+fn sum(a: u64, b: u64) -> u64 { a + b }
+
+fn combine() -> u64 needs { std.tasks.Tasks } {
+    scope {
+        let left = fork { sum(1, 2) }
+        let right = fork { sum(3, 4) }
+        let a = std.tasks.Task.join_ok(move left)
+        let b = std.tasks.Task.join_ok(move right)
+        a + b
+    }
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        let total = combine()
+        std.sys.Stdio.write_out("total=$total\\n")?
+    }
+}`,
+        expect: 'total=10',
+        note: 'Two `fork` calls start independent tasks in a scope. `PoolTasks` permits parallel work on native threads. Their schedules can overlap, but this output cannot prove overlap. Each `join_ok` consumes one handle. Only the parent combines results, with no shared mutable sum.'
+      },
       go: {
         file: 'concurrency.go', effort: 1, 
         run: 'go run concurrency.go',
@@ -535,6 +563,38 @@ fn main() {
 }`,
         expect: 'reachable=b,c,d,e',
         note: 'The borrow checker keeps you honest about who owns the graph while it is being traversed, and `graph.get(node).into_iter().flatten()` handles the missing-key case without a branch.'
+      },
+      blood: {
+        file: 'graph.blood', effort: 3,
+        run: 'blood run --offline graph.blood',
+        code: `namespace graph
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let edges: Vec<(str, str)> = [
+        ("a", "b"), ("b", "c"), ("a", "d"), ("d", "e")
+    ]
+    let seen = Set.new<str>()
+    seen.insert("a")
+    let queue: Vec<str> = ["a"]
+    let head: u64 = 0
+    while head < queue.len() {
+        for (src, dst) in edges {
+            if src != queue[head] { continue }
+            if seen.insert(dst.clone()) {
+                queue.push(dst.clone())
+            }
+        }
+        head = head + 1
+    }
+    let reached = queue.slice(1, queue.len())
+    reached.sort()
+    let names = std.text.join(reached, ",")
+    std.sys.Stdio.write_out("reachable=$names\\n")?
+}`,
+        expect: 'reachable=b,c,d,e',
+        note: 'Breadth-first search marks a node when it enters the queue. A set prevents repeat visits even if you add an edge from e back to a. Skip the first entry to exclude a, then sort the remaining nodes for display.'
       },
       go: {
         file: 'graph.go', effort: 2, 

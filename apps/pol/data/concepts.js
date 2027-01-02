@@ -2,7 +2,7 @@
  * concepts.js — the fundamentals.
  *
  * Each concept answers the same two questions:
- *   same[]   what every one of the fifteen languages does identically
+ *   same[]   what every one of the sixteen languages does identically
  *   differs  where they genuinely diverge, as positions on an axis
  *
  * The positions are not "better/worse" scales. They are the actual design
@@ -22,7 +22,7 @@ window.CONCEPTS = [
       {
         axis: 'A program is…',
         positions: [
-          { label: 'a sequence of instructions over memory', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'bash'] },
+          { label: 'a sequence of instructions over memory', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'bash'] },
           { label: 'a set of objects exchanging messages', langs: ['java', 'csharp', 'python', 'js'] },
           { label: 'a collection of mathematical definitions', langs: ['haskell', 'ocaml'] },
           { label: 'a set of facts and inference rules', langs: ['prolog', 'datalog'] },
@@ -32,7 +32,7 @@ window.CONCEPTS = [
       {
         axis: 'Who decides the order of execution',
         positions: [
-          { label: 'You do, line by line', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
+          { label: 'You do, line by line', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
           { label: 'The order is fixed by the data dependencies', langs: ['haskell', 'ocaml'] },
           { label: 'The engine chooses (search)', langs: ['prolog'] },
           { label: 'The engine chooses (fixpoint, any order)', langs: ['datalog', 'sql'] }
@@ -41,7 +41,7 @@ window.CONCEPTS = [
       {
         axis: 'What "running it" means',
         positions: [
-          { label: 'The binary runs directly on the CPU', langs: ['asm', 'c', 'cpp', 'rust', 'go'] },
+          { label: 'The binary runs directly on the CPU', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go'] },
           { label: 'A virtual machine executes bytecode or IL', langs: ['java', 'csharp', 'python'] },
           { label: 'A JavaScript engine JIT-compiles functions', langs: ['js'] },
           { label: 'Another program (the shell) launches programs', langs: ['bash'] },
@@ -52,6 +52,7 @@ window.CONCEPTS = [
       {
         axis: 'Smallest complete program',
         positions: [
+          { label: 'A namespace and an entry function. Writing output also declares a service and a possible failure.', langs: ['blood'] },
           { label: 'One line, no ceremony', langs: ['python', 'js', 'bash', 'sql', 'haskell', 'ocaml', 'rust'], note: 'rust needs fn main, but it is one declaration' },
           { label: 'An entry symbol and a stack frame', langs: ['asm', 'c', 'cpp'] },
           { label: 'A package plus an entry function', langs: ['go'], note: 'package main + func main' },
@@ -68,8 +69,8 @@ window.CONCEPTS = [
     title: 'Types',
     tagline: 'Four independent questions that people usually bundle into one: when, how strictly, how much is inferred, and what is not allowed to be null.',
     same: [
-      'All fifteen distinguish numbers from text somewhere, even if only by convention (Assembly and Bash: by which instruction or command you use).',
-      'All fifteen can express "a collection of things of the same kind" — as a language feature, a library type, or a relation.',
+      'All sixteen distinguish numbers from text somewhere, even if only by convention (Assembly and Bash: by which instruction or command you use).',
+      'All sixteen can express "a collection of things of the same kind" — as a language feature, a library type, or a relation.',
       'Type distinctions help define valid operations. Static checking, dynamic checks and programmer conventions offer different levels of protection.'
     ],
     differs: [
@@ -77,7 +78,7 @@ window.CONCEPTS = [
         axis: 'When types are checked',
         positions: [
           { label: 'Never (the hardware has words, not types)', langs: ['asm'] },
-          { label: 'Static checking, with some checks or unsafe operations deferred to runtime', langs: ['c', 'cpp', 'rust', 'go', 'java', 'csharp', 'haskell', 'ocaml'] },
+          { label: 'Static checking, with some checks or unsafe operations deferred to runtime', langs: ['c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'haskell', 'ocaml'] },
           { label: 'At run time, when the value is used', langs: ['python', 'js', 'bash', 'prolog'] },
           { label: 'At declaration time, then partly at run time', langs: ['sql'], note: 'column types are static; coercion and NULL are dynamic surprises' },
           { label: 'Statically, but by the engine before it runs', langs: ['datalog'], note: 'Soufflé rejects ill-typed programs' }
@@ -86,6 +87,7 @@ window.CONCEPTS = [
       {
         axis: 'How much is inferred for you',
         positions: [
+          { label: 'Local bindings can use inference. Write the types in function signatures.', langs: ['blood'] },
           { label: 'Explicit declarations in C; Go also infers locals with :=; assembly has no source type system', langs: ['asm', 'c', 'go'], note: 'Go has := but not for struct fields or parameters' },
           { label: 'Locals only (var / auto)', langs: ['cpp', 'java', 'csharp'] },
           { label: 'Every local binding, not signatures', langs: ['rust'] },
@@ -97,6 +99,7 @@ window.CONCEPTS = [
       {
         axis: 'Generics: how do you write code for any type?',
         positions: [
+          { label: 'Generic functions and traits use type parameters such as T in Vec<T>.', langs: ['blood'] },
           { label: 'Monomorphised at compile time (zero cost, code bloat)', langs: ['cpp', 'rust'] },
           { label: 'Erased at run time (one implementation, casts inserted)', langs: ['java'] },
           { label: 'Reified at run time (the type is real)', langs: ['csharp'] },
@@ -109,7 +112,7 @@ window.CONCEPTS = [
       {
         axis: 'Is the absence of a value part of the type?',
         positions: [
-          { label: 'Yes — Option/Maybe, and null cannot be assigned', langs: ['rust', 'haskell', 'ocaml'] },
+          { label: 'Yes — Option/Maybe, and null cannot be assigned', langs: ['rust', 'blood', 'haskell', 'ocaml'] },
           { label: 'Yes by annotation — nullable reference types', langs: ['csharp'], note: 'the compiler warns, the runtime does not enforce' },
           { label: 'Pointers/references or dynamic bindings can be absent; not every type admits null or nil', langs: ['c', 'cpp', 'go', 'java', 'python', 'js'] },
           { label: 'NULL marks missing/unknown data; comparisons may yield UNKNOWN', langs: ['sql'] },
@@ -119,6 +122,7 @@ window.CONCEPTS = [
       {
         axis: 'Static types, in practice',
         positions: [
+          { label: 'Changing how a parameter is borrowed may require edits at its call sites.', langs: ['blood'] },
           { label: 'Strong enough to make refactoring mechanical', langs: ['haskell', 'ocaml', 'rust', 'csharp', 'java', 'cpp'] },
           { label: 'Fine, with escape hatches you must be disciplined about', langs: ['c', 'go'] },
           { label: 'Optional: the ecosystem decides', langs: ['python', 'js'], note: 'TypeScript is JS with this gap filled' }
@@ -132,14 +136,15 @@ window.CONCEPTS = [
     title: 'Memory',
     tagline: 'Five genuinely different answers to "who frees this, and when?" — and this app can demonstrate every one of them.',
     same: [
-      'All fifteen allocate and reuse memory; several just make the decision for you.',
-      'All fifteen can leak memory. Garbage collection prevents dangling pointers, not leaks — a reachable object graph you forgot about is a leak in every language.',
-      'All fifteen ultimately use the same machine: a stack, a heap, and addresses. The differences are all about who is allowed to write the addresses down.'
+      'All sixteen allocate and reuse memory; several just make the decision for you.',
+      'All sixteen can leak memory. Garbage collection prevents dangling pointers, not leaks — a reachable object graph you forgot about is a leak in every language.',
+      'All sixteen ultimately use the same machine: a stack, a heap, and addresses. The differences are all about who is allowed to write the addresses down.'
     ],
     differs: [
       {
         axis: 'Who frees the memory',
         positions: [
+          { label: 'Ownership determines cleanup. A move transfers the responsibility.', langs: ['blood'] },
           { label: 'You do, at the instruction level', langs: ['asm', 'c'], note: 'every byte, every time, or the program dies or leaks' },
           { label: 'RAII automates cleanup; leaks and unsafe code still need care', langs: ['cpp', 'rust'], note: 'destructors; in Rust the borrow checker proves it safe' },
           { label: 'A garbage collector reclaims unreachable managed objects', langs: ['go', 'java', 'csharp', 'js', 'haskell', 'ocaml'] },
@@ -151,6 +156,7 @@ window.CONCEPTS = [
       {
         axis: 'What a memory bug looks like',
         positions: [
+          { label: 'Reading a moved string again produces a compile-time error.', langs: ['blood'] },
           { label: 'Silent corruption, or a segfault minutes later', langs: ['asm', 'c'] },
           { label: 'Undefined behaviour the optimizer is allowed to exploit', langs: ['c', 'cpp'] },
           { label: 'Many invalid borrows are rejected in safe Rust; unsafe code must uphold the contract', langs: ['rust'] },
@@ -160,7 +166,7 @@ window.CONCEPTS = [
       {
         axis: 'Determinism of destruction',
         positions: [
-          { label: 'Scope-based cleanup on ordinary exit; aborts, leaks and ownership transfers need separate consideration', langs: ['cpp', 'rust'], note: 'RAII: the foundation of lock guards, file handles, sockets' },
+          { label: 'Scope-based cleanup on ordinary exit; aborts, leaks and ownership transfers need separate consideration', langs: ['cpp', 'rust', 'blood'], note: 'RAII: the foundation of lock guards, file handles, sockets' },
           { label: 'At some point after it becomes unreachable', langs: ['go', 'java', 'csharp', 'js', 'haskell', 'ocaml'], note: 'hence IDisposable, using, with, defer' },
           { label: 'Immediately at zero references (mostly)', langs: ['python'] },
           { label: 'Not applicable', langs: ['asm', 'c', 'bash', 'sql', 'datalog', 'prolog'] }
@@ -169,6 +175,7 @@ window.CONCEPTS = [
       {
         axis: 'Can you see the layout?',
         positions: [
+          { label: 'Fields are named. Check representation rules separately before sharing data with C.', langs: ['blood'] },
           { label: 'Layout is constrained by the ABI, alignment and representation attributes', langs: ['asm', 'c', 'rust'], note: 'repr(C), #[repr(packed)], manual structs' },
           { label: 'Mostly, with rules you can learn', langs: ['cpp', 'csharp'], note: 'Span<T>, structs, stackalloc; vtable for virtual calls' },
           { label: 'Layout details depend on the runtime; allocation and cache behavior can still matter', langs: ['java', 'go', 'python', 'js', 'haskell', 'ocaml'], note: 'Go and Java hide layout but still care about allocation counts' },
@@ -181,10 +188,10 @@ window.CONCEPTS = [
   {
     id: 'control',
     title: 'Control flow and repetition',
-    tagline: 'Every language here repeats work; only about half of them have a loop keyword, and two of the fifteen deliberately do not.',
+    tagline: 'Every language here repeats work; only about half of them have a loop keyword, and two of the sixteen deliberately do not.',
     same: [
-      'All fifteen can branch on a condition (in Datalog, by writing two rules with disjoint guards).',
-      'All fifteen can repeat: with a loop, with recursion, with a query, or by iterating to a fixpoint.',
+      'All sixteen can branch on a condition (in Datalog, by writing two rules with disjoint guards).',
+      'All sixteen can repeat: with a loop, with recursion, with a query, or by iterating to a fixpoint.',
       'The tasks illustrate repetition across dialects; scope notes mark implementations that this corpus does not supply.'
     ],
     differs: [
@@ -192,7 +199,7 @@ window.CONCEPTS = [
         axis: 'How repetition is written',
         positions: [
           { label: 'goto and conditional branches', langs: ['asm'] },
-          { label: 'for / while loops, plus recursion', langs: ['c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash', 'ocaml'] },
+          { label: 'for / while loops, plus recursion', langs: ['c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'js', 'bash', 'ocaml'] },
           { label: 'Recursion and higher-order functions over lists', langs: ['haskell'], note: 'plus list comprehensions and ranges' },
           { label: 'Recursive rules, evaluated as a query', langs: ['sql'], note: 'WITH RECURSIVE is the only looping construct' },
           { label: 'Backtracking over a search space', langs: ['prolog'], note: 'forall/2 and findall/3 drive enumeration; recursion does the rest' },
@@ -203,7 +210,7 @@ window.CONCEPTS = [
         axis: 'How a loop says "stop"',
         positions: [
           { label: 'You set the flag; nothing checks it for you', langs: ['asm'] },
-          { label: 'A condition you write, or break/return/continue', langs: ['c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
+          { label: 'A condition you write, or break/return/continue', langs: ['c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
           { label: 'The list runs out', langs: ['haskell', 'ocaml', 'rust', 'python', 'js'], note: 'iteration over a finite structure' },
           { label: 'The result stops changing', langs: ['sql', 'datalog'], note: 'fixpoint: nothing new can be derived' },
           { label: 'A cut (!) commits to a choice', langs: ['prolog'] }
@@ -212,6 +219,7 @@ window.CONCEPTS = [
       {
         axis: 'Is the loop itself a value?',
         positions: [
+          { label: 'A loop can return a value with break. A for loop visits the elements of a range or collection.', langs: ['blood'] },
           { label: 'No — it is a statement', langs: ['asm', 'c', 'go', 'java', 'csharp', 'bash'] },
           { label: 'Yes — an iterator or a sequence you can compose', langs: ['rust', 'python', 'js', 'cpp'], note: 'lazy chains, generators, ranges' },
           { label: 'Haskell lists are lazy; OCaml needs explicit lazy values or sequences', langs: ['haskell', 'ocaml'] },
@@ -221,7 +229,7 @@ window.CONCEPTS = [
       {
         axis: 'What happens with an infinite loop',
         positions: [
-          { label: 'The program hangs — it is your bug', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
+          { label: 'The program hangs — it is your bug', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
           { label: 'You get an infinite lazy structure, which is sometimes the point', langs: ['haskell'] },
           { label: 'It runs out of memory or recursion depth', langs: ['ocaml', 'python'] },
           { label: 'The engine may not terminate — a real risk in logic programming', langs: ['prolog'] },
@@ -237,16 +245,16 @@ window.CONCEPTS = [
     title: 'Abstraction',
     tagline: 'From "a label you branch to" to "a value you compose": the machinery a language gives you for not repeating yourself.',
     same: [
-      'All fifteen can name a computation and use it more than once — that much is universal and very old.',
-      'All fifteen can build a library of such names, and all fifteen have one.',
-      'In all fifteen, the cost of the abstraction is a design decision someone made deliberately, not an accident.'
+      'All sixteen can name a computation and use it more than once — that much is universal and very old.',
+      'All sixteen can build a library of such names, and all sixteen have one.',
+      'In all sixteen, the cost of the abstraction is a design decision someone made deliberately, not an accident.'
     ],
     differs: [
       {
         axis: 'The basic unit',
         positions: [
           { label: 'A label plus a calling convention', langs: ['asm'] },
-          { label: 'A function', langs: ['c', 'go', 'rust', 'bash'] },
+          { label: 'A function', langs: ['c', 'go', 'rust', 'blood', 'bash'] },
           { label: 'A method on a class', langs: ['java', 'csharp'] },
           { label: 'A function, and functions are values', langs: ['python', 'js', 'haskell', 'ocaml', 'cpp', 'rust'] },
           { label: 'A predicate or a rule', langs: ['prolog', 'datalog'] },
@@ -256,7 +264,7 @@ window.CONCEPTS = [
       {
         axis: 'Passing behaviour around (higher-order)',
         positions: [
-          { label: 'Native, and the normal way to write code', langs: ['haskell', 'ocaml', 'python', 'js', 'rust', 'csharp'] },
+          { label: 'Native, and the normal way to write code', langs: ['haskell', 'ocaml', 'python', 'js', 'rust', 'blood', 'csharp'] },
           { label: 'Native, but the culture prefers plain loops', langs: ['go', 'java', 'cpp'] },
           { label: 'A function pointer you must call correctly', langs: ['c', 'asm'] },
           { label: 'A goal you can pass and call: maplist, include, aggregate', langs: ['prolog'] },
@@ -268,7 +276,7 @@ window.CONCEPTS = [
         axis: 'Grouping and reuse across types',
         positions: [
           { label: 'Classes and inheritance or interfaces', langs: ['java', 'csharp', 'cpp', 'python'] },
-          { label: 'Traits — shared behaviour without a hierarchy', langs: ['rust'] },
+          { label: 'Traits — shared behaviour without a hierarchy', langs: ['rust', 'blood'] },
           { label: 'Type classes and parametric polymorphism', langs: ['haskell'] },
           { label: 'Modules and functors for reusable module-level abstractions', langs: ['ocaml'] },
           { label: 'Implicit interfaces: if it has the method, it fits', langs: ['go'] },
@@ -281,6 +289,7 @@ window.CONCEPTS = [
       {
         axis: 'Abstraction cost at run time',
         positions: [
+          { label: 'Passing by read borrow avoids copying. Cloning a vector duplicates its contents.', langs: ['blood'] },
           { label: 'Nothing, if you get it right — that is the contract', langs: ['rust', 'cpp'], note: 'monomorphisation and inlining' },
           { label: 'A dynamic dispatch through a vtable or a shape', langs: ['java', 'csharp', 'go', 'python', 'js'] },
           { label: 'Whatever the engine decides — it may rewrite your query', langs: ['sql', 'datalog'] },
@@ -296,16 +305,16 @@ window.CONCEPTS = [
     title: 'Modelling data',
     tagline: 'Records, objects, sum types, relations and dynamic maps: five ways to say "this is what a thing is".',
     same: [
-      'All fifteen can group several values into one thing that travels together.',
-      'All fifteen can build a collection of those things and look one up.',
-      'All fifteen can express "exactly one of these alternatives" — but in several of them nothing stops you constructing a value that is none of them, and that difference is the interesting one.'
+      'All sixteen can group several values into one thing that travels together.',
+      'All sixteen can build a collection of those things and look one up.',
+      'All sixteen can express "exactly one of these alternatives" — but in several of them nothing stops you constructing a value that is none of them, and that difference is the interesting one.'
     ],
     differs: [
       {
         axis: 'A record is…',
         positions: [
           { label: 'A memory layout with named offsets', langs: ['asm', 'c'] },
-          { label: 'A struct or class with a constructor', langs: ['cpp', 'rust', 'go', 'java', 'csharp', 'python'] },
+          { label: 'A struct or class with a constructor', langs: ['cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python'] },
           { label: 'An object literal, or a class instance', langs: ['js'] },
           { label: 'A row in a table', langs: ['sql'] },
           { label: 'A compound term, or a fact with several arguments', langs: ['prolog', 'datalog'] },
@@ -315,7 +324,7 @@ window.CONCEPTS = [
       {
         axis: 'Alternatives (sum types)',
         positions: [
-          { label: 'A language feature, closed and exhaustive', langs: ['haskell', 'ocaml', 'rust'] },
+          { label: 'A language feature, closed and exhaustive', langs: ['haskell', 'ocaml', 'rust', 'blood'] },
           { label: 'Java sealed hierarchies; C# records and patterns do not automatically close inheritance', langs: ['java', 'csharp'] },
           { label: 'std::variant, with a visitor you must make total', langs: ['cpp'] },
           { label: 'A tag field and a switch — nothing checked', langs: ['c', 'js'] },
@@ -332,7 +341,7 @@ window.CONCEPTS = [
         positions: [
           { label: 'Nothing: you build it or import it', langs: ['asm'] },
           { label: 'Arrays are syntax; everything else is a library', langs: ['c', 'cpp'] },
-          { label: 'Collection support varies: built-in syntax and standard-library types', langs: ['python', 'js', 'java', 'csharp', 'go', 'bash'], note: 'bash maps need 4.0+' },
+          { label: 'Collection support varies: built-in syntax and standard-library types', langs: ['python', 'blood', 'js', 'java', 'csharp', 'go', 'bash'], note: 'bash maps need 4.0+' },
           { label: 'Linked lists come with the language; maps are a library', langs: ['haskell', 'ocaml'] },
           { label: 'Lists and terms; assert/retract for a mutable store', langs: ['prolog'] },
           { label: 'Relations are the only data structure', langs: ['datalog', 'sql'] }
@@ -341,6 +350,7 @@ window.CONCEPTS = [
       {
         axis: 'Mutation: may a value change?',
         positions: [
+          { label: 'Local bindings can change. A function that edits a borrowed value marks its parameter and argument with mut.', langs: ['blood'] },
           { label: 'Always, and that is the default', langs: ['asm', 'c', 'cpp', 'java', 'csharp', 'go', 'python', 'js', 'bash'] },
           { label: 'Only where explicitly marked (let mut, ref)', langs: ['rust', 'ocaml'], note: 'Rust uses mut and borrowing; OCaml uses refs or mutable fields' },
           { label: 'Never — you build a new value instead', langs: ['haskell'] },
@@ -356,14 +366,15 @@ window.CONCEPTS = [
     title: 'Failure and uncertainty',
     tagline: 'The clearest dividing line in the whole list: does failure travel in the type, in the control flow, in a register, or not at all?',
     same: [
-      'All fifteen can distinguish "the answer is 5" from "there is no answer", and every one of them can be made to print a message about it.',
-      'All fifteen can be made to fail catastrophically — some by design, some by accident.',
+      'All sixteen can distinguish "the answer is 5" from "there is no answer", and every one of them can be made to print a message about it.',
+      'All sixteen can be made to fail catastrophically — some by design, some by accident.',
       'Failure mechanisms differ by language and implementation; a type, exception, status or empty result communicates different information.'
     ],
     differs: [
       {
         axis: 'Where failure lives',
         positions: [
+          { label: 'Expected failures appear in a fails clause. A try expression can turn one failure type into Result.', langs: ['blood'] },
           { label: 'In a register and a branch', langs: ['asm'] },
           { label: 'In a return value or an out-parameter you must check', langs: ['c', 'go'] },
           { label: 'In the type: Result, Option, Either', langs: ['rust', 'haskell', 'ocaml'] },
@@ -377,6 +388,7 @@ window.CONCEPTS = [
       {
         axis: 'Can the caller forget to handle it?',
         positions: [
+          { label: 'The compiler checks that declared failures are handled or propagated.', langs: ['blood'] },
           { label: 'Yes, and nothing will warn you', langs: ['asm', 'c', 'bash', 'js', 'python', 'cpp'], note: 'except a linter or a must-use annotation' },
           { label: 'Not silently: Rust warns on an unused Result', langs: ['rust'] },
           { label: 'Options and sums expose alternatives; incomplete matches can still compile unless diagnostics are enforced', langs: ['haskell', 'ocaml'], note: 'if you use Either/option rather than exceptions' },
@@ -389,7 +401,7 @@ window.CONCEPTS = [
         positions: [
           { label: 'A sentinel value: -1, NULL, NaN', langs: ['c', 'cpp', 'asm'] },
           { label: 'A distinguished value of the type: undefined, null, nil', langs: ['js', 'go', 'java', 'python'] },
-          { label: 'A distinct constructor: None, Nothing, Err, Left', langs: ['rust', 'haskell', 'ocaml'] },
+          { label: 'A distinct constructor: None, Nothing, Err, Left', langs: ['rust', 'blood', 'haskell', 'ocaml'] },
           { label: 'No rows — which is not an error', langs: ['sql'] },
           { label: 'Prolog goals can fail and backtrack; Datalog derives no matching tuple', langs: ['prolog', 'datalog'] },
           { label: 'An empty string and a non-zero status', langs: ['bash'] }
@@ -404,13 +416,14 @@ window.CONCEPTS = [
     tagline: 'Who is allowed to touch the outside world, and does the language make that visible in the code?',
     same: [
       'Each implementation provides some input/output boundary. General-purpose runtimes expose files and networking; SQL and Datalog commonly rely on their host engine or directives.',
-      'All fifteen separate "compute a value" from "produce an effect" somewhere: at the type level, the statement level, or only in the programmer\'s head.',
-      'All fifteen make testing harder when effects are tangled with logic. Hiding effects behind a seam is a universally good idea.'
+      'All sixteen separate "compute a value" from "produce an effect" somewhere: at the type level, the statement level, or only in the programmer\'s head.',
+      'All sixteen make testing harder when effects are tangled with logic. Hiding effects behind a seam is a universally good idea.'
     ],
     differs: [
       {
         axis: 'Are effects visible in the type or the syntax?',
         positions: [
+          { label: 'The signature lists required services in needs and possible errors in fails.', langs: ['blood'] },
           { label: 'Yes, statically: IO a cannot be called from pure code', langs: ['haskell'] },
           { label: 'By library conventions, monadic APIs or effect handlers, depending on the library', langs: ['ocaml'] },
           { label: 'In the syntax: any statement may do anything', langs: ['asm', 'c', 'cpp', 'go', 'java', 'csharp', 'python', 'js', 'bash'] },
@@ -422,6 +435,7 @@ window.CONCEPTS = [
       {
         axis: 'What a "pure" function can do',
         positions: [
+          { label: 'A function can update a local variable without a service. Writing to standard output requires Stdio.', langs: ['blood'] },
           { label: 'Nothing at all but return a value', langs: ['haskell'] },
           { label: 'Anything, unless you restrict yourself', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash', 'ocaml'] },
           { label: 'Read data, and that is it — writing needs a statement', langs: ['sql'] },
@@ -432,6 +446,7 @@ window.CONCEPTS = [
       {
         axis: 'Effect handling that other languages copy from here',
         positions: [
+          { label: 'A provide block supplies an implementation, such as a fixed clock for a test.', langs: ['blood'] },
           { label: 'async/await for I/O concurrency', langs: ['js', 'csharp', 'python', 'rust'], note: 'related syntax, with different runtime and cancellation behavior' },
           { label: 'RAII: effects tied to scope exit', langs: ['cpp', 'rust'], note: 'borrowed by C# (using/dispose) and Python (with)' },
           { label: 'STM: composable atomic effects', langs: ['haskell'] },
@@ -446,15 +461,15 @@ window.CONCEPTS = [
     title: 'From source to behaviour',
     tagline: 'Compiled, interpreted, JIT-compiled, planned or proved — five strategies with very different failure modes.',
     same: [
-      'Every one of the fifteen has a lexer, a parser and some intermediate form. Some just hide it.',
+      'Every one of the sixteen has a lexer, a parser and some intermediate form. Some just hide it.',
       'Every one of them can tell you what went wrong with line numbers, and every one of them is worse at it than its users wish.',
-      'In all fifteen, the translation step is where a whole class of bugs is caught — for free — before anything runs.'
+      'In all sixteen, the translation step is where a whole class of bugs is caught — for free — before anything runs.'
     ],
     differs: [
       {
         axis: 'The execution strategy',
         positions: [
-          { label: 'Assembled and linked to native code', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'haskell', 'ocaml'] },
+          { label: 'Assembled and linked to native code', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'haskell', 'ocaml'] },
           { label: 'Bytecode plus a JIT', langs: ['java', 'csharp'] },
           { label: 'Bytecode interpreted (CPython); a JIT is optional', langs: ['python'] },
           { label: 'Source parsed and executed as it is read', langs: ['bash'] },
@@ -467,7 +482,7 @@ window.CONCEPTS = [
       {
         axis: 'Evaluation order',
         positions: [
-          { label: 'Usually eager; operand and argument evaluation order varies (not uniformly left to right)', langs: ['asm', 'c', 'cpp', 'java', 'csharp', 'go', 'python', 'js', 'bash', 'rust', 'ocaml'] },
+          { label: 'Usually eager; operand and argument evaluation order varies (not uniformly left to right)', langs: ['asm', 'c', 'cpp', 'java', 'csharp', 'go', 'python', 'js', 'bash', 'rust', 'blood', 'ocaml'] },
           { label: 'Lazy: nothing is evaluated until its value is needed', langs: ['haskell'], note: 'which is why infinite lists are legal' },
           { label: 'Set-at-a-time; order is undefined without ORDER BY', langs: ['sql'] },
           { label: 'Depth-first search with backtracking', langs: ['prolog'] },
@@ -477,7 +492,7 @@ window.CONCEPTS = [
       {
         axis: 'When you find out about a mistake',
         positions: [
-          { label: 'Before you can run it at all', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'haskell', 'ocaml', 'datalog'] },
+          { label: 'Before you can run it at all', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'haskell', 'ocaml', 'datalog'] },
           { label: 'Usually before, sometimes at startup', langs: ['python', 'js'] },
           { label: 'When you run the specific line', langs: ['bash'], note: 'and a script with an error in line 50 does lines 1–49 first' },
           { label: 'When the query fails, at plan time or run time', langs: ['sql'] }
@@ -486,6 +501,7 @@ window.CONCEPTS = [
       {
         axis: 'Startup cost versus steady-state speed',
         positions: [
+          { label: 'Native binaries can start directly. Running a source file also includes compilation.', langs: ['blood'] },
           { label: 'Instant start, slow per operation', langs: ['bash', 'python'] },
           { label: 'Start in milliseconds, run at native speed', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'ocaml'] },
           { label: 'Warm-up then fast — the JIT needs profiles', langs: ['java', 'csharp', 'js'] },
@@ -508,6 +524,7 @@ window.CONCEPTS = [
       {
         axis: 'The primitive',
         positions: [
+          { label: 'A scope bounds the lifetime of tasks started with fork. PoolTasks can schedule them on native threads.', langs: ['blood'] },
           { label: 'OS threads, created through a library, with atomics', langs: ['asm', 'c', 'cpp'] },
           { label: 'OS threads, with the language checking what may be shared', langs: ['rust'], note: 'Send/Sync make data races a compile error' },
           { label: 'Green threads (goroutines) plus channels, scheduled by the runtime', langs: ['go'] },
@@ -528,7 +545,7 @@ window.CONCEPTS = [
           { label: 'A lock around the shared data, manually', langs: ['asm', 'c', 'cpp', 'java', 'csharp', 'python', 'ocaml'] },
           { label: 'Channels: share by communicating instead', langs: ['go', 'rust'] },
           { label: 'Atomic operations on a single cell', langs: ['java', 'csharp', 'rust', 'c'] },
-          { label: 'Do not share: keep everything local and combine at the end', langs: ['js', 'bash'] },
+          { label: 'Do not share: keep everything local and combine at the end', langs: ['js', 'blood', 'bash'] },
           { label: 'STM: transactional variables, composable blocks', langs: ['haskell'] },
           { label: 'Isolation levels: you declare what you tolerate', langs: ['sql'] },
           { label: 'Immutability makes it moot', langs: ['haskell', 'datalog'] }
@@ -537,6 +554,7 @@ window.CONCEPTS = [
       {
         axis: 'The characteristic failure',
         positions: [
+          { label: 'Waiting for a message can block indefinitely if no task sends it.', langs: ['blood'] },
           { label: 'A data race that shows up once a week in production', langs: ['asm', 'c', 'cpp'] },
           { label: 'A deadlock between two locks', langs: ['java', 'csharp', 'python', 'ocaml', 'cpp'] },
           { label: 'A goroutine leak, or a channel that nobody closes', langs: ['go'] },
@@ -554,14 +572,15 @@ window.CONCEPTS = [
     title: 'Getting real work done',
     tagline: 'Build, dependency, test, debug, format: the least glamorous axis, and the one you touch every hour of every day.',
     same: [
-      'All fifteen have a way to run a program, and all fifteen have some way to say "this should produce that" and check it.',
-      'All fifteen have an editor story: syntax highlighting at minimum, language servers for most.',
+      'All sixteen have a way to run a program, and all sixteen have some way to say "this should produce that" and check it.',
+      'All sixteen have an editor story: syntax highlighting at minimum, language servers for most.',
       'Choose tools and libraries for a concrete task. Ecosystem size alone does not establish suitability, safety or maintainability.'
     ],
     differs: [
       {
         axis: 'Build and package management',
         positions: [
+          { label: 'The blood command includes build, test and package management.', langs: ['blood'] },
           { label: 'Integrated build and package tools; configuration and dependency choices still matter', langs: ['rust', 'go'], note: 'cargo and Go modules' },
           { label: 'The platform toolchain: dotnet, Maven/Gradle, opam, cabal', langs: ['csharp', 'java', 'ocaml', 'haskell'] },
           { label: 'pip plus venv/uv, or npm/pnpm', langs: ['python', 'js'] },
@@ -575,6 +594,7 @@ window.CONCEPTS = [
       {
         axis: 'Testing',
         positions: [
+          { label: 'Named test blocks and assertions run with blood test.', langs: ['blood'] },
           { label: 'Built-in testing or ecosystem tools: cargo test, go test, Python doctest, Haskell doctest', langs: ['rust', 'go', 'haskell', 'python'], note: 'Haskell\'s doctests keep examples honest' },
           { label: 'A dominant framework: JUnit, xUnit, pytest, Jest', langs: ['java', 'csharp', 'python', 'js'] },
           { label: 'Conventions and tools of your own choosing', langs: ['c', 'cpp', 'bash', 'ocaml'] },
@@ -585,6 +605,7 @@ window.CONCEPTS = [
       {
         axis: 'Observability and debugging',
         positions: [
+          { label: 'Use blood profile to inspect where a program spends time.', langs: ['blood'] },
           { label: 'A debugger at the machine level: registers, memory, stack', langs: ['asm', 'c', 'cpp', 'rust'] },
           { label: 'A debugger plus sanitizers and profilers', langs: ['go', 'java', 'csharp'] },
           { label: 'Print, pdb/breakpoint, and rich tracebacks', langs: ['python', 'js', 'bash'] },
@@ -596,6 +617,7 @@ window.CONCEPTS = [
       {
         axis: 'What the language does not give you',
         positions: [
+          { label: 'A pre-alpha release gives no stable syntax guarantee. Pin the compiler version for these examples.', langs: ['blood'] },
           { label: 'Large ecosystems still leave gaps; assess the particular dependency and task', langs: ['python', 'js', 'java', 'csharp'] },
           { label: 'Very little missing, but versions matter', langs: ['rust', 'go', 'cpp'] },
           { label: 'You will write what you cannot find — and there is a lot of that', langs: ['asm', 'c', 'ocaml', 'haskell'] },
@@ -623,7 +645,7 @@ window.CONCEPTS = [
       {
         axis: 'And one more thing, which is not a language feature at all',
         positions: [
-          { label: 'You still have to know what you are doing', langs: ['asm', 'c', 'cpp', 'rust', 'go', 'java', 'csharp', 'python', 'js', 'bash', 'sql', 'haskell', 'ocaml', 'prolog', 'datalog'], note: 'No language in this list has ever had a solution for an unclear problem, a wrong data model, or a reader who cannot follow the reasoning. That part is the same in all fifteen, and it is the part that takes the longest to learn.' }
+          { label: 'You still have to know what you are doing', langs: ['asm', 'c', 'cpp', 'rust', 'blood', 'go', 'java', 'csharp', 'python', 'js', 'bash', 'sql', 'haskell', 'ocaml', 'prolog', 'datalog'], note: 'No language in this list has ever had a solution for an unclear problem, a wrong data model, or a reader who cannot follow the reasoning. That part is the same in all sixteen, and it is the part that takes the longest to learn.' }
         ]
       }
     ]
@@ -643,91 +665,91 @@ window.MATRIX = [
   {
     capability: 'Static type checking',
     why: 'Is a whole class of mistakes found before the program runs?',
-    cells: { asm: 'n', c: 'y', cpp: 'y', rust: 'y', go: 'y', java: 'y', csharp: 'y', python: 'p', js: 'p', bash: 'n', sql: 'p', haskell: 'y', ocaml: 'y', prolog: 'n', datalog: 'p' },
-    notes: { python: 'type hints are checked by external tools, not the interpreter', js: 'TypeScript or static analysis of annotated JavaScript', sql: 'column types exist; coercion and NULL are dynamic', datalog: 'per implementation; Soufflé checks statically' }
+    cells: { asm: 'n', c: 'y', cpp: 'y', rust: 'y', blood: 'y', go: 'y', java: 'y', csharp: 'y', python: 'p', js: 'p', bash: 'n', sql: 'p', haskell: 'y', ocaml: 'y', prolog: 'n', datalog: 'p' },
+    notes: { blood: 'The compiler checks argument types and ownership before execution.', python: 'type hints are checked by external tools, not the interpreter', js: 'TypeScript or static analysis of annotated JavaScript', sql: 'column types exist; coercion and NULL are dynamic', datalog: 'per implementation; Soufflé checks statically' }
   },
   {
     capability: 'Type inference',
     why: 'Do you have to write the types down, or does the language work them out?',
-    cells: { asm: 'n', c: 'n', cpp: 'p', rust: 'p', go: 'p', java: 'p', csharp: 'p', python: 'x', js: 'x', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
-    notes: { cpp: 'auto and templates; not for signatures', java: 'var and lambdas only', csharp: 'var, target-typed new', rust: 'local inference, explicit signatures', go: ':= only', python: 'dynamically typed; hints are optional', js: 'dynamically typed', prolog: 'runtime terms have types; there is no mandatory static type checker' }
+    cells: { asm: 'n', c: 'n', cpp: 'p', rust: 'p', blood: 'p', go: 'p', java: 'p', csharp: 'p', python: 'x', js: 'x', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
+    notes: { blood: 'Local types can be inferred. Function parameters specify their types.', cpp: 'auto and templates; not for signatures', java: 'var and lambdas only', csharp: 'var, target-typed new', rust: 'local inference, explicit signatures', go: ':= only', python: 'dynamically typed; hints are optional', js: 'dynamically typed', prolog: 'runtime terms have types; there is no mandatory static type checker' }
   },
   {
     capability: 'First-class functions',
     why: 'Can you store a function in a variable and pass it to another function?',
-    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'p', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'y', datalog: 'n' },
-    notes: { asm: 'an address you blr to', c: 'function pointers, no captures', bash: 'a function name as a string', prolog: 'goals are values: maplist, call/1', sql: 'the verbs are syntax, not values', datalog: 'no first-class functions in the relational core; Soufflé functors extend expressions' }
+    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', blood: 'y', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'p', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'y', datalog: 'n' },
+    notes: { blood: 'A function can be passed to another function as a value.', asm: 'an address you blr to', c: 'function pointers, no captures', bash: 'a function name as a string', prolog: 'goals are values: maplist, call/1', sql: 'the verbs are syntax, not values', datalog: 'no first-class functions in the relational core; Soufflé functors extend expressions' }
   },
   {
     capability: 'Closures',
     why: 'Does a function remember the variables where it was defined?',
-    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'y', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'n', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'n' },
-    notes: { cpp: 'lambda captures by value or reference', java: 'captured locals must be effectively final', bash: 'state has to travel as text or files', prolog: 'partially applied goals can be passed to call/N and maplist' }
+    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'y', blood: 'y', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'n', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'n' },
+    notes: { blood: 'Call-site closures can capture local values. A stored function pointer cannot capture them.', cpp: 'lambda captures by value or reference', java: 'captured locals must be effectively final', bash: 'state has to travel as text or files', prolog: 'partially applied goals can be passed to call/N and maplist' }
   },
   {
     capability: 'Sum types (tagged alternatives)',
     why: 'Can you say "exactly one of these, and the compiler checks you handled it"?',
-    cells: { asm: 'p', c: 'p', cpp: 'p', rust: 'y', go: 'n', java: 'y', csharp: 'p', python: 'p', js: 'n', bash: 'n', sql: 'p', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'p' },
-    notes: { asm: 'a tag word you branch on', c: 'a tagged union you maintain by hand', cpp: 'std::variant; totality is on you', java: 'sealed interfaces + records (21+)', csharp: 'abstract records + switch expressions', python: 'dataclasses + match, checked at run time', sql: 'a kind column and a CHECK constraint', prolog: 'compound terms, matched by clause head' }
+    cells: { asm: 'p', c: 'p', cpp: 'p', rust: 'y', blood: 'y', go: 'n', java: 'y', csharp: 'p', python: 'p', js: 'n', bash: 'n', sql: 'p', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'p' },
+    notes: { blood: 'The Shape enum holds a radius, two sides or no measurements, depending on its variant.', asm: 'a tag word you branch on', c: 'a tagged union you maintain by hand', cpp: 'std::variant; totality is on you', java: 'sealed interfaces + records (21+)', csharp: 'abstract records + switch expressions', python: 'dataclasses + match, checked at run time', sql: 'a kind column and a CHECK constraint', prolog: 'compound terms, matched by clause head' }
   },
   {
     capability: 'Exhaustive pattern matching',
     why: 'Does forgetting a case fail the build?',
-    cells: { asm: 'n', c: 'n', cpp: 'n', rust: 'y', go: 'n', java: 'y', csharp: 'p', python: 'n', js: 'n', bash: 'n', sql: 'n', haskell: 'p', ocaml: 'p', prolog: 'p', datalog: 'n' },
-    notes: { haskell: 'GHC requires -Wincomplete-patterns and -Werror=incomplete-patterns for a build failure', java: 'only with sealed hierarchies', csharp: 'no warning when the `_` arm swallows a new case', ocaml: 'a warning, not an error — and it names the missing cases', prolog: 'a catch-all clause hides the omission', rust: 'this is the headline feature' }
+    cells: { asm: 'n', c: 'n', cpp: 'n', rust: 'y', blood: 'y', go: 'n', java: 'y', csharp: 'p', python: 'n', js: 'n', bash: 'n', sql: 'n', haskell: 'p', ocaml: 'p', prolog: 'p', datalog: 'n' },
+    notes: { blood: 'A match must cover every possible case.', haskell: 'GHC requires -Wincomplete-patterns and -Werror=incomplete-patterns for a build failure', java: 'only with sealed hierarchies', csharp: 'no warning when the `_` arm swallows a new case', ocaml: 'a warning, not an error — and it names the missing cases', prolog: 'a catch-all clause hides the omission', rust: 'this is the headline feature' }
   },
   {
     capability: 'Generics / parametric polymorphism',
     why: 'Can one piece of code work for many types, safely?',
-    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'y', go: 'p', java: 'y', csharp: 'y', python: 'x', js: 'x', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'n' },
-    notes: { cpp: 'templates: monomorphised, zero cost', rust: 'monomorphised, with trait bounds', go: 'added in 1.18; GC-shape stencilling', java: 'erased at run time', csharp: 'reified: the type is real at run time', haskell: 'Hindley–Milner inference, the origin of the idea', ocaml: 'inference plus functors at module level' }
+    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'y', blood: 'y', go: 'p', java: 'y', csharp: 'y', python: 'x', js: 'x', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'n' },
+    notes: { blood: 'Vec<T> and Map<K, V> use type parameters.', cpp: 'templates: monomorphised, zero cost', rust: 'monomorphised, with trait bounds', go: 'added in 1.18; GC-shape stencilling', java: 'erased at run time', csharp: 'reified: the type is real at run time', haskell: 'Hindley–Milner inference, the origin of the idea', ocaml: 'inference plus functors at module level' }
   },
   {
     capability: 'Garbage collection',
     why: 'Does something else free the memory?',
-    cells: { asm: 'n', c: 'n', cpp: 'n', rust: 'n', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'x', sql: 'x', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
-    notes: { rust: 'ownership instead; reference cycles and deliberately forgotten values can still leak', python: 'reference counting plus a cycle collector', bash: 'each command is its own process', sql: 'the engine owns the pages', prolog: 'the engine owns its stacks and trail' }
+    cells: { asm: 'n', c: 'n', cpp: 'n', rust: 'n', blood: 'n', go: 'y', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'x', sql: 'x', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
+    notes: { blood: 'The owner releases memory. Borrowing does not create another owner.', rust: 'ownership instead; reference cycles and deliberately forgotten values can still leak', python: 'reference counting plus a cycle collector', bash: 'each command is its own process', sql: 'the engine owns the pages', prolog: 'the engine owns its stacks and trail' }
   },
   {
     capability: 'Deterministic destruction',
     why: 'Do you know exactly when a resource is released?',
-    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', go: 'p', java: 'p', csharp: 'p', python: 'p', js: 'p', bash: 'x', sql: 'x', haskell: 'p', ocaml: 'p', prolog: 'x', datalog: 'x' },
-    notes: { cpp: 'destructors: RAII is the foundation of the standard library', rust: 'Drop for owned resources; shared immutable references are allowed', go: 'defer for explicit cleanup', java: 'try-with-resources', csharp: 'using and IDisposable', python: 'with and __exit__', js: 'try/finally; newer runtimes may also support explicit resource management', haskell: 'bracket and withFile' }
+    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', blood: 'y', go: 'p', java: 'p', csharp: 'p', python: 'p', js: 'p', bash: 'x', sql: 'x', haskell: 'p', ocaml: 'p', prolog: 'x', datalog: 'x' },
+    notes: { blood: 'Owning values are cleaned up on ordinary scope exit. Linear handles must be consumed.', cpp: 'destructors: RAII is the foundation of the standard library', rust: 'Drop for owned resources; shared immutable references are allowed', go: 'defer for explicit cleanup', java: 'try-with-resources', csharp: 'using and IDisposable', python: 'with and __exit__', js: 'try/finally; newer runtimes may also support explicit resource management', haskell: 'bracket and withFile' }
   },
   {
     capability: 'Exceptions (throw/catch)',
     why: 'Can a failure travel up the stack without being declared?',
-    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'n', go: 'p', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'p', sql: 'p', haskell: 'p', ocaml: 'y', prolog: 'p', datalog: 'n' },
-    notes: { rust: 'Result instead; panic for bugs', go: 'panic/recover, meant for the truly exceptional', bash: 'exit statuses and traps', sql: 'SQLite returns NULL for division by zero; other SQL engines may raise an error', haskell: 'exceptions exist in IO; Either is the idiomatic path', prolog: 'failure is the primary mechanism' }
+    cells: { asm: 'n', c: 'n', cpp: 'y', rust: 'n', blood: 'p', go: 'p', java: 'y', csharp: 'y', python: 'y', js: 'y', bash: 'p', sql: 'p', haskell: 'p', ocaml: 'y', prolog: 'p', datalog: 'n' },
+    notes: { blood: 'Typed failures support catch and propagation with ?. The signature declares the failure types.', rust: 'Result instead; panic for bugs', go: 'panic/recover, meant for the truly exceptional', bash: 'exit statuses and traps', sql: 'SQLite returns NULL for division by zero; other SQL engines may raise an error', haskell: 'exceptions exist in IO; Either is the idiomatic path', prolog: 'failure is the primary mechanism' }
   },
   {
     capability: 'Concurrency',
     why: 'Does the language itself have something to say about doing two things at once?',
-    cells: { asm: 'p', c: 'y', cpp: 'y', rust: 'y', go: 'y', java: 'y', csharp: 'y', python: 'p', js: 'p', bash: 'y', sql: 'x', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'x' },
-    notes: { prolog: 'SWI-Prolog threads and message queues', asm: 'atomics and threads via the OS, with no safety net', c: 'pthreads', rust: 'Send/Sync make data races a compile error', go: 'goroutines and channels', python: 'the GIL limits threads; asyncio for I/O', js: 'one event loop; workers for real parallelism', bash: 'background jobs and wait', haskell: 'STM: atomic blocks that compose', sql: 'isolation levels; the engine owns the threads' }
+    cells: { asm: 'p', c: 'y', cpp: 'y', rust: 'y', blood: 'y', go: 'y', java: 'y', csharp: 'y', python: 'p', js: 'p', bash: 'y', sql: 'x', haskell: 'y', ocaml: 'y', prolog: 'p', datalog: 'x' },
+    notes: { blood: 'The example forks two tasks and joins them in the parent scope.', prolog: 'SWI-Prolog threads and message queues', asm: 'atomics and threads via the OS, with no safety net', c: 'pthreads', rust: 'Send/Sync make data races a compile error', go: 'goroutines and channels', python: 'the GIL limits threads; asyncio for I/O', js: 'one event loop; workers for real parallelism', bash: 'background jobs and wait', haskell: 'STM: atomic blocks that compose', sql: 'isolation levels; the engine owns the threads' }
   },
   {
     capability: 'Lazy evaluation',
     why: 'Can you describe an infinite or very large structure and only compute what is used?',
-    cells: { asm: 'n', c: 'n', cpp: 'p', rust: 'p', go: 'n', java: 'p', csharp: 'p', python: 'p', js: 'p', bash: 'x', sql: 'p', haskell: 'y', ocaml: 'p', prolog: 'p', datalog: 'x' },
-    notes: { cpp: 'range views defer computation', ocaml: 'Lazy and Seq provide explicit deferred computation', rust: 'iterator adapters are lazy', java: 'streams are lazy', csharp: 'LINQ is lazy until enumerated', python: 'generators', js: 'generators', sql: 'a query is a plan until it is executed', haskell: 'lazy by default, which is what makes [1..] legal' }
+    cells: { asm: 'n', c: 'n', cpp: 'p', rust: 'p', blood: 'p', go: 'n', java: 'p', csharp: 'p', python: 'p', js: 'p', bash: 'x', sql: 'p', haskell: 'y', ocaml: 'p', prolog: 'p', datalog: 'x' },
+    notes: { blood: 'Iter.next requests one item at a time. Vec.map builds a new vector eagerly.', cpp: 'range views defer computation', ocaml: 'Lazy and Seq provide explicit deferred computation', rust: 'iterator adapters are lazy', java: 'streams are lazy', csharp: 'LINQ is lazy until enumerated', python: 'generators', js: 'generators', sql: 'a query is a plan until it is executed', haskell: 'lazy by default, which is what makes [1..] legal' }
   },
   {
     capability: 'Guaranteed tail calls',
     why: 'Can recursion be the way you write loops, without growing the stack?',
-    cells: { asm: 'x', c: 'n', cpp: 'n', rust: 'n', go: 'n', java: 'n', csharp: 'n', python: 'n', js: 'p', bash: 'n', sql: 'x', haskell: 'p', ocaml: 'y', prolog: 'p', datalog: 'x' },
-    notes: { js: 'proper tail calls are specified for strict-mode tail positions, but engine support varies', haskell: 'GHC optimises it; the idiom depends on it', ocaml: 'tail calls are optimized by OCaml; only calls in tail position qualify', prolog: 'last-call optimisation is standard', java: 'ordinary Java calls have no portable tail-call optimization guarantee', python: 'CPython has a configurable recursion limit; ordinary calls are not tail-call optimized' }
+    cells: { asm: 'x', c: 'n', cpp: 'n', rust: 'n', blood: 'n', go: 'n', java: 'n', csharp: 'n', python: 'n', js: 'p', bash: 'n', sql: 'x', haskell: 'p', ocaml: 'y', prolog: 'p', datalog: 'x' },
+    notes: { blood: 'Use loop and continue for a state update without growing the call stack.', js: 'proper tail calls are specified for strict-mode tail positions, but engine support varies', haskell: 'GHC optimises it; the idiom depends on it', ocaml: 'tail calls are optimized by OCaml; only calls in tail position qualify', prolog: 'last-call optimisation is standard', java: 'ordinary Java calls have no portable tail-call optimization guarantee', python: 'CPython has a configurable recursion limit; ordinary calls are not tail-call optimized' }
   },
   {
     capability: 'Macros / metaprogramming',
     why: 'Can the program generate or extend the language itself?',
-    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', go: 'n', java: 'p', csharp: 'p', python: 'y', js: 'p', bash: 'p', sql: 'p', haskell: 'p', ocaml: 'p', prolog: 'y', datalog: 'n' },
-    notes: { asm: 'the assembler has macros; the language does not', c: 'the preprocessor: text substitution, no types', cpp: 'templates are compile-time programs in their own right', rust: 'macro_rules! and procedural macros', python: 'decorators, metaclasses, eval', prolog: 'terms are data: you can build and evaluate goals at run time', ocaml: 'PPX preprocessors' }
+    cells: { asm: 'p', c: 'p', cpp: 'y', rust: 'y', blood: 'p', go: 'n', java: 'p', csharp: 'p', python: 'y', js: 'p', bash: 'p', sql: 'p', haskell: 'p', ocaml: 'p', prolog: 'y', datalog: 'n' },
+    notes: { blood: 'The derive attribute generates implementations for supported traits.', asm: 'the assembler has macros; the language does not', c: 'the preprocessor: text substitution, no types', cpp: 'templates are compile-time programs in their own right', rust: 'macro_rules! and procedural macros', python: 'decorators, metaclasses, eval', prolog: 'terms are data: you can build and evaluate goals at run time', ocaml: 'PPX preprocessors' }
   },
   {
     capability: 'No null in the type system',
     why: 'Is the absence of a value impossible to ignore?',
-    cells: { asm: 'x', c: 'n', cpp: 'n', rust: 'y', go: 'n', java: 'n', csharp: 'p', python: 'n', js: 'n', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
-    notes: { rust: 'Option models absence for safe values; raw pointers can be null', csharp: 'nullable reference types warn, they do not enforce', sql: 'NULL denotes missing data; comparisons often produce UNKNOWN, while IS NULL and COALESCE handle it explicitly', haskell: 'Maybe; Nothing is a value you must handle', ocaml: 'option; and some/None is exhaustive by type' }
+    cells: { asm: 'x', c: 'n', cpp: 'n', rust: 'y', blood: 'y', go: 'n', java: 'n', csharp: 'p', python: 'n', js: 'n', bash: 'x', sql: 'n', haskell: 'y', ocaml: 'y', prolog: 'x', datalog: 'x' },
+    notes: { blood: 'Ordinary absence uses Option. Raw pointers at the C boundary require separate checks.', rust: 'Option models absence for safe values; raw pointers can be null', csharp: 'nullable reference types warn, they do not enforce', sql: 'NULL denotes missing data; comparisons often produce UNKNOWN, while IS NULL and COALESCE handle it explicitly', haskell: 'Maybe; Nothing is a value you must handle', ocaml: 'option; and some/None is exhaustive by type' }
   }
 ];

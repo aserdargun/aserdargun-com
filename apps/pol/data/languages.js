@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
- * languages.js — the fifteen languages, profiled along the same axes.
+ * languages.js — the sixteen languages, profiled along the same axes.
  *
  * Every language answers the same twelve questions:
  *   paradigm · typing · memory · execution · errors · concurrency · tooling
@@ -103,6 +103,30 @@ window.LANGUAGES = [
     notice: 'The novelty is not syntax, it is that the compiler tracks who owns each value and when it dies. That single rule replaces the garbage collector and the malloc/free pair at once.',
     lineage: 'C++ and ML family (pattern matching, sum types, traits ≈ type classes).',
     verified: 'reviewed'
+  },
+  {
+    id: 'blood',
+    name: 'Blood',
+    year: '2026',
+    creator: 'Anomaly',
+    origin: 'Anomaly’s pre-alpha language for native programs and WebAssembly.',
+    family: 'systems',
+    tagline: 'A function tells you what it borrows, which services it needs and how it can fail.',
+    paradigm: 'Functions, mutable local bindings and expressions. Traits describe shared behaviour. Enums and pattern matching model alternatives.',
+    typing: 'Static checking with local inference. An ordinary parameter borrows a value for reading. Use mut for exclusive changes and move to transfer ownership.',
+    memory: 'Owners release their values. Borrowing avoids a copy. The compiler checks moves and requires linear resources such as task handles to be consumed once.',
+    execution: 'Blood 0.0.30 compiles these files to native code. WebAssembly is another target with different task scheduling.',
+    errors: 'Declare expected failures with fails. The ? operator propagates them. In the division task, try captures the failure as a Result value.',
+    concurrency: 'A scope bounds the lifetime of forked tasks. PoolTasks can use native threads. Joining a task retrieves its result and consumes the handle.',
+    tooling: 'Use blood check for type and ownership checks, blood test for tests and blood run for a program. The examples target 0.0.30.',
+    pkgManager: 'blood pkg',
+    helloCmd: 'blood run --offline hello.blood',
+    uses: 'Command-line programs, services with explicit dependencies, and experiments with native and WebAssembly targets.',
+    strengths: ['Read access is the default for parameters.', 'Service requirements and failure types are visible at the call boundary.', 'The compiler checks ownership and exhaustive matches.'],
+    limits: ['Pre-alpha syntax and library APIs can change between releases.', 'A move can make later uses of a value invalid.', 'Even a short output program must account for I/O and possible failures.'],
+    notice: 'Start with Hello World. Stdio names the service the function needs. IoError names a possible failure. In insertion sort, mut tells you that the caller’s vector will change.',
+    lineage: 'Compare Blood with Rust for ownership and with Go for concurrency. Check the actual argument markers and task lifetimes in each example.',
+    verified: 'native'
   },
   {
     id: 'go',

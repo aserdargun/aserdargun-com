@@ -65,6 +65,18 @@
         'unwrap', 'expect', 'iter', 'map', 'collect', 'filter', 'sum', 'join', 'to_string',
         'spawn', 'join', 'lock', 'clone']
     },
+    blood: {
+      line: ['//'],
+      strings: ['"'],
+      keywords: ['namespace', 'pub', 'priv', 'fn', 'let', 'mut', 'move', 'view', 'if', 'else',
+        'match', 'is', 'for', 'in', 'while', 'loop', 'continue', 'break', 'return', 'struct',
+        'enum', 'trait', 'impl', 'type', 'needs', 'fails', 'fail', 'try', 'catch', 'provide',
+        'scope', 'fork', 'true', 'false', 'test', 'assert'],
+      types: ['bool', 'str', 'u8', 'u16', 'u32', 'u64', 'i8', 'i16', 'i32', 'i64', 'f32', 'f64',
+        'Option', 'Result', 'Vec', 'Set', 'Map', 'Task', 'IoError', 'NotFound'],
+      builtins: ['std', 'Stdio', 'PoolTasks', 'Some', 'None', 'Ok', 'Err', 'write_out',
+        'map', 'filter', 'fold', 'clone', 'join_ok', 'push', 'len', 'insert', 'get', 'lookup']
+    },
     go: {
       line: ['//'],
       block: [['/*', '*/']],

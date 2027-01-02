@@ -138,6 +138,30 @@ int main() {
         expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
         note: 'Closures are anonymous types implementing Fn, FnMut or FnOnce, and iterator chains are zero-cost: each adapter compiles away. `collect()` is where the laziness stops and a real vector appears.'
       },
+      blood: {
+        file: 'hof.blood', effort: 1,
+        run: 'blood run --offline hof.blood',
+        code: `namespace hof
+
+fn display(nums: Vec<u64>) -> str {
+    std.text.join(nums.map { n => "$n" }, ",")
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let nums: Vec<u64> = [1, 2, 3, 4]
+    let doubled = nums.map { n => n * 2 }
+    let evens = nums.filter { n => n % 2 == 0 }
+    let total = nums.fold(0u64) { acc, n => acc + n }
+    let a = display(doubled)
+    let b = display(evens)
+    let line = "doubled=[$a] evens=[$b] sum=$total\\n"
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'doubled=[2,4,6,8] evens=[2,4] sum=10',
+        note: 'Read the three closures as rules. `map` changes each value, `filter` keeps selected values and `fold` carries a running sum that starts at zero. All three read the original vector.'
+      },
       go: {
         file: 'hof.go', effort: 2, 
         run: 'go run hof.go',
@@ -520,6 +544,41 @@ fn main() {
 }`,
         expect: 'circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
         note: 'An enum carries data and match must be exhaustive. Adding a Triangle variant breaks this function at compile time, with the file and line in the error — that is the whole argument for sum types in one sentence.'
+      },
+      blood: {
+        file: 'adt.blood', effort: 2,
+        run: 'blood run --offline adt.blood',
+        code: `namespace adt
+
+enum Shape {
+    Circle(f64),
+    Rect(f64, f64),
+    Unknown
+}
+
+fn area(shape: Shape) -> f64 {
+    match shape {
+        .Circle(r) => 3.14159 * r * r,
+        .Rect(w, h) => w * h,
+        .Unknown => 0.0
+    }
+}
+
+fn show_area(shape: Shape) -> str {
+    std.text.fmt_f64_fixed(area(shape), 2)
+}
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError } {
+    let a = show_area(.Circle(2.0))
+    let b = show_area(.Rect(3.0, 4.0))
+    let c = show_area(.Unknown)
+    let line = "circle(2)=$a rect(3,4)=$b unknown=$c\\n"
+    std.sys.Stdio.write_out(line)?
+}`,
+        expect: 'circle(2)=12.57 rect(3,4)=12.00 unknown=0.00',
+        note: 'The shape determines which measurements exist. `match` covers every variant, including `Unknown`. Add a triangle to the enum and the compiler asks for a new case. Rounding happens only for display.'
       },
       go: {
         file: 'adt.go', effort: 3, 

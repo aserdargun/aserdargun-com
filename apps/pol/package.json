@@ -2,7 +2,7 @@
   "name": "pol-aserdargun-com",
   "private": true,
   "version": "0.1.0",
-  "description": "An app that shows the fundamentals of programming languages by doing the same thirteen tasks in fifteen languages.",
+  "description": "An app that shows the fundamentals of programming languages by doing the same thirteen tasks in sixteen languages.",
   "engines": {
     "node": ">=20"
   },
@@ -12,6 +12,7 @@
     "check": "npm run lint && node tools/check-site.mjs && node --test tools/site.test.mjs && npm run verify:ui",
     "lint": "eslint .",
     "verify": "node tools/verify.mjs --portable --no-write",
+    "verify:blood": "node tools/verify.mjs --blood",
     "verify:ui": "node tools/check-ui.mjs"
   },
   "devDependencies": {
