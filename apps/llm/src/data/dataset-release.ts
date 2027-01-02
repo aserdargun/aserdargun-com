@@ -33,10 +33,11 @@ export const datasetRelease = {
     },
     "portfolio": {
       "schemaVersion": 1,
-      "revision": "2026-09-21"
+      "revision": "2027-01-02"
     }
   },
   "evidence": [
+    { "topic": "dlm-token-generation-lab", "collections": ["portfolio"], "url": "https://github.com/aserdargun/aserdargun-com/tree/4e81152cf545a24f148ac07cdc27e70875162150/apps/dlm", "checkedAt": "2027-01-02" },
     { "topic": "vllm-v0.29.0-release", "collections": ["solutions", "lessons"], "url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.0", "checkedAt": "2026-09-18" },
     {
       "topic": "tokenization",

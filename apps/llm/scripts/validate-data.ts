@@ -41,7 +41,10 @@ for (const entry of sourceAudit.entries) {
   if (!solutions.some((solution) => solution.slug === entry.solution && solution.sources.some((source) => source.url === entry.url))) throw new Error(`Unmatched audit endpoint: ${entry.solution}`)
 }
 for (const route of portfolio.routes) {
-  if (new URL(route.href).hostname !== `${route.code}.aserdargun.com` || !route.title.tr || !route.title.en || !route.description.tr || !route.description.en) throw new Error(`Invalid portfolio route: ${route.code}`)
+  const expected = route.code === 'dlm' || route.code === 'tfl'
+    ? `https://aserdargun.com/${route.code}/`
+    : `https://${route.code}.aserdargun.com/`
+  if (route.href !== expected || !route.title.tr || !route.title.en || !route.description.tr || !route.description.en) throw new Error(`Invalid portfolio route: ${route.code}`)
 }
 
 writeFileSync(new URL('../public/dataset-release.json', import.meta.url), JSON.stringify(datasetRelease, null, 2) + '\n')

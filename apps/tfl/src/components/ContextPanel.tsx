@@ -31,6 +31,10 @@ export function ContextPanel({ t, locale }: { t: T; locale: Locale }) {
           className="related-links"
           aria-label={t("Portfolio learning paths", "Portföy öğrenme yolları")}
         >
+          <a href={`/dlm/?lang=${locale}`} target="_blank" rel="noreferrer">
+            DLM · {t("Compare parallel token predictions", "Paralel token tahminlerini karşılaştır")}{" "}
+            <ExternalLink />
+          </a>
           <a href={portfolioLink(locale)} target="_blank" rel="noreferrer">
             {t("Explore all applications", "Tüm uygulamaları keşfet")}{" "}
             <ExternalLink />
