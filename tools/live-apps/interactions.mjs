@@ -127,6 +127,13 @@ export const actions = {
   },
   prh: reveal,
   rsi: reveal,
+  dgm: async (page) => {
+    await page.locator('header a[href="#maze"]').click();
+    const score = page.locator(".lab-block > div:first-child .readout strong");
+    await expect(score).toHaveText("2 / 6");
+    await page.locator(".versions button").filter({ hasText: /^E/ }).click();
+    await expect(score).toHaveText("5 / 6");
+  },
   rtx: lesson("02 Grace CPU", "02 Grace CPU", /Yirmi çekirdek|Twenty cores/i),
   sec: route("/sec/:lang/threats"),
   swi: route("/swi/:lang/atlas/"),

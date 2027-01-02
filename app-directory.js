@@ -280,6 +280,16 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "dgm": {
+    "title": {
+      "en": "Darwin Gödel Machine",
+      "tr": "Darwin Gödel Makinesi"
+    },
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "adp": {
     "title": {
       "en": "ADP — Model Adaptation Laboratory",

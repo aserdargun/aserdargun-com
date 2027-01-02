@@ -290,6 +290,7 @@
         "aos",
         "agr",
         "rsi",
+        "dgm",
         "ilm"
       ],
       "tracks": [
@@ -1698,23 +1699,84 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/rsi",
       "address": "https://aserdargun.com/rsi/",
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2027-01-02",
       "researchCutoff": "2026-12-29",
-      "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "0e6e47047e9d38756f1a77e2f9b9ff1896b9f8d5",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "98a179c495ec30e28f471955c2d9daee7e118255",
       "sourceCount": 5,
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [
         "hns"
       ],
-      "downstreamApps": [],
+      "downstreamApps": [
+        "dgm"
+      ],
       "tracks": [
         "agent",
         "evaluation",
         "search",
         "self-improvement"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "agent-system",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ]
+    },
+    {
+      "code": "dgm",
+      "parentApp": "hns",
+      "diagramLabel": {
+        "en": "Darwin Gödel Machine",
+        "tr": "Darwin Gödel Makinesi"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "Darwin Gödel Machine",
+        "tr": "Darwin Gödel Makinesi"
+      },
+      "summary": {
+        "en": "Test six rover versions in a maze, branch from an earlier agent and compare two ways of choosing which version to improve next.",
+        "tr": "Labirentte altı robot sürümünü sına. Eski bir sürümden yeni bir dal oluştur ve bir sonraki adayı seçmenin iki yolunu karşılaştır."
+      },
+      "guidingQuestion": {
+        "en": "Why would a self-improving agent keep a version that solves fewer tasks?",
+        "tr": "Kendini geliştiren bir ajan daha az görev çözen bir sürümü neden saklar?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/dgm",
+      "address": "https://aserdargun.com/dgm/",
+      "updatedAt": "2027-01-02",
+      "researchCutoff": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "98a179c495ec30e28f471955c2d9daee7e118255",
+      "sourceCount": 6,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "hns",
+        "rsi"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "agent",
+        "self-improvement",
+        "open-ended-search",
+        "evaluation"
       ],
       "entityIds": [],
       "portfolioLayer": "agent-system",
@@ -3035,7 +3097,8 @@
         "vis",
         "wml",
         "prh",
-        "rsi"
+        "rsi",
+        "dgm"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",

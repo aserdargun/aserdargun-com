@@ -33,6 +33,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | tfl | src/lessons/provenance.ts | vLLM, Hugging Face ve USENIX | vLLM ve Transformers sürümü | Belirteç akışı ve sabit simülasyon değerleri |
 | arl | src/lessons/evidence.ts | NIST, OWASP ve OpenAI Agents SDK | SDK sürümü ve belge farkı | Güven sınırları ve senaryo kararları |
 | agr | src/core/roster.ts, src/core/openrouter.ts | OpenRouter herkese açık model kataloğu | Sıfır giriş ve çıkış ücretli model kimlikleri gözlemi | Oturumdaki canlı seçim süreci, anahtar, kullanım hakkı, arşiv ve öğretici örnek |
+| dgm | src/lesson.ts | Darwin Gödel Machine ve ilgili arXiv makaleleri | Makale revizyonları ve belge farkları | Arşiv seçimi, araştırma sonuçları ve labirent deneyleri |
 | rsi | src/lesson.ts | Derste belirtilen arXiv makaleleri | Makale revizyonları | Öğretici deney ve iddialar |
 | adp | src/core/models.ts, src/lessons/lessons.ts | PEFT yayınları ve eğitim modeli | PEFT kararlı sürümü | Bellek, eğitim süresi ve sentetik parametreler |
 | wml | src/lessons/sources.ts | Makaleler ve Nature | arXiv revizyonları | Dünya modeli deneyleri ve adaptörler |

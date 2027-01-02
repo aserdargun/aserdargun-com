@@ -63,7 +63,7 @@ test("every published build uses a locked package and an existing script or the 
     if (code === "pol") assert.equal(plan.script, null);
     else assert.ok(readJson(path.join(folder, "package.json")).scripts[plan.script], code);
   }
-  for (const code of ["prh", "rsi"]) {
+  for (const code of ["prh", "rsi", "dgm"]) {
     assert.equal(buildPlan(code).testBeforeBuild, true);
     assert.throws(() => selectCodes([code], legacyCodes), /Unknown/);
   }
@@ -103,7 +103,7 @@ test("rebasing preserves API, protocol-relative, external and mounted links and 
 
 test("path-native labs preserve dynamic asset expressions byte for byte", t => {
   const { stage } = fixture(t);
-  for (const code of ["prh", "rsi"]) {
+  for (const code of ["prh", "rsi", "dgm"]) {
     const script = 'const url = base + "/lesson.webp";';
     const { destination } = stage(code, { "app.js": script, "lesson.webp": "picture" });
     assert.equal(read(path.join(destination, "app.js")), script);

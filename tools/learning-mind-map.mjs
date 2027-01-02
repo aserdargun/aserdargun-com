@@ -43,7 +43,7 @@ const branches = [
   },
   {
     id: "agents", name: ["Agent systems", "Ajan sistemleri"],
-    apps: ["hns", "arl", "dpl", "cul", "agr", "aos", "rsi"],
+    apps: ["hns", "arl", "dpl", "cul", "agr", "aos", "rsi", "dgm"],
     question: ["When should an agent stop and ask for approval?", "Ajan ne zaman durup onay istemeli?"],
     trail: ["hns", "arl", "dpl"],
     icon: '<circle cx="24" cy="9" r="6.5"/><path d="M24 16v19M7 35v-6l17-10 17 10v6"/><circle cx="7" cy="39" r="4.5"/><circle cx="24" cy="39" r="4.5"/><circle cx="41" cy="39" r="4.5"/>',
@@ -80,6 +80,7 @@ const names = {
   hns: ["Harness", "Ajan altyapısı"], arl: ["Agent runtime", "Ajan yürütme"], dpl: ["Decisions", "Karar düzlemi"],
   cul: ["Computer use", "Ekran kullanımı"], agr: ["Agora", "Agora"], aos: ["Agent OS", "İşletim sistemi"],
   rsi: ["Self-improvement", "Öz iyileştirme"],
+  dgm: ["Darwin Gödel", "Darwin Gödel"],
   ctx: ["Context", "Bağlam"], mem: ["Memory", "Bellek"], sec: ["Security", "Güvenlik"], evl: ["Evaluation", "Değerlendirme"],
   lcl: ["Local compute", "Yerel donanım"], cld: ["Cloud costs", "Bulut maliyeti"], dcl: ["Shared lab", "Ortak lab"],
   ilm: ["İlmek · Learning game", "İlmek · Öğrenme oyunu"],

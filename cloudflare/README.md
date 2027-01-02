@@ -1,6 +1,6 @@
 # Cloudflare mirror
 
-The Worker uses the Azure release artifacts for the public portfolio, its 38
+The Worker uses the Azure release artifacts for the public portfolio, its 39
 application subdirectories and the pinned JEPA Lab snapshot. The deployment has
 a workers.dev address. Its configuration contains no custom domains or DNS rules.
 
