@@ -718,8 +718,8 @@
       },
       "shortName": "POL",
       "description": {
-        "en": "Compare 13 tasks across 16 programming languages in English or Turkish. Explore types, ownership and concurrency. All 13 Blood programs passed output checks with Blood 0.0.30. The lessons support GPU study and are not limited to GPU.",
-        "tr": "Aynı 13 görevi 16 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, sahipliği ve eşzamanlılığı incele. 13 Blood programının tamamı Blood 0.0.30 ile beklenen çıktıyı verdi. Kapsam GPU ile sınırlı değil."
+        "en": "Compare 13 tasks across 16 programming languages in English or Turkish. Explore types, ownership and concurrency. All 200 programs passed output checks, including 13 with Blood 0.0.30. The lessons support GPU study and are not limited to GPU.",
+        "tr": "Aynı 13 görevi 16 programlama dilinde Türkçe veya İngilizce karşılaştır. Türleri, sahipliği ve eşzamanlılığı incele. Blood 0.0.30 ile sınanan 13 örnek dahil 200 program beklenen çıktıyı verdi. Kapsam GPU ile sınırlı değil."
       },
       "type": "tool",
       "status": "live",
@@ -735,7 +735,7 @@
       "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol",
       "lastVerified": "2027-01-02",
       "lastReleased": "2027-01-02",
-      "releaseSha": "d7d2e5bafe899c55ed96bbf2c4c7f6621964908b",
+      "releaseSha": "2a6f6756d5e3df5a82fff5d293500903dff6ede4",
       "upstreamApps": [
         "gpu"
       ],

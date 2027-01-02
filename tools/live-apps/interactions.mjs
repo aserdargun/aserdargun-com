@@ -112,6 +112,13 @@ export const actions = {
   pol: async (page, lang) => {
     await expect(page.locator('footer a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}`);
     await page.locator('a[href="#/about"]:visible').first().click();
+    await expect(page.locator(".tool-list a")).toHaveCount(16);
+    await expect(page.locator('.tool-list [href="#/language/prolog"]')).toContainText("12/12");
+    await page.locator('.tool-list [href="#/language/datalog"]').click();
+    await expect(page.locator("article.snippet .badge.ok")).toHaveCount(9);
+    await expect(page.locator("article.snippet.na")).toHaveCount(4);
+    await expect(page.locator("#s-sorting-datalog .expect pre")).toContainText("rank.csv");
+    await page.locator('a[href="#/about"]:visible').first().click();
     await expect(page.locator('main a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}#ownership`);
     await page.locator('a[href="#/scope"]:visible').first().click();
     for (const name of ["programming-languages", "cs-coverage-assessment"]) {

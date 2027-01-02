@@ -1,13 +1,11 @@
 name: Validate POL standalone export
 
-# One authoritative production workflow for swa-pol-aserdargun-com.
-# The app has no build step: it is served exactly as committed, so the job
-# validates the corpus and then stages only the public files.
+# The portfolio workflow publishes POL. This workflow reproduces all output checks.
 
 on:
   push:
     branches: [main]
-    paths: ['apps/pol/**']
+    paths: ['apps/pol/**', '.github/workflows/pol-standalone.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,20 +20,48 @@ defaults:
     working-directory: apps/pol
 
 jobs:
-  validate-and-deploy:
-    name: Validate and deploy
+  macos:
+    name: Check Assembly, OCaml and Datalog on Apple silicon
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+      - name: Check the Apple ABI, OCaml domains and Soufflé relation files
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install ocaml souffle
+          node tools/verify.mjs --languages asm,ocaml,datalog --no-write
+
+  linux:
+    name: Check the other thirteen languages and the public export
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: '22'
 
-      - name: Verify Blood 0.0.30 and the portable examples
+      - name: Install SWI-Prolog and select the JDK for pattern matching
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends swi-prolog-nox
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+
+      - name: Verify the Blood 0.0.30 archive and run the Linux examples
         shell: bash
         run: |
           set -euo pipefail
@@ -46,7 +72,8 @@ jobs:
             --output "$dest/compiler.tar.gz"
           echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $dest/compiler.tar.gz" | sha256sum --check
           tar -xzf "$dest/compiler.tar.gz" -C "$dest"
-          BLOOD_BIN="$dest/blood" node tools/verify.mjs --portable --no-write
+          BLOOD_BIN="$dest/blood" node tools/verify.mjs --no-write \
+            --languages c,cpp,rust,blood,go,java,csharp,python,js,bash,sql,haskell,prolog
 
       - name: Assert the artifact is complete and relocatable
         run: |

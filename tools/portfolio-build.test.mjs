@@ -60,8 +60,10 @@ test("every published build uses a locked package and an existing script or the 
     const plan = buildPlan(code);
     assert.equal(plan.env.PORTFOLIO_BUILD, "1", code);
     assert.ok(existsSync(path.join(folder, "package-lock.json")), code);
-    if (code === "pol") assert.equal(plan.script, null);
-    else assert.ok(readJson(path.join(folder, "package.json")).scripts[plan.script], code);
+    if (code === "pol") {
+      assert.equal(plan.script, null);
+      assert.equal(plan.testBeforeBuild, true);
+    } else assert.ok(readJson(path.join(folder, "package.json")).scripts[plan.script], code);
   }
   for (const code of ["bld", "prh", "rsi", "dgm"]) {
     assert.equal(buildPlan(code).testBeforeBuild, true);

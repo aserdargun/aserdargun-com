@@ -33,7 +33,7 @@ test("POL is one public canonical record parented under gpu with truthful metada
   // This is the source revision delivered under /pol/ in the combined release.
   assert.equal(pol.lastVerified, "2027-01-02", "POL verification date records the reproduced public identity check");
   assert.equal(pol.lastReleased, "2027-01-02", "POL release date records its newest successful deployment run");
-  assert.equal(pol.releaseSha, "d7d2e5bafe899c55ed96bbf2c4c7f6621964908b", "POL release SHA must match the deployed commit");
+  assert.equal(pol.releaseSha, "2a6f6756d5e3df5a82fff5d293500903dff6ede4", "POL release SHA must match the deployed commit");
   assert.equal(pol.researchCutoff, undefined, "a deployment is not a research cutoff");
 });
 
@@ -45,7 +45,10 @@ test("POL localized titles and summaries describe the bilingual corpus", async (
   assert.match(pol.title.en, /POL/i, "POL English title must include the code");
   assert.match(pol.summary.en, /13 tasks across 16 programming languages/);
   assert.match(pol.summary.tr, /13 görevi 16 programlama dilinde/);
-  for (const text of Object.values(pol.summary)) assert.ok(text.includes("Blood 0.0.30"));
+  for (const text of Object.values(pol.summary)) {
+    assert.ok(text.includes("Blood 0.0.30"));
+    assert.ok(text.includes("200 program"));
+  }
   assert.match(pol.summary.en, /English or Turkish/i, "POL English summary must mention both languages");
   assert.match(pol.summary.en, /not limited to GPU/i, "POL English summary must clarify it is not limited to GPU");
   assert.match(pol.summary.tr, /İngilizce/i, "POL Turkish summary must mention İngilizce");
@@ -142,4 +145,15 @@ test("applicationHierarchy reports pol and gex at depth 1 under gpu", async () =
   assert.equal(gexEntry.depth, 1, "gex must sit at depth 1 under gpu");
   assert.equal(polEntry.application.parentApp, "gpu");
   assert.equal(gexEntry.application.parentApp, "gpu");
+});
+
+test("POL compiler jobs cover every language exactly once", async () => {
+  const read = file => readFile(path.join(rootDir, file), "utf8");
+  const source = await read("apps/pol/data/languages.js");
+  const workflow = await read(".github/workflows/pol-standalone.yml");
+  const languages = Array.from(source.matchAll(/^    id: '([a-z]+)',/gm), hit => hit[1]);
+  const groups = Array.from(workflow.matchAll(/--languages ([a-z,]+)/g), hit => hit[1].split(","));
+  assert.equal(languages.length, 16);
+  assert.deepEqual(groups.flat().sort(), languages.sort());
+  assert.match(workflow, /runs-on: macos-15[\s\S]*--languages asm,/);
 });

@@ -22,7 +22,9 @@ function build(appDirectory, plan, sha) {
   if (plan.script) return run("npm", "run", plan.script);
 
   // POL is authored as static files and has no bundler.
-  run("node", "tools/verify.mjs", "--portable", "--no-write");
+  // npm test above matches every card against the recorded compiler runs.
+  // Re-run the base tools here. pol-standalone also provisions the other SDKs.
+  run("node", "tools/verify.mjs", "--languages", "c,cpp,python,js,bash,sql", "--no-write");
   const target = path.join(appDirectory, plan.output);
   rmSync(target, { recursive: true, force: true });
   for (const file of [
