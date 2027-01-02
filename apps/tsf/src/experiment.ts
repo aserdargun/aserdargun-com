@@ -1,5 +1,15 @@
+import metadata from '../experiment/models.json' with { type: 'json' }
+
 export const scenarios = ['bias', 'resistance', 'mismatch', 'nominal'] as const
-export const methods = ['last', 'chronos', 'twin'] as const
+export const models = ['chronos', 'timesfm', 'moirai'] as const
+export const methods = ['last', ...models, 'twin'] as const
+export const scopes = ['all', 'models', 'original'] as const
+export type Scope = (typeof scopes)[number]
+export const included: Record<Scope, readonly Method[]> = {
+  all: methods,
+  models,
+  original: ['last', 'chronos', 'twin'],
+}
 export const targets = ['sensor', 'process'] as const
 export const horizons = [10, 30, 60] as const
 export type Scenario = (typeof scenarios)[number]
@@ -15,7 +25,8 @@ type Trace = {
   twin: number[]
 }
 type Prediction = Pick<Trace, 'id' | 'seed'> & { p50: number[] }
-export type Run = Trace & { chronos: number[]; last: number[] }
+type ModelForecasts = { model: string; revision: string; runs: Prediction[] }
+export type Run = Trace & Record<Method, number[]>
 type Scores = Record<Method, number>
 export type Data = Record<Scenario, Run[]>
 
@@ -23,25 +34,44 @@ function series(values: number[], length: number) {
   return Array.isArray(values) && values.length === length && values.every(Number.isFinite)
 }
 
-// Reject mismatched files before computing any scores. Each trace and p50
-// are paired by both scenario and seed, in the order of the source experiment.
-export function pair(traces: Trace[], predictions: Prediction[]): Data {
+// The original Chronos file is a bare array. The two later exports also
+// carry the checkpoint revision, so swapped or stale files fail closed.
+export function pair(
+  traces: Trace[],
+  chronos: Prediction[],
+  timesfm: ModelForecasts,
+  moirai: ModelForecasts,
+): Data {
   const data: Data = { bias: [], resistance: [], mismatch: [], nominal: [] }
-  if (traces.length !== 400 || predictions.length !== 400) throw Error('Incomplete experiment')
+  for (const [model, file] of [
+    ['timesfm', timesfm],
+    ['moirai', moirai],
+  ] as const) {
+    if (file.model !== model || file.revision !== metadata[model].revision) throw Error('Wrong checkpoint')
+  }
+  const forecasts = [chronos, timesfm.runs, moirai.runs]
+  if (![traces, ...forecasts].every((file) => Array.isArray(file) && file.length === 400))
+    throw Error('Incomplete experiment')
   traces.forEach((trace, index) => {
     const { id, seed, past, sensor, process, twin } = trace
-    const pred = predictions[index]
     if (
       id !== scenarios[Math.floor(index / 100)] ||
       seed !== (index % 100) + 1 ||
-      pred.id !== id ||
-      pred.seed !== seed ||
       !series(past, 21) ||
-      ![sensor, process, twin, pred.p50].every((values) => series(values, 60))
-    ) {
+      ![sensor, process, twin].every((values) => series(values, 60)) ||
+      !forecasts.every((rows) => {
+        const pred = rows[index]
+        return pred.id === id && pred.seed === seed && series(pred.p50, 60)
+      })
+    )
       throw Error('Invalid P-101 run ' + index)
-    }
-    data[id].push({ ...trace, chronos: pred.p50, last: Array(60).fill(past[20]) })
+    data[id].push({
+      ...trace,
+      last: Array(60).fill(past[20]),
+      chronos: chronos[index].p50,
+      timesfm: timesfm.runs[index].p50,
+      moirai: moirai.runs[index].p50,
+    })
   })
   return data
 }
@@ -53,8 +83,8 @@ export function mae(prediction: number[], observed: number[], horizon: Horizon) 
 }
 
 // Keep the source script's stable order for ties. Round only for display.
-export function best(scores: Scores) {
-  return methods.reduce((a, b) => (scores[b] < scores[a] ? b : a))
+export function best(scores: Scores, scope: Scope) {
+  return included[scope].reduce((a, b) => (scores[b] < scores[a] ? b : a))
 }
 
 function score(run: Run, target: Target, horizon: Horizon) {
@@ -62,12 +92,14 @@ function score(run: Run, target: Target, horizon: Horizon) {
   return {
     last: mae(run.last, values, horizon),
     chronos: mae(run.chronos, values, horizon),
+    timesfm: mae(run.timesfm, values, horizon),
+    moirai: mae(run.moirai, values, horizon),
     twin: mae(run.twin, values, horizon),
   }
 }
 
-const zero = () => ({ last: 0, chronos: 0, twin: 0 })
-export function compare(runs: Run[], horizon: Horizon) {
+const zero = () => ({ last: 0, chronos: 0, timesfm: 0, moirai: 0, twin: 0 })
+export function compare(runs: Run[], horizon: Horizon, scope: Scope) {
   const mean = { sensor: zero(), process: zero() }
   const wins = { sensor: zero(), process: zero() }
   const changes: number[] = []
@@ -75,16 +107,16 @@ export function compare(runs: Run[], horizon: Horizon) {
     const result = { sensor: score(run, 'sensor', horizon), process: score(run, 'process', horizon) }
     for (const target of targets) {
       for (const method of methods) mean[target][method] += result[target][method] / runs.length
-      wins[target][best(result[target])]++
+      wins[target][best(result[target], scope)]++
     }
-    if (best(result.sensor) !== best(result.process)) changes.push(run.seed)
+    if (best(result.sensor, scope) !== best(result.process, scope)) changes.push(run.seed)
     return result
   })
   return { scores, mean, wins, changes }
 }
 
 // A separate teaching exercise. Never change the model input or include
-// the trailing mean in the three-method experiment.
+// the trailing mean in the comparisons.
 export function windowExercise(run: Run, count: number, target: Target, horizon: Horizon) {
   const history = run.past.slice(-count)
   const value = history.reduce((a, b) => a + b, 0) / history.length
@@ -95,6 +127,7 @@ export function readSettings(query: URLSearchParams) {
   const seed = Number(query.get('seed'))
   return {
     lang: query.get('lang') === 'tr' ? ('tr' as const) : ('en' as const),
+    scope: scopes.find((key) => key === query.get('scope')) ?? 'all',
     scenario: scenarios.find((id) => id === query.get('scenario')) ?? 'bias',
     target: targets.find((t) => t === query.get('target')) ?? 'sensor',
     seed: Number.isInteger(seed) && seed >= 1 && seed <= 100 ? seed : 1,

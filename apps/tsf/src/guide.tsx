@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { BookOpen, X } from 'lucide-react'
 import { copy, number, type Lang } from './copy'
-import { windowExercise, type Run, type Settings } from './experiment'
+import metadata from '../experiment/models.json' with { type: 'json' }
+import { models, windowExercise, type Run, type Settings } from './experiment'
 
 export function Guide({ run, settings: { lang, target, horizon } }: { run: Run; settings: Settings }) {
   const c = copy[lang]
@@ -59,8 +60,6 @@ export function Guide({ run, settings: { lang, target, horizon } }: { run: Run; 
   )
 }
 
-const revision = 'b2a474ce261ca45f27a2113e01fc731cf34f9095'
-const model = 'https://huggingface.co/amazon/chronos-bolt-tiny'
 const repo = 'https://github.com/aserdargun/aserdargun-com/tree/'
 export function Notes({ lang }: { lang: Lang }) {
   const c = copy[lang]
@@ -77,21 +76,33 @@ export function Notes({ lang }: { lang: Lang }) {
         <summary>{c.data}</summary>
         <p>{c.caveat}</p>
         <p>{c.calculation}</p>
+        <p>{c.origin}</p>
+        <ul className="model-files">
+          {models.map((m) => {
+            const { name, card, revision, file } = metadata[m]
+            return (
+              <li key={m}>
+                <a href={card}>{name}</a>
+                <a href={card + '/tree/' + revision}>
+                  <code>{revision}</code>
+                </a>
+                <a href={'./p101/' + file} download>
+                  {c[m]} {c.medians} (JSON)
+                </a>
+              </li>
+            )
+          })}
+        </ul>
         <p>
-          {c.origin}{' '}
-          <a href={model + '/tree/' + revision}>
-            <code>{revision}</code>
-          </a>
+          {c.research} <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
+          {' · '}
+          <a href="https://arxiv.org/abs/2511.11698">Liu et al. (2025), Moirai 2.0</a>
         </p>
         <div className="references">
           <a href="./p101/traces.json" download>
             {c.raw} (JSON)
           </a>
-          <a href="./p101/predictions.json" download>
-            {c.medians} (JSON)
-          </a>
           <a href={repo + 'main/apps/tsf'}>{c.sources}</a>
-          <a href={model}>{c.model}</a>
           <a href={repo + '1ad42c862e602cbf0367fe74991099e20ec032fb/apps/dtr/src/engine'}>{c.engine}</a>
         </div>
       </details>

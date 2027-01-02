@@ -846,3 +846,151 @@ output b {
     margin-left: 3px;
   }
 }
+.scope {
+  display: flex;
+  gap: 8px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.scope .segment {
+  flex: 0 1 auto;
+}
+.scope button {
+  min-height: 38px;
+  font-size: 0.88rem;
+}
+.scope p {
+  flex: 1 1 300px;
+}
+#forecast {
+  scroll-margin-top: 75px;
+}
+#forecast:focus-visible {
+  outline: 2px solid var(--lime);
+}
+.values span {
+  white-space: nowrap;
+}
+.model-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.model-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  gap: 6px 18px;
+  border-top: 1px solid var(--line);
+}
+.model-files code {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.matrix table {
+  table-layout: fixed;
+}
+.matrix th:first-child {
+  width: 32%;
+}
+.matrix tbody th {
+  padding-block: 0;
+}
+.matrix button {
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  font-weight: 600;
+  padding: 3px 0;
+}
+.matrix small {
+  font-size: 0.93em;
+  font-weight: 480;
+  color: var(--muted);
+}
+.matrix td small {
+  display: inline-block;
+  min-width: 5.5em;
+  margin-left: 8px;
+}
+.matrix tr[data-active='true'] {
+  background: #223027;
+}
+.matrix button[aria-current='true'] {
+  color: var(--lime);
+}
+.matrix tbody tr:nth-child(2) > * {
+  border-top-color: #2e4037;
+}
+@media (max-width: 960px) {
+  .matrix small {
+    display: block;
+  }
+  .matrix td small {
+    margin-left: 0;
+    min-width: 0;
+  }
+  .matrix button {
+    display: block;
+  }
+}
+@media (max-width: 690px) {
+  .scope .segment {
+    width: 100%;
+  }
+  .scope p {
+    font-size: 0.81rem;
+  }
+  .matrix th:first-child {
+    width: 35%;
+  }
+  .matrix button {
+    overflow-wrap: anywhere;
+  }
+  .matrix h2 span {
+    display: block;
+    margin-top: 5px;
+  }
+  .matrix small {
+    font-size: 0.88em;
+  }
+  .matrix th,
+  .matrix td {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 380px) {
+  .matrix table,
+  .matrix thead {
+    font-size: 0.71rem;
+  }
+  .matrix th:first-child {
+    width: 32%;
+  }
+  .matrix th,
+  .matrix td {
+    padding-inline: 2px;
+  }
+  .scope button {
+    font-size: 0.78rem;
+  }
+  .values span {
+    white-space: normal;
+  }
+}
+td.win-count {
+  padding-block: 0;
+}
+.show-win {
+  min-height: 38px;
+  min-width: 40px;
+  justify-content: flex-end;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lime);
+}

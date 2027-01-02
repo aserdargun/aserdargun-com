@@ -7,6 +7,7 @@ import {
   best,
   compare,
   horizons,
+  scopes,
   pair,
   readSettings,
   scenarios,
@@ -17,6 +18,7 @@ import {
 } from './experiment'
 import { Guide, Notes } from './guide'
 import { Results, type Update } from './results'
+import metadata from '../experiment/models.json' with { type: 'json' }
 import './style.css'
 
 function Controls({ settings, update }: { settings: Settings; update: Update }) {
@@ -67,14 +69,14 @@ function Controls({ settings, update }: { settings: Settings; update: Update }) 
 }
 
 function Laboratory({ data, settings, update }: { data: Data; settings: Settings; update: Update }) {
-  const { lang, scenario, seed, horizon } = settings
+  const { lang, scenario, seed, horizon, scope } = settings
   const c = copy[lang]
   const run = data[scenario][seed - 1]
   const groups = useMemo(
-    () => new Map(scenarios.map((id) => [id, compare(data[id], horizon)])),
-    [data, horizon],
+    () => new Map(scenarios.map((id) => [id, compare(data[id], horizon, scope)])),
+    [data, horizon, scope],
   )
-  const winner = best(groups.get(scenario)!.scores[seed - 1][settings.target])
+  const winner = best(groups.get(scenario)!.scores[seed - 1][settings.target], scope)
   return (
     <>
       <header>
@@ -87,6 +89,21 @@ function Laboratory({ data, settings, update }: { data: Data; settings: Settings
         <Guide run={run} settings={settings} />
       </header>
       <Controls settings={settings} update={update} />
+      <div className="scope" role="group" aria-label={c.scope}>
+        <div className="segment">
+          {scopes.map((id) => (
+            <button
+              key={id}
+              data-scope={id}
+              aria-pressed={id === scope}
+              onClick={() => update({ scope: id })}
+            >
+              {c[id]}
+            </button>
+          ))}
+        </div>
+        <p>{c.scopeNote[scope]}</p>
+      </div>
       <Chart run={run} settings={settings} winner={winner} />
       <div className="context">
         <p>{c.explanation[scenario]}</p>
@@ -114,14 +131,18 @@ function Laboratory({ data, settings, update }: { data: Data; settings: Settings
 }
 
 async function loadExperiment() {
-  const [traces, preds] = await Promise.all(
-    ['traces', 'predictions'].map(async (key) => {
-      const response = await fetch(import.meta.env.BASE_URL + 'p101/' + key + '.json')
-      if (!response.ok) throw Error(key)
-      return response.json()
-    }),
-  )
-  return pair(traces, preds)
+  async function read(file: string) {
+    const response = await fetch(import.meta.env.BASE_URL + 'p101/' + file)
+    if (!response.ok) throw Error(file)
+    return response.json()
+  }
+  const [traces, chronos, timesfm, moirai] = await Promise.all([
+    read('traces.json'),
+    read(metadata.chronos.file),
+    read(metadata.timesfm.file),
+    read(metadata.moirai.file),
+  ])
+  return pair(traces, chronos, timesfm, moirai)
 }
 
 function App() {

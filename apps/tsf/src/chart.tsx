@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
-import { methods, type Method, type Run, type Settings } from './experiment'
+import { included, methods as allMethods, type Method, type Run, type Settings } from './experiment'
 import { copy, number } from './copy'
 
 const roles = {
   past: { color: '#f8f9f6', dash: '' },
   target: { color: '#c8ff36', dash: '' },
-  last: { color: '#ffa963', dash: '1 5' },
+  last: { color: '#ff9366', dash: '1 5' },
   chronos: { color: '#55e4ed', dash: '' },
+  timesfm: { color: '#ff88b7', dash: '10 3 2 3' },
+  moirai: { color: '#ffda63', dash: '4 3' },
   twin: { color: '#c5a0ff', dash: '7 5' },
 }
 
@@ -24,7 +26,7 @@ export function Key({ name }: { name: keyof typeof roles }) {
 // Scale to the entire run, including both targets, so switching the target or
 // hiding an overlapping line never moves an unchanged forecast.
 function axis(run: Run) {
-  const values = [...run.past, ...run.process, ...run.sensor, ...run.chronos, ...run.twin]
+  const values = [...run.past, ...run.process, ...run.sensor, ...allMethods.flatMap((m) => run[m])]
   const min = Math.min(...values)
   const max = Math.max(...values)
   const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5].find((n) => (max - min) / n <= 7) ?? 10
@@ -39,8 +41,9 @@ function axis(run: Run) {
 }
 
 type Props = { run: Run; winner: Method; settings: Settings }
-export function Chart({ run, winner, settings: { lang, target, horizon } }: Props) {
+export function Chart({ run, winner, settings: { lang, target, horizon, scope } }: Props) {
   const c = copy[lang]
+  const methods = included[scope]
   const [hidden, hide] = useState<Method[]>([])
   const [time, seek] = useState(40)
   const [playing, play] = useState(false)
@@ -115,10 +118,13 @@ export function Chart({ run, winner, settings: { lang, target, horizon } }: Prop
     : ([[c.past, run.past[time]]] as const)
   const spoken = readout.map(([key, v]) => key + ' ' + number(lang, v, 3) + ' m³/h').join(', ')
   return (
-    <section className="panel visual" aria-labelledby="plot-heading">
+    <section className="panel visual" id="forecast" tabIndex={-1} aria-labelledby="plot-heading">
       <div className="plot-head">
         <h2 id="plot-heading">
-          {c.flow} <span>(m³/h)</span>
+          {c.flow}{' '}
+          <span>
+            (m³/h) · {c.run} {run.seed}
+          </span>
         </h2>
         <span className="compact-result">
           {c.best} · {horizon} s <b>{c[winner]}</b>
@@ -135,12 +141,13 @@ export function Chart({ run, winner, settings: { lang, target, horizon } }: Prop
           {methods.map((m) => (
             <button
               key={m}
+              data-line={m}
               aria-pressed={!hidden.includes(m)}
               onClick={() => hide(hidden.includes(m) ? hidden.filter((a) => a !== m) : [...hidden, m])}
             >
               <Key name={m} />
               {c[m]}
-              {m === 'chronos' && ' P50'}
+              {included.models.includes(m) && ' P50'}
             </button>
           ))}
         </div>
@@ -149,7 +156,9 @@ export function Chart({ run, winner, settings: { lang, target, horizon } }: Prop
         ref={ref}
         className="plot"
         role="img"
-        aria-label={c.chart + ' · ' + c[target]}
+        aria-label={[c.chart, c[target], ...methods.filter((m) => !hidden.includes(m)).map((m) => c[m])].join(
+          ' · ',
+        )}
         aria-describedby="chart-description"
         width="100%"
         height={bottom + 42}
