@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { ChevronDown, Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react'
-import { evaluate, policies, simulate, type Log } from './engine'
+import { evaluate, referenceLogs, type Log, type ReplayPosition } from './engine'
 import { day, eventText, shiftLabel, type Translate } from './copy'
 
 type Props = { t: Translate; log: Log }
@@ -27,17 +27,31 @@ export function Timeline({ log, t }: Props) {
   )
 }
 
-function Replay({ log, t }: Props) {
-  const [index, setIndex] = useState(0)
+function Replay({ log, t, index, setIndex }: Props & { index: number; setIndex: (index: number) => void }) {
   const [playing, setPlaying] = useState(false)
   const event = log[index]
   const final = log.length - 1
+  const tick = useEffectEvent(() => {
+    if (!playing || index >= final || document.hidden) return
+    if (index + 1 === final) setPlaying(false)
+    setIndex(index + 1)
+  })
+  useEffect(() => {
+    // A mobile browser can freeze the tab and later restore it without reloading.
+    const pause = () => setPlaying(false)
+    const onVisibility = () => {
+      if (document.hidden) pause()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', pause)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', pause)
+    }
+  }, [])
   useEffect(() => {
     if (!playing) return
-    const handle = window.setTimeout(() => {
-      if (index + 1 === final) setPlaying(false)
-      setIndex(index + 1)
-    }, 3400)
+    const handle = window.setTimeout(() => tick(), 3400)
     return () => window.clearTimeout(handle)
   }, [index, playing, final])
   function seek(position: number) {
@@ -99,13 +113,20 @@ function Replay({ log, t }: Props) {
   )
 }
 
-const reuse = simulate(policies.reuse)
-const check = simulate(policies.check)
-export function Results({ log, t, reset }: Props & { reset: () => void }) {
-  const [trace, setTrace] = useState(0)
-  const logs = [log, reuse, check]
+type ResultsProps = Props & {
+  reset: () => void
+  position?: ReplayPosition
+  onPosition: (position: ReplayPosition) => void
+}
+export function Results({ log, t, reset, position, onPosition }: ResultsProps) {
+  const { trace, index } = position ?? { trace: 0, index: 0 }
+  const logs = [log, ...referenceLogs]
   const scores = logs.map(evaluate)
-  const names = [t('Senin denemen', 'Your run'), t('Doğrudan kullan', 'Reuse'), t('Yeniden doğrula', 'Recheck')]
+  const names = [
+    t('Senin denemen', 'Your run'),
+    t('Doğrudan kullan', 'Reuse'),
+    t('Yeniden doğrula', 'Recheck'),
+  ]
   const labels: Record<keyof ReturnType<typeof evaluate>, string> = {
     stale: t('Eski kanıt kullanımı', 'Stale evidence used'),
     duplicates: t('Mükerrer iş', 'Duplicate work'),
@@ -190,7 +211,10 @@ export function Results({ log, t, reset }: Props & { reset: () => void }) {
       <div className="pick">
         <label>
           {t('İncelenecek kayıt', 'Log to inspect')}
-          <select value={trace} onChange={(e) => setTrace(Number(e.currentTarget.value))}>
+          <select
+            value={trace}
+            onChange={(e) => onPosition({ trace: Number(e.currentTarget.value), index: 0 })}
+          >
             {names.map((name, i) => (
               <option value={i} key={i}>
                 {name}
@@ -199,7 +223,13 @@ export function Results({ log, t, reset }: Props & { reset: () => void }) {
           </select>
         </label>
       </div>
-      <Replay key={trace} log={logs[trace]} t={t} />
+      <Replay
+        key={trace}
+        log={logs[trace]}
+        t={t}
+        index={index}
+        setIndex={(next) => onPosition({ trace, index: next })}
+      />
       <Timeline log={logs[trace]} t={t} />
     </>
   )

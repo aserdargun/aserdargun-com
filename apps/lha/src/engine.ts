@@ -107,6 +107,9 @@ export function evaluate(log: Log) {
 }
 
 export type Session = { choices: Choice[]; draft: Choice | null; paused: boolean }
+export type ReplayPosition = { trace: number; index: number }
+export type SavedRun = Session & { replay?: ReplayPosition }
+export const referenceLogs = [simulate(policies.reuse), simulate(policies.check)]
 export const initial: Session = { choices: [], draft: 'record', paused: false }
 export const storageKey = 'lha:unit2:v1'
 export function validSession(value: unknown): value is Session {
@@ -120,6 +123,24 @@ export function validSession(value: unknown): value is Session {
       ? draft === null && !paused
       : draft !== null && valid(draft, choices.length))
   )
+}
+
+// A missing or obsolete replay position must not invalidate the decisions.
+export function restoreRun(value: unknown): SavedRun | null {
+  if (!validSession(value)) return null
+  const { choices, draft, paused } = value
+  const run: SavedRun = { choices, draft, paused }
+  if (choices.length === steps.length && 'replay' in value) {
+    const replay = value.replay as Partial<ReplayPosition> | null
+    const { trace, index } = replay ?? {}
+    if (typeof trace === 'number' && Number.isInteger(trace) && trace >= 0 && trace <= referenceLogs.length) {
+      const log = trace === 0 ? simulate(choices) : referenceLogs[trace - 1]
+      if (typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < log.length) {
+        run.replay = { trace, index }
+      }
+    }
+  }
+  return run
 }
 
 export function advance(session: Session): Session {

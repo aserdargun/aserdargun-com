@@ -1,7 +1,16 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play } from 'lucide-react'
-import { advance, initial, simulate, steps, storageKey, validSession, type Session } from './engine'
+import {
+  advance,
+  initial,
+  simulate,
+  steps,
+  storageKey,
+  restoreRun,
+  type SavedRun,
+  type Session,
+} from './engine'
 import { intro, options, prompts, shiftLabel, title, translator, type Lang, type Translate } from './copy'
 import { Evidence, Shifts } from './Evidence'
 import { Results, Timeline } from './Results'
@@ -11,8 +20,8 @@ function readSession() {
   try {
     const raw = window.localStorage.getItem(storageKey)
     if (raw === null) return { session: initial, warning: '' }
-    const restored: unknown = JSON.parse(raw)
-    if (validSession(restored)) return { session: restored, warning: '' }
+    const restored = restoreRun(JSON.parse(raw))
+    if (restored) return { session: restored, warning: '' }
   } catch (error) {
     if (!(error instanceof SyntaxError)) return { session: initial, warning: 'temporary' }
   }
@@ -54,8 +63,8 @@ function Guide({ lang, t }: { lang: Lang; t: Translate }) {
         </p>
         <p>
           {t(
-            'Son deneme bu tarayıcıda saklanır. Yeni deneme öncekinin yerini alır. Bağlantılar bağımsız derslere gider. Deney verisi aktarılmaz.',
-            'This browser saves the last run. A new run replaces it. Links lead to independent lessons. No experiment data is shared.',
+            'Bu tarayıcı son denemeyi, seçtiğin kaydı ve incelediğin olayı saklar. Tekrar oynatma dönüşte duraklatılmış olur. Yeni deneme öncekinin yerini alır. Bağlantılar bağımsız derslere gider. Deney verisi aktarılmaz.',
+            'This browser saves the last run, selected log and current event. Replay stays paused when you return. A new run replaces the previous one. Links lead to independent lessons. No experiment data is shared.',
           )}
         </p>
         <a href="https://github.com/aserdargun/aserdargun-com/tree/main/apps/lha">
@@ -81,8 +90,10 @@ function Guide({ lang, t }: { lang: Lang; t: Translate }) {
 
 const saved = readSession()
 function App() {
-  const [lang, setLang] = useState<Lang>(new URL(location.href).searchParams.get('lang') === 'en' ? 'en' : 'tr')
-  const [session, setSession] = useState<Session>(saved.session)
+  const [lang, setLang] = useState<Lang>(
+    new URL(location.href).searchParams.get('lang') === 'en' ? 'en' : 'tr',
+  )
+  const [session, setSession] = useState<SavedRun>(saved.session)
   const [warning, setWarning] = useState(saved.warning)
   const heading = useRef<HTMLHeadingElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -106,7 +117,7 @@ function App() {
     else if (target && target.getBoundingClientRect().top < 0) target.scrollIntoView({ block: 'start' })
     focus.current = null
   }, [session])
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(session))
     } catch {
@@ -255,7 +266,13 @@ function App() {
               <Timeline t={t} log={log} />
             </>
           ) : (
-            <Results log={log} t={t} reset={() => move(initial, 'header')} />
+            <Results
+              log={log}
+              t={t}
+              reset={() => move(initial, 'header')}
+              position={session.replay}
+              onPosition={(replay) => setSession((current) => ({ ...current, replay }))}
+            />
           )}
         </div>
         <Guide t={t} lang={lang} />

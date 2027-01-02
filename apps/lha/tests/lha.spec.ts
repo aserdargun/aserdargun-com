@@ -183,3 +183,69 @@ test('blocked storage preserves the live session, including a fallback restart a
   await expect(page.locator('[data-event=lost]')).toBeVisible()
   await expect(page.locator('[data-event=fallback]')).toHaveCount(0)
 })
+
+for (const lang of ['tr', 'en'] as const) {
+  test.describe('touch handover · ' + lang, () => {
+    test.use({ viewport: { width: 390, height: 764 }, isMobile: true, hasTouch: true })
+    test('resume a paused decision and a comparison event after closing the tab', async ({ context }) => {
+      const other = lang === 'tr' ? 'en' : 'tr'
+      for (const [width, height] of [
+        [390, 764],
+        [820, 1100],
+      ]) {
+        const open = async (language: string) => {
+          const tab = await context.newPage()
+          await tab.setViewportSize({ width, height })
+          await tab.goto('./?lang=' + language)
+          await expect(tab.locator('html')).toHaveAttribute('lang', language)
+          return tab
+        }
+        const first = await open(lang)
+        await expect(first.locator('[data-step=memory]')).toBeVisible()
+        await first.locator('button[type=submit]').tap()
+        await first.locator('button[type=submit]').tap()
+        await radio(first, 'repeat').tap()
+        await first.locator('.pause').tap()
+        await expect(first.locator('[data-step=paused]')).toBeVisible()
+        await first.close()
+
+        const second = await open(other)
+        await second.locator('.task .primary').tap()
+        await expect(radio(second, 'repeat')).toBeChecked()
+        await expect(second.locator('.ledger')).toContainText('P-8 v3')
+        for (const id of ['restore', 'registry', 'cached', 'measure']) {
+          await radio(second, id).tap()
+          await second.locator('button[type=submit]').tap()
+        }
+        await expect(second.locator('[data-result=resumed] td')).toHaveText(['1', '0', '1'])
+        await expect(second.locator('[data-result=stale] td')).toHaveText(['1', '2', '0'])
+        await second.locator('.pick select').selectOption('1')
+        await second.locator('.transport button').nth(2).tap()
+        await second.locator('.transport button').nth(2).tap()
+        await expect(second.getByRole('slider')).toHaveValue('2')
+        await second.close()
+
+        const third = await open(lang)
+        await expect(third.locator('.pick select')).toHaveValue('1')
+        await expect(third.getByRole('slider')).toHaveValue('2')
+        await expect(third.locator('.replay p')).toContainText(lang === 'tr' ? 'özet' : 'high vibration')
+        await expect(third.locator('.transport button').nth(1)).toHaveText(lang === 'tr' ? 'Oynat' : 'Play')
+        await expect(third.locator('[data-event=register]')).toHaveCount(2)
+        await expect(third.locator('[data-result=additional] td')).toHaveText(['1', '0', '0'])
+        const play = third.locator('.transport button').nth(1)
+        await play.tap()
+        await expect(play).toHaveText(lang === 'tr' ? 'Durdur' : 'Pause')
+        await third.evaluate(() =>
+          window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })),
+        )
+        await expect(play).toHaveText(lang === 'tr' ? 'Oynat' : 'Play')
+        await expect(third.getByRole('slider')).toHaveValue('2')
+        await third.setViewportSize({ width: height, height: width })
+        await widthCheck(third)
+        await third.locator('.comparison .primary').tap()
+        await expect(third.locator('[data-step=memory]')).toBeVisible()
+        await third.close()
+      }
+    })
+  })
+}

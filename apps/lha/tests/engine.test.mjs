@@ -1,6 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { steps, initial, advance, simulate, policies, evaluate, validSession } from '../src/engine.ts'
+import {
+  steps,
+  initial,
+  advance,
+  simulate,
+  policies,
+  evaluate,
+  restoreRun,
+  validSession,
+} from '../src/engine.ts'
 
 test('reference runs see the same plant events but have different consequences', () => {
   const direct = simulate(policies.reuse)
@@ -67,7 +76,10 @@ test('all choice sequences retain the correct task, duplicate, evidence and esca
       Number(resume === 'repeat' || (resume === 'restore' && checkpoint === 'status')),
     )
     assert.equal(result.lost, Number(memory === 'brief' || resume === 'skip'))
-    assert.equal(result.resumed, Number(memory === 'record' && checkpoint === 'ledger' && resume === 'restore'))
+    assert.equal(
+      result.resumed,
+      Number(memory === 'record' && checkpoint === 'ledger' && resume === 'restore'),
+    )
     assert.equal(result.stale, Number(identity === 'note') + Number(procedure === 'cached'))
     assert.equal(result.verified + result.stale, 2)
     assert.equal(result.human, Number(decision === 'review'))
@@ -106,4 +118,27 @@ test('invalid, out of order and outdated saved states cannot enter the experimen
     { ...initial, choices: [...policies.check, 'skip'], draft: null },
   ])
     assert.equal(validSession(value), false)
+})
+
+test('restore the selected log and event, keeping old runs and ignoring damaged replay data', () => {
+  const done = { choices: [...policies.check], draft: null, paused: false }
+  assert.deepEqual(restoreRun(done), done)
+  assert.equal(restoreRun({ ...done, choices: ['invalid'] }), null)
+  assert.deepEqual(restoreRun({ ...initial, replay: { trace: 1, index: 1 } }), initial)
+  for (const [trace, choices] of [done.choices, policies.reuse, policies.check].entries()) {
+    const last = simulate(choices).length - 1
+    const saved = { ...done, replay: { trace, index: last } }
+    assert.deepEqual(restoreRun(saved), saved)
+    assert.deepEqual(restoreRun({ ...done, replay: { trace, index: last + 1 } }), done)
+  }
+  for (const replay of [
+    null,
+    2,
+    { trace: 4, index: 0 },
+    { trace: 1.5, index: 0 },
+    { trace: 0, index: -1 },
+    { trace: 0, index: '2' },
+  ]) {
+    assert.deepEqual(restoreRun({ ...done, replay }), done)
+  }
 })

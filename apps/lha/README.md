@@ -23,7 +23,8 @@ direct reuse and revalidation on the same events. Replay any of the three logs.
   A successful resume requires the original task and a checkpoint that avoids repeating B24.
   Applying an old calibration and applying a superseded procedure count separately.
 - The browser saves the decision sequence, current selection and pause state under `lha:unit2:v1` in localStorage.
-  A new run replaces it. The replay cursor is transient. If storage is unavailable, the session lasts until reload.
+  The selected comparison log and event also survive closing the tab. Playback resumes only when requested.
+  A new run replaces the saved decisions and replay position. If storage is unavailable, the session lasts until reload.
   TR/EN switches preserve the current run and replay without a reload.
 - HNS, ARL, MEM, DPL and EVL are independent learning links. No state is sent to them.
 
