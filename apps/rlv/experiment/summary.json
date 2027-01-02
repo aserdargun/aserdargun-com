@@ -1,0 +1,100 @@
+{
+  "bias": {
+    "mae": {
+      "sensor": {
+        "last": 0.12158957946124016,
+        "chronos": 2.038481270040496,
+        "twin": 6.0002097110289965
+      },
+      "process": {
+        "last": 5.9943930631170055,
+        "chronos": 3.9661912841796805,
+        "twin": 0.00012423221290031587
+      }
+    },
+    "wins": {
+      "sensor": {
+        "last": 100
+      },
+      "process": {
+        "twin": 100
+      }
+    },
+    "changed_best": 100
+  },
+  "resistance": {
+    "mae": {
+      "sensor": {
+        "last": 1.2754743176547938,
+        "chronos": 1.528323648471553,
+        "twin": 8.203142266844797
+      },
+      "process": {
+        "last": 1.2752703338812,
+        "chronos": 1.5238788112641313,
+        "twin": 8.202938283071202
+      }
+    },
+    "wins": {
+      "sensor": {
+        "last": 50,
+        "chronos": 50
+      },
+      "process": {
+        "last": 50,
+        "chronos": 50
+      }
+    },
+    "changed_best": 0
+  },
+  "mismatch": {
+    "mae": {
+      "sensor": {
+        "last": 0.6287849553471072,
+        "chronos": 1.3082011346845392,
+        "twin": 4.024217344992852
+      },
+      "process": {
+        "last": 0.6285726117770501,
+        "chronos": 1.3050526859816762,
+        "twin": 4.024013361219258
+      }
+    },
+    "wins": {
+      "sensor": {
+        "last": 92,
+        "chronos": 8
+      },
+      "process": {
+        "last": 93,
+        "chronos": 7
+      }
+    },
+    "changed_best": 1
+  },
+  "nominal": {
+    "mae": {
+      "sensor": {
+        "last": 0.12158957946124016,
+        "chronos": 0.09510972251825159,
+        "twin": 0.0901537205877987
+      },
+      "process": {
+        "last": 0.08912291692793353,
+        "chronos": 0.028019998550414017,
+        "twin": 0.00012423221290031587
+      }
+    },
+    "wins": {
+      "sensor": {
+        "twin": 78,
+        "last": 8,
+        "chronos": 14
+      },
+      "process": {
+        "twin": 100
+      }
+    },
+    "changed_best": 22
+  }
+}
