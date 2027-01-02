@@ -21,6 +21,9 @@ async function checkScreen(page, { code, languages }, locale) {
   await expect(bar).toHaveAttribute("lang", locale);
   await expect(bar.locator(".home")).toHaveAttribute("href", locale === "tr" ? "/tr/" : "/");
   await expect(bar.locator("[hreflang=" + locale + "]")).toHaveAttribute("aria-current", "true");
+  // Voice commands can refer to the visible abbreviation in either language.
+  await expect(bar.locator("[hreflang=tr]")).toHaveAccessibleName(/^TR\b.+/);
+  await expect(bar.locator("[hreflang=en]")).toHaveAccessibleName(/^EN\b.+/);
   await expect(bar.locator(".identity img")).toHaveAttribute("src", "/icons/apps/" + code + ".svg");
   // Hydration can add a second favicon via rel="shortcut icon".
   await expect(page.locator('link[rel~="icon"]')).toHaveCount(1);

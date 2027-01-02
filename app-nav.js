@@ -148,7 +148,7 @@ function setup(code) {
     opener.setAttribute("aria-label", apps);
     find(".locale").setAttribute("aria-label", label);
     for (const link of root.querySelectorAll("[hreflang]")) {
-      link.setAttribute("aria-label", link.lang === "tr" ? tr : en);
+      link.setAttribute("aria-label", link.textContent + " · " + (link.lang === "tr" ? tr : en));
       // WFM translates entity slugs as well as the locale prefix.
       const counterpart = code === "wfm" && document.querySelector('a.locale-switch[lang="' + link.lang + '"]');
       if (counterpart) {
