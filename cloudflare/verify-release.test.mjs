@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { catalogPages } from "../tools/portfolio/catalog.mjs";
 import { buildCodes, repository, site } from "../tools/portfolio/config.mjs";
 import { checkCurrent, forOrigin, mirror, requireRelease, retry } from "./verify-release.mjs";
 
@@ -26,15 +27,20 @@ test("the mirror must answer independently, including redirects", async () => {
 
 test("unchanged weekly input only skips publishing when both live copies match", async () => {
   const feed = readFileSync(new URL("../weekly-data.json", import.meta.url));
-  const source = (other, bytes = feed) => async url => {
+  const source = (other, bytes = feed, stale) => async url => {
     const isCopy = url.startsWith(mirror + "/");
-    const payload = url.endsWith("/weekly-data.json") ? (isCopy ? bytes : feed)
+    const file = catalogPages.find(([route]) => new URL(url).pathname === route)?.[1];
+    const payload = file ? (isCopy && file === stale ? "outdated" : readFileSync(new URL("../" + file, import.meta.url)))
+      : url.endsWith("/weekly-data.json") ? (isCopy ? bytes : feed)
       : JSON.stringify(isCopy ? other : release);
     const response = new Response(payload);
     Object.defineProperty(response, "url", { value: url });
     return response;
   };
   await checkCurrent(commit, source(release));
+  for (const [,file] of catalogPages) {
+    await assert.rejects(checkCurrent(commit, source(release, feed, file)), /Different live bytes/);
+  }
   await assert.rejects(checkCurrent(commit, source({...release, runId: "319"})), /diverged/);
   await assert.rejects(checkCurrent(commit, source(release, Buffer.from("{}"))), /Different live bytes/);
   await assert.rejects(checkCurrent("2".repeat(40), source(release)), /production run/);

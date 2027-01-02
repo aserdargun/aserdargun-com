@@ -49,6 +49,7 @@ test("the portfolio registry is a deterministic public projection of application
   assert.equal(typeof registryModule.buildPortfolioRegistry, "function");
 
   const data = await readData();
+  const ctx = data.applications.find(app => app.code === "ctx");
   const registry = registryModule.buildPortfolioRegistry({
     applications: data.applications,
     generatedAt: "2026-09-04",
@@ -73,12 +74,9 @@ test("the portfolio registry is a deterministic public projection of application
       productionUrl: "https://aserdargun.com/ctx/",
       repositoryUrl: "https://github.com/aserdargun/aserdargun-com/tree/main/apps/ctx",
       researchCutoff: "2026-10-22",
-      // Verification and deployment renewed by `npm run verify:applications`;
-      // deployment confirmed by the CTX workflow and the live release marker,
-      // with the served robots.txt and sitemap.xml verified in the bundle.
-      lastVerified: "2026-12-29",
-      lastReleased: "2026-12-29",
-      releaseSha: "f0aa9503f0b84a77563f3784db3067de963f607e",
+      lastVerified: ctx.lastVerified,
+      lastReleased: ctx.lastReleased,
+      releaseSha: ctx.releaseSha,
       // Counted from the live ctx workspace: content/sources.json and content/claims.json.
       sourceCount: 16,
       claimCount: 19,
@@ -213,6 +211,7 @@ test("homepage and application map cover the registered catalog", async () => {
 });
 
 test("companion learning apps connect to their research parents across both locales", async () => {
+  const registry = JSON.parse(await readFile(path.join(rootDir, "portfolio.json"), "utf8"));
   const data = await readData();
   const { renderPracticeLabs } = await import("./render-living-system.mjs");
   const { renderLearningDiagram } = await import("./learning-diagram.mjs");
@@ -226,18 +225,9 @@ test("companion learning apps connect to their research parents across both loca
     assert.equal(app.portfolioLayer, layer);
     assert.equal(app.systemRole, "lab");
     assert.equal(app.researchCutoff, undefined, "educational applications do not imply a research cutoff");
-    // Each date comes from a confirmed deployment. For the shared portal use
-    // the application's source SHA in the live manifest, which can differ
-    // from the workflow head. WML was verified in Azure run 52715566026.
-    const confirmedDeployments = {
-      gex: ["2026-12-29", "dc9b3d49eb52eded94c06238aab9659b600f2e5b"],
-      wml: ["2026-12-30", "7864366468ccf12e411130cc95b8db5e0d240449"],
-      hex: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
-      pdt: ["2026-12-29", "df49c0118104ea1674552dea26e2a4c0c8883406"],
-    };
-    const [releasedOn, releaseSha] = confirmedDeployments[code];
-    assert.equal(app.lastReleased, releasedOn, "only a confirmed deployment run establishes a release date");
-    assert.equal(app.releaseSha, releaseSha, "the release SHA must match the deployed commit");
+    const record = registry.applications.find(row => row.code === code);
+    assert.equal(record.lastReleased, app.lastReleased);
+    assert.equal(record.releaseSha, app.releaseSha);
     for (const locale of ["en", "tr"]) {
       const cards = renderPracticeLabs({ locale, data });
       assert.ok(cards.includes(`data-practice-lab="${code}" data-learning-parent="${parentCode}"`));
@@ -292,9 +282,9 @@ test("DTR is registered once under ITL across the registry, catalog and learning
   assert.equal(app.portfolioLayer, "physical-ai");
   assert.deepEqual(app.languages, ["tr", "en"]);
   assert.equal(app.researchCutoff, undefined, "a source review is not a research cutoff");
-  assert.equal(app.lastVerified, "2026-12-29");
-  assert.equal(app.lastReleased, "2026-12-29");
-  assert.equal(app.releaseSha, "15502615544dcb50fd3220a2888cd98748854af5");
+  assert.match(app.lastVerified, /^\d{4}-\d\d-\d\d$/);
+  assert.match(app.lastReleased, /^\d{4}-\d\d-\d\d$/);
+  assert.match(app.releaseSha, /^[a-f0-9]{40}$/);
   assert.match(app.summary.en, /synthetic.*human approval.*no LLM, field telemetry or machine commands/s);
   const focus = JSON.parse(await readFile(path.join(rootDir, "data/system-focus.json"), "utf8"));
   assert.equal(focus.additionalApplications.some(({ code }) => code === "dtr"), false);
@@ -305,6 +295,7 @@ test("DTR is registered once under ITL across the registry, catalog and learning
     const map = await readFile(path.join(rootDir, prefix, "applications/index.html"), "utf8");
     const row = map.match(/<tr[^>]*data-app-code="dtr"[^>]*>[\s\S]*?<\/tr>/)?.[0] ?? "";
     assert.match(row, /data-app-parent="itl"/);
+    assert.ok(row.includes(app.lastReleased) && row.includes(app.releaseSha.slice(0, 8)));
     assert.ok(row.includes(app.summary[locale]));
     const journey = await readFile(path.join(rootDir, prefix, "journey/index.html"), "utf8");
     assert.match(journey, /data-practice-lab="dtr" data-learning-parent="itl"/);

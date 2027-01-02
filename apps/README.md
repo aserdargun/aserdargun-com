@@ -127,4 +127,8 @@ Each built app has a `/<code>/portfolio-deployment.json` with the latest source
 commit affecting its directory, a file inventory digest and an entry page hash.
 The portal's `/portfolio-release.json` binds these records to one Actions run.
 JPA retains its separate `/jpa/release.json` snapshot marker.
-Run `npm run verify:applications` from the repository root after a release.
+The [portal workflow](../.github/workflows/azure-static-web-apps-red-tree-06630f303.yml)
+updates release records automatically before upload and checks every published
+revision and entry page on Azure and Cloudflare. To reproduce the catalog from
+committed sources, run `npm run sync:catalog` in a full checkout. Run
+`npm run verify:applications` from the repository root for an independent live audit.

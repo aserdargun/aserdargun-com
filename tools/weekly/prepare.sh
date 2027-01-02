@@ -40,6 +40,8 @@ for code in cld lcl aia; do
   fi
 done
 python tools/weekly/catalog.py "${apps[@]}"
+# Keep the candidate commit identical to the subsequent portal dispatch.
+node tools/sync-catalog.mjs
 npm run generate:site
 npm run check:generated
 npm run verify:pins

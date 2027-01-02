@@ -1,6 +1,7 @@
 import { cpSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { publicFiles } from "../public-files.mjs";
+import { checkPackage } from "./catalog.mjs";
 import { checkLinks } from "./check-links.mjs";
 import { sha256, verifyArtifact } from "./artifact.mjs";
 import { buildCodes, repository } from "./config.mjs";
@@ -91,6 +92,7 @@ export async function compose({ root, revision, commit, runId = "local", codes =
     const configText = JSON.stringify(config);
     write(path.join(output, "staticwebapp.config.json"), configText);
     const release = { repository, commit, runId, apps };
+    if (portal.includes("portfolio.json") || codes.length === buildCodes.length) checkPackage(output, release);
     write(path.join(output, "portfolio-release.json"), JSON.stringify(release, null, 2) + "\n");
 
     const exported = files(output);

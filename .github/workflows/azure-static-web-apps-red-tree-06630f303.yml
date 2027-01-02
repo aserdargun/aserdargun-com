@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths-ignore: ['apps/ctm/**', 'cloudflare/README.md', 'tools/legacy-redirect.mjs', '.github/workflows/legacy-addresses.yml', '.gitignore', 'README.md']
   workflow_dispatch:
+    inputs:
+      catalog_commit:
+        description: Expected catalog commit for an automatic deployment
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -53,6 +58,10 @@ jobs:
     needs: build_apps
     runs-on: ubuntu-latest
     name: Validate and deploy production site
+    outputs:
+      changed: ${{ steps.catalog.outputs.changed }}
+      tree: ${{ steps.catalog.outputs.tree }}
+      day: ${{ steps.catalog.outputs.day }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,6 +77,22 @@ jobs:
 
       - name: Install locked dependencies
         run: npm ci
+
+      - name: Match release records to the application sources
+        id: catalog
+        env:
+          CATALOG_COMMIT: ${{ inputs.catalog_commit }}
+        run: |
+          day=$(date -u +%F)
+          tree=$(bash tools/catalog-candidate.sh "$day")
+          changed=false
+          if [[ "$tree" != "$(git rev-parse HEAD^{tree})" ]]; then changed=true; fi
+          if [[ -n "$CATALOG_COMMIT" && ( "$CATALOG_COMMIT" != "$GITHUB_SHA" || "$changed" == true ) ]]; then
+            echo "::error::Catalog dispatch no longer matches the tested commit"
+            exit 1
+          fi
+          printf 'changed=%s\ntree=%s\nday=%s\n' "$changed" "$tree" "$day" >> "$GITHUB_OUTPUT"
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run repository validation
         run: npm test
@@ -89,7 +114,7 @@ jobs:
           cd apps/agr
           node scripts/sync-api-contract.mjs
       - name: Upload verified static site
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.catalog.outputs.changed == 'false'
         id: builddeploy
         uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch head 2024-09-11
         with:
@@ -101,10 +126,38 @@ jobs:
           output_location: ""
           skip_app_build: true
 
+  record_catalog:
+    name: Record the validated catalog and queue its deployment
+    needs: build_and_deploy_job
+    if: github.repository == 'aserdargun/aserdargun-com' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build_and_deploy_job.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: .nvmrc
+      - name: Recreate the validated tree without downloading artifacts
+        env:
+          CATALOG_DAY: ${{ needs.build_and_deploy_job.outputs.day }}
+        run: bash tools/catalog-candidate.sh "$CATALOG_DAY"
+      - name: Commit only the tested tree on the original main head
+        env:
+          CATALOG_TREE: ${{ needs.build_and_deploy_job.outputs.tree }}
+          CATALOG_COMMIT: ${{ inputs.catalog_commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/publish-catalog.sh
+
   deploy_cloudflare:
     name: Publish and verify Cloudflare mirror
     needs: build_and_deploy_job
-    if: github.repository == 'aserdargun/aserdargun-com' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'aserdargun/aserdargun-com' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build_and_deploy_job.outputs.changed == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
@@ -144,6 +197,15 @@ jobs:
         run: |
           node cloudflare/verify-release.mjs cloudflare
           echo "Azure and [Cloudflare](https://aserdargun-com.aserdargun.workers.dev/) verified for $GITHUB_SHA (run $GITHUB_RUN_ID). Checked all application entries, both homepages, weekly data, CPU layout and a read-only archive request." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save per-application release comparisons
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: catalog-verification-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-*.json
+          if-no-files-found: warn
+          retention-days: 30
 
   verify_live_apps:
     name: Browser checks (${{ matrix.target }})
