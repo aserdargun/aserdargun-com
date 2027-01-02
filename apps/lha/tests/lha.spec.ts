@@ -124,30 +124,36 @@ for (const lang of ['tr', 'en'] as const) {
       })
     })
   }
-  test('keyboard, recovery and accessibility throughout the experiment · ' + lang, async ({ page }) => {
-    await page.addInitScript((key) => localStorage.setItem(key, '{broken'), storageKey)
-    await page.setViewportSize({ width: 320, height: 830 })
-    await page.goto('./?lang=' + lang)
-    await expect(page.getByRole('status')).toBeVisible()
-    await radio(page, 'record').focus()
-    await page.keyboard.press('ArrowDown')
-    await expect(radio(page, 'brief')).toBeChecked()
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Enter')
-    await expect(page.locator('.stage')).toBeFocused()
-    await page.locator('.back').click()
-    await expect(radio(page, 'brief')).toBeChecked()
-    for (const [i, step] of steps.entries()) {
+  test(
+    'keyboard, recovery and accessibility throughout the experiment · ' + lang,
+    async ({ page, browserName }) => {
+      await page.addInitScript((key) => localStorage.setItem(key, '{broken'), storageKey)
+      await page.setViewportSize({ width: 320, height: 830 })
+      await page.goto('./?lang=' + lang)
+      await expect(page.getByRole('status')).toBeVisible()
+      await radio(page, 'record').focus()
+      await page.keyboard.press('ArrowDown')
+      await expect(radio(page, 'brief')).toBeChecked()
+      // WebKit on macOS uses Option+Tab to include buttons in keyboard navigation.
+      const allControls = browserName === 'webkit' && process.platform === 'darwin'
+      await page.keyboard.press(allControls ? 'Alt+Tab' : 'Tab')
+      await expect(page.locator('button[type=submit]')).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(page.locator('.stage')).toBeFocused()
+      await page.locator('.back').click()
+      await expect(radio(page, 'brief')).toBeChecked()
+      for (const [i, step] of steps.entries()) {
+        await widthCheck(page)
+        await audit(page)
+        await radio(page, step.id === 'decision' ? 'measure' : policies.check[i]).check()
+        await submit(page)
+      }
+      await expect(page.locator('[data-result=additional] td')).toHaveText(['1', '0', '0'])
+      await page.locator('footer summary').click()
       await widthCheck(page)
       await audit(page)
-      await radio(page, step.id === 'decision' ? 'measure' : policies.check[i]).check()
-      await submit(page)
-    }
-    await expect(page.locator('[data-result=additional] td')).toHaveText(['1', '0', '0'])
-    await page.locator('footer summary').click()
-    await widthCheck(page)
-    await audit(page)
-  })
+    },
+  )
 }
 
 test('blocked storage preserves the live session, including a fallback restart and a changed decision', async ({
