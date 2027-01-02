@@ -92,14 +92,15 @@
   min-height: 0;
   grid-row: var(--lane);
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 41% 15% 44%;
+  /* Long labels borrow room from the fan, leaving the topic and stem in place. */
+  grid-template-columns: minmax(min-content, 41%) 1fr 44%;
   grid-template-areas: "leaves fan title";
   color: var(--tone);
 }
 .mind-left { grid-column: 1; }
 .mind-right {
   grid-column: 3;
-  grid-template-columns: 44% 15% 41%;
+  grid-template-columns: 44% 1fr minmax(min-content, 41%);
   grid-template-areas: "title fan leaves";
 }
 .mind-stem {
@@ -176,7 +177,7 @@
   letter-spacing: .005em;
   color: var(--tone);
 }
-.mind-leaf { padding-inline: 1em .12em; min-width: 0; }
+.mind-leaf { padding-inline: 1em .12em; min-width: min-content; }
 .mind-left .mind-leaf { padding-inline: .12em 1em; }
 .mind-leaf::before {
   content: "";
@@ -356,7 +357,7 @@
     position: relative;
     padding-block: 12px;
     margin-left: var(--joint);
-    grid-template-columns: 35% 15% 50%;
+    grid-template-columns: 35% 1fr minmax(min-content, 50%);
     grid-template-areas: "title fan leaves" "trail trail trail";
     grid-template-rows: 1fr auto;
   }
@@ -425,7 +426,7 @@
   .mind-root-line { display: none; }
   .mind-left {
     grid-column: 1;
-    grid-template-columns: 50% 15% 35%;
+    grid-template-columns: minmax(min-content, 50%) 1fr 35%;
     grid-template-areas: "leaves fan title" "trail trail trail";
   }
   .mind-right { grid-column: 2; }
