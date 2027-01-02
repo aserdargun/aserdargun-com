@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { lessonChecks } from '@aserdargun/lab-ui/checks'
+import { lessonChecks, switchLanguage } from '@aserdargun/lab-ui/checks'
 
 lessonChecks('dgm', 'Darwin Gödel Machine', 'Schmidhuber', ['maze', 'archive', 'selection'], 1)
 
@@ -17,7 +17,7 @@ test('replay the fifth maze, inspect a return and change the language without lo
   await page.getByRole('button', { name: 'Durdur' }).click()
   await page.getByRole('slider').fill('6')
   await expect(result).toHaveText('Geri dönüyor')
-  await page.locator('.lang select').selectOption('en')
+  await switchLanguage(page, 'en')
   await expect(result).toHaveText('Backtracking')
   await expect(page.getByRole('slider')).toHaveValue('6')
   await page.getByRole('button', { name: 'Next step' }).click()

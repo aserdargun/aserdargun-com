@@ -35,6 +35,10 @@ npm run validate
 npm run dev
 ```
 
+To test the published lesson, run
+`LAB_BASE_URL=https://aserdargun.com/dgm/ npm run test:e2e`.
+The maze test switches languages on move six using the visible control in each build.
+
 The [model tests](tests/model.test.mjs) cover legal moves, admission, sampling and
 paired runs. [Browser checks](tests/lesson.spec.ts) include narrow screens,
 language changes, route replay, the archive, the comparison and the reading list.
