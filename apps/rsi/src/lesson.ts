@@ -357,6 +357,7 @@ export function lesson(t: T): Lesson {
       ],
     ],
     related: [
+      ['/dgm/?lang=' + t('tr', 'en'), 'DGM · Darwin Gödel Machine'],
       ['/hns/' + t('tr', 'en') + '/', t('Ajan sistemi', 'Agent harness')],
       ['/evl/' + t('tr', 'en') + '/', t('Değerlendirme', 'Evaluation')],
       ['/prh/?lang=' + t('tr', 'en'), 'PRH Lab'],
