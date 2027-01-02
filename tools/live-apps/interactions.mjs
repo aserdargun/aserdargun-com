@@ -113,10 +113,12 @@ export const actions = {
     await expect(page.locator('footer a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}`);
     await page.locator('a[href="#/about"]:visible').first().click();
     await expect(page.locator(".tool-list a")).toHaveCount(16);
-    await expect(page.locator('.tool-list [href="#/language/prolog"]')).toContainText("12/12");
+    await expect(page.locator(".tool-list .badge.ok").filter({ hasText: "13/13" })).toHaveCount(16);
     await page.locator('.tool-list [href="#/language/datalog"]').click();
-    await expect(page.locator("article.snippet .badge.ok")).toHaveCount(9);
-    await expect(page.locator("article.snippet.na")).toHaveCount(4);
+    await expect(page.locator("article.snippet .badge.ok")).toHaveCount(13);
+    await expect(page.locator("article.snippet.na, article.snippet .partial")).toHaveCount(0);
+    await expect(page.locator("#s-concurrency-datalog .runrow code")).toContainText("WORKER=2");
+    await expect(page.locator("#s-concurrency-datalog .expect pre")).toContainText("total=10");
     await expect(page.locator("#s-sorting-datalog .expect pre")).toContainText("rank.csv");
     await page.locator('a[href="#/about"]:visible').first().click();
     await expect(page.locator('main a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}#ownership`);
