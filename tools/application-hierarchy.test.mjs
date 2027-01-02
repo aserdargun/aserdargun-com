@@ -328,7 +328,7 @@ const LANE_CONTENT = [
   ["DEPLOYMENT", ["lcl", "cld", "dcl"], ["deployment"]],
   ["PHYSICAL AI", ["wfm", "wml", "jpa", "prh", "swi", "ant", "bee"], ["wfm", "swi"]],
   ["INDUSTRIAL TWIN", ["itl", "pdt", "dtr", "tsf"], ["itl"]],
-  ["EMBODIED AI", ["eng", "hex"], ["eng"]],
+  ["EMBODIED AI", ["eng", "vla", "hex"], ["eng"]],
   ["LEARNING GAME", ["ilm"], []],
 ];
 const STAGE_PADDING = 22;

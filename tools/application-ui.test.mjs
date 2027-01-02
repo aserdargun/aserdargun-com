@@ -39,6 +39,7 @@ test("changing language preserves lesson routes, selections and fragments", () =
     ["tsf", "/tsf/?lang=en&seed=45&scenario=mismatch", "/tsf/?lang=tr&seed=45&scenario=mismatch"],
     ["rlv", "/rlv/?lang=en#policy", "/rlv/?lang=tr#policy"],
     ["dgm", "/dgm/?lang=en#archive", "/dgm/?lang=tr#archive"],
+    ["vla", "/vla/?lang=en#camera", "/vla/?lang=tr#camera"],
     ["lha", "/lha/?lang=en#log", "/lha/?lang=tr#log"],
     ["bld", "/bld/?lang=en#ownership", "/bld/?lang=tr#ownership"],
     ["pol", "/pol/?lang=en#/compare?langs=rust,c", "/pol/?lang=tr#/compare?langs=rust,c"],

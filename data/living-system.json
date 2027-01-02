@@ -1473,6 +1473,7 @@
       ],
       "downstreamApps": [
         "hex",
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -2102,9 +2103,11 @@
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [
-        "wfm"
+        "wfm",
+        "cvl"
       ],
       "downstreamApps": [
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -2422,6 +2425,7 @@
       ],
       "downstreamApps": [
         "tsf",
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -2436,6 +2440,79 @@
         "twins-and-deployment-choices"
       ],
       "releaseSha": "df49c0118104ea1674552dea26e2a4c0c8883406"
+    },
+    {
+      "code": "vla",
+      "parentApp": "eng",
+      "diagramLabel": {
+        "en": "Vision, language and action",
+        "tr": "Görme, dil ve eylem"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic simulation",
+        "tr": "Yayında · Sentetik simülasyon"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "VLA — Vision-Language-Action Lab",
+        "tr": "VLA — Görme, Dil ve Eylem Laboratuvarı"
+      },
+      "summary": {
+        "en": "Guide a virtual robot to read one of two P-101 pressure gauges. Hide the labels, change the camera angle and compare target selection, dial readings and extra views on the same synthetic scene.",
+        "tr": "Sanal robotla P-101’in iki manometresinden birini oku. Etiketleri gizle, kamera açısını değiştir ve aynı sentetik sahnede hedef seçimini, ibre okumasını ve ek gözlem sayısını karşılaştır."
+      },
+      "guidingQuestion": {
+        "en": "How does a robot connect what it sees, what you ask and what it can do?",
+        "tr": "Bir robot gördüğünü, söyleneni ve yapabileceği hareketleri nasıl birleştirir?"
+      },
+      "searchTerms": [
+        "vision language action",
+        "görme dil eylem",
+        "manometre",
+        "sanal robot",
+        "pressure gauge",
+        "virtual robot",
+        "P-101"
+      ],
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/vla",
+      "address": "https://aserdargun.com/vla/",
+      "updatedAt": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "sourceCount": null,
+      "claimCount": null,
+      "evidencePolicy": "deterministic-synthetic-simulation",
+      "upstreamApps": [
+        "eng",
+        "cvl",
+        "wml",
+        "pdt"
+      ],
+      "downstreamApps": [
+        "hex"
+      ],
+      "tracks": [
+        "vision-language-action",
+        "robotics",
+        "computer-vision",
+        "physical-ai"
+      ],
+      "entityIds": [
+        "entity:computer-vision"
+      ],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active",
+      "relatedMemoryIds": [
+        "learning-labs-evidence-boundary"
+      ],
+      "releaseSha": "a077324715e4ab6cb75dec9042f75297e5660096",
+      "lastReleased": "2027-01-02"
     },
     {
       "code": "hex",
@@ -2477,7 +2554,8 @@
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [
         "eng",
-        "vis"
+        "vis",
+        "vla"
       ],
       "downstreamApps": [
         "ilm"
@@ -2680,6 +2758,8 @@
         "vis"
       ],
       "downstreamApps": [
+        "wml",
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -3392,7 +3472,8 @@
         "dgm",
         "bld",
         "tsf",
-        "rlv"
+        "rlv",
+        "vla"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",

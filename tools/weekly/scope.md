@@ -45,6 +45,7 @@ Her yol ilgili `apps/<kod>/` dizininden başlar. Haftalık denetim bu tablo ile 
 | tsf | src/guide.tsx, src/experiment.ts, public/p101/traces.json, public/p101/predictions.json, experiment/summary.json | Amazon Chronos-Bolt Tiny model kartı, DTR motoru | Model kartının güncel revizyonu | Sabit P-101 izleri, medyan tahminler ve MAE sonuçları yalnızca yeniden üretimle değişir |
 | dtr | src/sources.ts | Pompa, NIST ve araştırma belgeleri | Belge farkı raporu | Dijital üçüzdeki fizik ve örnek saha sinyalleri |
 | pdt | src/modelState.ts, docs/ASSET-SPEC.md | KSB, ifm ve SKF referans varlık belgeleri | Sabit | Sunum geometrisi ve simüle edilen sinyaller |
+| vla | src/policy.ts, src/experiment.ts, src/copy.ts | Sentetik P-101 sahnesi ve kural tabanlı denetim robotu | Sabit | Görünür kanıt, talimat ve ayrı hedef ile ibre puanları |
 | hex | src/data/content.ts | MIT ve üreticilerin teknik belgeleri | Belge farkı raporu | Mekanik sınırlar ve örnek kontrol parametreleri |
 | dcl | src/ils/sources.json, src/data/candidates.ts, src/data/defaults.ts | vLLM, Azure Architecture, FinOps, Google SRE ve makaleler | vLLM sürümü, makale revizyonu | Dağıtım varsayımları, kullanıcı fiyatı ve senaryolar. CLD fiyatı otomatik kopyalanmaz |
 | vis | src/content/library.ts | Kaynak makaleler ve üniversite yayınları | DOI kayıt ilişkileri | Yöntemlerin tarihsel anlatımı |

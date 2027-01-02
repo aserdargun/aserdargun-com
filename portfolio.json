@@ -1210,6 +1210,7 @@
       ],
       "downstreamApps": [
         "hex",
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -1690,9 +1691,11 @@
       "claimCount": null,
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [
-        "wfm"
+        "wfm",
+        "cvl"
       ],
       "downstreamApps": [
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -1934,6 +1937,7 @@
       ],
       "downstreamApps": [
         "tsf",
+        "vla",
         "ilm"
       ],
       "tracks": [
@@ -1942,6 +1946,57 @@
         "synthetic-signals"
       ],
       "entityIds": [],
+      "portfolioLayer": "physical-ai",
+      "focusState": "active"
+    },
+    {
+      "code": "vla",
+      "parentApp": "eng",
+      "name": {
+        "en": "VLA — Vision-Language-Action Lab",
+        "tr": "VLA — Görme, Dil ve Eylem Laboratuvarı"
+      },
+      "shortName": "VLA",
+      "description": {
+        "en": "Guide a virtual robot to read one of two P-101 pressure gauges. Hide the labels, change the camera angle and compare target selection, dial readings and extra views on the same synthetic scene.",
+        "tr": "Sanal robotla P-101’in iki manometresinden birini oku. Etiketleri gizle, kamera açısını değiştir ve aynı sentetik sahnede hedef seçimini, ibre okumasını ve ek gözlem sayısını karşılaştır."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Synthetic simulation",
+        "tr": "Yayında · Sentetik simülasyon"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/vla/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/vla",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "a077324715e4ab6cb75dec9042f75297e5660096",
+      "sourceCount": null,
+      "claimCount": null,
+      "evidencePolicy": "deterministic-synthetic-simulation",
+      "upstreamApps": [
+        "eng",
+        "cvl",
+        "wml",
+        "pdt"
+      ],
+      "downstreamApps": [
+        "hex"
+      ],
+      "tracks": [
+        "vision-language-action",
+        "robotics",
+        "computer-vision",
+        "physical-ai"
+      ],
+      "entityIds": [
+        "entity:computer-vision"
+      ],
       "portfolioLayer": "physical-ai",
       "focusState": "active"
     },
@@ -1977,7 +2032,8 @@
       "evidencePolicy": "source-backed-educational-model",
       "upstreamApps": [
         "eng",
-        "vis"
+        "vis",
+        "vla"
       ],
       "downstreamApps": [
         "ilm"
@@ -2141,6 +2197,8 @@
         "vis"
       ],
       "downstreamApps": [
+        "wml",
+        "vla",
         "ilm"
       ],
       "tracks": [
