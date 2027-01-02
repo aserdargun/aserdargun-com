@@ -42,7 +42,7 @@ function Export({ t, source }: { t: T; source: string }) {
         </span>
         <button type="button" onClick={copy}>
           <Copy aria-hidden="true" />
-          {state === 'copied' ? t('Kopyalandı', 'Copied') : t('Kopyala', 'Copy')}
+          {state === 'copied' ? t('Kopyalandı', 'Copied') : t('Kodu kopyala', 'Copy')}
         </button>
         <a href={'data:text/plain;charset=utf-8,' + encodeURIComponent(source)} download={filename}>
           <Download aria-hidden="true" />
