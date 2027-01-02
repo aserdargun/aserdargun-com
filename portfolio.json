@@ -733,13 +733,14 @@
       ],
       "productionUrl": "https://aserdargun.com/pol/",
       "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol",
-      "lastVerified": "2026-12-29",
-      "lastReleased": "2026-12-29",
-      "releaseSha": "dd38d5ad2d0909eef64a95e0b733e9a7e2168eb5",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "caf812cdd84397340f532c883dcaf1807ca037d4",
       "upstreamApps": [
         "gpu"
       ],
       "downstreamApps": [
+        "bld",
         "ilm"
       ],
       "tracks": [
@@ -747,6 +748,52 @@
         "types",
         "memory",
         "concurrency"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "foundation",
+      "focusState": "foundation"
+    },
+    {
+      "code": "bld",
+      "parentApp": "pol",
+      "name": {
+        "en": "Blood Programming Language",
+        "tr": "Blood Programlama Dili"
+      },
+      "shortName": "BLD",
+      "description": {
+        "en": "Program a tram gate in Blood. Change the time limit, borrow or move a ticket, supply a fixed clock and catch a boundary error. Download each example checked with Blood 0.0.30.",
+        "tr": "Blood ile bir tramvay turnikesi programla. Süre koşulunu değiştir, bileti ödünç al veya devret, sabit bir saat bağla ve sınır hatasını yakala. Blood 0.0.30 ile sınanan örnekleri indir."
+      },
+      "type": "lab",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "productionUrl": "https://aserdargun.com/bld/",
+      "repositoryUrl": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/bld",
+      "researchCutoff": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "caf812cdd84397340f532c883dcaf1807ca037d4",
+      "sourceCount": 6,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "pol"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "programming-languages",
+        "types",
+        "ownership",
+        "effects",
+        "testing"
       ],
       "entityIds": [],
       "portfolioLayer": "foundation",

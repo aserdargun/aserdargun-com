@@ -1,7 +1,7 @@
 // Public entry routes checked against each application's router or locale reader.
 // DPL, CUL, DTR and MEM consume ?lang through their matching local fixes.
 export const applicationLocaleRoutes = {
-  ...Object.fromEntries(['jpa', 'prh', 'rsi', 'dgm', 'cpu', 'aia', 'vis', 'cvl', 'ilm'].map(code => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
+  ...Object.fromEntries(['jpa', 'bld', 'prh', 'rsi', 'dgm', 'cpu', 'aia', 'vis', 'cvl', 'ilm'].map(code => [code, { en: '/?lang=en', tr: '/?lang=tr' }])),
   rtx: { en: '/?lang=en', tr: '/?lang=tr' },
   pol: { en: '/?lang=en', tr: '/?lang=tr' },
   itl: { en: '/', tr: '/tr/' },

@@ -11,6 +11,7 @@ export const symbols = {
   aos: "M2 4h20v14H2ZM8 22h8M12 18v4M6 8l3 3-3 3m6 0h5",
   arl: "M4 12a8 8 0 1 1 2 6M1 9l3 4 4-4M11 8l5 4-5 4Z",
   bee: "M12 2l9 5v10l-9 5-9-5V7Zm0 5 4 2v6l-4 2-4-2V9Z",
+  bld: "M12 2C10 6 4 10 4 14a8 8 0 0 0 16 0c0-4-6-8-8-12ZM10 11l-3 3 3 3m4-6 3 3-3 3",
   cld: "M7 18a5 5 0 1 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8ZM9 13h6m-3-3v6",
   cpu: "M5 5h14v14H5ZM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3",
   ctx: "M2 5h7l3 3h10v12H2Zm5 7h10M7 16h6",

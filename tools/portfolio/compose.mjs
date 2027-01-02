@@ -8,11 +8,26 @@ import { mountNavigation } from "./interface.mjs";
 import { files, readJson, replaceDirectory, write } from "./files.mjs";
 import { entryRedirects, spaCodes } from "./routes.mjs";
 
+// Keep the combined Azure config within budget. These two fetch directives
+// inherit default-src directly. Leave custom, repeated or multi-policy rules alone.
+function compactPolicy(value) {
+  const compact = value.replaceAll("; ", ";");
+  if (compact.includes(",")) return compact;
+  const rules = compact.split(";");
+  const onlySelf = name => {
+    const matches = rules.filter(rule => rule.trim().split(/\s+/, 1)[0].toLowerCase() === name);
+    return matches.length === 1 && matches[0] === name + " 'self'";
+  };
+  if (!onlySelf("default-src")) return compact;
+  const inherited = ["font-src", "connect-src"].filter(onlySelf).map(name => name + " 'self'");
+  return rules.filter(rule => !inherited.includes(rule)).join(";");
+}
+
 export function addAppRoutes(config, code, settings) {
   const headers = {};
   for (const [key, value] of Object.entries(settings.headers)) {
     if (value === config.globalHeaders[key]) continue;
-    headers[key] = key === "Content-Security-Policy" ? value.replaceAll("; ", ";") : value;
+    headers[key] = key === "Content-Security-Policy" ? compactPolicy(value) : value;
   }
   for (const [ext, type] of Object.entries(settings.mimeTypes)) {
     config.mimeTypes[ext] ??= ext === ".md" ? type : type.split(";")[0];

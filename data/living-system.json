@@ -896,11 +896,12 @@
       },
       "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/pol",
       "address": "https://aserdargun.com/pol/",
-      "updatedAt": "2026-11-02",
+      "updatedAt": "2027-01-02",
       "upstreamApps": [
         "gpu"
       ],
       "downstreamApps": [
+        "bld",
         "ilm"
       ],
       "tracks": [
@@ -919,9 +920,69 @@
         "en": "Use programming foundations before GPU kernel study; this is not a GPU execution simulator.",
         "tr": "GPU kernel çalışmasından önce programlama temellerini kullan; bu bir GPU yürütme simülatörü değildir."
       },
-      "lastVerified": "2026-12-29",
-      "releaseSha": "dd38d5ad2d0909eef64a95e0b733e9a7e2168eb5",
-      "lastReleased": "2026-12-29"
+      "lastVerified": "2027-01-02",
+      "releaseSha": "caf812cdd84397340f532c883dcaf1807ca037d4",
+      "lastReleased": "2027-01-02"
+    },
+    {
+      "code": "bld",
+      "parentApp": "pol",
+      "diagramLabel": {
+        "en": "Blood",
+        "tr": "Blood"
+      },
+      "kind": "lab",
+      "systemRole": "lab",
+      "visibility": "public",
+      "status": "live",
+      "statusLabel": {
+        "en": "Live · Interactive lessons",
+        "tr": "Yayında · Etkileşimli dersler"
+      },
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "title": {
+        "en": "Blood Programming Language",
+        "tr": "Blood Programlama Dili"
+      },
+      "summary": {
+        "en": "Program a tram gate in Blood. Change the time limit, borrow or move a ticket, supply a fixed clock and catch a boundary error. Download each example checked with Blood 0.0.30.",
+        "tr": "Blood ile bir tramvay turnikesi programla. Süre koşulunu değiştir, bileti ödünç al veya devret, sabit bir saat bağla ve sınır hatasını yakala. Blood 0.0.30 ile sınanan örnekleri indir."
+      },
+      "guidingQuestion": {
+        "en": "Why can two passing checks miss an expired ticket?",
+        "tr": "İki denetimden geçen bir turnike süresi dolmuş bileti nasıl kabul edebilir?"
+      },
+      "repository": "https://github.com/aserdargun/aserdargun-com/tree/main/apps/bld",
+      "address": "https://aserdargun.com/bld/",
+      "updatedAt": "2027-01-02",
+      "researchCutoff": "2027-01-02",
+      "lastVerified": "2027-01-02",
+      "lastReleased": "2027-01-02",
+      "releaseSha": "caf812cdd84397340f532c883dcaf1807ca037d4",
+      "sourceCount": 6,
+      "claimCount": null,
+      "evidencePolicy": "source-backed-educational-model",
+      "upstreamApps": [
+        "pol"
+      ],
+      "downstreamApps": [],
+      "tracks": [
+        "programming-languages",
+        "types",
+        "ownership",
+        "effects",
+        "testing"
+      ],
+      "entityIds": [],
+      "portfolioLayer": "foundation",
+      "focusState": "foundation",
+      "relatedMemoryIds": [
+        "foundations-before-models",
+        "learning-labs-evidence-boundary"
+      ]
     },
     {
       "code": "cld",
@@ -2989,7 +3050,8 @@
         "gpu",
         "pol",
         "usl",
-        "vis"
+        "vis",
+        "bld"
       ],
       "relatedEntityIds": [
         "entity:ai-ecosystem",
@@ -3098,7 +3160,8 @@
         "wml",
         "prh",
         "rsi",
-        "dgm"
+        "dgm",
+        "bld"
       ],
       "relatedEntityIds": [
         "entity:agent-harness",

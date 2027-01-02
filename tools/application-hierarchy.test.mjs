@@ -62,6 +62,22 @@ function segments(path) {
 const overlap = (a, b, c, d) => Math.min(Math.max(a, b), Math.max(c, d)) > Math.max(Math.min(a, b), Math.min(c, d));
 const inside = (value, a, b) => value > Math.min(a, b) && value < Math.max(a, b);
 
+test("BLD follows POL at the second level of the bilingual compute catalog", () => {
+  const rows = applicationHierarchy(data.applications);
+  const pol = rows.findIndex(row => row.application.code === "pol");
+  const { application, depth } = rows[pol + 1];
+  assert.equal(application.code, "bld");
+  assert.equal(depth, 2);
+  assert.equal(application.parentApp, "pol");
+  assert.deepEqual(application.upstreamApps, ["pol"]);
+  assert.ok(rows[pol].application.downstreamApps.includes("bld"));
+  for (const locale of ["en", "tr"]) {
+    const html = renderApplicationMap({ locale, data, today });
+    assert.match(html, /data-app-code="bld"[^>]*data-app-depth="2" data-app-parent="pol"/);
+    assert.ok(html.includes('href="https://aserdargun.com/bld/?lang=' + locale + '"'));
+  }
+});
+
 test("CPU sits left of GPU inside the same compute frame while both remain peer applications", () => {
   const cpu = data.applications.find(({ code }) => code === "cpu");
   assert.deepEqual(applicationParents(cpu), []);
@@ -69,7 +85,7 @@ test("CPU sits left of GPU inside the same compute frame while both remain peer 
   const { nodes, families, edges } = learningDiagramLayout(data.applications);
   const byCode = (code) => nodes.find(({ app }) => app.code === code);
   const compute = families.find(({ code }) => code === "gpu");
-  assert.deepEqual(compute.members, ["cpu", "gpu", "rtx", "pol", "gex"]);
+  assert.deepEqual(compute.members, ["cpu", "gpu", "rtx", "pol", "gex", "bld"]);
   assert.ok(!families.some(({ code }) => code === "cpu"));
   assert.equal(byCode("cpu").y, byCode("gpu").y);
   assert.equal(byCode("cpu").width, byCode("gpu").width);
@@ -99,7 +115,7 @@ test("all diagram boxes are disjoint; framed children stay inside their owning f
     }
     if (node.app.parentApp) {
       const parent = nodes.find((item) => item.app.code === node.app.parentApp);
-      const family = families.find((item) => item.code === node.app.parentApp);
+      const family = families.find((item) => item.members.includes(node.app.code) && item.members.includes(parent.app.code));
       assert.ok(node.width < parent.width, `${node.app.code} should be narrower than its parent`);
       assert.ok(family);
       for (const member of [node, parent]) {
@@ -200,10 +216,10 @@ test("shared ownership validates both parents and detects cycles through either 
 });
 
 
-test("the approved diagram has 40 unique nodes and eleven non-overlapping frames", () => {
+test("the approved diagram has 41 unique nodes and eleven non-overlapping frames", () => {
   const { nodes, families, edges } = learningDiagramLayout(data.applications);
-  assert.equal(nodes.length, 40);
-  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 40);
+  assert.equal(nodes.length, 41);
+  assert.equal(new Set(nodes.map(({ app }) => app.code)).size, 41);
   assert.deepEqual(families.map(({ code }) => code), ["llm", "gpu", "vis", "usl", "hns", "ctx", "deployment", "wfm", "swi", "itl", "eng"]);
   for (const [i, frame] of families.entries()) {
     for (const other of families.slice(i + 1)) {
@@ -305,7 +321,7 @@ test("the approved diagram has 40 unique nodes and eleven non-overlapping frames
 // rule so the gutter between two lanes is one uniform gap.
 const LANE_CONTENT = [
   ["ARCHITECT", ["aia"], []],
-  ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "gpu", "pol", "gex", "vis", "cvl"], ["llm", "gpu", "vis"]],
+  ["FOUNDATION", ["cpu", "rtx", "llm", "tfl", "gpu", "pol", "gex", "bld", "vis", "cvl"], ["llm", "gpu", "vis"]],
   ["RUNTIME", ["usl", "adp"], ["usl"]],
   ["AGENT SYSTEM", ["hns", "arl", "dpl", "cul", "agr", "aos", "rsi", "dgm"], ["hns"]],
   ["CONTEXT & ASSURANCE", ["ctx", "mem", "sec", "evl"], ["ctx"]],

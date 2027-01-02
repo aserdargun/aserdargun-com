@@ -63,7 +63,7 @@ test("every published build uses a locked package and an existing script or the 
     if (code === "pol") assert.equal(plan.script, null);
     else assert.ok(readJson(path.join(folder, "package.json")).scripts[plan.script], code);
   }
-  for (const code of ["prh", "rsi", "dgm"]) {
+  for (const code of ["bld", "prh", "rsi", "dgm"]) {
     assert.equal(buildPlan(code).testBeforeBuild, true);
     assert.throws(() => selectCodes([code], legacyCodes), /Unknown/);
   }
@@ -103,7 +103,7 @@ test("rebasing preserves API, protocol-relative, external and mounted links and 
 
 test("path-native labs preserve dynamic asset expressions byte for byte", t => {
   const { stage } = fixture(t);
-  for (const code of ["prh", "rsi", "dgm"]) {
+  for (const code of ["bld", "prh", "rsi", "dgm"]) {
     const script = 'const url = base + "/lesson.webp";';
     const { destination } = stage(code, { "app.js": script, "lesson.webp": "picture" });
     assert.equal(read(path.join(destination, "app.js")), script);
@@ -209,6 +209,24 @@ test("shared SPA routes preserve missing assets and avoid language-prefix collis
     assert.deepEqual(settings.routes.at(-1).headers, { "X-App": code });
   }
   assert.equal(spaEntry("/aos/tr/lesson"), null);
+});
+
+test("only redundant local font and connection rules inherit a matching default", () => {
+  const csp = "Content-Security-Policy";
+  function policy(value) {
+    const site = config();
+    addAppRoutes(site, "bld", { headers: { [csp]: value }, mimeTypes: {} });
+    return site.routes[0].headers[csp];
+  }
+  assert.equal(policy("default-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; script-src 'self'"),
+    "default-src 'self';base-uri 'none';script-src 'self'");
+  for (const value of [
+    "default-src 'none';font-src 'self';connect-src 'self'",
+    "font-src 'self';connect-src 'self'",
+    "default-src 'self';font-src 'self' data:;connect-src 'self' https://example.org",
+    "default-src 'self';connect-src 'self';connect-src 'none'",
+    "default-src 'self';font-src 'self',default-src 'none'",
+  ]) assert.equal(policy(value), value);
 });
 
 test("deployment budgets fail at their documented boundaries", () => {

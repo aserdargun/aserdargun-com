@@ -8,7 +8,7 @@ import { escapeHtml, label } from "./site-markup.mjs";
 const branches = [
   {
     id: "compute", name: ["Computing", "Hesaplama"],
-    apps: ["cpu", "gpu", "rtx", "pol", "gex"],
+    apps: ["cpu", "gpu", "rtx", "pol", "bld", "gex"],
     question: ["How does GPU execution affect token delivery?", "GPU’da yürütme token akışını nasıl etkiler?"],
     trail: ["gpu", "gex", "tfl"],
     icon: '<rect x="10" y="10" width="28" height="28" rx="3"/><path d="M15 4v6m6-6v6m6-6v6m6-6v6M15 38v6m6-6v6m6-6v6m6-6v6M4 15h6m-6 6h6m-6 6h6m-6 6h6m28-18h6m-6 6h6m-6 6h6m-6 6h6"/>',
@@ -69,6 +69,7 @@ const branches = [
 const names = {
   aia: ["AI ecosystem atlas", "Yapay zekâ atlası"],
   cpu: ["Processor", "İşlemci"], gpu: ["Kernels", "Çekirdekler"], rtx: ["N1X 128 GB", "N1X 128 GB"],
+  bld: ["Blood language", "Blood dili"],
   pol: ["Programming", "Programlama"], gex: ["GPU execution", "GPU yürütme"],
   vis: ["Vision", "Görü"], cvl: ["Vision lab", "Görü labı"], wfm: ["World models", "Dünya modeli"],
   wml: ["Prediction", "Tahmin"], jpa: ["JEPA lab", "JEPA labı"], prh: ["Representation", "Temsil"],

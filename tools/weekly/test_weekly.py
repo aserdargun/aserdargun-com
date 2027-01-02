@@ -25,6 +25,8 @@ class WeeklyTests(unittest.TestCase):
         self.assertNotIn('https://arxiv.org/abs/',rules)
         self.assertIn('https://arxiv.org/abs/2308.00352',urls('swi','paper'))
         self.assertIn('https://api.github.com/repos/mitre-atlas/atlas-data/releases/latest',urls('sec','release'))
+        self.assertEqual(urls('bld','release'),{'https://api.github.com/repos/anomalyco/blood/releases/latest'})
+        self.assertIn('https://blood-lang.org/',urls('bld','document'))
         self.assertNotIn('https://github.com/facebookresearch/',rules)
 
     def test_repository_identity_is_bound_to_revision(self):

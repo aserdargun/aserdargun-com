@@ -69,6 +69,14 @@ export const actions = {
   aos: route("/aos/:lang/architecture/"),
   arl: lesson("Öğren", "Learn", /Ajan Çalışma Zamanı 101|Agent Runtime 101/i),
   bee: lesson("Deneyler", "Experiments", /Deneyler|Experiments/i),
+  bld: async (page, lang) => {
+    await page.locator('header a[href="#minutes"]').click();
+    await button(name("Sınırı dene", "Try the limit")(lang))(page).click();
+    await expect(page.locator(".ticket")).toHaveAttribute("data-open", "false");
+    await button("<= 30")(page).click();
+    await expect(page.locator(".explanation")).toHaveAttribute("data-verdict", "failed");
+    await expect(page.locator(".source pre")).toContainText("assert valid(30) == false");
+  },
   cld: anchor("kur-deneyi"),
   cpu: lesson("Derslerle öğren", "Learn with lessons", /Bitlerden sayılara|From bits to numbers/i),
   ctx: anchor("method-comparison"),
@@ -102,6 +110,9 @@ export const actions = {
   mem: compare,
   pdt: activate("Kesit", "Cutaway"),
   pol: async (page, lang) => {
+    await expect(page.locator('footer a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}`);
+    await page.locator('a[href="#/about"]:visible').first().click();
+    await expect(page.locator('main a[href*="/bld/"]')).toHaveAttribute("href", `https://aserdargun.com/bld/?lang=${lang}#ownership`);
     await page.locator('a[href="#/scope"]:visible').first().click();
     for (const name of ["programming-languages", "cs-coverage-assessment"]) {
       const file = name + (lang === "tr" ? ".tr.md" : ".md");

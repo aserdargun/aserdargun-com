@@ -1,10 +1,10 @@
-name: Validate PRH, RSI and DGM labs
+name: Validate interactive learning labs
 on:
   push:
     branches: [main]
-    paths: ['apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
+    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
   pull_request:
-    paths: ['apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
+    paths: ['apps/bld/**', 'apps/prh/**', 'apps/rsi/**', 'apps/dgm/**', 'apps/jpa/src/style.css', 'packages/lab-ui/**', '.github/workflows/learning-labs.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 12
     strategy:
       matrix:
-        app: [prh, rsi, dgm]
+        app: [bld, prh, rsi, dgm]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}

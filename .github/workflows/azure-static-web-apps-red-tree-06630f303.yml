@@ -29,7 +29,7 @@ jobs:
           - 'bee agr aos dtr mem vis prh rsi dgm'
           - 'itl cld cvl dpl eng hex'
           - 'swi cpu ctx dcl hns llm'
-          - 'usl evl gex lcl pdt pol'
+          - 'usl evl gex lcl pdt pol bld'
           - 'gpu tfl wml ilm sec wfm'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

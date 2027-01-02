@@ -150,6 +150,16 @@ export const directory = {
       "tr": "/?lang=tr"
     }
   },
+  "bld": {
+    "title": {
+      "en": "Blood Programming Language",
+      "tr": "Blood Programlama Dili"
+    },
+    "entry": {
+      "en": "/?lang=en",
+      "tr": "/?lang=tr"
+    }
+  },
   "cld": {
     "title": {
       "en": "Cloud Provider Cost Comparison",

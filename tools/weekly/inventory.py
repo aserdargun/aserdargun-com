@@ -20,7 +20,7 @@ REPOS = {
     'usl':'unslothai/unsloth', 'cul':'microsoft/playwright',
     'arl':'openai/openai-agents-python','tfl':'vllm-project/vllm huggingface/transformers',
     'dcl':'vllm-project/vllm', 'gpu':'vllm-project/vllm pytorch/pytorch',
-    'adp':'huggingface/peft',
+    'adp':'huggingface/peft', 'bld':'anomalyco/blood',
 }
 
 

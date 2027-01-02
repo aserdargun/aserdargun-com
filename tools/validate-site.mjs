@@ -405,6 +405,7 @@ function validateLearningSystem(locale, html) {
       "eng:horizon",
       "ilm:game",
       "pol:learning-tool",
+      "bld:practice-lab",
       "gex:practice-lab",
       "wml:practice-lab",
       "jpa:practice-lab",
